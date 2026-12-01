@@ -25,10 +25,12 @@ a:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:3
 
 /* шапка */
 .top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
-.top-row{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
-.brand{font-weight:700;color:var(--ink);font-size:17px}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding-block:8px}
+.brand{font-weight:700;color:var(--ink);font-size:17px;white-space:nowrap}
 .top-nav{display:flex;gap:18px;font-size:15px}
+.top-nav{flex-wrap:wrap;justify-content:flex-end;gap:6px 16px}
 .top-nav a{color:var(--muted)}
+.top-nav a.on{color:var(--ink);font-weight:600}
 
 /* выпуск */
 .issue-head{padding:44px 0 8px}
@@ -73,6 +75,44 @@ h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(34
 .media.tweet{background:none;overflow:visible}
 .media.tweet .twitter-tweet{margin:0 auto!important}
 
+/* SOC: блоки, метки, код, тест, база знаний */
+.soc-box{margin:16px 0 4px;padding:14px 18px;border-radius:12px;background:var(--soft);border-left:3px solid var(--accent)}
+.soc-box .body p:last-child,.soc-box .body ul:last-child{margin-bottom:0}
+.box-title{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--accent)}
+.box-link{margin:8px 0 0;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.chip,.tag,.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:13.5px;line-height:1.4;white-space:nowrap}
+.chip{background:var(--bg);border:1px solid var(--rule);color:var(--ink)}
+.chip:hover{border-color:var(--link);text-decoration:none}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+.tag{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+.badge{background:var(--soft);color:var(--muted);border:1px solid var(--rule)}
+.badge.hot{background:light-dark(#fdecec,#3a1717);color:light-dark(#b42318,#ff9b8f);border-color:transparent;font-weight:600}
+.fact{margin:0 0 10px;font-size:16px}
+.code{margin:14px 0 6px;border-radius:12px;overflow:hidden;border:1px solid var(--rule)}
+.code figcaption{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 14px;background:var(--soft);font-size:13.5px;color:var(--muted)}
+.code pre{margin:0;padding:14px;background:light-dark(#0f1720,#0a0d12);color:#e6edf3;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto}
+.copy{font:inherit;font-size:13px;padding:6px 12px;min-height:32px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.terms{margin:8px 0 0}
+.term{padding:12px 0;border-bottom:1px solid var(--rule)}
+.term:last-child{border-bottom:0}
+.term dt{margin:0 0 4px}
+.term dd{margin:0;color:var(--ink)}
+.quiz{padding:16px 18px;border-radius:12px;background:var(--soft)}
+.quiz .q{margin:0 0 10px;font-weight:600}
+.quiz summary,.kb-item>summary{cursor:pointer;color:var(--link);min-height:32px}
+.quiz details[open] summary{margin-bottom:8px}
+.kb-search{margin:24px 0 0}
+.kb-search label{display:block;font-size:14px;color:var(--muted);margin:0 0 6px}
+.kb-search input{width:100%;font:inherit;font-size:16px;padding:10px 14px;min-height:44px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+.kb-search input:focus-visible{outline:2px solid var(--link);outline-offset:1px}
+.kb-group{padding-top:8px}
+.kb-tag{font-size:17px;margin:14px 0 4px;color:var(--accent)}
+details.kb-item{padding:10px 0;border-bottom:1px solid var(--rule)}
+details.kb-item>summary{color:var(--ink)}
+.kb-meta{color:var(--muted);font-size:14px;font-weight:400}
+
 /* навигация и архив */
 .pager{display:flex;justify-content:space-between;gap:12px;padding:28px 0;border-top:1px solid var(--rule);margin-top:12px;font-size:15px}
 .archive{padding:24px 0 8px}
@@ -90,6 +130,9 @@ h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(34
   .issue-head{padding-top:28px}
   .lead{font-size:17px}
   .toc{padding:14px 16px}
+  .top-row{gap:10px}
+  .top-nav{gap:4px 12px;font-size:14px}
+  .brand{font-size:16px}
   .item h3{font-size:19px}
   .archive-list a{grid-template-columns:auto minmax(0,1fr)}
   .a-heads{grid-column:1/-1;white-space:normal}

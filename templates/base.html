@@ -17,8 +17,7 @@
   <div class="wrap top-row">
     <a class="brand" href="{{ root }}index.html">{{ site_title }}</a>
     <nav class="top-nav">
-      <a href="{{ root }}index.html#archive">Архив</a>
-      <a href="{{ root }}feed.xml">RSS</a>
+      {% for l in top_links or [] %}<a href="{{ l.href }}"{% if l.active %} class="on" aria-current="page"{% endif %}>{{ l.label }}</a>{% endfor %}
     </nav>
   </div>
 </header>

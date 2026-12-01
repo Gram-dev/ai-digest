@@ -38,28 +38,39 @@ def next_number(issues: list[dict[str, Any]], start: int, date: str) -> int:
     return max(numbers) + 1 if numbers else start
 
 
-def recent_headlines(issues: list[dict[str, Any]], before: str, days: int = 4) -> list[str]:
-    out = []
-    for issue in [i for i in issues if i.get("date", "") < before][:days]:
-        out += [n["title"] for n in issue.get("news", [])]
+AI_KEYS = ("news", "guides")
+
+
+def items(issue: dict[str, Any], keys: tuple[str, ...] = AI_KEYS) -> list[dict[str, Any]]:
+    """Все материалы выпуска с первоисточником (новости, гайды, инциденты…)."""
+    out: list[dict[str, Any]] = []
+    for key in keys:
+        out += issue.get(key) or []
     return out
 
 
-def recent_urls(issues: list[dict[str, Any]], before: str, days: int = 7) -> set[str]:
+def recent_headlines(issues: list[dict[str, Any]], before: str, days: int = 4, keys: tuple[str, ...] = ("news",)) -> list[str]:
+    out = []
+    for issue in [i for i in issues if i.get("date", "") < before][:days]:
+        out += [n["title"] for n in items(issue, keys)]
+    return out
+
+
+def recent_urls(issues: list[dict[str, Any]], before: str, days: int = 7, keys: tuple[str, ...] = AI_KEYS) -> set[str]:
     urls = set()
     for issue in [i for i in issues if i.get("date", "") < before][:days]:
-        for n in issue.get("news", []) + issue.get("guides", []):
+        for n in items(issue, keys):
             urls.add(n.get("primary_url", ""))
     urls.discard("")
     return urls
 
 
-def drop_repeats(digest: dict[str, Any], seen: set[str]) -> list[str]:
-    """Убирает новости, первоисточник которых уже был в недавних выпусках. Возвращает их заголовки."""
+def drop_repeats(digest: dict[str, Any], seen: set[str], keys: tuple[str, ...] = AI_KEYS) -> list[str]:
+    """Убирает материалы, первоисточник которых уже был в недавних выпусках. Возвращает их заголовки."""
     removed: list[str] = []
-    for key in ("news", "guides"):
+    for key in keys:
         kept = []
-        for n in digest[key]:
+        for n in digest.get(key) or []:
             if n["primary_url"] in seen:
                 removed.append(n["title"])
             else:

@@ -2,6 +2,8 @@
 
 Основной режим — без API: выпуск пишет Claude (задача по расписанию), GitHub собирает сайт.
 
+    Раздел выбирается флагом перед командой: python -m digest --channel soc add draft.json
+
     python -m digest recent             прошлые выпуски: что уже было, какой номер следующий
     python -m digest add draft.json     проверить черновик выпуска и сохранить в data/issues
     python -m digest enrich             найти картинки и видео для новых выпусков (на GitHub)
@@ -36,30 +38,60 @@ def _now(tz: str) -> datetime:
 
 # ---------- режим без API ----------
 
+def _keys(channel: str) -> tuple[str, ...]:
+    from .soc_schema import ITEM_KEYS
+
+    return ITEM_KEYS if channel == "soc" else ("news", "guides")
+
+
+def _start(s, channel: str) -> int:
+    return s.soc_start_number if channel == "soc" else s.start_number
+
+
 def cmd_recent(args: argparse.Namespace) -> int:
     s = load_settings()
+    ch = args.channel
+    data_dir = s.channel_dir(ch)
     now = _now(s.timezone)
     today = now.date().isoformat()
-    issues = storage.load_all(s.data_dir)
-    print(f"Сейчас: {now.strftime('%d.%m.%Y %H:%M')} ({s.timezone}). Дата выпуска: {today}.")
-    print(f"Выпуск за сегодня уже есть: {'да' if storage.issue_path(s.data_dir, today).exists() else 'нет'}.")
-    print(f"Номер выпуска за сегодня: {storage.next_number(issues, s.start_number, today)}.")
+    issues = storage.load_all(data_dir)
+    title = s.soc_title if ch == "soc" else s.site_title
+    print(f"{title}. Сейчас: {now.strftime('%d.%m.%Y %H:%M')} ({s.timezone}). Дата выпуска: {today}.")
+    existing = [i for i in issues if i.get("date") == today]
+    if existing:
+        print(f"Выпуск за сегодня уже есть (model: {existing[0].get('model', '')}).")
+    else:
+        print("Выпуска за сегодня ещё нет.")
+    print(f"Номер выпуска за сегодня: {storage.next_number(issues, _start(s, ch), today)}.")
     recent = [i for i in issues if i.get("date", "") < today][: args.days]
     if not recent:
         print("Прошлых выпусков нет — это первый.")
-        return 0
-    print(f"\nУже было в последних {len(recent)} выпусках (не повторять без существенного развития):")
-    for issue in recent:
-        print(f"\n#{issue['number']} — {issue['date']}")
-        for n in issue.get("news", []) + issue.get("guides", []):
-            print(f"  - {n['title']}  <{n['primary_url']}>")
+    else:
+        print(f"\nУже было в последних {len(recent)} выпусках (не повторять без существенного развития):")
+        for issue in recent:
+            print(f"\n#{issue['number']} — {issue['date']}")
+            for n in storage.items(issue, _keys(ch)):
+                print(f"  - {n['title']}  <{n['primary_url']}>")
+    if ch == "soc" and issues:
+        from .render import knowledge
+
+        kb = knowledge(issues)
+        print("\nРазборы дня, которые уже были (не повторять):")
+        for d in kb["dives"]:
+            print(f"  - {d['title']}")
+        print("\nТермины, которые уже были (не повторять):")
+        print("  " + ", ".join(t["term"] for t in kb["terms"]))
     return 0
 
 
 def cmd_add(args: argparse.Namespace) -> int:
     from .schema import DigestError, normalize
+    from .soc_schema import normalize_soc
 
     s = load_settings()
+    ch = args.channel
+    keys = _keys(ch)
+    data_dir = s.channel_dir(ch)
     now = _now(s.timezone)
     try:
         raw = json.loads(Path(args.file).read_text(encoding="utf-8"))
@@ -67,40 +99,46 @@ def cmd_add(args: argparse.Namespace) -> int:
         print(f"ОШИБКА: не удалось прочитать JSON: {err}")
         return 2
     try:
-        digest = normalize(raw)
+        digest = normalize_soc(raw) if ch == "soc" else normalize(raw)
     except DigestError as err:
         print(f"ОШИБКА: {err}")
         return 2
 
     date = args.date or now.date().isoformat()
-    path = storage.issue_path(s.data_dir, date)
+    path = storage.issue_path(data_dir, date)
     if path.exists() and not args.replace:
         print(f"ОШИБКА: выпуск за {date} уже есть ({path}). Добавьте --replace, чтобы заменить его.")
         return 3
 
-    issues = storage.load_all(s.data_dir)
-    removed = storage.drop_repeats(digest, storage.recent_urls(issues, date))
-    if len(digest["news"]) < 3:
-        print("ОШИБКА: после удаления повторов осталось меньше 3 новостей. Повторы: " + "; ".join(removed))
+    issues = storage.load_all(data_dir)
+    removed = storage.drop_repeats(digest, storage.recent_urls(issues, date, keys=keys), keys=keys)
+    main_key = "incidents" if ch == "soc" else "news"
+    if len(digest[main_key]) < (2 if ch == "soc" else 3):
+        print(f"ОШИБКА: после удаления повторов в {main_key} осталось слишком мало материалов. Повторы: " + "; ".join(removed))
         return 2
 
     issue = {
-        "number": storage.next_number(issues, s.start_number, date),
+        "number": storage.next_number(issues, _start(s, ch), date),
         "date": date,
         "generated_at": now.isoformat(),
         "model": str(raw.get("model") or "Claude, задача по расписанию"),
         "media_checked": False,
         **digest,
     }
-    storage.save(s.data_dir, issue)
+    storage.save(data_dir, issue)
 
-    with_image = sum(1 for n in digest["news"] + digest["guides"] if n.get("image_url"))
-    with_video = sum(1 for n in digest["news"] + digest["guides"] if n.get("video_urls"))
+    all_items = storage.items(issue, keys)
+    with_image = sum(1 for n in all_items if n.get("image_url"))
+    with_video = sum(1 for n in all_items if n.get("video_urls"))
     print(f"Сохранён {path}: выпуск #{issue['number']} за {date}.")
-    print(
-        f"Мнений: {len(digest['opinions'])}, новостей: {len(digest['news'])}, гайдов: {len(digest['guides'])}. "
-        f"Картинок указано: {with_image}, видео: {with_video} (остальное GitHub поищет на страницах первоисточников)."
-    )
+    if ch == "soc":
+        print(
+            f"Инцидентов: {len(digest['incidents'])}, уязвимостей: {len(digest['vulnerabilities'])}, "
+            f"инструментов: {len(digest['tools'])}, терминов: {len(digest['terms'])}, карьера: {len(digest['career'])}."
+        )
+    else:
+        print(f"Мнений: {len(digest['opinions'])}, новостей: {len(digest['news'])}, гайдов: {len(digest['guides'])}.")
+    print(f"Картинок указано: {with_image}, видео: {with_video} (остальное GitHub поищет на страницах первоисточников).")
     if removed:
         print("Убраны как повторы прошлых выпусков: " + "; ".join(removed))
     return 0
@@ -111,24 +149,30 @@ def cmd_enrich(args: argparse.Namespace) -> int:
 
     s = load_settings()
     done = 0
-    for issue in storage.load_all(s.data_dir):
-        if issue.get("media_checked") and not args.all:
-            continue
-        log.info("Ищу картинки и видео для выпуска #%s (%s)", issue.get("number"), issue.get("date"))
-        enrich(issue, check_images=s.check_images)
-        issue["media_checked"] = True
-        storage.save(s.data_dir, issue)
-        done += 1
+    for ch in ("ai", "soc"):
+        data_dir = s.channel_dir(ch)
+        for issue in storage.load_all(data_dir):
+            if issue.get("media_checked") and not args.all:
+                continue
+            log.info("[%s] Ищу картинки и видео для выпуска #%s (%s)", ch, issue.get("number"), issue.get("date"))
+            enrich(issue, check_images=s.check_images, keys=_keys(ch))
+            issue["media_checked"] = True
+            storage.save(data_dir, issue)
+            done += 1
     log.info("Обработано выпусков: %d", done)
     return 0
 
 
-def cmd_build(args: argparse.Namespace) -> int:
-    from .render import build_site
+def build_all(s) -> None:
+    from .render import build_site, build_soc_site
 
-    s = load_settings()
     out = build_site(storage.load_all(s.data_dir), s)
-    log.info("Сайт собран в %s", out)
+    soc = build_soc_site(storage.load_all(s.soc_data_dir), s)
+    log.info("Сайт собран в %s (раздел SOC — %s)", out, soc)
+
+
+def cmd_build(args: argparse.Namespace) -> int:
+    build_all(load_settings())
     return 0
 
 
@@ -158,7 +202,6 @@ def cmd_notify(args: argparse.Namespace) -> int:
 def cmd_run(args: argparse.Namespace) -> int:
     from .collect import collect
     from .media import enrich
-    from .render import build_site
 
     s = load_settings()
     now = _now(s.timezone)
@@ -167,7 +210,7 @@ def cmd_run(args: argparse.Namespace) -> int:
 
     if not args.force and storage.issue_path(s.data_dir, date).exists():
         log.info("Выпуск за %s уже есть (--force, чтобы собрать заново). Пересобираю сайт.", date)
-        build_site(issues, s)
+        build_all(s)
         return 0
 
     digest, usage = collect(s, now, storage.recent_headlines(issues, date))
@@ -189,10 +232,7 @@ def cmd_run(args: argparse.Namespace) -> int:
     path = storage.save(s.data_dir, issue)
     log.info("Сохранён %s", path)
 
-    issues = [i for i in issues if i.get("date") != date] + [issue]
-    issues.sort(key=lambda i: i["date"], reverse=True)
-    out = build_site(issues, s)
-    log.info("Сайт собран в %s", out)
+    build_all(s)
     if args.notify:
         return cmd_notify(args)
     return 0
@@ -200,7 +240,8 @@ def cmd_run(args: argparse.Namespace) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
-    p = argparse.ArgumentParser(prog="digest", description="Ежедневный AI-дайджест")
+    p = argparse.ArgumentParser(prog="digest", description="Ежедневные дайджесты: AI и SOC")
+    p.add_argument("--channel", choices=["ai", "soc"], default="ai", help="раздел: ai (по умолчанию) или soc")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     r = sub.add_parser("recent", help="прошлые выпуски и номер следующего")

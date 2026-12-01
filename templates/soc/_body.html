@@ -1,0 +1,155 @@
+{% macro sources(item) %}
+<p class="src">
+  {% for s in item.sources %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% if not loop.last %}<span class="dot"> · </span>{% endif %}{% endfor %}
+</p>
+{% endmacro %}
+<article class="issue soc">
+  <header class="issue-head">
+    <p class="issue-date">{{ issue.date | human_date }}</p>
+    <h1>{{ site_title }} #{{ issue.number }}</h1>
+    {% if issue.lead %}<p class="lead">{{ issue.lead }}</p>{% endif %}
+  </header>
+
+  <nav class="toc" aria-label="В выпуске">
+    <h2 class="toc-title">В выпуске</h2>
+    <ol>
+      {% for n in issue.incidents %}<li><a href="#i{{ loop.index }}">{{ n.title }}</a></li>{% endfor %}
+      {% for n in issue.vulnerabilities %}<li><a href="#v{{ loop.index }}">{{ n.title }}</a></li>{% endfor %}
+      {% if issue.deep_dive %}<li><a href="#dive">Разбор дня: {{ issue.deep_dive.title }}</a></li>{% endif %}
+    </ol>
+  </nav>
+
+  {% if issue.incidents %}
+  <section class="section" id="incidents">
+    <h2>Угрозы и инциденты</h2>
+    {% for item in issue.incidents %}
+    <article class="item" id="i{{ loop.index }}">
+      <h3><a class="anchor" href="#i{{ loop.index }}">{{ item.title }}</a></h3>
+      <div class="body">{{ item.body | rich }}</div>
+      {% include "_media.html" %}
+      {% set soc = item.soc or {} %}
+      {% if soc.techniques or soc.logs or soc.ioc_url %}
+      <div class="soc-box">
+        <p class="box-title">Глазами SOC</p>
+        {% if soc.techniques %}
+        <p class="chips">
+          {% for t in soc.techniques %}<a class="chip" href="{{ t.url }}" target="_blank" rel="noopener" title="MITRE ATT&amp;CK">{{ t.id }}{% if t.name %} · {{ t.name }}{% endif %}</a>{% endfor %}
+        </p>
+        {% endif %}
+        {% if soc.logs %}<div class="body">{{ soc.logs | rich }}</div>{% endif %}
+        {% if soc.ioc_url %}<p class="box-link"><a href="{{ soc.ioc_url }}" target="_blank" rel="noopener">Индикаторы компрометации (IOC) в отчёте →</a></p>{% endif %}
+      </div>
+      {% endif %}
+      {{ sources(item) }}
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if issue.vulnerabilities %}
+  <section class="section" id="vulns">
+    <h2>Уязвимости дня</h2>
+    {% for item in issue.vulnerabilities %}
+    <article class="item" id="v{{ loop.index }}">
+      <h3><a class="anchor" href="#v{{ loop.index }}">{{ item.title }}</a></h3>
+      <p class="chips">
+        {% for c in item.ids %}<a class="chip mono" href="{{ c.url }}" target="_blank" rel="noopener">{{ c.id }}</a>{% endfor %}
+        {% if item.cvss %}<span class="badge">CVSS {{ item.cvss }}</span>{% endif %}
+        {% if item.exploited %}<span class="badge hot">Эксплуатируется в атаках</span>{% endif %}
+      </p>
+      <div class="body">{{ item.body | rich }}</div>
+      {% if item.patch %}<p class="fact"><b>Исправление:</b> {{ item.patch }}</p>{% endif %}
+      {% if item.detect %}
+      <div class="soc-box">
+        <p class="box-title">Как заметить</p>
+        <div class="body">{{ item.detect | rich }}</div>
+      </div>
+      {% endif %}
+      {% include "_media.html" %}
+      {{ sources(item) }}
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if issue.tools %}
+  <section class="section" id="tools">
+    <h2>Инструменты и детект</h2>
+    {% for item in issue.tools %}
+    <article class="item guide">
+      <h3>{{ item.title }}</h3>
+      <div class="body">{{ item.body | rich }}</div>
+      {% include "_media.html" %}
+      {{ sources(item) }}
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% set dd = issue.deep_dive %}
+  {% if dd and dd.title %}
+  <section class="section dive" id="dive">
+    <h2>Разбор дня</h2>
+    <article class="item">
+      <h3>{{ dd.title }}</h3>
+      {% if dd.tags %}<p class="chips">{% for t in dd.tags %}<span class="tag">{{ t }}</span>{% endfor %}</p>{% endif %}
+      <div class="body">{{ dd.body | rich }}</div>
+      {% if dd.query %}
+      <figure class="code">
+        <figcaption><span>{{ dd.query.lang or "Запрос" }}</span><button type="button" class="copy">Копировать</button></figcaption>
+        <pre><code>{{ dd.query.code }}</code></pre>
+      </figure>
+      {% endif %}
+      {% if dd.links %}
+      <p class="src">Почитать глубже: {% for l in dd.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a>{% if not loop.last %}<span class="dot"> · </span>{% endif %}{% endfor %}</p>
+      {% endif %}
+    </article>
+  </section>
+  {% endif %}
+
+  {% if issue.terms %}
+  <section class="section" id="terms">
+    <h2>Термины дня</h2>
+    <dl class="terms">
+      {% for t in issue.terms %}
+      <div class="term">
+        <dt><b>{{ t.term }}</b>{% if t.ru %} — {{ t.ru }}{% endif %}</dt>
+        <dd>{{ t.definition }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+
+  {% if issue.career %}
+  <section class="section" id="career">
+    <h2>Карьера и обучение</h2>
+    {% for item in issue.career %}
+    <article class="item guide">
+      <h3>{{ item.title }}</h3>
+      <div class="body">{{ item.body | rich }}</div>
+      {% include "_media.html" %}
+      {{ sources(item) }}
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if issue.quiz and issue.quiz.question %}
+  <section class="section" id="quiz">
+    <h2>Вопрос для самопроверки</h2>
+    <div class="quiz">
+      <p class="q">{{ issue.quiz.question }}</p>
+      <details>
+        <summary>Показать ответ</summary>
+        <div class="body">{{ issue.quiz.answer | rich }}</div>
+      </details>
+    </div>
+  </section>
+  {% endif %}
+
+  <nav class="pager">
+    {% if nav.older %}<a class="older" href="{{ root }}issues/{{ nav.older.date }}.html">← #{{ nav.older.number }}, {{ nav.older.date | short_date }}</a>{% else %}<span></span>{% endif %}
+    {% if nav.newer %}<a class="newer" href="{{ root }}issues/{{ nav.newer.date }}.html">#{{ nav.newer.number }}, {{ nav.newer.date | short_date }} →</a>{% endif %}
+  </nav>
+</article>

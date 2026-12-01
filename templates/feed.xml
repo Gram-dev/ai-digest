@@ -3,16 +3,16 @@
 <channel>
   <title>{{ site_title }}</title>
   <link>{{ site_url }}</link>
-  <description>Ежедневный дайджест новостей искусственного интеллекта</description>
+  <description>{{ site_title }} — ежедневный выпуск</description>
   <language>ru</language>
   {% for i in items %}
   <item>
     <title>{{ site_title }} #{{ i.number }} — {{ i.date | short_date }}</title>
     <link>{{ site_url }}issues/{{ i.date }}.html</link>
-    <guid isPermaLink="false">ai-digest-{{ i.date }}</guid>
+    <guid isPermaLink="false">{{ site_title }}-{{ i.date }}</guid>
     <pubDate>{{ i.rfc822 }}</pubDate>
-    <description>{{ i.lead }}{% for n in i.news %}
-• {{ n.title }}{% endfor %}</description>
+    <description>{{ i.lead }}{% for h in i.headlines %}
+• {{ h }}{% endfor %}</description>
   </item>
   {% endfor %}
 </channel>

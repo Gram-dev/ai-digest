@@ -37,10 +37,18 @@ class Settings:
     telegram_token: str = ""
     telegram_chat_id: str = ""
 
+    # SOC-дайджест
+    soc_title: str = "SOC-дайджест"
+    soc_start_number: int = 1
+
     # Пути
     data_dir: Path = field(default_factory=lambda: ROOT / "data" / "issues")
+    soc_data_dir: Path = field(default_factory=lambda: ROOT / "data" / "soc")
     site_dir: Path = field(default_factory=lambda: ROOT / "site")
     prompt_path: Path = field(default_factory=lambda: ROOT / "prompts" / "editor.md")
+
+    def channel_dir(self, channel: str) -> Path:
+        return self.soc_data_dir if channel == "soc" else self.data_dir
 
 
 def load_settings() -> Settings:
@@ -60,8 +68,12 @@ def load_settings() -> Settings:
     s.check_images = _env("DIGEST_CHECK_IMAGES", "1") != "0"
     s.telegram_token = _env("TELEGRAM_BOT_TOKEN")
     s.telegram_chat_id = _env("TELEGRAM_CHAT_ID")
+    s.soc_title = _env("DIGEST_SOC_TITLE", s.soc_title)
+    s.soc_start_number = int(_env("DIGEST_SOC_START_NUMBER", str(s.soc_start_number)))
     if _env("DIGEST_DATA_DIR"):
         s.data_dir = Path(_env("DIGEST_DATA_DIR"))
+    if _env("DIGEST_SOC_DATA_DIR"):
+        s.soc_data_dir = Path(_env("DIGEST_SOC_DATA_DIR"))
     if _env("DIGEST_SITE_DIR"):
         s.site_dir = Path(_env("DIGEST_SITE_DIR"))
     return s

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ site_title }} #{{ issue.number }} — {{ issue.date | short_date }}{% endblock %}
+{% block description %}{{ issue.lead or "Ежедневный дайджест для аналитика SOC" }}{% endblock %}
+{% block og %}
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ site_title }} #{{ issue.number }} — {{ issue.date | short_date }}">
+<meta property="og:description" content="{{ issue.lead }}">
+{% if site_url %}<meta property="og:url" content="{{ site_url }}issues/{{ issue.date }}.html">{% endif %}
+{% endblock %}
+{% block content %}
+{% include "soc/_body.html" %}
+{% endblock %}

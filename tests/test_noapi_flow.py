@@ -24,6 +24,7 @@ def _draft():
 @pytest.fixture
 def env(tmp_path, monkeypatch):
     monkeypatch.setenv("DIGEST_DATA_DIR", str(tmp_path / "issues"))
+    monkeypatch.setenv("DIGEST_SOC_DATA_DIR", str(tmp_path / "soc"))
     monkeypatch.setenv("DIGEST_SITE_DIR", str(tmp_path / "site"))
     monkeypatch.setenv("DIGEST_SITE_URL", "https://gram-dev.github.io/ai-digest/")
     return tmp_path

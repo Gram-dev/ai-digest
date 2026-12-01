@@ -236,9 +236,11 @@ def _enrich_item(item: dict[str, Any], check_images: bool) -> dict[str, Any]:
     return item
 
 
-def enrich(digest: dict[str, Any], check_images: bool = True, workers: int = 8) -> dict[str, Any]:
-    """Добавляет к каждой новости и гайду поле media. Параллельно, с таймаутами."""
-    items = digest["news"] + digest["guides"]
+def enrich(
+    digest: dict[str, Any], check_images: bool = True, workers: int = 8, keys: tuple[str, ...] = ("news", "guides")
+) -> dict[str, Any]:
+    """Добавляет к каждому материалу (новости, гайды, инциденты…) поле media. Параллельно, с таймаутами."""
+    items = [it for key in keys for it in digest.get(key) or []]
     with ThreadPoolExecutor(max_workers=workers) as pool:
         list(pool.map(lambda it: _enrich_item(it, check_images), items))
     found = sum(1 for it in items if it["media"]["image"] or it["media"]["video"])

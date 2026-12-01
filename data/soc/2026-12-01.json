@@ -1,0 +1,306 @@
+{
+  "number": 1,
+  "date": "2026-12-01",
+  "generated_at": "2026-12-01T14:45:29+03:00",
+  "model": "Claude, первый выпуск",
+  "media_checked": false,
+  "lead": "Канада расследует проникновение в госсети, которое связывает с AI-инструментами атакующих. BI.ZONE насчитала больше 250 организаций, взломанных Rare Werewolf в 2026 году. CISA требует срочно закрыть уязвимость в Rejetto HFS, через которую атаковали серверы Check Point.",
+  "incidents": [
+    {
+      "title": "Канада расследует атаку на госсети с AI-инструментами и подтвердила взлом системы экспортных разрешений",
+      "body": "Офис главного ИТ-директора правительства Канады (OCIO) сообщил о несанкционированной активности в госсетях на протяжении нескольких недель. По оценке властей, атакующие использовали AI-инструменты. Часть публичных госсайтов может временно отключаться, пока ставят патчи.\n\nGlobal Affairs Canada подтвердило взлом системы экспортного контроля NEXCOL: о нём узнали 25 ноября, систему отключили и вернули в работу 28 ноября, а 30 ноября министр иностранных дел Анита Ананд поручила связаться с пострадавшими пользователями. Какие данные затронуты, не раскрывается.\n\nПо словам OCIO, сами техники и уязвимости давно известны, но AI позволяет быстро прогонять цепочку атаки по многим целям, и у защитников остаётся меньше времени на реакцию.",
+      "primary_url": "https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html",
+      "sources": [
+        {
+          "name": "Заявление OCIO",
+          "url": "https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html"
+        },
+        {
+          "name": "Анита Ананд в X",
+          "url": "https://x.com/AnitaAnandMP/status/2127593927578714204"
+        },
+        {
+          "name": "Help Net Security",
+          "url": "https://www.helpnetsecurity.com/2026/12/01/canada-ai-cyberattack-nexcol-breach/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          }
+        ],
+        "logs": "Автоматизированные AI-фреймворки работают быстро и шумно — это их слабое место.\n- Веб-серверы и WAF: всплески запросов с одного адреса, перебор путей и параметров, серии ошибок 4xx/5xx перед успешным запросом.\n- Новые учётные записи и изменения прав сразу после подозрительных запросов к публичным приложениям.\n- Исходящие соединения веб-серверов к незнакомым адресам.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Атакующие 54 дня находились в системах Turnitin",
+      "body": "Сервис проверки на плагиат Turnitin раскрыл подробности инцидента: посторонний доступ длился с 1 октября по 23 ноября, то есть 54 дня. Атакующие использовали уязвимости в ПО компании, какие именно — Turnitin не говорит. Затронуты функции Similarity, SimCheck, iThenticate и Feedback Studio. Могли утечь имена и адреса почты части пользователей; признаков доступа к студенческим работам компания не нашла.\n\nTurnitin привлекла Kroll, учебные заведения получат уведомления с выводами до 14 декабря. Главный урок для SOC — время скрытого присутствия: почти два месяца атакующий оставался внутри незамеченным.",
+      "primary_url": "https://helpcenter.turnitin.com/hc/en-us/articles/50603173309197-Letter-from-Turnitin-CEO-Chris-Caren-to-customers-on-30-November-2026",
+      "sources": [
+        {
+          "name": "Письмо CEO Turnitin",
+          "url": "https://helpcenter.turnitin.com/hc/en-us/articles/50603173309197-Letter-from-Turnitin-CEO-Chris-Caren-to-customers-on-30-November-2026"
+        },
+        {
+          "name": "Cyber Security News",
+          "url": "https://cybersecuritynews.com/hackers-exploit-turnitin-flaws"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          }
+        ],
+        "logs": "Такой долгий срок обычно означает, что мониторили периметр, но не само приложение.\n- Журналы приложения и API: необычные объёмы выгрузки, обращения к чужим записям.\n- Базы данных: массовые выборки от сервисных учётных записей в нетипичное время.\n- Базовая линия: нужно знать, что «нормально» для сервиса, чтобы заметить отклонение за часы, а не за 54 дня.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "BI.ZONE: Rare Werewolf в 2026 году взломала больше 250 российских организаций",
+      "body": "По данным BI.ZONE Threat Intelligence, которые приводят «Известия», группировка Rare Werewolf с начала года скомпрометировала инфраструктуру более 250 организаций. Главные цели — промышленные, инженерные и государственные организации; среди пострадавших также транспорт, финансы, ИТ, энергетика, наука, ретейл и здравоохранение. Атаки затрагивают и Беларусь с Казахстаном.\n\nГлавное:\n- с начала года обнаружено больше 500 тысяч фишинговых писем группы, около 70% — в феврале, июне, июле и сентябре;\n- письма маскируются под госорганы, контрагентов с финансовыми документами или уведомления о «долгах», внутри обычно запароленный архив с исполняемым файлом;\n- после заражения ставятся программы удалённого доступа и стилеры, которые крадут сохранённые в браузере пароли;\n- в 2026 году группа начала создавать свои инструменты с помощью генеративного AI.\n\nRare Werewolf атакует Россию с 2019 года; раньше она ставила майнеры, а теперь, по данным BI.ZONE, сосредоточена на шпионаже.",
+      "primary_url": "https://iz.ru/2209464/iana-shturma/v-rf-vyyavili-ataki-na-250-kompanij-ot-odnoj-i-toj-zhe-gruppy-hakerov",
+      "sources": [
+        {
+          "name": "Известия",
+          "url": "https://iz.ru/2209464/iana-shturma/v-rf-vyyavili-ataki-na-250-kompanij-ot-odnoj-i-toj-zhe-gruppy-hakerov"
+        },
+        {
+          "name": "SecurityLab",
+          "url": "http://www.securitylab.ru/news/584891.php"
+        },
+        {
+          "name": "BI.ZONE Threat Intelligence",
+          "url": "https://gti.bi.zone/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1566.001",
+            "name": "Spearphishing Attachment",
+            "url": "https://attack.mitre.org/techniques/T1566/001/"
+          },
+          {
+            "id": "T1204.002",
+            "name": "User Execution: Malicious File",
+            "url": "https://attack.mitre.org/techniques/T1204/002/"
+          },
+          {
+            "id": "T1219",
+            "name": "Remote Access Software",
+            "url": "https://attack.mitre.org/techniques/T1219/"
+          },
+          {
+            "id": "T1555.003",
+            "name": "Credentials from Web Browsers",
+            "url": "https://attack.mitre.org/techniques/T1555/003/"
+          }
+        ],
+        "logs": "- Почтовый шлюз: письма с запароленными архивами и паролем в тексте, особенно «от госорганов» и с темами о долгах и платежах.\n- EDR, Sysmon (событие 1) или журнал безопасности (4688): запуск исполняемого файла из временной папки архиватора сразу после открытия вложения.\n- Установка программ удалённого доступа, которых нет в списке разрешённого ПО (подробно — в разборе дня).\n- Чтение файлов браузера с сохранёнными паролями посторонним процессом.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Хостинг-провайдер ESTT отбил повторную атаку после шифровальщика в начале ноября",
+      "body": "Инженеры ESTT зафиксировали повторную попытку взлома в ночь с 28 на 29 ноября, и провайдер экстренно отключил панель управления. На этот раз, по словам компании, обошлось без остановки VPS и потери данных; об утечке или повторном применении шифровальщика ESTT не сообщала.\n\nПредыдущая атака 8 ноября была тяжелее: по предварительным данным провайдера, шифровальщик поразил кластеры виртуализации и системы управления облаком, хотя выделенные физические серверы продолжали работать.",
+      "primary_url": "https://www.mentoday.ru/technics/news/30-11-2026/hakery-snova-atakovali-estt-provaideru-prishlos-ekstrenno-otklyuchit-panel-upravleniya/",
+      "sources": [
+        {
+          "name": "MenToday",
+          "url": "https://www.mentoday.ru/technics/news/30-11-2026/hakery-snova-atakovali-estt-provaideru-prishlos-ekstrenno-otklyuchit-panel-upravleniya/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1486",
+            "name": "Data Encrypted for Impact",
+            "url": "https://attack.mitre.org/techniques/T1486/"
+          }
+        ],
+        "logs": "Гипервизоры и панели управления облаком — любимая цель шифровальщиков: один вход даёт доступ ко всем машинам.\n- Журналы входа в панели управления и гипервизоры: входы из необычных мест и в нерабочее время, новые администраторы.\n- Массовые операции с виртуальными машинами: остановка, удаление снапшотов, изменение хранилищ.\n- Повторная атака через три недели — повод проверить, не остался ли у атакующих доступ после первого инцидента.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "В Свердловской области взломали сайты школ",
+      "body": "Вечером 30 ноября сайты школ Екатеринбурга, Первоуральска, Краснотурьинска и других городов области вместо своего содержимого показывали посторонние картинки. Департамент образования Екатеринбурга подтвердил взлом, доступ к сайтам вернули примерно за полчаса.\n\nКогда одновременно подменяют много сайтов, причину обычно ищут в общем звене: одна платформа или подрядчик, общий шаблон CMS или общая учётная запись администратора.",
+      "primary_url": "https://www.e1.ru/text/education/2026/11/30/76801755/",
+      "sources": [
+        {
+          "name": "E1.ru",
+          "url": "https://www.e1.ru/text/education/2026/11/30/76801755/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1491.002",
+            "name": "External Defacement",
+            "url": "https://attack.mitre.org/techniques/T1491/002/"
+          }
+        ],
+        "logs": "- Журналы веб-сервера и CMS: входы администраторов, загрузка файлов и изменения шаблонов незадолго до инцидента.\n- Контроль целостности файлов (FIM) на веб-серверах — главный способ заметить дефейс за минуты, а не по жалобам.\n- Если сайты на одной платформе, ищите один и тот же источник входа во всех журналах.",
+        "ioc_url": ""
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "title": "Уязвимость в Rejetto HFS уже использовали для атак на Check Point",
+      "body": "30 ноября CISA добавила CVE-2026-61500 в каталог эксплуатируемых уязвимостей KEV; федеральные ведомства должны закрыть её до 3 декабря. Уязвимы версии HFS (HTTP File Server) с 3.0.0 по 3.2.0: ключ подписи сессионных cookie получается из некриптографического генератора случайных чисел. Атакующий без учётной записи может подделать сессию администратора, а через админку — выполнить код на сервере.\n\nПо данным GreyNoise, группа, которую компания отслеживает как GT13, со 2 октября использовала захваченный сервер HFS как ретранслятор для атак на серверы управления Check Point в других организациях.",
+      "primary_url": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "sources": [
+        {
+          "name": "CISA",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "GreyNoise",
+          "url": "https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign"
+        },
+        {
+          "name": "Rescana",
+          "url": "https://www.rescana.com/post/rejetto-hfs-cve-2026-61500-exploited-and-in-cisa-kev-forged-admin-sessions-lead-to-rce-update-now"
+        },
+        {
+          "name": "Релиз HFS 3.2.1",
+          "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-61500",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-61500"
+        }
+      ],
+      "cvss": "9.8",
+      "exploited": true,
+      "patch": "исправлено в HFS 3.2.1, актуальная версия — 3.4.2. Обходного решения нет: до обновления закройте доступ к серверу из интернета.",
+      "detect": "- Серия быстрых запросов на вход от одного клиента, сразу за ней — административные запросы. HFS по умолчанию не пишет User-Agent, поэтому смотрите и журналы обратного прокси или WAF.\n- В config.yaml — незнакомые записи server_code, учётные записи или плагины.\n- На Linux — неизвестные ключи в /root/.ssh/authorized_keys и исходящие соединения к незнакомым адресам.\n- Перед обновлением сохраните config.yaml и журналы: они понадобятся для расследования."
+    },
+    {
+      "title": "Уязвимость раскрытия информации в TYPO3 попала в KEV",
+      "body": "В тот же день CISA внесла в KEV CVE-2026-125160 — уязвимость раскрытия информации в CMS TYPO3, которую уже используют в атаках. Срок закрытия для федеральных ведомств — 14 декабря. Исправления вышли 17 ноября.",
+      "primary_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "sources": [
+        {
+          "name": "Каталог CISA KEV",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "Уведомление CISA",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-125160",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125160"
+        }
+      ],
+      "cvss": "",
+      "exploited": true,
+      "patch": "обновиться до 10.4.63 ELTS, 11.5.57 ELTS, 12.4.52 ELTS, 13.4.40 LTS или 14.3.12 LTS.",
+      "detect": "- Найдите все сайты на TYPO3 и сверьте версии — это первый шаг при любой новости из KEV.\n- В журналах веб-сервера ищите всплески успешных ответов на запросы, которые обычно отдают 403 или 404.\n- Раскрытие информации часто готовит следующий шаг атаки: после обновления проверьте учётные записи администраторов CMS."
+    }
+  ],
+  "tools": [
+    {
+      "title": "LOLRMM — каталог программ удалённого доступа, которые используют злоумышленники",
+      "body": "LOLRMM (Living Off the Land Remote Monitoring and Management) — открытый проект сообщества со списком RMM-инструментов, замеченных в атаках. Для каждого описаны имена файлов, пути установки, домены и порты, ключи реестра и подписи. Каталог доступен на сайте, в виде YAML-файлов на GitHub и через API в JSON и CSV: его удобно подключить к SIEM как справочник для поиска и правил детекта. Пригодится прямо к разбору дня.",
+      "primary_url": "https://lolrmm.io/",
+      "sources": [
+        {
+          "name": "LOLRMM",
+          "url": "https://lolrmm.io/"
+        },
+        {
+          "name": "GitHub",
+          "url": "https://github.com/magicsword-io/LOLRMM"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "deep_dive": {
+    "title": "Чужой AnyDesk: как SOC находит программы удалённого доступа, поставленные атакующим",
+    "body": "Программы удалённого администрирования (RMM) — AnyDesk, TeamViewer, ScreenConnect, Remote Utilities и десятки других — легальны и подписаны, поэтому антивирус их часто пропускает. Атакующим это и нужно: после фишинга они ставят такую программу и получают удобный удалённый доступ, который выглядит как работа ИТ-отдела. В MITRE ATT&CK это техника T1219 Remote Access Software; ей пользуется и Rare Werewolf из сегодняшних новостей.\n\nКак это ловят:\n- **Сравнивают с разрешённым списком.** У ИТ обычно один-два официальных инструмента, всё остальное — повод для проверки.\n- **Смотрят, откуда запуск.** Тревожный признак — установка из папки «Загрузки», временной папки архиватора или почтового клиента, а не через систему управления ПО.\n- **Ищут необычное:** переименованные файлы, RMM на серверах, где он не нужен, подключения в нерабочее время.\n- **Проверяют сеть:** обращения к облачным серверам RMM-сервисов с хостов, где их быть не должно.\n\nЧто делает L1 при срабатывании: уточняет у владельца хоста и ИТ, ставили ли программу. Если нет — изолирует хост через EDR и эскалирует на L2 с таймлайном «письмо → архив → запуск → установка RMM».\n\nЗапрос ниже — для поиска (threat hunting) в Microsoft Defender XDR. Список файлов — пример: дополните его из LOLRMM и уберите инструменты, разрешённые в вашей компании.",
+    "tags": [
+      "Command and Control",
+      "Windows",
+      "RMM"
+    ],
+    "query": {
+      "lang": "KQL (Microsoft Defender XDR)",
+      "code": "// Запуск RMM-программ из пользовательских и временных папок или из архиватора/почты\nlet rmm = dynamic([\"anydesk.exe\", \"teamviewer.exe\", \"rustdesk.exe\",\n    \"screenconnect.clientservice.exe\", \"rutserv.exe\", \"rfusclient.exe\", \"ammyy_admin.exe\"]);\nDeviceProcessEvents\n| where Timestamp > ago(7d)\n| where tolower(FileName) in (rmm)\n| where FolderPath has_any (@\"\\Downloads\\\", @\"\\AppData\\Local\\Temp\\\", @\"\\AppData\\Roaming\\\")\n    or tolower(InitiatingProcessFileName) in (\"winrar.exe\", \"7zfm.exe\", \"outlook.exe\")\n| summarize FirstSeen = min(Timestamp), Hosts = dcount(DeviceName), Users = make_set(AccountName, 10)\n    by FileName, FolderPath, InitiatingProcessFileName\n| order by FirstSeen desc"
+    },
+    "links": [
+      {
+        "name": "MITRE ATT&CK T1219",
+        "url": "https://attack.mitre.org/techniques/T1219/"
+      },
+      {
+        "name": "LOLRMM",
+        "url": "https://lolrmm.io/"
+      },
+      {
+        "name": "Red Canary о RMM-инструментах",
+        "url": "https://redcanary.com/threat-detection-report/trends/rmm-tools"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": "Dwell time",
+      "ru": "время скрытого присутствия",
+      "definition": "Сколько времени атакующий находится в сети до обнаружения. У Turnitin это 54 дня; одна из главных задач SOC — сокращать этот срок.",
+      "tags": [
+        "Метрики SOC"
+      ]
+    },
+    {
+      "term": "Defacement",
+      "ru": "дефейс",
+      "definition": "Подмена внешнего вида сайта: вместо содержимого злоумышленник показывает свои картинки или лозунги. В MITRE ATT&CK — техника T1491.002 External Defacement.",
+      "tags": [
+        "Impact"
+      ]
+    },
+    {
+      "term": "KEV (Known Exploited Vulnerabilities)",
+      "ru": "каталог эксплуатируемых уязвимостей",
+      "definition": "Список CISA с уязвимостями, по которым есть доказательства реальных атак. Помогает решить, что патчить первым: не всё с высоким CVSS, а то, что уже атакуют.",
+      "tags": [
+        "Уязвимости"
+      ]
+    }
+  ],
+  "career": [],
+  "quiz": {
+    "question": "Пользователь переслал в SOC письмо «от налоговой» с запароленным архивом, пароль указан прямо в тексте письма. Зачем атакующие ставят пароль на архив и что вы проверите в первую очередь?",
+    "answer": "Пароль не даёт почтовому шлюзу и песочнице распаковать архив и проверить содержимое, поэтому вредоносный файл проходит фильтры.\n\nПервые шаги:\n- проверить отправителя и заголовки: домен, SPF/DKIM/DMARC, адрес для ответа;\n- по журналам почты найти, кто ещё получил такое же письмо;\n- по EDR выяснить, открывал ли кто-то вложение и что запускалось после архиватора;\n- проверить хеши, домены и адреса по threat intelligence.\n\nЕсли файл запускали — изолировать хост и эскалировать на L2. Параллельно заблокировать отправителя и удалить письмо из всех ящиков."
+  }
+}

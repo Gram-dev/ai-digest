@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}База знаний — {{ site_title }}{% endblock %}
+{% block description %}Все разборы и термины из выпусков SOC-дайджеста{% endblock %}
+{% block content %}
+<article class="issue kb">
+  <header class="issue-head">
+    <p class="issue-date">Разборов: {{ kb.dives | length }} · терминов: {{ kb.terms | length }}</p>
+    <h1>База знаний</h1>
+    <p class="lead">Всё, что разбиралось в выпусках: темы сгруппированы по тактикам MITRE ATT&amp;CK и направлениям, термины — по алфавиту.</p>
+  </header>
+
+  <div class="kb-search">
+    <label for="kb-q">Поиск по базе</label>
+    <input id="kb-q" type="search" placeholder="Например: Kerberos, 4625, фишинг" autocomplete="off">
+    <p class="kb-empty" hidden>Ничего не нашлось.</p>
+  </div>
+
+  <section class="section" id="dives">
+    <h2>Разборы</h2>
+    {% for tag, items in kb.dive_groups %}
+    <div class="kb-group">
+      <h3 class="kb-tag">{{ tag }}</h3>
+      {% for d in items %}
+      <details class="kb-item">
+        <summary><b>{{ d.title }}</b> <span class="kb-meta">#{{ d.number }}, {{ d.date | short_date }}</span></summary>
+        {% if d.tags %}<p class="chips">{% for t in d.tags %}<span class="tag">{{ t }}</span>{% endfor %}</p>{% endif %}
+        <div class="body">{{ d.body | rich }}</div>
+        {% if d.query %}
+        <figure class="code">
+          <figcaption><span>{{ d.query.lang or "Запрос" }}</span><button type="button" class="copy">Копировать</button></figcaption>
+          <pre><code>{{ d.query.code }}</code></pre>
+        </figure>
+        {% endif %}
+        {% if d.links %}<p class="src">{% for l in d.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a>{% if not loop.last %}<span class="dot"> · </span>{% endif %}{% endfor %}</p>{% endif %}
+        <p class="src"><a href="issues/{{ d.date }}.html#dive">Открыть в выпуске →</a></p>
+      </details>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p>Пока пусто.</p>
+    {% endfor %}
+  </section>
+
+  <section class="section" id="glossary">
+    <h2>Термины</h2>
+    <dl class="terms">
+      {% for t in kb.terms %}
+      <div class="term kb-item">
+        <dt><b>{{ t.term }}</b>{% if t.ru %} — {{ t.ru }}{% endif %}</dt>
+        <dd>{{ t.definition }} <a class="kb-meta" href="issues/{{ t.date }}.html#terms">#{{ t.number }}</a></dd>
+      </div>
+      {% else %}
+      <p>Пока пусто.</p>
+      {% endfor %}
+    </dl>
+  </section>
+</article>
+{% endblock %}
