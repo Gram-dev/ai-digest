@@ -157,9 +157,13 @@ def extract_media(html: str, base_url: str) -> dict[str, Any]:
 
 def _client() -> httpx.Client:
     return httpx.Client(
-        headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9,ru;q=0.8"},
+        headers={
+            "User-Agent": UA,
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+            "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
+        },
         follow_redirects=True,
-        timeout=httpx.Timeout(15.0, connect=8.0),
+        timeout=httpx.Timeout(30.0, connect=10.0),  # госсайты бывают медленными
     )
 
 
