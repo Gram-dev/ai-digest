@@ -1,0 +1,62 @@
+<article class="issue">
+  <header class="issue-head">
+    <p class="issue-date">{{ issue.date | human_date }}</p>
+    <h1>{{ site_title }} #{{ issue.number }}</h1>
+    {% if issue.lead %}<p class="lead">{{ issue.lead }}</p>{% endif %}
+  </header>
+
+  <nav class="toc" aria-label="В выпуске">
+    <h2 class="toc-title">В выпуске</h2>
+    <ol>
+      {% for n in issue.news %}<li><a href="#n{{ loop.index }}">{{ n.title }}</a></li>{% endfor %}
+    </ol>
+  </nav>
+
+  {% if issue.opinions %}
+  <section class="section" id="opinions">
+    <h2>Мнения</h2>
+    {% for o in issue.opinions %}
+    <div class="opinion">
+      <p class="who"><b>{{ o.author }}</b>{% if o.context %} ({{ o.context }}){% endif %}:</p>
+      <blockquote>{{ o.quote }}</blockquote>
+      <p class="src"><a href="{{ o.url }}" target="_blank" rel="noopener">{{ o.url | link_label }}</a></p>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <section class="section" id="news">
+    <h2>Новости</h2>
+    {% for item in issue.news %}
+    <article class="item" id="n{{ loop.index }}">
+      <h3><a class="anchor" href="#n{{ loop.index }}">{{ item.title }}</a></h3>
+      <div class="body">{{ item.body | rich }}</div>
+      {% include "_media.html" %}
+      <p class="src">
+        {% for s in item.sources %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% if not loop.last %}<span class="dot"> · </span>{% endif %}{% endfor %}
+      </p>
+    </article>
+    {% endfor %}
+  </section>
+
+  {% if issue.guides %}
+  <section class="section" id="guides">
+    <h2>Интересные гайды</h2>
+    {% for item in issue.guides %}
+    <article class="item guide">
+      <h3>{{ item.title }}</h3>
+      <div class="body">{{ item.body | rich }}</div>
+      {% include "_media.html" %}
+      <p class="src">
+        {% for s in item.sources %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% if not loop.last %}<span class="dot"> · </span>{% endif %}{% endfor %}
+      </p>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  <nav class="pager">
+    {% if nav.older %}<a class="older" href="{{ root }}issues/{{ nav.older.date }}.html">← #{{ nav.older.number }}, {{ nav.older.date | short_date }}</a>{% else %}<span></span>{% endif %}
+    {% if nav.newer %}<a class="newer" href="{{ root }}issues/{{ nav.newer.date }}.html">#{{ nav.newer.number }}, {{ nav.newer.date | short_date }} →</a>{% endif %}
+  </nav>
+</article>

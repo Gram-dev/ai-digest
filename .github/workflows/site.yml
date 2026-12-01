@@ -1,0 +1,75 @@
+name: Сборка сайта
+
+# Выпуск присылает Claude (задача по расписанию) коммитом в data/issues.
+# Здесь: найти картинки и видео на страницах первоисточников, собрать сайт, опубликовать на GitHub Pages.
+# Ключ API не нужен.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Заново поискать картинки и видео во всех выпусках"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Картинки и видео из первоисточников
+        run: python -m digest enrich ${{ inputs.all && '--all' || '' }}
+
+      - name: Сохранить найденные ссылки на медиа
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "Новых медиа нет"
+          else
+            git commit -m "Картинки и видео для выпусков"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Собрать сайт
+        env:
+          DIGEST_TITLE: ${{ vars.DIGEST_TITLE }}
+          DIGEST_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python -m digest build
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

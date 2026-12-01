@@ -1,0 +1,224 @@
+{
+  "number": 1,
+  "date": "2026-12-01",
+  "generated_at": "2026-12-01T10:00:00+03:00",
+  "model": "демо-выпуск, собран вручную",
+  "usage": {},
+  "lead": "Anthropic и OpenAI в один день заговорили о замедлении: Anthropic перенесла обучение следующей модели на январь, OpenAI предложила общие пределы для сверхинтеллекта.",
+  "opinions": [
+    {
+      "author": "Дарио Амодеи",
+      "context": "CEO Anthropic, о том, зачем компания отложила обучение следующей модели",
+      "quote": "Мы недавно решили, что для обучения моделей следующего поколения нам нужен более высокий уровень alignment и безопасности, чем был у нас тогда.",
+      "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+    },
+    {
+      "author": "Сэм Альтман и Грег Брокман",
+      "context": "CEO и президент OpenAI, об общих правилах для лабораторий",
+      "quote": "Общие стандарты безопасности необходимы, чтобы прогресс мог продолжаться.",
+      "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/"
+    }
+  ],
+  "news": [
+    {
+      "title": "Anthropic перенесла обучение следующей модели минимум на 6 недель",
+      "body": "30 ноября Дарио Амодеи во второй части эссе «We Must Pace the Frontier» сообщил, что Anthropic отложила предобучение следующей модели с ноября на январь. Время уйдёт на защиту весов и качество alignment. По словам Амодеи, поводом не стал какой-либо инцидент, а если к январю прогресс не устроит компанию, пауза продлится.\n\nГлавное:\n- больше 100 технических сотрудников из команд RL, предобучения и инференса переходят на alignment, безопасность, мониторинг и защитные механизмы;\n- эксперимент: первые 14 дней после обучения каждой новой фронтирной модели её не будут применять в исследованиях, ускоряющих следующие модели;\n- Амодеи предлагает закрепить в законе 5 принципов, в том числе «ограничение скорости» рекурсивного самоулучшения — паузу примерно в 60–90 дней;\n- небольшие внутренние исследования продолжаются, и часть отставания компания рассчитывает отыграть.\n\nКритики, по данным TechCrunch, указывают, что лоббистская позиция Anthropic расходится с её эссе.",
+      "primary_url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+      "sources": [
+        {
+          "name": "Эссе Амодеи",
+          "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
+    },
+    {
+      "title": "OpenAI предложила лабораториям общие пределы для сверхинтеллекта",
+      "body": "Через несколько часов после эссе Амодеи Сэм Альтман и Грег Брокман опубликовали пост «People must remain in control of the future». Они предлагают индустрии договориться об «эволюционирующих пределах» того, насколько AI может превосходить людей, и переходить каждый следующий порог только после того, как показаны достаточные защитные меры.\n\n- Мерилом возможностей OpenAI предлагает perplexity: компания называет её ближайшим приближением к «IQ модели» и обещает публиковать свою динамику.\n- Пороги можно сдвигать по мере того, как растёт уверенность в методах безопасности.\n- В посте раскрыто, что в сентябре OpenAI приостанавливала обучение и оценку самых сильных моделей ради работы над безопасностью.\n\nКонкретных порогов, механизма контроля и роли государства в предложении нет — на это обратил внимание TechCrunch.",
+      "primary_url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+      "sources": [
+        {
+          "name": "OpenAI",
+          "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/"
+        },
+        {
+          "name": "Perplexity и интеллект",
+          "url": "https://openai.com/index/perplexity-and-intelligence/"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "media": {
+        "image": "https://images.ctfassets.net/kftzwdyauwt9/5n2KVQ4CyOWOTzT21PYhHW/dc7a8045acfed908f9ba8079288a3494/people-must-remain-in-control-of-the-future-seo.png?w=1600&h=900&fit=fill",
+        "image_page": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+        "video": null
+      }
+    },
+    {
+      "title": "Anthropic опубликовала теоретическую квантовую атаку на математику ML-KEM и ML-DSA",
+      "body": "После нескольких дней слухов о «взломе шифрования» Anthropic вечером 30 ноября выложила четыре статьи о решётчатой криптографии. По данным компании, результаты нашла внутренняя, ещё не выпущенная модель Claude.\n\nГлавный результат — квантовый алгоритм для структурированных решёточных задач, на которых построены постквантовые стандарты ML-KEM и ML-DSA. Ускорение теоретическое: для реально используемых размеров ключей атака непрактична, а RSA статьи не касаются. Группа из 21 криптографа CIRG изучила работу до публикации и назвала атаку «галактической»: для неё понадобился бы квантовый компьютер размером с галактику.\n\nAnthropic по-прежнему считает ML-KEM и ML-DSA одними из самых надёжных схем, но признаёт, что её долгосрочное доверие к структурированным решёткам снизилось.",
+      "primary_url": "https://x.com/AnthropicAI/status/2127538548119339339",
+      "sources": [
+        {
+          "name": "Anthropic в X",
+          "url": "https://x.com/AnthropicAI/status/2127538548119339339"
+        },
+        {
+          "name": "The Next Web",
+          "url": "https://thenextweb.com/news/anthropic-claude-theoretical-attack-post-quantum-encryption"
+        },
+        {
+          "name": "gHacks",
+          "url": "https://www.ghacks.net/2026/12/01/anthropics-ai-found-a-theoretical-weakness-in-post-quantum-encryption-but-encryption-is-not-broken/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": {
+          "kind": "x",
+          "url": "https://x.com/AnthropicAI/status/2127538548119339339"
+        }
+      }
+    },
+    {
+      "title": "Nvidia обязала зарубежные неоклауды отслеживать её GPU через Fleet Intelligence",
+      "body": "30 ноября Nvidia расширила программу экспортного контроля: облачные провайдеры за пределами США, которые сдают в аренду её GPU, должны будут использовать сервис Fleet Intelligence. Он подтверждает подлинность и местоположение чипов для проверок Бюро промышленности и безопасности (BIS) Минторга США.\n\n- В компании появится главный комплаенс-офицер, подчинённый CEO и совету директоров; кандидатов ищут в том числе снаружи.\n- Директор по безопасности теперь подчиняется напрямую CEO, а новый вице-президент по глобальной разведке и нацбезопасности соберёт команду для оценки рисков по продуктам и покупателям.\n- Новые правила Минторга об удалённом доступе к чипам Nvidia будет применять по всему миру.\n\nВ начале ноября, по данным Bloomberg, Fleet Intelligence уже стал условием статуса облачного партнёра Nvidia в Юго-Восточной Азии.",
+      "primary_url": "https://developer.nvidia.com/blog/introducing-nvidia-fleet-intelligence-for-real-time-gpu-fleet-visibility-and-optimization/",
+      "sources": [
+        {
+          "name": "Nvidia: о Fleet Intelligence",
+          "url": "https://developer.nvidia.com/blog/introducing-nvidia-fleet-intelligence-for-real-time-gpu-fleet-visibility-and-optimization/"
+        },
+        {
+          "name": "Boston Report",
+          "url": "https://thebostonreport.com/2026/11/30/nvidia-fleet-intelligence-compliance-officer-export-controls"
+        },
+        {
+          "name": "StockTitan",
+          "url": "https://www.stocktitan.net/articles/nvidia-export-controls-fleet-intelligence-chip-location-2026"
+        },
+        {
+          "name": "TechRepublic",
+          "url": "https://www.techrepublic.com/article/news-nvidia-ai-chip-tracking-apac-singapore-china/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
+    },
+    {
+      "title": "Mistral выложила Clipstral — открытую модель для поиска по картинкам, видео и тексту",
+      "body": "Mistral Multimodal Embed (Clipstral) — эмбеддинг-модель на 1,24 млрд параметров под лицензией Apache 2.0. Она переводит изображения, 16-кадровые видеоклипы и текст на многих языках в общее пространство размерностью 1024: по фразе можно найти кадр, по картинке — похожие ролики. Модель запускается на одной H100 или H200.\n\nПо тестам Mistral на 37 задачах против 14 открытых энкодеров:\n- поиск по изображениям — 80,2% R@1, лучший результат среди моделей до 4 млрд параметров;\n- поиск по видео — 64,0% R@1;\n- многоязычный поиск по 36 языкам — 59,7% R@1.\n\nВеса и код лежат на Hugging Face, дообучение доступно через Mistral Forge.",
+      "primary_url": "https://mistral.ai/news/mistral-multimodal-embed/",
+      "sources": [
+        {
+          "name": "Mistral",
+          "url": "https://mistral.ai/news/mistral-multimodal-embed/"
+        },
+        {
+          "name": "Веса",
+          "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed"
+        },
+        {
+          "name": "Mistral в X",
+          "url": "https://x.com/MistralAI/status/2127405092378947755"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "media": {
+        "image": "https://mistral.ai/cms-media/api/media/file/Social%20-%20Clipstral.png",
+        "image_page": "https://mistral.ai/news/mistral-multimodal-embed/",
+        "video": null
+      }
+    },
+    {
+      "title": "AWS показала свои Docs, Sheets и Slides, где AI-агенты правят файлы рядом с людьми",
+      "body": "На открытии re:Invent 2026 Amazon представила Quick Docs, Quick Sheets и Quick Slides — офисные приложения внутри рабочего AI-ассистента AWS Quick. Агенты работают в тех же файлах, что и люди: обновляют данные, отвечают на комментарии и вносят правки в режиме рецензирования, а у агента есть свой курсор, чтобы было видно, где он работает.\n\n- Quick Docs выходит в превью в декабре, Sheets и Slides — в январе 2027 года.\n- Файлы подтягивают живые данные из подключённых приложений, баз и сервисов AWS; экспорт — в форматы Word, Excel и PowerPoint.\n- Приложения входят в подписку Quick, которая стоит от $20 за пользователя в месяц.\n- По словам Amazon, технологией Quick Docs ежемесячно пользуются больше 150 тысяч сотрудников компании.\n\nАналитик Gartner Джейсон Вонг сомневается, что крупные компании скоро уйдут с Microsoft 365 и Google Workspace.",
+      "primary_url": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work",
+      "sources": [
+        {
+          "name": "Amazon",
+          "url": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work"
+        },
+        {
+          "name": "Digital Trends",
+          "url": "https://www.digitaltrends.com/computing/amazon-is-the-latest-to-build-its-own-docs-sheets-and-slides-to-take-on-microsoft-and-google/"
+        }
+      ],
+      "video_urls": [
+        "https://www.youtube.com/embed/-RXS0C9nrKU"
+      ],
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": {
+          "kind": "youtube",
+          "id": "-RXS0C9nrKU",
+          "url": "https://www.youtube.com/watch?v=-RXS0C9nrKU"
+        }
+      }
+    }
+  ],
+  "guides": [
+    {
+      "title": "Как запретить Google обучать AI на вашей истории поиска",
+      "body": "В справке Google описана настройка Search Services History. Пока она включена, запросы, ответы AI Mode, голосовые поиски и загруженные медиа из Поиска, Карт, Переводчика и других сервисов сохраняются и могут использоваться в том числе для обучения генеративных моделей. Если её выключить, новая активность не будет сохраняться и попадать в обучение — кроме случаев, когда вы сами отправляете отзыв. Уже накопленную историю нужно удалить отдельно: смена настройки на неё не действует.",
+      "primary_url": "https://support.google.com/websearch/answer/17024959?hl=ru",
+      "sources": [
+        {
+          "name": "Справка Google",
+          "url": "https://support.google.com/websearch/answer/17024959?hl=ru"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
+    },
+    {
+      "title": "Гид AWS по сессиям о Quick на re:Invent 2026",
+      "body": "re:Invent идёт до 4 декабря. AWS собрала в одном посте доклады и практикумы по Quick с историями внедрения от Allianz, Cox Automotive, Mondelez, DXC и Southwest Airlines. Больше 50 сессий, включая основные доклады, транслируют онлайн.",
+      "primary_url": "https://aws.amazon.com/blogs/machine-learning/your-complete-guide-to-aws-quick-at-aws-reinvent-2026/",
+      "sources": [
+        {
+          "name": "AWS",
+          "url": "https://aws.amazon.com/blogs/machine-learning/your-complete-guide-to-aws-quick-at-aws-reinvent-2026/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
+    }
+  ],
+  "media_checked": true
+}

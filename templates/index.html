@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+{% if issue %}
+{% include "_issue_body.html" %}
+{% else %}
+<section class="empty">
+  <h1>{{ site_title }}</h1>
+  <p>Первый выпуск появится после первого запуска.</p>
+</section>
+{% endif %}
+
+{% if issues | length > 1 %}
+<section class="archive" id="archive">
+  <h2>Архив</h2>
+  <ol class="archive-list">
+    {% for i in issues %}
+    <li>
+      <a href="issues/{{ i.date }}.html">
+        <span class="a-num">#{{ i.number }}</span>
+        <span class="a-date">{{ i.date | short_date }}</span>
+        <span class="a-heads">{% for n in i.news[:3] %}{{ n.title }}{% if not loop.last %} · {% endif %}{% endfor %}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
+{% endblock %}

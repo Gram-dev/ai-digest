@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ site_title }}{% endblock %}</title>
+<meta name="description" content="{% block description %}Ежедневный дайджест новостей искусственного интеллекта{% endblock %}">
+{% block og %}{% endblock %}
+<link rel="alternate" type="application/rss+xml" title="{{ site_title }}" href="{{ root }}feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ root }}style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="{{ root }}index.html">{{ site_title }}</a>
+    <nav class="top-nav">
+      <a href="{{ root }}index.html#archive">Архив</a>
+      <a href="{{ root }}feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+{% block content %}{% endblock %}
+</main>
+<footer class="foot wrap">
+  <p>Выпуски собирает Claude по открытым источникам; у каждой новости есть ссылки на оригиналы. Картинки и видео принадлежат их авторам и показываются со страниц первоисточников.</p>
+</footer>
+<script src="{{ root }}app.js" defer></script>
+{% if x_widget %}<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>{% endif %}
+</body>
+</html>

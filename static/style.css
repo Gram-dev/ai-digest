@@ -1,0 +1,97 @@
+/*
+VOICE  спокойная новостная лента: много воздуха, крупные заголовки, ничего лишнего
+IDEA   колонка утренней газеты — оглавление, разделы, у каждой заметки свои источники
+PICTURE картинки и видео из первоисточников, 16:9, во всю ширину колонки
+COLOUR белый лист, графитовый текст, синие ссылки как в оригинальном дайджесте; ночью — тёмно-синий лист
+TYPE   Inter для всего, заголовок выпуска — Source Serif 4
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1217);
+  --ink:light-dark(#16181d,#e7e9ee);
+  --muted:light-dark(#5d6470,#9aa3b2);
+  --rule:light-dark(#e6e8ec,#232833);
+  --soft:light-dark(#f5f6f8,#161b23);
+  --link:light-dark(#1f5fd6,#7aa7ff);
+  --accent:light-dark(#0b5d63,#5cc4c9);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:3px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+
+/* шапка */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.brand{font-weight:700;color:var(--ink);font-size:17px}
+.top-nav{display:flex;gap:18px;font-size:15px}
+.top-nav a{color:var(--muted)}
+
+/* выпуск */
+.issue-head{padding:44px 0 8px}
+.issue-date{margin:0 0 6px;color:var(--muted);font-size:15px}
+h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:clamp(34px,6vw,48px);line-height:1.05;margin:0;text-wrap:balance}
+.lead{font-size:19px;line-height:1.5;margin:18px 0 0}
+
+.toc{margin:28px 0 8px;padding:18px 22px;background:var(--soft);border-radius:12px}
+.toc-title{font-size:15px;font-weight:600;color:var(--muted);margin:0 0 8px}
+.toc ol{margin:0;padding-left:22px;font-size:15.5px;line-height:1.45}
+.toc li{margin:5px 0}
+.toc a{color:var(--ink)}
+.toc li::marker{color:var(--muted)}
+
+.section{padding-top:28px}
+.section>h2{font-size:28px;line-height:1.1;margin:16px 0 4px;letter-spacing:-.01em}
+
+.opinion{padding:16px 0;border-bottom:1px solid var(--rule)}
+.opinion:last-child{border-bottom:0}
+.who{margin:0 0 6px}
+.opinion blockquote{margin:0;padding-left:16px;border-left:3px solid var(--accent);font-size:17px}
+
+.item{padding:26px 0;border-bottom:1px solid var(--rule)}
+.item:last-child{border-bottom:0}
+.item h3{font-size:21px;line-height:1.25;margin:0 0 10px;text-wrap:balance}
+.item h3 .anchor{color:var(--ink)}
+.body p{margin:0 0 12px}
+.body ul{margin:0 0 12px;padding-left:22px}
+.body li{margin:5px 0}
+.src{margin:12px 0 0;font-size:15px}
+.src .dot{color:var(--muted)}
+
+/* медиа */
+.media{margin:16px 0 4px;border-radius:12px;overflow:hidden;background:var(--soft);position:relative}
+.media.img img,.media.yt img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.media.video{aspect-ratio:16/9}
+.media.video iframe,.media.video video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.media.file{background:#000}
+.play{position:absolute;left:50%;top:50%;width:68px;height:48px;transform:translate(-50%,-50%);background:rgba(20,20,20,.82);border-radius:14px;transition:background .15s}
+.play::after{content:"";position:absolute;left:28px;top:14px;border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff}
+.yt a:hover .play{background:#e00}
+.media.tweet{background:none;overflow:visible}
+.media.tweet .twitter-tweet{margin:0 auto!important}
+
+/* навигация и архив */
+.pager{display:flex;justify-content:space-between;gap:12px;padding:28px 0;border-top:1px solid var(--rule);margin-top:12px;font-size:15px}
+.archive{padding:24px 0 8px}
+.archive h2{font-size:28px;margin:0 0 10px}
+.archive-list{list-style:none;margin:0;padding:0}
+.archive-list a{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--rule);color:var(--ink)}
+.a-num{font-weight:600;color:var(--accent);white-space:nowrap}
+.a-date{color:var(--muted);white-space:nowrap}
+.a-heads{font-size:15px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{padding:80px 0}
+.foot{padding:32px 20px 48px;color:var(--muted);font-size:14px}
+
+@media (max-width:600px){
+  body{font-size:16px}
+  .issue-head{padding-top:28px}
+  .lead{font-size:17px}
+  .toc{padding:14px 16px}
+  .item h3{font-size:19px}
+  .archive-list a{grid-template-columns:auto minmax(0,1fr)}
+  .a-heads{grid-column:1/-1;white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

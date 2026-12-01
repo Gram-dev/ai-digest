@@ -1,0 +1,3 @@
+# Только для режима с Claude API (python -m digest run)
+-r requirements.txt
+anthropic>=2.10,<3

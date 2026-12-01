@@ -1,0 +1,31 @@
+{% set m = item.media or {} %}
+{% set v = m.video %}
+{% if v and v.kind == "youtube" %}
+<figure class="media video yt" data-id="{{ v.id }}">
+  <a href="{{ v.url }}" target="_blank" rel="noopener" aria-label="Смотреть видео на YouTube">
+    <img src="https://i.ytimg.com/vi/{{ v.id }}/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">
+    <span class="play" aria-hidden="true"></span>
+  </a>
+</figure>
+{% elif v and v.kind == "vimeo" %}
+<figure class="media video">
+  <iframe src="https://player.vimeo.com/video/{{ v.id }}?dnt=1" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen title="Видео"></iframe>
+</figure>
+{% elif v and v.kind == "file" %}
+<figure class="media video file">
+  <video controls preload="metadata" playsinline{% if v.poster %} poster="{{ v.poster }}"{% endif %}>
+    <source src="{{ v.url }}" type="{{ v.mime or 'video/mp4' }}">
+  </video>
+</figure>
+{% elif m.image %}
+<figure class="media img">
+  <a href="{{ m.image_page or item.primary_url }}" target="_blank" rel="noopener">
+    <img src="{{ m.image }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+  </a>
+</figure>
+{% endif %}
+{% if v and v.kind == "x" %}
+<figure class="media tweet">
+  <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><a href="{{ v.url }}">Пост в X</a></blockquote>
+</figure>
+{% endif %}
