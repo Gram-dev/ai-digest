@@ -3,7 +3,7 @@
   "date": "2026-12-02",
   "generated_at": "2026-12-02T07:57:46+03:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Microsoft показала, как AI-фреймворк через 13 минут после первой команды разложил веб-шеллы по трём серверам интернет-провайдера, — на фоне предупреждения CISA об атаках с AI-агентами. В Греции взломали почту МИД, а в Гане серия атак на финансовый сектор заставила банки ограничить переводы. В России Angara Security разобрала фишинг через ссылки Google, ведущий на AiTM-прокси, а «Лаборатория Касперского» насчитала в 2,5 раза больше критических уязвимостей, чем годом ранее.",
   "incidents": [
     {
@@ -67,6 +67,11 @@
         ],
         "logs": "AI-агент работает быстро и шумно — в этом его слабое место.\n- EDR на Linux: php-fpm, php-cgi, java (WebLogic) или node запускают sh/bash, а за ними — серия разных команд разведки за считаные секунды.\n- Изменения ~/.ssh/authorized_keys и новые задания cron на веб-серверах; чтение /etc/shadow, приватных ключей и конфигов с паролями от имени веб-пользователя.\n- Прокси и NetFlow: запросы с серверов к публичным webhook-сервисам и новые прослушиваемые порты — признак внутреннего ретранслятора.",
         "ioc_url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
+      },
+      "media": {
+        "image": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/03/MS_Actional-Insights_Adversarial-AI.png",
+        "image_page": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+        "video": null
       }
     },
     {
@@ -93,6 +98,11 @@
         "techniques": [],
         "logs": "Технических деталей власти не раскрыли, поэтому — общие точки контроля для атак на госпочту.\n- Аудит почтовых ящиков (Exchange, M365): массовое чтение и выгрузка писем, входы под служебными и давно неактивными учётными записями, новые правила пересылки.\n- Внешний периметр почты (OWA, шлюзы): входы с необычных адресов и всплески ошибок аутентификации.\n- Внешние сигналы: уведомления CERT и партнёров, мониторинг утечек — именно так здесь и узнали об атаке.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     },
     {
@@ -150,6 +160,11 @@
         ],
         "logs": "- Sysmon 1 / Security 4688: цепочка wscript.exe → powershell.exe, а затем pcalua.exe, который запускает exe из временной папки.\n- PowerShell 4104 (Script Block Logging): скрипты, которые скачивают и распаковывают CAB-архивы.\n- Sysmon 13: новые значения в разделе реестра RunOnce текущего пользователя.\n- Прокси: HTTPS-соединения рабочей станции с недавно зарегистрированными доменами за Cloudflare сразу после открытия архива.",
         "ioc_url": "https://www.accessnow.org/azerbaijan-malware-tech-report"
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     },
     {
@@ -202,6 +217,11 @@
         ],
         "logs": "- Реестр (Sysmon 13): новые записи в ключе RunMRU — след команды, вставленной в окно «Выполнить».\n- Sysmon 1: explorer.exe запускает powershell.exe со скрытым окном и загрузкой из интернета.\n- EDR: чтение файлов Login Data и Cookies браузеров процессом, который браузером не является.\n- DNS и прокси: обращения офисных компьютеров к публичным Ethereum RPC-узлам.",
         "ioc_url": "https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/"
+      },
+      "media": {
+        "image": "https://research.jfrog.com/img/RealTimePostImage/post/hf-spaces-market-cheats-but-serves-malware/thumbnail.png",
+        "image_page": "https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/",
+        "video": null
       }
     },
     {
@@ -236,6 +256,11 @@
         ],
         "logs": "- Почтовый шлюз: ссылки google.com/goto?url= и другие редиректы через доверенные домены — проверяйте конечный адрес, а не первый.\n- Прокси и DNS: переход с google.com на домен моложе 30–60 дней сразу после клика из письма.\n- IdP (Entra ID, ADFS, Keycloak): успешный вход с нового IP, ASN или страны в течение минут после клика.\n- После входа: новые правила пересылки в почтовом ящике и новые методы MFA у пользователя.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://habr.com/share/publication/1114516/7ba6ef4350d52945a29c7a38b4daf524/",
+        "image_page": "https://habr.com/ru/companies/angarasecurity/articles/1114516/",
+        "video": null
       }
     },
     {
@@ -258,6 +283,11 @@
         "techniques": [],
         "logs": "Способ проникновения не раскрыт; главный урок этой истории — обмен информацией.\n- Антифрод и процессинг: серии переводов с новых устройств, быстрое дробление сумм между счетами и кошельками, вывод в криптовалюту.\n- ДБО и IdP: вход с нового устройства и смена контактных данных клиента незадолго до крупного перевода.\n- Обмен индикаторами с отраслевым CERT (в России в финансовом секторе это ФинЦЕРТ Банка России): сверяйте свежие индикаторы и сами сообщайте о приёмах, которые увидели.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     },
     {
@@ -300,6 +330,11 @@
         ],
         "logs": "- Подключения USB-накопителей к рабочим станциям и серверам АСУ (Windows 6416 при включённом аудите PnP, журналы EDR или DLP).\n- Исходящие соединения из технологического сегмента к майнинг-пулам и вообще в интернет — в идеале их быть не должно.\n- Запуск почтовых клиентов и браузеров на компьютерах АСУ — повод проверить сегментацию сети.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://ics-media.kasperskycontenthub.com/uploads/sites/2/2026/11/1795199640-kaspersky-ics-cert-threat-landscape-for-industrial-automation-systems-q3-2026-ru-5.png",
+        "image_page": "https://ics-cert.kaspersky.ru/publications/reports/2026/12/01/threat-landscape-for-industrial-automation-systems-q3-2026/",
+        "video": null
       }
     }
   ],
@@ -337,7 +372,12 @@
       "cvss": "9.8",
       "exploited": true,
       "patch": "исправлено в Movable Type 9.3.2, 9.0.12 и 8.8.8, в Premium — 9.3.2, 9.0.12 и 2.20; облачная версия обновлена 1 декабря. Если обновиться сразу нельзя, удалите mt-wizard.cgi: он нужен только при установке.",
-      "detect": "- Запросы к mt-wizard.cgi на уже установленном сайте, особенно POST с необычными параметрами и закодированными символами.\n- Веб-сервер или CGI-процесс запускает sh, bash, curl, wget, perl или python.\n- Новые файлы в публичных каталогах сайта, новые задания cron и SSH-ключи.\n- Найдите все копии Movable Type, включая забытые поддомены и старые версии."
+      "detect": "- Запросы к mt-wizard.cgi на уже установленном сайте, особенно POST с необычными параметрами и закодированными символами.\n- Веб-сервер или CGI-процесс запускает sh, bash, curl, wget, perl или python.\n- Новые файлы в публичных каталогах сайта, новые задания cron и SSH-ключи.\n- Найдите все копии Movable Type, включая забытые поддомены и старые версии.",
+      "media": {
+        "image": "https://www.jpcert.or.jp/common/image/ogp_image.jpg",
+        "image_page": "https://www.jpcert.or.jp/english/at/2026/at260036.html",
+        "video": null
+      }
     },
     {
       "title": "Критическую уязвимость в WP Rocket начали эксплуатировать через шесть дней после патча",
@@ -368,7 +408,12 @@
       "cvss": "9.8",
       "exploited": true,
       "patch": "исправлено в версии 3.24.2 (уязвимы 3.15–3.24.1). Временная мера — отключить обе функции в разделе Page Optimization → Image & Media. Обновление не удаляет файлы, которые атакующие уже загрузили, поэтому сайт нужно проверить.",
-      "detect": "- Запросы к /wp-admin/admin-ajax.php с action=rocket_beacon от клиентов, которые перед этим не загружали страницы сайта.\n- Исходящие соединения веб-сервера к незнакомым хостам и временным туннелям Cloudflare.\n- Новые PHP-файлы в wp-content/, wp-content/uploads/ и wp-content/wp-rocket-config/."
+      "detect": "- Запросы к /wp-admin/admin-ajax.php с action=rocket_beacon от клиентов, которые перед этим не загружали страницы сайта.\n- Исходящие соединения веб-сервера к незнакомым хостам и временным туннелям Cloudflare.\n- Новые PHP-файлы в wp-content/, wp-content/uploads/ и wp-content/wp-rocket-config/.",
+      "media": {
+        "image": "https://wp.patchstack.com/wp-content/uploads/2026/01/patchstack_attack3-1.png",
+        "image_page": "https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/",
+        "video": null
+      }
     },
     {
       "title": "«Лаборатория Касперского»: критических уязвимостей в 2,5 раза больше, а атакуют по-прежнему старые Office и WinRAR",
@@ -424,7 +469,12 @@
       "cvss": "",
       "exploited": true,
       "patch": "исправления давно доступны: обновите Office и WinRAR (WinRAR не обновляется автоматически) и ядро Linux. Если патч поставить нельзя, ограничьте приложению доступ в интернет.",
-      "detect": "- Sysmon 1 / 4688: EQNEDT32.EXE запускает любой процесс — почти всегда признак эксплуатации; подозрительны и cmd или powershell, запущенные из WINWORD.EXE.\n- WinRAR.exe запускает скрипты или исполняемые файлы, распаковка создаёт файлы вне выбранной папки, например в автозагрузке.\n- Linux: процессы с правами root у веб- или сервисного пользователя без причины.\n- Прокси и NDR: регулярные соединения с одинаковым интервалом — так выглядят маяки Cobalt Strike, Sliver и Havoc."
+      "detect": "- Sysmon 1 / 4688: EQNEDT32.EXE запускает любой процесс — почти всегда признак эксплуатации; подозрительны и cmd или powershell, запущенные из WINWORD.EXE.\n- WinRAR.exe запускает скрипты или исполняемые файлы, распаковка создаёт файлы вне выбранной папки, например в автозагрузке.\n- Linux: процессы с правами root у веб- или сервисного пользователя без причины.\n- Прокси и NDR: регулярные соединения с одинаковым интервалом — так выглядят маяки Cobalt Strike, Sliver и Havoc.",
+      "media": {
+        "image": "https://media.kasperskycontenthub.com/wp-content/uploads/sites/58/2026/11/30144023/exploit-report-q3-2026-featured-image.jpg",
+        "image_page": "https://securelist.ru/vulnerabilities-and-exploits-in-q3-2026/117811/",
+        "video": null
+      }
     }
   ],
   "tools": [
@@ -447,7 +497,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "agentic-attack-detections — открытые правила детекта для AI-фреймворков атак",
@@ -460,7 +515,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://repository-images.githubusercontent.com/1464795219/d1137601-3acd-4e93-a98c-f5d3bb45ef7a",
+        "image_page": "https://github.com/ThreatDefence/agentic-attack-detections",
+        "video": null
+      }
     }
   ],
   "deep_dive": {
@@ -540,7 +600,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://tryhackme.com/img/meta/landings/adventofcyber26-share-og.jpg"
+      "image_url": "https://tryhackme.com/img/meta/landings/adventofcyber26-share-og.jpg",
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "4–6 декабря — финал Кубка CTF России",
@@ -553,7 +618,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     }
   ],
   "quiz": {
