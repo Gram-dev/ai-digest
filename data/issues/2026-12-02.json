@@ -278,8 +278,8 @@
       "video_urls": [],
       "about_person": false,
       "media": {
-        "image": "https://img.ithome.com/images/v2/t.png",
-        "image_page": "https://www.ithome.com/1/034/836.htm",
+        "image": null,
+        "image_page": null,
         "video": null
       }
     },
@@ -334,10 +334,10 @@
         }
       ],
       "video_urls": [],
-      "about_person": false,
+      "about_person": true,
       "media": {
-        "image": "https://www.actuia.com/storage/uploads/generated/11446-hl6zdfsd-1200.jpg",
-        "image_page": "https://www.actuia.com/en/news/googles-gemini-4-argon-api-to-double-prices-on-1-december/",
+        "image": null,
+        "image_page": null,
         "video": null
       }
     }
