@@ -1,0 +1,563 @@
+{
+  "number": 2,
+  "date": "2026-12-02",
+  "generated_at": "2026-12-02T07:57:46+03:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Microsoft показала, как AI-фреймворк через 13 минут после первой команды разложил веб-шеллы по трём серверам интернет-провайдера, — на фоне предупреждения CISA об атаках с AI-агентами. В Греции взломали почту МИД, а в Гане серия атак на финансовый сектор заставила банки ограничить переводы. В России Angara Security разобрала фишинг через ссылки Google, ведущий на AiTM-прокси, а «Лаборатория Касперского» насчитала в 2,5 раза больше критических уязвимостей, чем годом ранее.",
+  "incidents": [
+    {
+      "title": "Microsoft: AI-фреймворк CyberStrikeAI за минуты захватывал Linux-серверы через веб-приложения",
+      "body": "Microsoft Threat Intelligence разобрала вторжение в сеть интернет-провайдера, которое вёл CyberStrikeAI — платформа «для авторизованных пентестов» с веб-консолью и AI-агентами. Вход был через собственное PHP-приложение провайдера. Через 7 минут после первой зафиксированной команды операция запрашивала данные абонентов, через 13 — загрузила PHP-веб-шеллы на три соседних сервера, а когда прямые исходящие соединения не прошли, настроила внутренний ретранслятор. Ещё 7 похожих вторжений (госорганизация, ритейл, железная дорога, университеты, хостинг) Microsoft с этим фреймворком напрямую не связывает; атакующий не назван.\n\nКонтекст: 30 ноября CISA сообщила, что уже реагировала на многие инциденты с такими «агентными» фреймворками (ARTEX, Cairn, PentAGI, HexStrike, CyberStrikeAI). По данным ФБР, часть атак с ARTEX доходила до привилегированного доступа меньше чем за три часа. В отчёте Microsoft есть пять готовых KQL-запросов для охоты.",
+      "primary_url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+      "sources": [
+        {
+          "name": "Microsoft Threat Intelligence",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
+        },
+        {
+          "name": "BleepingComputer о предупреждении CISA",
+          "url": "https://bleepingcomputer.com/news/security/cisa-warns-of-hackers-using-ai-tools-to-target-federal-agencies"
+        },
+        {
+          "name": "Предупреждение CISA",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/03/MS_Actional-Insights_Adversarial-AI.png",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          },
+          {
+            "id": "T1505.003",
+            "name": "Web Shell",
+            "url": "https://attack.mitre.org/techniques/T1505/003/"
+          },
+          {
+            "id": "T1059.004",
+            "name": "Unix Shell",
+            "url": "https://attack.mitre.org/techniques/T1059/004/"
+          },
+          {
+            "id": "T1098.004",
+            "name": "SSH Authorized Keys",
+            "url": "https://attack.mitre.org/techniques/T1098/004/"
+          },
+          {
+            "id": "T1053.003",
+            "name": "Cron",
+            "url": "https://attack.mitre.org/techniques/T1053/003/"
+          },
+          {
+            "id": "T1090.001",
+            "name": "Internal Proxy",
+            "url": "https://attack.mitre.org/techniques/T1090/001/"
+          },
+          {
+            "id": "T1567.004",
+            "name": "Exfiltration Over Webhook",
+            "url": "https://attack.mitre.org/techniques/T1567/004/"
+          }
+        ],
+        "logs": "AI-агент работает быстро и шумно — в этом его слабое место.\n- EDR на Linux: php-fpm, php-cgi, java (WebLogic) или node запускают sh/bash, а за ними — серия разных команд разведки за считаные секунды.\n- Изменения ~/.ssh/authorized_keys и новые задания cron на веб-серверах; чтение /etc/shadow, приватных ключей и конфигов с паролями от имени веб-пользователя.\n- Прокси и NetFlow: запросы с серверов к публичным webhook-сервисам и новые прослушиваемые порты — признак внутреннего ретранслятора.",
+        "ioc_url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
+      }
+    },
+    {
+      "title": "Греция: взлом МИД и Минюста связывают с «известной китайской группировкой»",
+      "body": "Глава Национального управления кибербезопасности Греции Михалис Блецас в интервью телеканалу SKAI сказал, что за атакой на МИД и Минюст, по-видимому, стоит «известная в профессиональной среде китайская группировка», и добавил, что государства обычно действуют через подрядчиков. Название группы не раскрыто.\n\nПо данным СМИ, атакующие добрались до несекретной почтовой сети МИД, засекреченная изолированная система не пострадала. Об атаке узнали не сами министерства: частная компания нашла связанные с ней файлы в интернете и предупредила власти; когда началось проникновение, неизвестно. По словам Блецаса, попыток взлома госсистем в 2026 году примерно на 85% больше, чем в 2025-м. Для SOC это тревожный сценарий: о вторжении сообщают снаружи, а не собственный мониторинг.",
+      "primary_url": "https://en.protothema.gr/2026/12/01/greek-foreign-ministry-cyberattack-linked-to-known-chinese-hacker-group-cybersecurity-chief-says/",
+      "sources": [
+        {
+          "name": "Protothema",
+          "url": "https://en.protothema.gr/2026/12/01/greek-foreign-ministry-cyberattack-linked-to-known-chinese-hacker-group-cybersecurity-chief-says/"
+        },
+        {
+          "name": "BreachNews",
+          "url": "https://breachnews.com/cyber-attacks/greece-foreign-justice-ministries-cyberattack-chinese-group"
+        },
+        {
+          "name": "To Vima",
+          "url": "https://www.tovima.com/politics/greek-cybersecurity-chief-links-ministry-attacks-to-chinese-group/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [],
+        "logs": "Технических деталей власти не раскрыли, поэтому — общие точки контроля для атак на госпочту.\n- Аудит почтовых ящиков (Exchange, M365): массовое чтение и выгрузка писем, входы под служебными и давно неактивными учётными записями, новые правила пересылки.\n- Внешний периметр почты (OWA, шлюзы): входы с необычных адресов и всплески ошибок аутентификации.\n- Внешние сигналы: уведомления CERT и партнёров, мониторинг утечек — именно так здесь и узнали об атаке.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Protopterus: новый Windows-шпион против родственников политзаключённых и правозащитников в Азербайджане",
+      "body": "Access Now вместе с Citizen Lab и Qurium описали шпионскую программу Protopterus. Задокументированы три случая с ноября 2025 по март 2026 года: сотрудники правозащитного центра KharCenter, супруга политзаключённого и журналистка. Приманки — письма якобы от фонда European Endowment for Democracy с поддельного адреса Proton и фальшивые обращения от имени CPJ в Facebook и WhatsApp.\n\nЦепочка: ссылка на архив с документами-приманками и VBScript, затем PowerShell, CAB-архив и запуск через легитимный pcalua.exe. Закрепление — ключ RunOnce, связь — HTTPS через Cloudflare. Программа записывает нажатия клавиш, делает снимки экрана и пишет звук, а через 2,5 часа удаляет себя. По оценке авторов, за атаками, вероятно, стоит государственный актор Азербайджана, но уверенной атрибуции нет.",
+      "primary_url": "https://www.accessnow.org/azerbaijan-malware-tech-report",
+      "sources": [
+        {
+          "name": "Access Now, технический отчёт",
+          "url": "https://www.accessnow.org/azerbaijan-malware-tech-report"
+        },
+        {
+          "name": "Citizen Lab",
+          "url": "https://citizenlab.ca/research/surfacing-malware-targeting-azerbaijani-civil-society/"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/new-protopterus-windows-spyware-found.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1566.002",
+            "name": "Spearphishing Link",
+            "url": "https://attack.mitre.org/techniques/T1566/002/"
+          },
+          {
+            "id": "T1059.005",
+            "name": "Visual Basic",
+            "url": "https://attack.mitre.org/techniques/T1059/005/"
+          },
+          {
+            "id": "T1059.001",
+            "name": "PowerShell",
+            "url": "https://attack.mitre.org/techniques/T1059/001/"
+          },
+          {
+            "id": "T1202",
+            "name": "Indirect Command Execution",
+            "url": "https://attack.mitre.org/techniques/T1202/"
+          },
+          {
+            "id": "T1547.001",
+            "name": "Registry Run Keys / Startup Folder",
+            "url": "https://attack.mitre.org/techniques/T1547/001/"
+          },
+          {
+            "id": "T1056.001",
+            "name": "Keylogging",
+            "url": "https://attack.mitre.org/techniques/T1056/001/"
+          }
+        ],
+        "logs": "- Sysmon 1 / Security 4688: цепочка wscript.exe → powershell.exe, а затем pcalua.exe, который запускает exe из временной папки.\n- PowerShell 4104 (Script Block Logging): скрипты, которые скачивают и распаковывают CAB-архивы.\n- Sysmon 13: новые значения в разделе реестра RunOnce текущего пользователя.\n- Прокси: HTTPS-соединения рабочей станции с недавно зарегистрированными доменами за Cloudflare сразу после открытия архива.",
+        "ioc_url": "https://www.accessnow.org/azerbaijan-malware-tech-report"
+      }
+    },
+    {
+      "title": "Тысячи «читов» на Hugging Face и GitHub устанавливают стилер",
+      "body": "JFrog нашла 3 501 Space на Hugging Face и 1 559 репозиториев на GitHub, которые обещают читы для игр, а на деле ставят инфостилер. По данным исследователей, 1 557 аккаунтов GitHub создали репозитории примерно за 11 часов 29–30 ноября и обменялись около 340 тысяч звёзд, чтобы выглядеть популярными. На Hugging Face приманки разместили 175 старых аккаунтов, часть из них, похоже, угнана.\n\nЗаражение в стиле ClickFix: жертву просят вставить команду в окно «Выполнить» (Win+R), и та запускает скрытый PowerShell. Стилер забирает пароли и cookie из браузеров, сессии Roblox и Steam, буфер обмена и снимки экрана. Адрес сервера управления он читает из смарт-контракта в сети Ethereum — такую схему называют EtherHiding. Урок: звёзды и популярность репозитория не доказывают, что код безопасен.",
+      "primary_url": "https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/",
+      "sources": [
+        {
+          "name": "JFrog Security Research",
+          "url": "https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html"
+        },
+        {
+          "name": "SecurityLab",
+          "url": "https://www.securitylab.ru/news/584959.php"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1204.004",
+            "name": "Malicious Copy and Paste",
+            "url": "https://attack.mitre.org/techniques/T1204/004/"
+          },
+          {
+            "id": "T1059.001",
+            "name": "PowerShell",
+            "url": "https://attack.mitre.org/techniques/T1059/001/"
+          },
+          {
+            "id": "T1555.003",
+            "name": "Credentials from Web Browsers",
+            "url": "https://attack.mitre.org/techniques/T1555/003/"
+          },
+          {
+            "id": "T1539",
+            "name": "Steal Web Session Cookie",
+            "url": "https://attack.mitre.org/techniques/T1539/"
+          },
+          {
+            "id": "T1102.001",
+            "name": "Dead Drop Resolver",
+            "url": "https://attack.mitre.org/techniques/T1102/001/"
+          }
+        ],
+        "logs": "- Реестр (Sysmon 13): новые записи в ключе RunMRU — след команды, вставленной в окно «Выполнить».\n- Sysmon 1: explorer.exe запускает powershell.exe со скрытым окном и загрузкой из интернета.\n- EDR: чтение файлов Login Data и Cookies браузеров процессом, который браузером не является.\n- DNS и прокси: обращения офисных компьютеров к публичным Ethereum RPC-узлам.",
+        "ioc_url": "https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/"
+      }
+    },
+    {
+      "title": "Angara Security: ссылки Google вида /goto ведут на фишинговый AiTM-прокси",
+      "body": "Исследователи Angara Security описали на Хабре, как злоумышленники используют доверие к домену google.com. Через Telegram-бота они купили ссылку вида google.com/goto?url=… — такой формат Google использует для ссылок в выдаче с лета 2026 года. Ссылка вела не на заявленный сайт, а через промежуточный редиректор на поддельную страницу входа, работающую как AiTM-прокси: она перехватывает учётные данные.\n\nНашлись два промежуточных домена с сотнями и тысячами страниц. Оба зарегистрированы в один день в начале октября у разных регистраторов и к моменту публикации уже исчезли. Стоимость такой ссылки авторы называют «сущими копейками». В лабораторном тесте письма с ней дошли до получателей в нескольких почтовых сервисах. Главный вывод для аналитика: репутация google.com не переносится на конечную страницу, цепочку редиректов нужно раскручивать до конца.",
+      "primary_url": "https://habr.com/ru/companies/angarasecurity/articles/1114516/",
+      "sources": [
+        {
+          "name": "Angara Security на Хабре",
+          "url": "https://habr.com/ru/companies/angarasecurity/articles/1114516/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1566.002",
+            "name": "Spearphishing Link",
+            "url": "https://attack.mitre.org/techniques/T1566/002/"
+          },
+          {
+            "id": "T1557",
+            "name": "Adversary-in-the-Middle",
+            "url": "https://attack.mitre.org/techniques/T1557/"
+          },
+          {
+            "id": "T1539",
+            "name": "Steal Web Session Cookie",
+            "url": "https://attack.mitre.org/techniques/T1539/"
+          }
+        ],
+        "logs": "- Почтовый шлюз: ссылки google.com/goto?url= и другие редиректы через доверенные домены — проверяйте конечный адрес, а не первый.\n- Прокси и DNS: переход с google.com на домен моложе 30–60 дней сразу после клика из письма.\n- IdP (Entra ID, ADFS, Keycloak): успешный вход с нового IP, ASN или страны в течение минут после клика.\n- После входа: новые правила пересылки в почтовом ящике и новые методы MFA у пользователя.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Гана: 11 серьёзных инцидентов кибермошенничества в финансах, банки ограничили переводы",
+      "body": "29 ноября Банк Ганы подтвердил серию кибератак на организации в нескольких отраслях и временно снизил дневные лимиты операций по счетам и мобильным кошелькам. Клиенты ряда банков, в том числе Fidelity Bank, GCB Bank и Access Bank, остались без мобильных приложений, интернет-банка и мгновенных переводов; часть банков сама отключила цифровые каналы, чтобы остановить подозрительные операции.\n\n1 декабря замглавы центробанка Матильда Асанте-Асиеду сообщила, что к концу ноября в финансовом секторе было 11 серьёзных инцидентов кибермошенничества, тогда как в июне — один-два. По её словам, первые жертвы не делились информацией с коллегами, и мошенники повторяли одни и те же приёмы. Президент Джон Махама поручил провести межведомственное расследование. Кто атакует и как проникает в системы, пока не раскрыто.",
+      "primary_url": "https://www.myjoyonline.com/bog-records-11-major-cyber-fraud-incidents-in-financial-sector-blames-poor-intelligence-sharing/",
+      "sources": [
+        {
+          "name": "MyJoyOnline",
+          "url": "https://www.myjoyonline.com/bog-records-11-major-cyber-fraud-incidents-in-financial-sector-blames-poor-intelligence-sharing/"
+        },
+        {
+          "name": "SecurityLab",
+          "url": "https://www.securitylab.ru/news/584957.php"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [],
+        "logs": "Способ проникновения не раскрыт; главный урок этой истории — обмен информацией.\n- Антифрод и процессинг: серии переводов с новых устройств, быстрое дробление сумм между счетами и кошельками, вывод в криптовалюту.\n- ДБО и IdP: вход с нового устройства и смена контактных данных клиента незадолго до крупного перевода.\n- Обмен индикаторами с отраслевым CERT (в России в финансовом секторе это ФинЦЕРТ Банка России): сверяйте свежие индикаторы и сами сообщайте о приёмах, которые увидели.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Kaspersky ICS CERT: угрозы для АСУ выросли в шести отраслях из семи, Россия — вторая по доле майнеров",
+      "body": "По данным Kaspersky ICS CERT, в III квартале 2026 года вредоносные объекты блокировались на 19,17% компьютеров АСУ в мире. Сильнее всего показатель вырос в электроэнергетике — на 2,04 п. п., до 22,71%. Нефтегаз стал единственной отраслью со снижением: минус 1,11 п. п., до 14,9%.\n\nВ России почти все показатели снизились, но по доле компьютеров АСУ с майнерами страна заняла второе место среди регионов — 0,65%. В мире заметнее всего выросла доля вредоносных скриптов и фишинговых страниц: с 5,42% до 6,07%. Основные источники угроз — интернет, почтовые клиенты, съёмные носители и сетевые папки. Евгений Гончаров из Kaspersky ICS CERT напоминает, что в идеале на компьютерах технологического сегмента этот показатель должен быть нулевым.",
+      "primary_url": "https://ics-cert.kaspersky.ru/publications/reports/2026/12/01/threat-landscape-for-industrial-automation-systems-q3-2026/",
+      "sources": [
+        {
+          "name": "Отчёт Kaspersky ICS CERT",
+          "url": "https://ics-cert.kaspersky.ru/publications/reports/2026/12/01/threat-landscape-for-industrial-automation-systems-q3-2026/"
+        },
+        {
+          "name": "Пресс-релиз «Лаборатории Касперского»",
+          "url": "https://www.kaspersky.ru/about/press-releases/kolichestvo-promyshlennyh-ugroz-v-mire-vyroslo-srazu-v-shesti-sektorah-v-2026-godu"
+        },
+        {
+          "name": "CNews",
+          "url": "https://safe.cnews.ru/news/line/2026-12-01_laboratoriya_kasperskogo"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1566",
+            "name": "Phishing",
+            "url": "https://attack.mitre.org/techniques/T1566/"
+          },
+          {
+            "id": "T1091",
+            "name": "Replication Through Removable Media",
+            "url": "https://attack.mitre.org/techniques/T1091/"
+          },
+          {
+            "id": "T1496",
+            "name": "Resource Hijacking",
+            "url": "https://attack.mitre.org/techniques/T1496/"
+          }
+        ],
+        "logs": "- Подключения USB-накопителей к рабочим станциям и серверам АСУ (Windows 6416 при включённом аудите PnP, журналы EDR или DLP).\n- Исходящие соединения из технологического сегмента к майнинг-пулам и вообще в интернет — в идеале их быть не должно.\n- Запуск почтовых клиентов и браузеров на компьютерах АСУ — повод проверить сегментацию сети.",
+        "ioc_url": ""
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "title": "В Movable Type эксплуатируют уязвимость, которая позволяет выполнять команды без входа",
+      "body": "1 декабря JPCERT/CC и JVN предупредили о CVE-2026-125615 в CMS Movable Type. Это внедрение команд ОС (OS command injection) в скрипте mt-wizard.cgi: удалённый атакующий без учётной записи может выполнить команды на сервере с помощью специально составленного запроса. По данным разработчика Six Apart, атаки с использованием уязвимости уже зафиксированы. Уязвимы все версии начиная с 3.3, включая давно не поддерживаемые. Movable Type особенно популярна в Японии: по данным Six Apart, на ней работают сайты более 50 тысяч компаний, муниципалитетов и госорганов.",
+      "primary_url": "https://www.jpcert.or.jp/english/at/2026/at260036.html",
+      "sources": [
+        {
+          "name": "JPCERT/CC",
+          "url": "https://www.jpcert.or.jp/english/at/2026/at260036.html"
+        },
+        {
+          "name": "JVN",
+          "url": "https://jvn.jp/en/jp/JVN73624238/"
+        },
+        {
+          "name": "Six Apart: выпуск 9.3.2",
+          "url": "https://movabletype.org/news/2026/12/mt-932-released.html"
+        },
+        {
+          "name": "JapanCyberWatch",
+          "url": "https://japancyberwatch.com/articles/movable-type-mt-wizard-flaw-exploited-cve-2026-125615"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-125615",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615"
+        }
+      ],
+      "cvss": "9.8",
+      "exploited": true,
+      "patch": "исправлено в Movable Type 9.3.2, 9.0.12 и 8.8.8, в Premium — 9.3.2, 9.0.12 и 2.20; облачная версия обновлена 1 декабря. Если обновиться сразу нельзя, удалите mt-wizard.cgi: он нужен только при установке.",
+      "detect": "- Запросы к mt-wizard.cgi на уже установленном сайте, особенно POST с необычными параметрами и закодированными символами.\n- Веб-сервер или CGI-процесс запускает sh, bash, curl, wget, perl или python.\n- Новые файлы в публичных каталогах сайта, новые задания cron и SSH-ключи.\n- Найдите все копии Movable Type, включая забытые поддомены и старые версии."
+    },
+    {
+      "title": "Критическую уязвимость в WP Rocket начали эксплуатировать через шесть дней после патча",
+      "body": "Популярный плагин кэширования для WordPress WP Rocket содержал уязвимость CVE-2026-125812, которая позволяет без авторизации выполнить код и заставить сайт скачать вредоносную нагрузку. Она срабатывает, только если включена функция LazyLoad для фоновых CSS-изображений или локальное размещение Google Fonts. Исправление вышло 19 ноября, а по данным Patchstack, первая попытка атаки случилась 25 ноября, и только за 26 ноября компания заблокировала десятки тысяч попыток. Около половины запросов пришлись на десять самых активных IP-адресов; кампании ведут несколько независимых операторов. 1 декабря об атаках написал SecurityWeek.",
+      "primary_url": "https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/",
+      "sources": [
+        {
+          "name": "Patchstack",
+          "url": "https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/"
+        },
+        {
+          "name": "Бюллетень WP Rocket",
+          "url": "https://wp-rocket.me/docs/wp-rocket-security-advisory-and-mitigation-steps-for-cve-2026-125812/"
+        },
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-125812",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125812"
+        }
+      ],
+      "cvss": "9.8",
+      "exploited": true,
+      "patch": "исправлено в версии 3.24.2 (уязвимы 3.15–3.24.1). Временная мера — отключить обе функции в разделе Page Optimization → Image & Media. Обновление не удаляет файлы, которые атакующие уже загрузили, поэтому сайт нужно проверить.",
+      "detect": "- Запросы к /wp-admin/admin-ajax.php с action=rocket_beacon от клиентов, которые перед этим не загружали страницы сайта.\n- Исходящие соединения веб-сервера к незнакомым хостам и временным туннелям Cloudflare.\n- Новые PHP-файлы в wp-content/, wp-content/uploads/ и wp-content/wp-rocket-config/."
+    },
+    {
+      "title": "«Лаборатория Касперского»: критических уязвимостей в 2,5 раза больше, а атакуют по-прежнему старые Office и WinRAR",
+      "body": "По данным «Лаборатории Касперского», в III квартале 2026 года выявлено около 5 тысяч критических уязвимостей — в 2,5 раза больше, чем годом ранее; всего уязвимостей стало больше в 2,9 раза. Статистика учитывает и российскую БДУ ФСТЭК. Пользователей, столкнувшихся с эксплойтами, за квартал стало больше на 21% в Windows и на 37% в Linux.\n\nПри этом в Windows чаще всего атакуют давно исправленные уязвимости: Equation Editor в Office (CVE-2017-11882, CVE-2018-0802), CVE-2017-0199 и три уязвимости WinRAR. В Linux лидирует Dirty Pipe (CVE-2022-0847). Среди C2-фреймворков в атаках APT на первом месте Cobalt Strike, дальше Metasploit, AdaptixC2, Havoc и Sliver. Вывод для SOC: высокий CVSS у новой уязвимости важен, но реальные атаки годами идут через старые непропатченные программы.",
+      "primary_url": "https://securelist.ru/vulnerabilities-and-exploits-in-q3-2026/117811/",
+      "sources": [
+        {
+          "name": "Securelist, отчёт за III квартал",
+          "url": "https://securelist.ru/vulnerabilities-and-exploits-in-q3-2026/117811/"
+        },
+        {
+          "name": "Пресс-релиз «Лаборатории Касперского»",
+          "url": "https://www.kaspersky.ru/about/press-releases/chislo-kriticheskih-uyazvimostej-v-tretem-kvartale-2026-goda-vyroslo-v-25-raza"
+        },
+        {
+          "name": "CNews",
+          "url": "https://safe.cnews.ru/news/line/2026-12-02_chislo_kriticheskih_uyazvimostej"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://media.kasperskycontenthub.com/wp-content/uploads/sites/58/2026/11/30144023/exploit-report-q3-2026-featured-image.jpg",
+      "ids": [
+        {
+          "id": "CVE-2017-11882",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-11882"
+        },
+        {
+          "id": "CVE-2018-0802",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-0802"
+        },
+        {
+          "id": "CVE-2017-0199",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-0199"
+        },
+        {
+          "id": "CVE-2023-38831",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-38831"
+        },
+        {
+          "id": "CVE-2025-6218",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-6218"
+        },
+        {
+          "id": "CVE-2025-8088",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-8088"
+        },
+        {
+          "id": "CVE-2022-0847",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-0847"
+        }
+      ],
+      "cvss": "",
+      "exploited": true,
+      "patch": "исправления давно доступны: обновите Office и WinRAR (WinRAR не обновляется автоматически) и ядро Linux. Если патч поставить нельзя, ограничьте приложению доступ в интернет.",
+      "detect": "- Sysmon 1 / 4688: EQNEDT32.EXE запускает любой процесс — почти всегда признак эксплуатации; подозрительны и cmd или powershell, запущенные из WINWORD.EXE.\n- WinRAR.exe запускает скрипты или исполняемые файлы, распаковка создаёт файлы вне выбранной папки, например в автозагрузке.\n- Linux: процессы с правами root у веб- или сервисного пользователя без причины.\n- Прокси и NDR: регулярные соединения с одинаковым интервалом — так выглядят маяки Cobalt Strike, Sliver и Havoc."
+    }
+  ],
+  "tools": [
+    {
+      "title": "F6 выпустила бесплатный дешифратор для шифровальщика HScript",
+      "body": "По данным F6, шифровальщик HScript появился в первой декаде ноября 2026 года и атакует в основном пользователей на Ближнем Востоке. Он добавляет файлам расширение .enc и требует выкуп через Telegram. Заражение компания связывает с загрузкой программ из недостоверных источников: по словам Антона Величко из F6, «злоумышленникам не нужны сложные эксплойты». Бесплатный дешифратор выложен в официальном GitHub-репозитории F6. По данным SecurityLab, заражений в России F6 не фиксировала. Совет L1: при атаке шифровальщика не удаляйте зашифрованные файлы и сначала проверьте, нет ли для этого семейства готового дешифратора — у вендоров и в проекте No More Ransom.",
+      "primary_url": "https://www.f6.ru/media-center/press-releases/decryptor-hscript/",
+      "sources": [
+        {
+          "name": "F6",
+          "url": "https://www.f6.ru/media-center/press-releases/decryptor-hscript/"
+        },
+        {
+          "name": "SecurityLab",
+          "url": "https://www.securitylab.ru/news/584925.php"
+        },
+        {
+          "name": "Anti-Malware.ru",
+          "url": "https://www.anti-malware.ru/news/2026-12-01-111332/52231"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "agentic-attack-detections — открытые правила детекта для AI-фреймворков атак",
+      "body": "ThreatDefence ведёт на GitHub открытый репозиторий (лицензия MIT) с правилами, запросами для охоты и индикаторами для «агентных» фреймворков атак — ARTEX, Cairn, PentAGI, HexStrike, CyberStrikeAI и других, то есть тех самых, о которых предупреждают CISA и Microsoft. Форматы: KQL для Microsoft Sentinel и Defender XDR, Sigma, Suricata, Zeek, YARA, Splunk, Elastic, STIX 2.1 и правила WAF. Самый большой набор — для ARTEX: 31 KQL-запрос, 7 правил Sentinel, 36 правил Sigma, 46 Suricata и 4 YARA. Авторы честно предупреждают: ни одно правило не проверено на реальном вторжении, поэтому срабатывание — повод для проверки, а не вердикт. Хорошая привычка для L1 — относиться так к любому чужому правилу.",
+      "primary_url": "https://github.com/ThreatDefence/agentic-attack-detections",
+      "sources": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/ThreatDefence/agentic-attack-detections"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "deep_dive": {
+    "title": "Веб-сервер запустил bash: как SOC находит веб-шеллы",
+    "body": "Веб-шелл (web shell) — небольшой скрипт на PHP, JSP или ASPX, который атакующий кладёт на взломанный веб-сервер, чтобы выполнять команды обычными HTTP-запросами. В MITRE ATT&CK это T1505.003. В сегодняшнем выпуске он встречается трижды: AI-фреймворк из отчёта Microsoft за 13 минут разложил PHP-шеллы по трём серверам, а уязвимости в Movable Type и WP Rocket позволяют выполнить код на сервере и оставить такой файл.\n\nЗаметить веб-шелл трудно: трафик идёт по порту 443, как у обычного сайта, а сам файл может занимать пару строк и выглядеть частью CMS.\n\nКак это ловят:\n- **Родитель и потомок.** Самый сильный сигнал — процесс веб-сервера (w3wp.exe, httpd, nginx, php-fpm, java) запускает командную оболочку или утилиты разведки: cmd.exe, powershell.exe, sh, bash, whoami, id, uname. Обычный сайт так почти никогда не делает.\n- **Новые файлы.** Появление .php, .jsp или .aspx в папках загрузок и в корне сайта вне окна выкладки (Sysmon 11, auditd, контроль целостности файлов).\n- **Журналы веб-сервера.** POST-запросы с одного адреса к файлу, к которому раньше никто не обращался, ответы одинакового размера, странные параметры.\n- **Сеть.** Веб-сервер сам ходит в интернет: скачивает инструменты или обращается к webhook-сервисам.\n\nЧто делает L1: фиксирует родительский процесс, командную строку, пользователя и время, находит запрос в журнале веб-сервера в ту же секунду и эскалирует на L2. Удалять файл самому не стоит: Microsoft прямо предупреждает, что удаление одного шелла — ещё не восстановление, атакующие обычно оставляют несколько точек входа.\n\nЗапрос ниже — для охоты в Microsoft Defender XDR на Windows и Linux. Процессы java и node шумные: добавьте исключения для легитимных скриптов обслуживания вашего сайта.",
+    "tags": [
+      "Persistence",
+      "Веб-приложения",
+      "Linux",
+      "Windows"
+    ],
+    "query": {
+      "lang": "KQL (Microsoft Defender XDR)",
+      "code": "// Процесс веб-сервера запускает оболочку или утилиты разведки (Windows и Linux)\nlet web = dynamic([\"w3wp.exe\", \"httpd\", \"apache2\", \"nginx\", \"php-cgi\", \"php-cgi.exe\", \"java\", \"java.exe\", \"node\"]);\nlet shells = dynamic([\"cmd.exe\", \"powershell.exe\", \"sh\", \"bash\", \"dash\", \"whoami\", \"whoami.exe\", \"id\", \"uname\", \"curl\", \"wget\"]);\nDeviceProcessEvents\n| where Timestamp > ago(7d)\n| where tolower(InitiatingProcessFileName) in (web) or InitiatingProcessFileName startswith \"php-fpm\"\n| where tolower(FileName) in (shells)\n| summarize Events = count(), FirstSeen = min(Timestamp), Commands = make_set(ProcessCommandLine, 20)\n    by DeviceName, InitiatingProcessFileName, FileName, AccountName\n| order by FirstSeen desc"
+    },
+    "links": [
+      {
+        "name": "MITRE ATT&CK T1505.003 Web Shell",
+        "url": "https://attack.mitre.org/techniques/T1505/003/"
+      },
+      {
+        "name": "NSA и ASD: Detect and Prevent Web Shell Malware (PDF)",
+        "url": "https://media.defense.gov/2020/Jun/09/2002313081/-1/-1/0/CSI-DETECT-AND-PREVENT-WEB-SHELL-MALWARE-20200422.PDF"
+      },
+      {
+        "name": "CISA: Eliminate Web Shells",
+        "url": "https://www.cisa.gov/eviction-strategies-tool/info-countermeasures/CM0106"
+      },
+      {
+        "name": "Microsoft: отчёт о CyberStrikeAI с запросами для охоты",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": "AiTM (Adversary-in-the-Middle)",
+      "ru": "атакующий посередине",
+      "definition": "Фишинговый прокси между пользователем и настоящей страницей входа. Пользователь честно проходит MFA, а атакующий забирает сессионный cookie и входит без пароля и второго фактора — как в схеме с ссылками Google из разбора Angara Security.",
+      "tags": [
+        "Фишинг",
+        "Credential Access"
+      ]
+    },
+    {
+      "term": "ClickFix",
+      "ru": "«почини сам»",
+      "definition": "Приём социальной инженерии: жертву просят вставить и выполнить команду в окне «Выполнить» или терминале — якобы для проверки «я не робот», исправления ошибки или установки программы. Вредонос запускает сам пользователь, поэтому часть защит его не замечает. В MITRE ATT&CK — T1204.004.",
+      "tags": [
+        "Initial Access",
+        "Социальная инженерия"
+      ]
+    },
+    {
+      "term": "Infostealer",
+      "ru": "стилер, похититель данных",
+      "definition": "Вредоносная программа, которая крадёт сохранённые пароли, cookie, токены и криптокошельки и отправляет их атакующему. Украденные сессии продают или используют для входа в корпоративные сервисы, поэтому заражённый домашний ПК может стать началом атаки на компанию.",
+      "tags": [
+        "Вредоносное ПО"
+      ]
+    }
+  ],
+  "career": [
+    {
+      "title": "Стартовал TryHackMe Advent of Cyber 2026: 24 бесплатных задания в декабре",
+      "body": "1 декабря TryHackMe запустила ежегодный Advent of Cyber: 24 бесплатных задания для начинающих прямо в браузере, по одному в день. Новое задание открывается в 16:00 по Гринвичу (19:00 по Москве). Темы — от основ, фишинга и Linux до веб-безопасности, расследований, цифровой криминалистики и азов атаки; можно играть командой. Призовой фонд, по данным организаторов, больше 200 тысяч долларов. Для будущего аналитика SOC это удобная ежедневная практика: задания на расследование и разбор фишинга близки к реальной работе L1.",
+      "primary_url": "https://tryhackme.com/adventofcyber26",
+      "sources": [
+        {
+          "name": "TryHackMe",
+          "url": "https://tryhackme.com/adventofcyber26"
+        },
+        {
+          "name": "Блог TryHackMe",
+          "url": "https://tryhackme.com/resources/blog/advent-of-cyber-2026-what-to-expect-and-how-to-join"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://tryhackme.com/img/meta/landings/adventofcyber26-share-og.jpg"
+    },
+    {
+      "title": "4–6 декабря — финал Кубка CTF России",
+      "body": "В Москве пройдёт финал Кубка CTF России: 40 команд из России и Беларуси в четырёх зачётах — школьном, СПО, академическом и смешанном. Всего заявки подали 1 183 команды, призовой фонд — 1 млн рублей. Формат Attack-Defense: команды одновременно защищают свои сервисы и атакуют сервисы соперников. Будет прямая трансляция в VK. Посмотреть такой финал полезно и тем, кто готовится в SOC: видно, как атака выглядит со стороны защищающейся команды.",
+      "primary_url": "https://www.itsec.ru/news/final-kubka-ctf-rossii-2026",
+      "sources": [
+        {
+          "name": "ITSec.ru",
+          "url": "https://www.itsec.ru/news/final-kubka-ctf-rossii-2026"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    }
+  ],
+  "quiz": {
+    "question": "Пользователь ввёл пароль на фишинговой странице и подтвердил вход в приложении MFA. Пароль он уже сменил. Можно закрывать инцидент?",
+    "answer": "Нет. Если страница была AiTM-прокси, атакующий получил сессионный cookie, а смена пароля не всегда завершает уже выданные сессии и токены.\n\nЧто сделать:\n- отозвать все сессии и refresh-токены пользователя (в Entra ID — Revoke sessions);\n- проверить журнал входов: успешные входы с новых IP, ASN, стран и устройств после клика;\n- проверить закрепление: правила пересылки в почте, новые методы MFA, зарегистрированные устройства, согласия OAuth-приложениям;\n- по журналам почтового шлюза найти других получателей письма и удалить его из всех ящиков.\n\nЕсли есть признаки входа атакующего — эскалировать на L2."
+  }
+}
