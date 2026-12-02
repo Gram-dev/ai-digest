@@ -3,7 +3,7 @@
   "date": "2026-12-02",
   "generated_at": "2026-12-02T07:02:42+03:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "День инфраструктуры для агентов: на re:Invent Amazon выложила открытую модель Ergo на 1,1 трлн параметров и чип Trainium3SR, OpenAI вывела на AWS GPT-6.2 Cyber, а Nvidia на GTC в Вашингтоне связала свои GPU с Cerebras и показала орбитальную стойку со SpaceX. Параллельно Дженсен Хуанг отвечал Конгрессу, Палата представителей приняла закон BAAJA, в ЕС вступил в силу запрет «раздевающих» AI-приложений, а Канада рассказала о взломе с помощью AI.",
   "opinions": [
     {
@@ -61,7 +61,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/Amazon-FMR/Ergo.png",
+        "image_page": "https://huggingface.co/Amazon-FMR/Ergo",
+        "video": null
+      }
     },
     {
       "title": "OpenAI анонсировала GPT-6.2 Cyber и $25 млн кредитов AWS для защиты инфраструктуры",
@@ -82,7 +87,15 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": {
+          "kind": "x",
+          "url": "https://x.com/OpenAI/status/2127923202923860274"
+        }
+      }
     },
     {
       "title": "Nvidia на GTC в Вашингтоне: связка с Cerebras, Groq 3 LPX в производстве и орбитальная стойка со SpaceX",
@@ -107,7 +120,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Дженсен Хуанг ответил Конгрессу на вопросы о чипах Nvidia в Китае",
@@ -128,7 +146,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Конгресс принял закон BAAJA: энергетику будут строить быстрее, а дата-центры заплатят за сеть",
@@ -153,7 +176,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "В ЕС вступил в силу запрет AI-систем для откровенных дипфейков реальных людей",
@@ -174,7 +202,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Канада: атака с помощью AI на систему экспортных разрешений затронула 125 тыс. документов",
@@ -191,7 +224,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Google DeepMind выпустила CellGemma — открытую модель, которая предсказывает реакцию клеток на лечение",
@@ -212,7 +250,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/CellGemma-V2.width-1300.png",
+        "image_page": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+        "video": null
+      }
     },
     {
       "title": "StepFun выпустила Step 5: на 53% меньше токенов на задачу, чем у превью",
@@ -233,7 +276,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://img.ithome.com/images/v2/t.png",
+        "image_page": "https://www.ithome.com/1/034/836.htm",
+        "video": null
+      }
     },
     {
       "title": "Обанкротившаяся Character.AI готовится продать данные 21 млн аккаунтов анонимному покупателю за $10 млн",
@@ -246,7 +294,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Eon привлекла $250 млн при оценке $7 млрд, Aries Global получила $500 млн на покупку софтверных компаний",
@@ -263,7 +316,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Google вдвое подняла цены на API Gemini 4 Argon",
@@ -276,7 +334,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.actuia.com/storage/uploads/generated/11446-hl6zdfsd-1200.jpg",
+        "image_page": "https://www.actuia.com/en/news/googles-gemini-4-argon-api-to-double-prices-on-1-december/",
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -299,7 +362,16 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://repository-images.githubusercontent.com/1167034425/97dbb8a7-2480-4b2a-99ce-d94de1a34f38",
+        "image_page": "https://github.com/nvidia/skills",
+        "video": {
+          "kind": "youtube",
+          "id": "sVpKonYJ4D4",
+          "url": "https://www.youtube.com/watch?v=sVpKonYJ4D4"
+        }
+      }
     },
     {
       "title": "OpenShell — открытая песочница, чтобы агент не получил доступ ко всему компьютеру",
@@ -324,7 +396,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://opengraph.githubassets.com/b748c81cac8d61a3c1938ee0a3899bd47e48309fd34b69d289fbe413e2948060/ai-openshell/openshell",
+        "image_page": "https://github.com/NVIDIA/OpenShell",
+        "video": null
+      }
     }
   ]
 }
