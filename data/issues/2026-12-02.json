@@ -1,0 +1,330 @@
+{
+  "number": 2,
+  "date": "2026-12-02",
+  "generated_at": "2026-12-02T07:02:42+03:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "День инфраструктуры для агентов: на re:Invent Amazon выложила открытую модель Ergo на 1,1 трлн параметров и чип Trainium3SR, OpenAI вывела на AWS GPT-6.2 Cyber, а Nvidia на GTC в Вашингтоне связала свои GPU с Cerebras и показала орбитальную стойку со SpaceX. Параллельно Дженсен Хуанг отвечал Конгрессу, Палата представителей приняла закон BAAJA, в ЕС вступил в силу запрет «раздевающих» AI-приложений, а Канада рассказала о взломе с помощью AI.",
+  "opinions": [
+    {
+      "author": "Дженсен Хуанг",
+      "context": "CEO Nvidia, во вступительном заявлении для Конгресса об экспорте чипов в Китай",
+      "quote": "Мы не можем повторить ошибку, которую совершили с 5G.",
+      "url": "https://www.forbes.com/sites/zacharyfolk/2026/12/01/read-jensen-huangs-opening-statement-to-congress-in-full/"
+    },
+    {
+      "author": "Джон Муленаар",
+      "context": "конгрессмен-республиканец от Мичигана, перед показаниями Хуанга о чипах Nvidia в Китае",
+      "quote": "Мы хотим от Дженсена Хуанга прозрачности. У него проблемы с доверием по многим фронтам.",
+      "url": "https://www.pbs.org/newshour/politics/nvidias-jensen-huang-appears-for-questioning-on-capitol-hill"
+    },
+    {
+      "author": "Рон Диамант",
+      "context": "вице-президент подразделения чипов Amazon, о том, зачем компании открытая модель Ergo",
+      "quote": "Мы видим пробел на рынке: в нём нет американской компании с репутацией Amazon. Поэтому мы решили закрыть эту брешь.",
+      "url": "https://whtc.com/2026/12/01/amazon-unveils-new-open-weight-ai-model-faster-chip-at-annual-conference/"
+    },
+    {
+      "author": "Иэн Бак",
+      "context": "вице-президент Nvidia по гипермасштабным вычислениям, о партнёрстве с Cerebras",
+      "quote": "Агенты разгоняют спрос на более быстрый — и новый — инференс.",
+      "url": "https://stockstofind.com/news/cerebras-and-nvidia-announce-multiyear-collaboration-to-accelerate-agentic-inference"
+    },
+    {
+      "author": "Нэнси Розенстенгел",
+      "context": "федеральный судья США в Иллинойсе, о юристе, который отвечал суду, зачитывая ответы AI с телефона",
+      "quote": "У AI нет воплощённого человеческого знания и опыта, которые нужны юристу для профессиональных суждений.",
+      "url": "https://techcrunch.com/2026/12/01/us-judge-admonishes-lawyer-who-almost-entirely-depended-on-real-time-ai-use-in-court/"
+    }
+  ],
+  "news": [
+    {
+      "title": "Amazon выложила Ergo — открытую модель на 1,1 трлн параметров для агентов и кода",
+      "body": "1 декабря на re:Invent Amazon представила Ergo — первую собственную модель с открытыми весами. Это mixture-of-experts на 1,1 трлн параметров, из которых на каждый токен работают 55 млрд; контекст — 1 млн токенов, ответ — до 128 тыс. Веса лежат на Hugging Face под лицензией Amazon Ergo Open-Weights License: она бесплатна и разрешает коммерческое использование и дообучение.\n\nГлавное:\n- в Bedrock на чипах Trainium3 модель выдаёт больше 400 токенов в секунду, цена — $1 за 1 млн входных и $3 за 1 млн выходных токенов;\n- новый чип для инференса Trainium3SR с увеличенной памятью на кристалле разгоняет Ergo примерно до 2200 токенов в секунду (режим Turbo, ограниченное превью);\n- по данным Amazon, DeepSWE — 74,2%, Terminal-Bench 4.0 — 46,2%;\n- Trainium4 выйдет во второй половине 2027 года и будет примерно в 10 раз мощнее Trainium3.\n\nAmazon продвигает Ergo как американскую открытую модель: компании могут запускать её у себя через SGLang или vLLM и не отдавать свои данные разработчикам закрытых моделей.",
+      "primary_url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "sources": [
+        {
+          "name": "Hugging Face: карточка Ergo",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/"
+        },
+        {
+          "name": "Decrypt",
+          "url": "https://decrypt.co/384382/amazon-unveils-ergo-massive-open-ai-model-agentic-coding"
+        },
+        {
+          "name": "Reuters (WHTC)",
+          "url": "https://whtc.com/2026/12/01/amazon-unveils-new-open-weight-ai-model-faster-chip-at-annual-conference/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "OpenAI анонсировала GPT-6.2 Cyber и $25 млн кредитов AWS для защиты инфраструктуры",
+      "body": "В ночь на 2 декабря OpenAI и AWS расширили партнёрство в кибербезопасности. Новая модель GPT-6.2 Cyber, по словам OpenAI, сильнее предшественницы в задачах атаки и защиты и тратит меньше токенов. Ранний доступ для отобранных клиентов откроется через API, Codex и Amazon Bedrock; даты, цены и результатов тестов компания не назвала.\n\nГлавное:\n- уже сейчас подходящие клиенты AWS получают в Bedrock GPT-6 Cyber (программа Daybreak Red — пентесты и red team) и GPT-6 Sol и Luna (Daybreak Blue — защита кода и проверка патчей);\n- OpenAI выделит до $25 млн кредитов AWS, до $50 тыс. на организацию, для компаний из семи отраслей: здравоохранение, финансы, транспорт, продовольствие, водоснабжение, связь и энергетика; кредиты действуют до 31 марта 2027 года;\n- инженеры AWS, OpenAI и OpenAI Deployment Company будут работать прямо в средах клиентов.\n\nПо данным AlphaSignal, модели OpenAI для кибербезопасности в Bedrock уже использует JPMorgan Chase.",
+      "primary_url": "https://x.com/OpenAI/status/2127923202923860274",
+      "sources": [
+        {
+          "name": "OpenAI в X",
+          "url": "https://x.com/OpenAI/status/2127923202923860274"
+        },
+        {
+          "name": "AlphaSignal",
+          "url": "https://alphasignal.ai/news/openai-brings-gpt-6-2-cyber-to-aws-with-25m-in-security-credits"
+        },
+        {
+          "name": "ABAB News",
+          "url": "https://www.ababnews.com/en/news/4c3d4082-ca66-474c-ac03-2851390c8a53"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Nvidia на GTC в Вашингтоне: связка с Cerebras, Groq 3 LPX в производстве и орбитальная стойка со SpaceX",
+      "body": "1 декабря на конференции GTC в Вашингтоне Nvidia сделала ставку на быстрый инференс для агентов.\n\nГлавное:\n- многолетнее партнёрство с Cerebras: запрос обрабатывают стойки GB300 NVL72, а токены генерируют системы Cerebras CS-3, работу между ними распределяет открытый Dynamo; первая версия появится в Cerebras Cloud до конца 2026 года, в 2027-м добавятся Vera Rubin NVL72 и CS-4/CS-5, денежные условия не раскрыты;\n- стойки Groq 3 LPX (256 ускорителей, 128 ГБ памяти SRAM) вышли в серийное производство;\n- Kyber Galaxy — система Vera Rubin NVL72 (72 GPU Rubin и 36 CPU Vera), переработанная вместе со SpaceX для работы на орбите; запуск запланирован на 2027 год;\n- анонсирована линейка открытых моделей Nemotron 4: первая, Super, выйдет в начале 2027 года, а Nemotron 3.5 Decision на 8 млрд параметров — в середине декабря.\n\nПо данным Reuters, на которые ссылается The CODEW, акции Cerebras после новости выросли примерно на 26%.",
+      "primary_url": "https://blogs.nvidia.com/gtc-washington-dc-2026-news/",
+      "sources": [
+        {
+          "name": "Nvidia",
+          "url": "https://blogs.nvidia.com/gtc-washington-dc-2026-news/"
+        },
+        {
+          "name": "StorageReview",
+          "url": "https://www.storagereview.com/news/nvidia-gtc-dc-vera-rtx-pro-server-cerebras-prefill-decode-kyber-galaxy-openshell"
+        },
+        {
+          "name": "i10x: разбор сделки с Cerebras",
+          "url": "https://i10x.ai/news/analysis-nvidia-cerebras-disaggregated-inference-decode"
+        },
+        {
+          "name": "The CODEW",
+          "url": "https://www.thecodew.com/2026/12/daily-tech-briefing-december-2.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Дженсен Хуанг ответил Конгрессу на вопросы о чипах Nvidia в Китае",
+      "body": "1 декабря CEO Nvidia дал закрытые показания комитету Палаты представителей по иностранным делам и спецкомитету по Китаю. Конгрессмены выясняют, попадали ли самые мощные чипы Nvidia в Китай в обход экспортного контроля, и проверяют его отношения с Элис Хуанг, чья компания Megaspeed фигурирует в этих расследованиях.\n\nВо вступительном заявлении Хуанг утверждает, что Nvidia соблюдала все правила экспортного контроля и не продавала запрещённые чипы клиентам, которых подозревала в перепродаже в Китай. По его сведениям, Megaspeed чипы в Китай не переправляла. Он также заявил, что не считал Элис Хуанг агентом китайской разведки и не передавал ей конфиденциальных данных.\n\nХуанг вернулся на пост CEO после того, как в середине ноября ушёл в отставку. В четверг он выступит на открытых слушаниях в банковском комитете Сената, а спикер Палаты представителей Майк Джонсон допустил, что его вызовут снова.",
+      "primary_url": "https://www.forbes.com/sites/zacharyfolk/2026/12/01/read-jensen-huangs-opening-statement-to-congress-in-full/",
+      "sources": [
+        {
+          "name": "Forbes: заявление Хуанга",
+          "url": "https://www.forbes.com/sites/zacharyfolk/2026/12/01/read-jensen-huangs-opening-statement-to-congress-in-full/"
+        },
+        {
+          "name": "PBS / AP",
+          "url": "https://www.pbs.org/newshour/politics/nvidias-jensen-huang-appears-for-questioning-on-capitol-hill"
+        },
+        {
+          "name": "Комитет Палаты представителей по иностранным делам",
+          "url": "https://foreignaffairs.house.gov/news/press-releases/media-advisory-jensen-huang-to-appear-before-house-foreign-affairs-and-select-committee-on-ccp"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Конгресс принял закон BAAJA: энергетику будут строить быстрее, а дата-центры заплатят за сеть",
+      "body": "1 декабря Палата представителей 249 голосами против 176 приняла Bipartisan American Affordability and Jobs Act (BAAJA). Сенат одобрил его 20 ноября (62 против 33), так что закон уходит на подпись Дональду Трампу; по данным AI Affairs, президент дал понять, что подпишет его.\n\nГлавное:\n- у ведомств появятся сроки на экологическую экспертизу и решения по разрешениям, а проверка по закону NEPA понадобится меньшему числу проектов;\n- подать иск против проекта можно будет только в течение 150 дней;\n- станет проще строить линии электропередачи между штатами;\n- дата-центры должны оплачивать модернизацию сетей, которую требует их подключение: FERC пересмотрит тарифы, а при отказе от проекта компания ответит за уже понесённые расходы.\n\nЗа закон проголосовали 46 демократов, против — 11 республиканцев. Критики, в том числе экологи и часть индейских организаций, считают, что он ослабляет экологическую защиту.",
+      "primary_url": "https://www.npr.org/2026/12/01/nx-s1-6060144/house-permitting-reform-bill-baaja",
+      "sources": [
+        {
+          "name": "NPR",
+          "url": "https://www.npr.org/2026/12/01/nx-s1-6060144/house-permitting-reform-bill-baaja"
+        },
+        {
+          "name": "Daily Caller",
+          "url": "https://dailycaller.com/2026/12/01/house-passes-permitting-reform-baaja-energy-prices/"
+        },
+        {
+          "name": "AI Affairs",
+          "url": "https://www.aiaffairs.com/government/us-house-baaja-energy-permitting-data-centre-grid-costs/"
+        },
+        {
+          "name": "Boise State Public Radio",
+          "url": "https://www.boisestatepublicradio.org/politics-government/2026-12-01/passionate-debate-house-bipartisan-baaja-bill-step-forward"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "В ЕС вступил в силу запрет AI-систем для откровенных дипфейков реальных людей",
+      "body": "Со 2 декабря AI Act запрещает системы, которые создают интимные изображения, видео или аудио узнаваемых людей без их явного согласия, а также системы, генерирующие материалы сексуального насилия над детьми. Запрет касается и сервисов, где такой результат — предсказуемое следствие устройства системы, если у разработчика нет надёжных защит. Штраф — до €35 млн или 7% мирового оборота.\n\nВ тот же день истёк срок для маркировки: генеративные системы, выпущенные на рынок до 2 августа 2026 года, теперь должны помечать созданные тексты, картинки, аудио и видео в машиночитаемом виде.\n\nОба изменения внёс пакет Digital Omnibus, который Европарламент одобрил в июне (423 голоса «за», 57 «против»). Он же перенёс требования к автономным высокорисковым системам на 2 декабря 2027 года, а к встроенным в продукты — на 2 августа 2028-го.",
+      "primary_url": "https://www.europarl.europa.eu/news/en/press-room/20260611IPR45207/ai-act-ep-approves-simplification-measures-and-nudifier-app-ban",
+      "sources": [
+        {
+          "name": "Европарламент",
+          "url": "https://www.europarl.europa.eu/news/en/press-room/20260611IPR45207/ai-act-ep-approves-simplification-measures-and-nudifier-app-ban"
+        },
+        {
+          "name": "N Global News",
+          "url": "https://nglobenews.com/en/article/eu-ai-act-nudify-ban-december-2-2026-11-29"
+        },
+        {
+          "name": "CASRAI",
+          "url": "https://casrai.org/news/eu-ai-act-2-december-2026-obligations-article-50"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Канада: атака с помощью AI на систему экспортных разрешений затронула 125 тыс. документов",
+      "body": "1 декабря министр иностранных дел Канады Анита Ананд сообщила, что взлом системы экспортного контроля NEXCOL затронул около 125 тыс. документов и примерно 4600 человек и организаций; всех их уведомили. Global Affairs Canada обнаружило атаку 25 ноября, отключило портал и вернуло его в работу 28 ноября.\n\nПо данным властей, злоумышленники, судя по всему, использовали AI-инструменты, которые позволяют автоматизировать и повторять атаки сразу на множество целей. Премьер Марк Карни назвал активность несанкционированной и, по всей видимости, управляемой AI. Министр обороны Дэвид Макгинти сказал, что пострадали ещё несколько ведомств, включая Минобороны. Какие данные утекли и кто стоит за атакой, не раскрывается. Ананд собиралась обсудить общий ответ на такие атаки на встрече министров иностранных дел НАТО 2 декабря.",
+      "primary_url": "https://www.cp24.com/news/canada/2026/12/01/more-than-125000-files-compromised-in-global-affairs-cyberattack-anand/",
+      "sources": [
+        {
+          "name": "CP24 / CTV",
+          "url": "https://www.cp24.com/news/canada/2026/12/01/more-than-125000-files-compromised-in-global-affairs-cyberattack-anand/"
+        },
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Google DeepMind выпустила CellGemma — открытую модель, которая предсказывает реакцию клеток на лечение",
+      "body": "1 декабря Google DeepMind открыла CellGemma — модель на архитектуре Gemma 4 E4B (около 4,5 млрд эффективных параметров), обученную примерно на 564 млн профилей отдельных клеток. Она предсказывает, как клетки человека отреагируют на лекарства, цитокины, генетические вмешательства CRISPR и их сочетания.\n\nГлавное:\n- в 32 тестовых сценариях модель восстановила 48,9% достижимого биологического сигнала против 32,7% у простого базового метода и 30,8% у TxPert;\n- исследователи провели больше миллиона виртуальных экспериментов на линиях рака щитовидной железы и отобрали пять соединений для лабораторной проверки;\n- одно из них, NVP-BHG712, усилило уничтожение опухолевых клеток CAR-T-клетками, в том числе на линии, которая раньше на них не реагировала;\n- веса опубликованы на Hugging Face под Apache 2.0, модели хватает одной рабочей станции с GPU; использовать её можно только в исследованиях, не для диагностики и лечения.",
+      "primary_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+      "sources": [
+        {
+          "name": "Google",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/"
+        },
+        {
+          "name": "Hugging Face",
+          "url": "https://huggingface.co/google/cellgemma-e4b"
+        },
+        {
+          "name": "Unite.AI",
+          "url": "https://www.unite.ai/google-deepmind-releases-cellgemma-for-virtual-cancer-drug-screens/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "StepFun выпустила Step 5: на 53% меньше токенов на задачу, чем у превью",
+      "body": "1 декабря китайская StepFun (阶跃星辰) открыла доступ к финальной версии флагманской модели Step 5. Это разреженная mixture-of-experts примерно на 600 млрд параметров, из которых активны 27 млрд, с контекстом 1 млн токенов.\n\nГлавное:\n- в Artificial Analysis Intelligence Index модель набрала 40 баллов против 29 у Step 5 Preview;\n- на прогон всего набора тестов уходит примерно на 38% меньше выходных токенов, а в среднем на задачу — на 53% меньше; средняя стоимость задачи через API снизилась на 36%;\n- модель доступна на платформе StepFun, в Alibaba Cloud Bailian, Tencent Cloud TokenHub, OpenRouter, OpenCode, Qoder и других сервисах.\n\nВ отличие от Step 5 Preview, веса финальной версии, по данным AI Price Memory, не опубликованы, а цены остались прежними.",
+      "primary_url": "https://www.ithome.com/1/034/836.htm",
+      "sources": [
+        {
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/034/836.htm"
+        },
+        {
+          "name": "The Paper (澎湃)",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34598882"
+        },
+        {
+          "name": "AI Price Memory",
+          "url": "https://ai.pricememo.cn/skills/stepfun-step-5-official-release-2026-12-01"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Обанкротившаяся Character.AI готовится продать данные 21 млн аккаунтов анонимному покупателю за $10 млн",
+      "body": "По данным TechCrunch, Character.AI в рамках банкротства выставила на продажу данные 21 млн американских аккаунтов: переписки с чат-ботами, IP-адреса, метаданные о местоположении и внутренние оценки риска. Единственный раскрытый претендент — Smirks and Pangs Acquisition LLC, зарегистрированная в Делавэре за день до того, как компания выбрала её заявку. Она предлагает $10 млн и получит $350 тыс. компенсации, если актив уйдёт другому покупателю.\n\nПротив продажи выступают генпрокуроры 42 штатов: покупатель не обязан соблюдать политику конфиденциальности Character.AI, а среди данных — переписки примерно 2,1 млн подростков и разговоры о проблемах с психическим здоровьем. Многие пользователи общались с ботами как с психотерапевтами или партнёрами.\n\nКогда-то стартап оценивался больше чем в $1 млрд, а Google лицензировала его технологии в сделке на $2,7 млрд.",
+      "primary_url": "https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Eon привлекла $250 млн при оценке $7 млрд, Aries Global получила $500 млн на покупку софтверных компаний",
+      "body": "1 декабря Eon, которая делает резервное копирование и восстановление данных и превращает их в «готовый для AI контекст», объявила раунд на $250 млн при оценке $7 млрд. Его возглавил Georgian, участвовали Sequoia, Lightspeed, Greenoaks и Элад Гил. Год назад компанию оценивали в $4 млрд; по словам CEO Офира Эрлиха, годовая выручка за это время выросла в 10 раз. Продуктом Eon пользуются 500 компаний.\n\nВ тот же день британская Aries Global, которая скупает B2B-софт и развивает его с помощью AI, получила $500 млн от фонда Customer Value Fund компании General Catalyst. Это финансирование без продажи доли: фонд получит часть доходов купленных бизнесов. Aries уже приобрела больше 10 компаний и, по данным TechCrunch, ведёт переговоры о покупке компании с годовой регулярной выручкой $250 млн.",
+      "primary_url": "https://techcrunch.com/2026/12/01/ai-data-startup-eon-raises-250m-at-7b-valuation/",
+      "sources": [
+        {
+          "name": "TechCrunch: Eon",
+          "url": "https://techcrunch.com/2026/12/01/ai-data-startup-eon-raises-250m-at-7b-valuation/"
+        },
+        {
+          "name": "TechCrunch: Aries Global",
+          "url": "https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Google вдвое подняла цены на API Gemini 4 Argon",
+      "body": "С 1 декабря закончились вводные цены на Gemini 4 Argon, которую Google выпустила 13 октября. Стандартный тариф API вырос с $2 до $4 за 1 млн входных токенов и с $10 до $20 за 1 млн выходных.\n\n- Кэшированный ввод подорожал с $0,10 до $0,20.\n- Пакетный режим и Flex — с $1/$5 до $2/$10.\n- Priority — с $3,60/$18 до $7,20/$36.\n- На эндпоинте в ЕС через Google Cloud цены ещё на 10% выше: $4,40/$22.\n\nПовышение было объявлено при запуске модели, но для команд, которые строили агентов на вводных ценах, счёт за те же задачи теперь вдвое больше.",
+      "primary_url": "https://www.actuia.com/en/news/googles-gemini-4-argon-api-to-double-prices-on-1-december/",
+      "sources": [
+        {
+          "name": "ActuIA",
+          "url": "https://www.actuia.com/en/news/googles-gemini-4-argon-api-to-double-prices-on-1-december/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "guides": [
+    {
+      "title": "NVIDIA-Verified Agent Skills: проверенные навыки для агентов по библиотекам Nvidia",
+      "body": "Nvidia собрала каталог навыков, которые учат AI-агентов работать с её библиотеками: cuDF и cuPyNumeric для данных, cuOpt для оптимизации, Dynamo для инференса, NeMo и Megatron-Core для обучения, CUDA-Q, Earth2Studio, DeepStream и другие. Каждый навык проверяют сканером на prompt injection, сравнивают работу агента с навыком и без него (результаты — в BENCHMARK.md) и подписывают, чтобы можно было проверить подлинность.\n\n- Поддерживаются Claude Code, Codex, Cursor, OpenClaw, Kiro, Aider и другие агенты.\n- Установка отдельных навыков: npx skills add nvidia/skills.\n- В Claude Code весь набор подключается как плагин: /plugin marketplace add NVIDIA/skills, затем /plugin install с нужным плагином из nvidia-official.\n\nНа GTC в Вашингтоне 1 декабря Nvidia сообщила, что проверенные навыки CUDA-X доступны в Claude, ChatGPT и OpenClaw.",
+      "primary_url": "https://github.com/nvidia/skills",
+      "sources": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/nvidia/skills"
+        },
+        {
+          "name": "Документация Nvidia",
+          "url": "https://docs.nvidia.com/skills/"
+        },
+        {
+          "name": "The Neuron",
+          "url": "https://www.theneuron.ai/news/nvidia-gtc-dc-ai-agents-speed-safety/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "OpenShell — открытая песочница, чтобы агент не получил доступ ко всему компьютеру",
+      "body": "OpenShell — open-source среда от Nvidia, которую компания передала в CNCF. Она запускает автономных агентов в изолированных песочницах на уровне ядра, а правила задаются в YAML, так что их можно хранить в git и проверять.\n\n- Файлы и процессы: Landlock и seccomp, доступ только к объявленным путям, без повышения привилегий.\n- Сеть: только разрешённые адреса, правила меняются на лету.\n- Ключи API: агент видит заглушки, которые превращаются в настоящие ключи только для разрешённых сервисов.\n- Подходит для Claude Code, Codex, OpenCode и GitHub Copilot CLI; можно взять готовый образ Ubuntu или свой контейнер.\n\nНа GTC в Вашингтоне Nvidia сообщила, что OpenShell пользуются сотни организаций, а Anthropic интегрирует его с self-hosted Claude Managed Agents.",
+      "primary_url": "https://github.com/NVIDIA/OpenShell",
+      "sources": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/NVIDIA/OpenShell"
+        },
+        {
+          "name": "Документация",
+          "url": "https://docs.nvidia.com/openshell/about/why-open-shell"
+        },
+        {
+          "name": "Nvidia: передача в CNCF",
+          "url": "https://nvidia.github.io/OpenShell-Research/dev-notes/posts/2026-11-09-donated-openshell-to-cncf/"
+        },
+        {
+          "name": "StorageReview",
+          "url": "https://www.storagereview.com/news/nvidia-gtc-dc-vera-rtx-pro-server-cerebras-prefill-decode-kyber-galaxy-openshell"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ]
+}
