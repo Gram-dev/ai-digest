@@ -3,7 +3,7 @@
   "date": "2026-12-03",
   "generated_at": "2026-12-03T07:21:40+03:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Сутки голоса и агентов: Google выпустила Gemini 4 Live с ответом за 0,39 секунды, OpenAI открыла агентов Dots подписчикам Plus и в Европе и договорилась со SpaceX о моделях в Grok Build, а AWS впервые дала запускать Claude в дата-центрах клиентов. Параллельно Дженсен Хуанг под присягой признал утечку чипов Nvidia в Китай, Tencent, Alibaba и ByteDance переводят часть бюджетов на китайские чипы, стартап Джеффа Дина Discovery Loop привлёк $1,2 млрд на посевной стадии, а Ньюсом взялся ускорить законы Калифорнии о безопасности AI.",
   "opinions": [
     {
@@ -51,7 +51,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/A2A__S2ST_Bundle__blog_header__light__static_.width-1300.png",
+        "image_page": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+        "video": null
+      }
     },
     {
       "title": "OpenAI открыла агентов Dots подписчикам Plus и пользователям в Европе",
@@ -68,7 +73,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://images.ctfassets.net/kftzwdyauwt9/5Nf5FAzYqmj5rzIShrUEd0/2f12133e0414e412e9894da98bc095bb/SEO_card.png?w=1600&h=900&fit=fill",
+        "image_page": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+        "video": null
+      }
     },
     {
       "title": "OpenAI и SpaceX договорились: модели OpenAI остаются в Grok Build",
@@ -89,7 +99,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://images.ctfassets.net/kftzwdyauwt9/6RFKP8tysuxOLxVaiCRlu/ac31b03c2aeb6e3da620f2db89c7b6e9/index-our-decision-on-cursor-following-its-acquisition-by-spacex.png?w=1600&h=900&fit=fill",
+        "image_page": "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/",
+        "video": null
+      }
     },
     {
       "title": "AWS впервые даст запускать Claude в собственных дата-центрах клиентов",
@@ -111,7 +126,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://assets.aboutamazon.com/dims4/default/6737e75/2147483647/strip/true/crop/1920x960+0+60/resize/1200x600!/quality/90/?url=https%3A%2F%2Fassets.aboutamazon.com%2F1b%2F05%2Fa06f017345269832c810cacb9d86%2Faws-anthropic-amazon-news.jpg"
+      "image_url": "https://assets.aboutamazon.com/dims4/default/6737e75/2147483647/strip/true/crop/1920x960+0+60/resize/1200x600!/quality/90/?url=https%3A%2F%2Fassets.aboutamazon.com%2F1b%2F05%2Fa06f017345269832c810cacb9d86%2Faws-anthropic-amazon-news.jpg",
+      "media": {
+        "image": "https://assets.aboutamazon.com/dims4/default/6737e75/2147483647/strip/true/crop/1920x960+0+60/resize/1200x600!/quality/90/?url=https%3A%2F%2Fassets.aboutamazon.com%2F1b%2F05%2Fa06f017345269832c810cacb9d86%2Faws-anthropic-amazon-news.jpg",
+        "image_page": "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents",
+        "video": null
+      }
     },
     {
       "title": "Дженсен Хуанг под присягой признал, что чипы Nvidia попадали в Китай",
@@ -132,7 +152,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Tencent, Alibaba и ByteDance переносят часть бюджетов с Nvidia на китайские чипы",
@@ -153,7 +178,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://s.yimg.com/lo/mysterio/api/687ae6a7742d10b2f360e4b527227c36cf8660d3db9b5cff55b38d08aa2c6cf5/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Freuters.com%2F5acabdc5403fac7f22b89b40aa72815a.jpg_up.jpg",
+        "image_page": "https://finance.yahoo.com/technology/ai/articles/exclusive-tencent-alibaba-bytedance-shift-041900551.html",
+        "video": null
+      }
     },
     {
       "title": "Стартап Джеффа Дина Discovery Loop привлёк $1,2 млрд в посевном раунде",
@@ -174,7 +204,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Jio и Accenture создают AI-компанию за $480 млн для рынков США и Европы",
@@ -191,7 +226,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://techcrunch.com/wp-content/uploads/2026/12/accenture-ceo-julie-sweet-jio-platforms-md-akash-ambani.jpg?resize=1200,800",
+        "image_page": "https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture/",
+        "video": null
+      }
     },
     {
       "title": "Ньюсом подпишет указ, чтобы Калифорния начала готовить законы о безопасности AI до их принятия",
@@ -208,7 +248,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Business Insider сокращает 25% сотрудников из-за падения трафика и AI-ответов",
@@ -225,7 +270,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://i.insider.com/6931c0787ecd1d1da662ef7e?width=1200&format=jpeg",
+        "image_page": "https://www.businessinsider.com/the-next-chapter-of-business-insider",
+        "video": null
+      }
     },
     {
       "title": "ChatGPT стал самым доходным мобильным приложением в Южной Корее, обогнав игры",
@@ -238,7 +288,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.kedglobal.com/data/ked/image/2026/12/02/ked202612020042.jpg",
+        "image_page": "https://www.kedglobal.com/artificial-intelligence/newsView/ked202612020013",
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -257,7 +312,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Claude Managed Agents в Amazon Bedrock: агенты Anthropic внутри аккаунта AWS",
@@ -278,7 +338,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://platform.claude.com/web-api/og/docs/en/build-with-claude/claude-in-amazon-bedrock?design-rev=5",
+        "image_page": "https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock",
+        "video": null
+      }
     }
   ]
 }
