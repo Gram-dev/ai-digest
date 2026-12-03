@@ -1,0 +1,284 @@
+{
+  "number": 3,
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03T07:21:40+03:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Сутки голоса и агентов: Google выпустила Gemini 4 Live с ответом за 0,39 секунды, OpenAI открыла агентов Dots подписчикам Plus и в Европе и договорилась со SpaceX о моделях в Grok Build, а AWS впервые дала запускать Claude в дата-центрах клиентов. Параллельно Дженсен Хуанг под присягой признал утечку чипов Nvidia в Китай, Tencent, Alibaba и ByteDance переводят часть бюджетов на китайские чипы, стартап Джеффа Дина Discovery Loop привлёк $1,2 млрд на посевной стадии, а Ньюсом взялся ускорить законы Калифорнии о безопасности AI.",
+  "opinions": [
+    {
+      "author": "Гэвин Ньюсом",
+      "context": "губернатор Калифорнии, о указе, который позволит ведомствам заранее готовиться к законам о безопасности AI",
+      "quote": "Я навожу порядок, чтобы мы опередили события и смогли наконец посадить этот чёртов самолёт.",
+      "url": "https://www.kqed.org/news/12112296/newsom-plans-executive-order-to-fast-track-ai-safety-laws-before-they-pass"
+    },
+    {
+      "author": "Джефф Дин",
+      "context": "сооснователь и CEO Discovery Loop, о команде из 43 человек после посевного раунда на $1,2 млрд",
+      "quote": "По нашим метрикам, в расчёте на одного человека мы как минимум в 10 раз продуктивнее, чем всё, что мы видели в других местах.",
+      "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/"
+    },
+    {
+      "author": "Грегори Микс",
+      "context": "конгрессмен, член комитета Палаты представителей по иностранным делам, после 11-часового допроса Дженсена Хуанга",
+      "quote": "Теперь он согласен, что часть чипов Nvidia была переправлена в Китай, — в прежних заявлениях он этого не признавал.",
+      "url": "https://finance.yahoo.com/technology/ai/articles/jensen-huang-says-nvidia-ai-040620540.html"
+    },
+    {
+      "author": "Кристиан Бэслер",
+      "context": "CEO Business Insider, в письме сотрудникам о сокращении четверти штата",
+      "quote": "Поиск и соцсети приводят всё менее надёжный трафик, а AI всё чаще сам отвечает на вопросы.",
+      "url": "https://www.businessinsider.com/the-next-chapter-of-business-insider"
+    }
+  ],
+  "news": [
+    {
+      "title": "Google выпустила Gemini 4 Live: голосовой ответ за 0,39 секунды и перевод на 70+ языков",
+      "body": "2 декабря Google представила две модели для разговора в реальном времени. Gemini 4 Live начинает отвечать через 0,39 секунды — по данным компании, более чем втрое быстрее Gemini 3.8 Live. Gemini 4 Live Translate переводит речь на 70+ языков и начинает говорить менее чем через 2 секунды вместо прежних 3 с лишним.\n\nГлавное:\n- в бенчмарке Tau-Voice 2.0 от Artificial Analysis Gemini 4 Live набрала 79,6% и стала четвёртой после Phonic 1.1 (87,1%), LingX-Live-1 (80,7%) и GPT-Live-1 Astra (80,4%);\n- режим проактивного видео: модель следит за камерой или экраном и сама заговаривает, когда картинка меняется (переключатель в AI Studio, превью в Live API);\n- цены прежние: $3 за 1 млн входных и $12 за 1 млн выходных аудиотокенов, у Translate — $3,50 и $21;\n- Gemini 4 Live уже в приложении Gemini, Translate выкатывается в Google Translate на Android и iOS; обе модели будут в очках Google, которые поступят в продажу 10 декабря.\n\nПо данным The Decoder, полная задержка перевода в тестах Google выросла до 4,81 секунды с 4,00.",
+      "primary_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "sources": [
+        {
+          "name": "Google",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/google-launches-real-time-audio-models-gemini-4-live-and-gemini-4-live-translate/"
+        },
+        {
+          "name": "TestingCatalog",
+          "url": "https://www.testingcatalog.com/google-launches-gemini-4-live-and-gemini-4-live-translate/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "OpenAI открыла агентов Dots подписчикам Plus и пользователям в Европе",
+      "body": "2 декабря OpenAI расширила доступ к Dots — постоянно работающим агентам ChatGPT, которые выполняют задачи между разговорами на собственном облачном компьютере и через подключённые приложения. Раньше большинству пользователей для них был нужен тариф за $100 в месяц. Теперь Dots постепенно появляются в Plus за $20, а также в Pro, Business Standard и Business Premium.\n\nГлавное:\n- доступ открыт по всему миру, включая ЕЭЗ, Великобританию и Швейцарию;\n- для Enterprise Dots бесплатны до 13 января 2027 года, оплата начнётся 14 января;\n- лимиты Dots для Plus, Pro и Business временно увеличены, дата окончания акции не названа;\n- появился вход через 1Password и менеджер паролей ChatGPT, а покупки через ChatGPT Wallet требуют подтверждения каждой (только Plus и Pro в США);\n- звонки через CarPlay и переписка в iMessage и RCS доступны части пользователей Pro, отдельные почтовые адреса для Dots обещаны позже.\n\nЗадачи, переданные в ChatGPT Work или Codex, по-прежнему расходуют обычные лимиты.",
+      "primary_url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+      "sources": [
+        {
+          "name": "OpenAI",
+          "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+        },
+        {
+          "name": "9to5Mac",
+          "url": "https://9to5mac.com/2026/12/02/openai-just-made-chatgpt-dots-way-more-affordable-while-vastly-expanding-availability/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "OpenAI и SpaceX договорились: модели OpenAI остаются в Grok Build",
+      "body": "2 декабря OpenAI и SpaceX заключили соглашение, по которому модели OpenAI останутся доступны в Grok Build — так теперь называется Cursor, перешедший к SpaceX. В августе OpenAI объявила, что отключит Cursor от своих моделей после покупки. Компания ссылалась на нарушение контракта, связанное с признанием Илона Маска в суде, что xAI дистиллировала данные OpenAI.\n\nТеперь OpenAI обновила тот же пост в блоге: модели остаются в Grok Build, а доступ к моделям Astra расширяется. По данным Reuters, в инструменте будет доступно семейство GPT-6. Были ли в сделке деньги, компании не сообщили. В SpaceX сказали Reuters, что поддерживают разные сторонние модели, чтобы пользователи сами выбирали.\n\nПо данным Gizmodo, основное приложение Cursor было встроено в Grok Build в начале этой недели.",
+      "primary_url": "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/",
+      "sources": [
+        {
+          "name": "OpenAI",
+          "url": "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://whbl.com/2026/12/02/openai-spacex-reach-deal-to-bring-openai-models-to-grok-build/"
+        },
+        {
+          "name": "Gizmodo",
+          "url": "https://gizmodo.com/openai-and-grok-build-formerly-cursor-can-be-friends-again-2000848432"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "AWS впервые даст запускать Claude в собственных дата-центрах клиентов",
+      "body": "2 декабря на re:Invent AWS и Anthropic расширили партнёрство. Модели Claude стали доступны on-premises через Amazon Bedrock в AWS AI Factories: инференс впервые идёт прямо в дата-центрах заказчика. Одновременно в Bedrock вышли Claude Managed Agents — сервис для агентов, который эксплуатирует и оплачивает через себя AWS, а доступ к нему регулируется в AWS IAM.\n\nГлавное:\n- в AI Factories доступны Claude Opus, Sonnet, Haiku и Fable; Claude Code, Claude Cowork и чат тоже можно перевести на такую установку;\n- оборудование — ускорители AWS Trainium и GPU Nvidia, а Nitro v7 даёт режим Zero Operator Access, без доступа операторов AWS к данным;\n- по данным Amazon, перенести Claude к себе хотят или изучают такую возможность турецкий Akbank, юридическая компания Forlex и Petrobras;\n- Managed Agents в Bedrock пока работают в бета-версии.\n\nЦены, объёмы мощностей и сроки общей доступности не раскрыты.",
+      "primary_url": "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents",
+      "sources": [
+        {
+          "name": "Amazon",
+          "url": "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents"
+        },
+        {
+          "name": "Claude Docs",
+          "url": "https://docs.claude.com/en/release-notes/overview"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://assets.aboutamazon.com/dims4/default/6737e75/2147483647/strip/true/crop/1920x960+0+60/resize/1200x600!/quality/90/?url=https%3A%2F%2Fassets.aboutamazon.com%2F1b%2F05%2Fa06f017345269832c810cacb9d86%2Faws-anthropic-amazon-news.jpg"
+    },
+    {
+      "title": "Дженсен Хуанг под присягой признал, что чипы Nvidia попадали в Китай",
+      "body": "На закрытом допросе в Палате представителей 1 декабря CEO Nvidia признал, что часть AI-чипов компании была переправлена в Китай в обход экспортного контроля. Об этом 2 декабря сообщил Bloomberg со ссылкой на конгрессменов. По словам председателя комитета по иностранным делам Брайана Маста, допрос длился больше 11 часов.\n\nТак Хуанг отошёл от многолетних заявлений, что утечек нет: в мае 2025 года он, например, говорил, что система Grace Blackwell весит почти две тонны, намекая, что её трудно вывезти незаметно. Маст обвинил его в «умышленной слепоте» к рискам для национальной безопасности. По данным WSJ, Хуанг сказал, что не знает, как именно чипы попали в Китай.\n\nПроверка продолжается: 2 декабря конгрессменам давал показания главный юрист Nvidia Тим Тетер, а 3 декабря Хуанг выступит на открытых слушаниях банковского комитета Сената об экспортном контроле.",
+      "primary_url": "https://finance.yahoo.com/technology/ai/articles/jensen-huang-says-nvidia-ai-040620540.html",
+      "sources": [
+        {
+          "name": "Bloomberg",
+          "url": "https://finance.yahoo.com/technology/ai/articles/jensen-huang-says-nvidia-ai-040620540.html"
+        },
+        {
+          "name": "TrendForce",
+          "url": "https://www.trendforce.com/news/2026/12/02/news-tencent-alibaba-bytedance-reportedly-shift-2027-nvidia-budgets-toward-domestic-ai-chips-as-u-s-curbs-tighten/"
+        },
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.yahoo.com/news/politics/articles/jensen-huang-admitted-chips-were-125304594.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Tencent, Alibaba и ByteDance переносят часть бюджетов с Nvidia на китайские чипы",
+      "body": "По данным Reuters (2 декабря, четыре источника), три китайских гиганта перенаправляют к местным поставщикам часть бюджетов на 2027 год, заложенных на покупку и аренду чипов Nvidia. Поводом стали ноябрьские ограничения Минторга США на удалённый доступ китайских компаний к вычислениям Nvidia в зарубежных дата-центрах, в основном в Юго-Восточной Азии.\n\nГлавное:\n- Tencent обдумывает перевод до половины бюджета на Nvidia, хотя планировала потратить на её чипы не меньше 30 млрд юаней ($4,2 млрд); крупнейшим местным поставщиком останется Huawei, больше заказов может получить Enflame;\n- Alibaba увеличит расходы на собственное подразделение чипов T-Head, ByteDance — на свои чипы, продолжая закупки у Huawei и Cambricon;\n- окончательных сумм нет: компании ждут, насколько жёстко Вашингтон будет применять правила;\n- узкое место — производство: мощности SMIC ограничены, а TSMC, по данным Reuters, приостановила часть заказов китайских разработчиков.\n\nВ тот же день DeepSeek, по данным SCMP, выложила открытый код для запуска своих моделей на чипах Huawei.",
+      "primary_url": "https://finance.yahoo.com/technology/ai/articles/exclusive-tencent-alibaba-bytedance-shift-041900551.html",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-tencent-alibaba-bytedance-shift-041900551.html"
+        },
+        {
+          "name": "TrendForce",
+          "url": "https://www.trendforce.com/news/2026/12/02/news-tencent-alibaba-bytedance-reportedly-shift-2027-nvidia-budgets-toward-domestic-ai-chips-as-u-s-curbs-tighten/"
+        },
+        {
+          "name": "SCMP",
+          "url": "https://scmp.com/tech/tech-trends/article/3376558/deepseek-open-sources-code-run-ai-models-huawei-chips-amid-us-nvidia-scrutiny"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Стартап Джеффа Дина Discovery Loop привлёк $1,2 млрд в посевном раунде",
+      "body": "2 декабря Discovery Loop, которую основал бывший главный научный сотрудник Google Джефф Дин, объявила о посевном раунде на $1,2 млрд. Его возглавили Radical Ventures и Khosla Ventures, участвовали Lightspeed, Kleiner Perkins, Doerr Capital, Alphabet и более 200 бизнес-ангелов, среди них Джеффри Хинтон, Ян Лекун, Фей-Фей Ли и Винт Серф. Оценку компания не раскрыла.\n\nDiscovery Loop — public benefit corporation, которая хочет автоматизировать сам научный метод: AI-системы будут параллельно ставить тысячи экспериментов, начиная с исследований в машинном обучении. Сооснователи — Санджай Гемават, Куок Ле и Ориол Виньялс.\n\nГлавное:\n- в команде 43 человека, их отобрали примерно из 400 собеседований;\n- компания сама написала себе инфраструктуру: систему контроля версий, распределённую файловую систему, планировщик кластера и среду для совместной работы с кодом;\n- первыми результатами она делится с небольшой группой компаний, но о продуктах пока не говорит.",
+      "primary_url": "https://www.discoveryloop.com/blog/our-seed-round/",
+      "sources": [
+        {
+          "name": "Discovery Loop",
+          "url": "https://www.discoveryloop.com/blog/our-seed-round/"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/"
+        },
+        {
+          "name": "Radical Ventures",
+          "url": "https://radical.vc/articles/our-investment-in-discovery-loop/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Jio и Accenture создают AI-компанию за $480 млн для рынков США и Европы",
+      "body": "2 декабря Jio Platforms Мукеша Амбани и Accenture объявили о совместном предприятии в области корпоративного AI. Каждая сторона вложит $240 млн и получит 50%. Компания будет продавать AI-решения для телекома, ретейла и энергетики заказчикам в США и Европе, а начать работу должна в середине или конце 2027 года.\n\nГлавное:\n- руководить предприятием будет Сентил Рамани, который отвечал в Accenture за предложения и продукты;\n- продукты сначала испытают внутри телеком-, розничного и энергетического бизнеса Reliance;\n- решения будут работать поверх уже существующего ПО клиентов, а партнёры планируют заранее обещать заказчикам конкретные бизнес-результаты;\n- обе материнские компании передадут предприятию лицензии на свои технологии.\n\nНазвание, модели и первые внешние клиенты пока не раскрыты.",
+      "primary_url": "https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture/",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/02/ambanis-jio-takes-aim-at-the-u-s-enterprise-ai-market-in-480m-venture-with-accenture/"
+        },
+        {
+          "name": "Startup Fortune",
+          "url": "https://startupfortune.com/jio-and-accenture-plan-a-480-million-venture-to-sell-enterprise-ai-in-the-us-and-europe/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Ньюсом подпишет указ, чтобы Калифорния начала готовить законы о безопасности AI до их принятия",
+      "body": "Губернатор Калифорнии Гэвин Ньюсом пообещал на следующей неделе подписать исполнительный указ, который позволит ведомствам заранее начать административную подготовку к законам о безопасности AI. Об этом 2 декабря сообщили CalMatters и KQED.\n\nЗаконопроекты написали четыре законодателя на основе 85-страничного доклада администрации, опубликованного в ноябре. Среди них — законопроект сенатора Джоша Беккера о «темпе» разработки AI и предложение сенатора Джерри Макнерни о стандартах безопасности и обязательных оценках моделей. Ньюсом рассчитывает, что их могут принять в течение нескольких месяцев.\n\nОн предпочёл бы специальную сессию: принятые на ней законы вступают в силу сразу. Но новое законодательное собрание штата приносит присягу 7 декабря, и созывать сессию, скорее всего, будет избранный губернатор Хавьер Бесерра. Тот говорит, что разделяет курс Ньюсома, и обещает строгие стандарты, независимую проверку, полную отчётность об инцидентах и реальное право отключать системы.",
+      "primary_url": "https://www.kqed.org/news/12112296/newsom-plans-executive-order-to-fast-track-ai-safety-laws-before-they-pass",
+      "sources": [
+        {
+          "name": "KQED / CalMatters",
+          "url": "https://www.kqed.org/news/12112296/newsom-plans-executive-order-to-fast-track-ai-safety-laws-before-they-pass"
+        },
+        {
+          "name": "KPBS",
+          "url": "https://www.kpbs.org/news/science-technology/2026/12/02/newsom-plans-executive-order-to-fast-track-ai-safety-laws-before-they-pass"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Business Insider сокращает 25% сотрудников из-за падения трафика и AI-ответов",
+      "body": "2 декабря Business Insider объявил о четвёртом за 2026 год раунде сокращений: уйдут около 25% сотрудников. В редакции доля сокращённых ниже, чем в других подразделениях, точное число людей не названо. В 2025 году издание уже сократило 21% штата.\n\nCEO Кристиан Бэслер в письме сотрудникам связал решение с тем, что поиск и соцсети приводят всё менее надёжный трафик, а AI всё чаще отвечает на вопросы читателей напрямую.\n\nГлавное:\n- редакцию делят на две группы — Depth и Reach;\n- в первом квартале 2027 года появится премиальная подписка;\n- в январе президентом компании станет Йоханна Майер-Джонс.\n\nBusiness Insider принадлежит Axel Springer, который купил контрольный пакет в 2015 году.",
+      "primary_url": "https://www.businessinsider.com/the-next-chapter-of-business-insider",
+      "sources": [
+        {
+          "name": "Business Insider",
+          "url": "https://www.businessinsider.com/the-next-chapter-of-business-insider"
+        },
+        {
+          "name": "Tech Startups",
+          "url": "https://techstartups.com/2026/12/02/business-insider-cuts-25-of-staff-in-fourth-round-of-layoffs-as-search-traffic-declines-amid-rise-of-ai/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "ChatGPT стал самым доходным мобильным приложением в Южной Корее, обогнав игры",
+      "body": "По данным The Korea Economic Daily, опубликованным 2 декабря, за первые 11 месяцев 2026 года ChatGPT заработал в Южной Корее $650 млн на встроенных покупках. Это больше, чем у любого другого мобильного приложения в стране, включая игры, которые обычно возглавляют такие рейтинги.\n\nИсточник данных издание в тексте не называет; статья помечена тегом Sensor Tower.",
+      "primary_url": "https://www.kedglobal.com/artificial-intelligence/newsView/ked202612020013",
+      "sources": [
+        {
+          "name": "The Korea Economic Daily",
+          "url": "https://www.kedglobal.com/artificial-intelligence/newsView/ked202612020013"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "guides": [
+    {
+      "title": "Ветки базы Aurora PostgreSQL: отдельная копия продакшена для каждого агента",
+      "body": "2 декабря AWS открыла превью ветвления баз Amazon Aurora PostgreSQL. Каждый разработчик, агент или pull request может получить изолированную ветку продакшен-базы и проверить миграцию на реальных данных, не трогая рабочую базу и не дожидаясь очереди на общий staging.\n\nКак это устроено:\n- ветка работает на собственном serverless-вычислителе, который масштабируется до нуля, и использует copy-on-write хранилище;\n- ветка наследует шифрование, политики IAM, пользователей и роли базы, а также правила динамического маскирования данных;\n- по истечении TTL Aurora сама удаляет ветку;\n- отдельной платы нет: оплачиваются serverless-вычисления ветки и изменённые в ней данные по обычным тарифам Aurora;\n- нужна Aurora PostgreSQL 17 или новее, превью доступно в регионах US East (Ohio), Europe (Frankfurt) и Asia Pacific (Mumbai);\n- ветками можно управлять из консоли, AWS CLI, SDK и через AWS MCP Server.",
+      "primary_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/",
+      "sources": [
+        {
+          "name": "AWS",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/"
+        },
+        {
+          "name": "Документация Aurora",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-branching.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Claude Managed Agents в Amazon Bedrock: агенты Anthropic внутри аккаунта AWS",
+      "body": "С 2 декабря Claude Managed Agents — сервис Anthropic для запуска агентов на управляемой инфраструктуре — доступен в бета-версии в Amazon Bedrock. Сервис эксплуатирует AWS, счета приходят через AWS, а доступ настраивается в AWS IAM.\n\nЧто важно знать:\n- у Managed Agents в Bedrock свой клиент и своя настройка, отличные от Messages API, а политики разрешений по умолчанию описаны на отдельной странице документации;\n- сервис работает в 14 регионах AWS, среди них us-east-1, us-west-2, eu-central-1, eu-west-1, ap-northeast-1 и ap-south-1;\n- компаниям, которым данные нужно держать у себя, AWS параллельно открыла запуск Claude в AI Factories на собственном оборудовании.\n\nНачать стоит со страницы о Claude в Amazon Bedrock: оттуда есть переход к инструкции по Managed Agents.",
+      "primary_url": "https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock",
+      "sources": [
+        {
+          "name": "Claude Docs",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock"
+        },
+        {
+          "name": "Claude Release Notes",
+          "url": "https://docs.claude.com/en/release-notes/overview"
+        },
+        {
+          "name": "Amazon",
+          "url": "https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ]
+}
