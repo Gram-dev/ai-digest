@@ -3,7 +3,7 @@
   "date": "2026-12-03",
   "generated_at": "2026-12-03T07:56:35+03:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "«Лаборатория Касперского» описала VantaCore — возрождённую группу шифровальщиков, которая атакует Россию и Беларусь, отключает EDR через уязвимый драйвер и стирает журналы Windows. Solar 4RAYS фиксирует удвоение взломанных серверов TrueConf, а F6 предупреждает о декабрьском пике атак на бухгалтеров. В мире Foxconn и Accenture подтвердили инциденты после заявлений вымогателей, а Perplexity рассказала, как две недели отбивалась от автономного AI-агента.",
   "incidents": [
     {
@@ -67,6 +67,11 @@
         ],
         "logs": "- Журналы Check Point и IIS на Exchange: необычные обращения к интерфейсам управления, новые .aspx-файлы в каталогах Exchange.\n- Sysmon 1 или 4688: certutil и PowerShell скачивают файлы из процесса psexesvc.exe; установка MeshAgent или Tactical RMM, которых нет в списке разрешённого ПО.\n- Реестр (Sysmon 13): значение fDenyTSConnections стало 0 — кто-то включил RDP; 4720 — новые учётные записи в домене.\n- Sysmon 6 и System 7045: загрузка драйвера из нетипичной папки; Security 1102 и System 104 — очистка журналов (подробно — в разборе дня).",
         "ioc_url": "https://securelist.ru/tr/vantacore/117830/"
+      },
+      "media": {
+        "image": "https://media.kasperskycontenthub.com/wp-content/uploads/sites/58/2026/12/02104801/vantacore1_securelist-featured_1200x600_x2.jpg",
+        "image_page": "https://securelist.ru/tr/vantacore/117830/",
+        "video": null
       }
     },
     {
@@ -95,6 +100,11 @@
         ],
         "logs": "- Инвентаризация: найти все серверы TrueConf, включая тестовые и забытые, и сверить версии с исправленными (5.5.5, 5.4.9, 5.3.9 и новее).\n- EDR или Sysmon 1 на сервере ВКС: процессы TrueConf запускают оболочку, интерпретаторы скриптов или незнакомые исполняемые файлы.\n- Прокси, NetFlow, DNS: новые постоянные исходящие соединения с сервера ВКС на незнакомые адреса — так выглядит агент удалённого управления.\n- Если сервер взломан, ищите нескольких «гостей»: по словам исследователей, в одной среде могут работать разные атакующие со своими инструментами.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://secpost.ru/wp-content/uploads/2026/12/cybersecurity-alert_-global-network-breach-1-e1796128246318.png?v=1796128246",
+        "image_page": "https://secpost.ru/hakery-atakuyut-servera-neobnovlennye-trueconf",
+        "video": null
       }
     },
     {
@@ -133,6 +143,11 @@
         ],
         "logs": "- Почтовый шлюз: архивы во вложениях писем на финансовые темы, особенно на адреса бухгалтерии; отправители, похожие на контрагентов.\n- EDR, Sysmon 1 или 4688: запуск исполняемого файла из временной папки архиватора или из «Загрузок» на компьютере бухгалтера, новые записи в автозагрузке.\n- Прокси: обращения к ДБО с нетипичных машин или в нерабочее время.\n- Звонок пользователя о QR-коде или просьбе поставить «сертификат» — повод сразу изолировать компьютер и предупредить банк (см. вопрос дня).",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     },
     {
@@ -162,6 +177,11 @@
         ],
         "logs": "Кража без шифрования — частая схема: сначала тихо выгружают данные, потом требуют выкуп за молчание.\n- Прокси, межсетевой экран, NetFlow: большие объёмы исходящего трафика с серверов, особенно в облачные хранилища и на незнакомые адреса.\n- EDR: архиваторы и утилиты синхронизации (7-Zip, WinRAR, rclone) на серверах, где их обычно не запускают.\n- Мониторинг сайтов утечек через TI-сервисы: упоминание компании или подрядчика — повод начать проверку, даже если внутри всё тихо.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://cms.therecord.media/uploads/Fox_Conn_0ad03977a3.jpg",
+        "image_page": "https://therecord.media/accenture-foxconn-ransomware-cyber",
+        "video": null
       }
     },
     {
@@ -200,6 +220,11 @@
         ],
         "logs": "- Журналы приложения и WAF: всплески запросов к несуществующим маршрутам (404) от множества одноразовых аккаунтов и прокси.\n- Параметры запросов к функциям, которые сами загружают ссылки: адрес 169.254.169.254 в любой записи, сервисы вроде nip.io и sslip.io.\n- AWS CloudTrail и GuardDuty: ключи роли EC2-инстанса, которые используются с чужого IP (находки InstanceCredentialExfiltration), — тревога высокого приоритета.\n- Сверяйте подозрительные запросы приложения с облачным аудитом, как сделала Perplexity, чтобы подтвердить, что атакующий никуда не дошёл.",
         "ioc_url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker"
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     },
     {
@@ -230,6 +255,11 @@
         ],
         "logs": "- Linux: /var/log/auth.log или журнал службы sshd — серии «Failed password» и «Invalid user» для claude, openclaw, codex, agent и похожих имён и, главное, «Accepted password» после них.\n- Инвентаризация: локальные учётные записи с именами AI-агентов и их членство в группе sudo.\n- Конфигурация: PasswordAuthentication no в sshd_config, где это возможно; агенту, который работает только локально, SSH не нужен вовсе.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://isc.sans.edu/diaryimages/images/dshield-claude-openclaw-monthly.png",
+        "image_page": "https://isc.sans.edu/diary/SSH+Bots+Are+Guessing+Passwords+for+AI+Agents+Accounts/33570/",
+        "video": null
       }
     }
   ],
@@ -254,7 +284,12 @@
       "cvss": "",
       "exploited": true,
       "patch": "Исправлено в CubeCart 6.8.7. Если обновиться сразу нельзя, SecurityOnline описывает временное исправление в обработке сессий (Session::_decodePhpSession).",
-      "detect": "Проверить папку images/ на файлы .php — там их быть не должно. Сравнить настройки магазина, в том числе текст копирайта, с резервной копией: атакующие возвращают исходный текст, поэтому смотрите журнал изменений и бэкапы. В журналах веб-сервера — POST-запросы к админке с незнакомых адресов и обращения к .php-файлам в images/. На сервере — процесс PHP или веб-сервера, запускающий командную оболочку."
+      "detect": "Проверить папку images/ на файлы .php — там их быть не должно. Сравнить настройки магазина, в том числе текст копирайта, с резервной копией: атакующие возвращают исходный текст, поэтому смотрите журнал изменений и бэкапы. В журналах веб-сервера — POST-запросы к админке с незнакомых адресов и обращения к .php-файлам в images/. На сервере — процесс PHP или веб-сервера, запускающий командную оболочку.",
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "HPE закрыла критические уязвимости в Networking Central On-Premises, две — с CVSS 10.0",
@@ -289,7 +324,12 @@
       "cvss": "10.0",
       "exploited": false,
       "patch": "Исправлено в COP 2.5.8.13; уязвимы 2.5.8.12 и ниже, а также версии без поддержки. Если обновиться сразу нельзя, HPE советует вынести CLI и веб-портал в отдельный VLAN, закрыть доступ межсетевым экраном и журналировать действия пользователей.",
-      "detect": "Журналы SSH и аутентификации COP: входы с адресов вне сегмента администрирования, особенно под служебными учётными записями, о которых администраторы не знают. Любые подключения к портам управления COP извне разрешённых сетей, новые администраторы и изменения конфигурации без заявки."
+      "detect": "Журналы SSH и аутентификации COP: входы с адресов вне сегмента администрирования, особенно под служебными учётными записями, о которых администраторы не знают. Любые подключения к портам управления COP извне разрешённых сетей, новые администраторы и изменения конфигурации без заявки.",
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiVgFewmIkUcw91U7CoOOvwFsNyWbK51sNGSsXeroJAGOG56CQuC3x2wzM-PVMFmSwQOrL-Cy9aOp-oITblLjWtKnVzW1IPBWDvRy-5eX9k6MsfILIwv6bY0VnJ8As0NdosPa26UWTmmGABpTp8gxlLeJJ2MT3DCoUw76IkVQvo44y-A-1sC4NJ_yyHSPfd/s1700-nu-rw-lo-l85-e365/hpe.jpg",
+        "image_page": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
+        "video": null
+      }
     },
     {
       "title": "Django4Shell: в Django третий раз закрывают запись файлов через GeoDjango",
@@ -320,7 +360,12 @@
       "cvss": "9.0",
       "exploited": false,
       "patch": "Исправлено в Django 6.1.4, 6.0.11 и 5.2.20: RasterField больше не редактируется в формах по умолчанию.",
-      "detect": "Сначала проверить, есть ли RasterField в коде: без него уязвимость не применима. На серверах с GeoDjango — контроль целостности файлов: появление sitecustomize.py (исследователь использовал такой файл в примере, Python выполняет его при запуске) или новых .pth-файлов в каталогах Python; процесс веб-приложения (gunicorn, uwsgi), который запускает оболочку."
+      "detect": "Сначала проверить, есть ли RasterField в коде: без него уязвимость не применима. На серверах с GeoDjango — контроль целостности файлов: появление sitecustomize.py (исследователь использовал такой файл в примере, Python выполняет его при запуске) или новых .pth-файлов в каталогах Python; процесс веб-приложения (gunicorn, uwsgi), который запускает оболочку.",
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgIy3g4zppZ3WIYfHDNKS02uZ2poooY4pYG7z4FRq3GuPJTgwJor7OaS7M25JocxJElM_tx3PXstNtdF_q9toRWkooSr8nGnAAEbPitu7IBvG138-LO6ZzrU_0G3Qv3oeO_p9vCN_FduAfHkWM7WEXt2sLdwbC3Owb-7GOKD46flamu6v7lyd4steeE2b7e/s1700-nu-rw-lo-l85-e365/4SHELL.jpg",
+        "image_page": "https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html",
+        "video": null
+      }
     }
   ],
   "tools": [
@@ -343,7 +388,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.loldrivers.io/social/loldrivers-card.png",
+        "image_page": "https://www.loldrivers.io/",
+        "video": null
+      }
     }
   ],
   "deep_dive": {
@@ -427,7 +477,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://www.anti-malware.ru/files/images/source/cyber-incident-investigation-600x450.png"
+      "image_url": "https://www.anti-malware.ru/files/images/source/cyber-incident-investigation-600x450.png",
+      "media": {
+        "image": "https://www.anti-malware.ru/files/images/source/cyber-incident-investigation-600x450.png",
+        "image_page": "https://www.anti-malware.ru/news/2026-12-02-124824/52261",
+        "video": null
+      }
     }
   ],
   "quiz": {
