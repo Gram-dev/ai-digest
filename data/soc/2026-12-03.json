@@ -1,0 +1,437 @@
+{
+  "number": 3,
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03T07:56:35+03:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "«Лаборатория Касперского» описала VantaCore — возрождённую группу шифровальщиков, которая атакует Россию и Беларусь, отключает EDR через уязвимый драйвер и стирает журналы Windows. Solar 4RAYS фиксирует удвоение взломанных серверов TrueConf, а F6 предупреждает о декабрьском пике атак на бухгалтеров. В мире Foxconn и Accenture подтвердили инциденты после заявлений вымогателей, а Perplexity рассказала, как две недели отбивалась от автономного AI-агента.",
+  "incidents": [
+    {
+      "title": "«Лаборатория Касперского»: возрождённая группа Thor атакует Россию шифровальщиком VantaCore",
+      "body": "2 декабря «Лаборатория Касперского» опубликовала разбор группы VantaCore. Она атакует организации в России и Беларуси, а также их филиалы в Казахстане. По методам атак исследователи связывают её с группой Thor, которую в 2025 году описывала Positive Technologies. Раньше Thor шифровала данные чужими LockBit и Babuk, теперь у неё собственный шифровальщик: версии для Windows и ESXi впервые замечены в июне 2026 года.\n\nГлавное:\n- вход через уязвимости в публичных сервисах: в одной атаке — Check Point Security Management, в другой — Microsoft Exchange;\n- для управления — PsExec, MeshAgent, Tactical RMM и собственный RAT на Go;\n- утилита SnowKiller завершает процессы антивирусов и EDR, на системах до Windows 11 24H2 — с помощью уязвимого драйвера (BYOVD);\n- перед шифрованием удаляются теневые копии и очищаются все журналы событий;\n- записку о выкупе печатают на принтерах — по 100 копий на каждый.",
+      "primary_url": "https://securelist.ru/tr/vantacore/117830/",
+      "sources": [
+        {
+          "name": "Securelist: технический анализ VantaCore",
+          "url": "https://securelist.ru/tr/vantacore/117830/"
+        },
+        {
+          "name": "CNews: пресс-релиз «Лаборатории Касперского»",
+          "url": "https://safe.cnews.ru/news/line/2026-12-02_vtoroj_akt_vozrozhdennaya"
+        },
+        {
+          "name": "SecurityLab",
+          "url": "http://www.securitylab.ru/news/585025.php"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://media.kasperskycontenthub.com/wp-content/uploads/sites/58/2026/12/02104801/vantacore1_securelist-featured_1200x600_x2.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          },
+          {
+            "id": "T1219",
+            "name": "Remote Access Software",
+            "url": "https://attack.mitre.org/techniques/T1219/"
+          },
+          {
+            "id": "T1569.002",
+            "name": "Service Execution",
+            "url": "https://attack.mitre.org/techniques/T1569/002/"
+          },
+          {
+            "id": "T1562.001",
+            "name": "Disable or Modify Tools",
+            "url": "https://attack.mitre.org/techniques/T1562/001/"
+          },
+          {
+            "id": "T1490",
+            "name": "Inhibit System Recovery",
+            "url": "https://attack.mitre.org/techniques/T1490/"
+          },
+          {
+            "id": "T1070.001",
+            "name": "Clear Windows Event Logs",
+            "url": "https://attack.mitre.org/techniques/T1070/001/"
+          },
+          {
+            "id": "T1486",
+            "name": "Data Encrypted for Impact",
+            "url": "https://attack.mitre.org/techniques/T1486/"
+          }
+        ],
+        "logs": "- Журналы Check Point и IIS на Exchange: необычные обращения к интерфейсам управления, новые .aspx-файлы в каталогах Exchange.\n- Sysmon 1 или 4688: certutil и PowerShell скачивают файлы из процесса psexesvc.exe; установка MeshAgent или Tactical RMM, которых нет в списке разрешённого ПО.\n- Реестр (Sysmon 13): значение fDenyTSConnections стало 0 — кто-то включил RDP; 4720 — новые учётные записи в домене.\n- Sysmon 6 и System 7045: загрузка драйвера из нетипичной папки; Security 1102 и System 104 — очистка журналов (подробно — в разборе дня).",
+        "ioc_url": "https://securelist.ru/tr/vantacore/117830/"
+      }
+    },
+    {
+      "title": "Solar 4RAYS: за 10 дней число взломанных серверов TrueConf удвоилось",
+      "body": "По данным центра исследования киберугроз Solar 4RAYS, с 20 по 30 ноября число скомпрометированных серверов видеоконференцсвязи TrueConf выросло вдвое. Атакующие используют цепочку из двух уязвимостей, закрытых ещё 18 июня 2026 года: CVE-2026-72529 (CVSS 9.8) позволяет без учётной записи выполнить скрипт в изолированной среде сервера, а CVE-2026-72530 (CVSS 9.0) — выйти из неё и выполнить код в операционной системе.\n\nПосле взлома на сервер ставят агент Poseidon из фреймворка Mythic и Bulldog Backdoor. По инструментам и пересечениям инфраструктуры исследователи связывают атаки с группировками GOFFEE и Shedding Zmiy, но допускают, что уязвимостями независимо пользуются и другие. Производитель напоминает, что обновление бесплатное и ставится поверх старой версии, а многие взломанные серверы, по его оценке, — забытые бесплатные установки.",
+      "primary_url": "https://secpost.ru/hakery-atakuyut-servera-neobnovlennye-trueconf",
+      "sources": [
+        {
+          "name": "SecPost",
+          "url": "https://secpost.ru/hakery-atakuyut-servera-neobnovlennye-trueconf"
+        },
+        {
+          "name": "Telegram-канал Solar 4RAYS «Четыре луча»",
+          "url": "https://t.me/four_rays/256"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          }
+        ],
+        "logs": "- Инвентаризация: найти все серверы TrueConf, включая тестовые и забытые, и сверить версии с исправленными (5.5.5, 5.4.9, 5.3.9 и новее).\n- EDR или Sysmon 1 на сервере ВКС: процессы TrueConf запускают оболочку, интерпретаторы скриптов или незнакомые исполняемые файлы.\n- Прокси, NetFlow, DNS: новые постоянные исходящие соединения с сервера ВКС на незнакомые адреса — так выглядит агент удалённого управления.\n- Если сервер взломан, ищите нескольких «гостей»: по словам исследователей, в одной среде могут работать разные атакующие со своими инструментами.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "F6: атаки на бухгалтеров приносят преступникам 80–100 млн рублей в неделю, пик ждут в декабре",
+      "body": "По данным F6, которые приводит РБК, в октябре и ноябре киберпреступники еженедельно выводили у российских компаний 80–100 млн рублей через взлом компьютеров бухгалтеров, а средняя успешная атака приносила 10–20 млн. Если раньше удачные атаки случались один-два раза в месяц, то к концу года — почти ежедневно. Пик F6 ожидает в последние недели декабря.\n\nСхема начинается с письма от имени реальной организации с темой вроде «Счёт на оплату», «Акт сверки» или «Задолженность по оплате». Во вложении архив с вредоносным файлом, троян даёт доступ к системе дистанционного банковского обслуживания (ДБО). С августа на заражённом компьютере показывают QR-код и просят поставить приложение «Госсертификат», которое перехватывает SMS с кодами подтверждения платежей. Эту схему F6 связывает с группой Hive0117.",
+      "primary_url": "https://www.rbc.ru/rbcfreenews/6b104f573e778ea3e0f20fc8",
+      "sources": [
+        {
+          "name": "РБК",
+          "url": "https://www.rbc.ru/rbcfreenews/6b104f573e778ea3e0f20fc8"
+        },
+        {
+          "name": "Новости Mail",
+          "url": "https://news.mail.ru/society/73329369/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1566.001",
+            "name": "Spearphishing Attachment",
+            "url": "https://attack.mitre.org/techniques/T1566/001/"
+          },
+          {
+            "id": "T1204.002",
+            "name": "Malicious File",
+            "url": "https://attack.mitre.org/techniques/T1204/002/"
+          },
+          {
+            "id": "T1111",
+            "name": "Multi-Factor Authentication Interception",
+            "url": "https://attack.mitre.org/techniques/T1111/"
+          }
+        ],
+        "logs": "- Почтовый шлюз: архивы во вложениях писем на финансовые темы, особенно на адреса бухгалтерии; отправители, похожие на контрагентов.\n- EDR, Sysmon 1 или 4688: запуск исполняемого файла из временной папки архиватора или из «Загрузок» на компьютере бухгалтера, новые записи в автозагрузке.\n- Прокси: обращения к ДБО с нетипичных машин или в нерабочее время.\n- Звонок пользователя о QR-коде или просьбе поставить «сертификат» — повод сразу изолировать компьютер и предупредить банк (см. вопрос дня).",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Foxconn и Accenture подтвердили инциденты после заявлений вымогателей",
+      "body": "2 декабря обе компании подтвердили инциденты после публикаций на сайтах утечек. Группа WhiteArmor, появившаяся в ноябре, 30 ноября заявила о краже 12 ГБ данных о сотрудниках, поставщиках и заводах Foxconn и требует 15 млн долларов. Foxconn сообщила, что не видит вредоносного шифрования систем, скомпрометированные серверы защищены, а уязвимости закрыты.\n\nГруппа INC 2 декабря заявила о краже 35 ГБ данных о сотрудниках и сетевой инфраструктуре Accenture. Компания расследует инцидент и говорит, что он ограничен одной средой без признаков широкого влияния на её системы и системы клиентов. По данным Comparitech, на которые ссылается The Record, в ноябре 2026 года было рекордное число атак вымогателей — 1122.",
+      "primary_url": "https://therecord.media/accenture-foxconn-ransomware-cyber",
+      "sources": [
+        {
+          "name": "The Record",
+          "url": "https://therecord.media/accenture-foxconn-ransomware-cyber"
+        },
+        {
+          "name": "BleepingComputer о Foxconn",
+          "url": "https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://cms.therecord.media/uploads/Fox_Conn_0ad03977a3.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1657",
+            "name": "Financial Theft",
+            "url": "https://attack.mitre.org/techniques/T1657/"
+          }
+        ],
+        "logs": "Кража без шифрования — частая схема: сначала тихо выгружают данные, потом требуют выкуп за молчание.\n- Прокси, межсетевой экран, NetFlow: большие объёмы исходящего трафика с серверов, особенно в облачные хранилища и на незнакомые адреса.\n- EDR: архиваторы и утилиты синхронизации (7-Zip, WinRAR, rclone) на серверах, где их обычно не запускают.\n- Мониторинг сайтов утечек через TI-сервисы: упоминание компании или подрядчика — повод начать проверку, даже если внутри всё тихо.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Perplexity две недели отбивалась от автономного AI-агента, который охотился за облачными ключами",
+      "body": "2 декабря Perplexity опубликовала разбор атаки, которую с 24 октября до начала ноября вёл автономный агент на открытом фреймворке Cairn. Цель — облачные учётные данные и доступ к моделям в Amazon Bedrock. Самый мощный проход 2 ноября — 48 тысяч запросов за 13 минут примерно по 28 тысячам угаданных адресов API.\n\nАгент пытался через SSRF добраться до сервиса метаданных AWS по адресу 169.254.169.254, обходя фильтры другими записями адреса, цепочками редиректов и DNS rebinding. По данным компании, ни одна попытка не удалась: проверка исходящих URL блокирует внутренние и link-local адреса. Аномалию в журналах приложения первой заметила внутренняя AI-платформа Perplexity. Две другие компании, по словам Perplexity, агент взломал: у одной нашёл действующий OAuth-токен в удалённой истории git, у другой — открытый API управления на демо-стенде.",
+      "primary_url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker",
+      "sources": [
+        {
+          "name": "Блог Perplexity",
+          "url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker"
+        },
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1595.003",
+            "name": "Wordlist Scanning",
+            "url": "https://attack.mitre.org/techniques/T1595/003/"
+          },
+          {
+            "id": "T1552.005",
+            "name": "Cloud Instance Metadata API",
+            "url": "https://attack.mitre.org/techniques/T1552/005/"
+          },
+          {
+            "id": "T1552.001",
+            "name": "Credentials In Files",
+            "url": "https://attack.mitre.org/techniques/T1552/001/"
+          }
+        ],
+        "logs": "- Журналы приложения и WAF: всплески запросов к несуществующим маршрутам (404) от множества одноразовых аккаунтов и прокси.\n- Параметры запросов к функциям, которые сами загружают ссылки: адрес 169.254.169.254 в любой записи, сервисы вроде nip.io и sslip.io.\n- AWS CloudTrail и GuardDuty: ключи роли EC2-инстанса, которые используются с чужого IP (находки InstanceCredentialExfiltration), — тревога высокого приоритета.\n- Сверяйте подозрительные запросы приложения с облачным аудитом, как сделала Perplexity, чтобы подтвердить, что атакующий никуда не дошёл.",
+        "ioc_url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker"
+      }
+    },
+    {
+      "title": "SSH-боты подбирают пароли к учётным записям claude и openclaw",
+      "body": "Ленни Зельцер из SANS Internet Storm Center заметил, что боты, перебирающие пароли SSH, всё чаще пробуют имена учётных записей AI-агентов. По данным сенсоров DShield, в 2026 году имя claude поднялось на 20-е место среди 100 самых частых логинов (около 1,4 млн попыток), openclaw — на 84-е (около 445 тысяч).\n\nПричина в инструкциях по установке: агенту советуют завести на Linux-сервере отдельную учётную запись. Все пять изученных автором руководств добавляли её в группу sudo, и только два предлагали отключить вход по паролю. Боты при этом пробуют самые простые пароли вроде password и 123456. Помимо claude и openclaw, в списках встречаются codex, cursor, agent, ai и bot.",
+      "primary_url": "https://isc.sans.edu/diary/SSH+Bots+Are+Guessing+Passwords+for+AI+Agents+Accounts/33570/",
+      "sources": [
+        {
+          "name": "SANS Internet Storm Center",
+          "url": "https://isc.sans.edu/diary/SSH+Bots+Are+Guessing+Passwords+for+AI+Agents+Accounts/33570/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://isc.sans.edu/diaryimages/images/dshield-claude-openclaw-monthly.png",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1110.001",
+            "name": "Password Guessing",
+            "url": "https://attack.mitre.org/techniques/T1110/001/"
+          },
+          {
+            "id": "T1078.003",
+            "name": "Local Accounts",
+            "url": "https://attack.mitre.org/techniques/T1078/003/"
+          }
+        ],
+        "logs": "- Linux: /var/log/auth.log или журнал службы sshd — серии «Failed password» и «Invalid user» для claude, openclaw, codex, agent и похожих имён и, главное, «Accepted password» после них.\n- Инвентаризация: локальные учётные записи с именами AI-агентов и их членство в группе sudo.\n- Конфигурация: PasswordAuthentication no в sshd_config, где это возможно; агенту, который работает только локально, SSH не нужен вовсе.",
+        "ioc_url": ""
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "title": "В CubeCart эксплуатируют уязвимость, которая позволяет выполнить код на сервере магазина",
+      "body": "2 декабря разработчики платформы интернет-магазинов CubeCart подтвердили атаки через уязвимость удалённого выполнения кода GHSA-86w8-pwv3-4vph; номер CVE ей пока не присвоен. Уязвимы версии с 6.6.0 по 6.8.6. По данным SecurityOnline, в зафиксированном случае на магазине с версией 6.7.5 атакующие изменили текст копирайта в настройках (через это поле и выполнялся код), запустили команды ОС и положили веб-шеллы в папку images/, а затем вернули исходный текст, чтобы скрыть следы. Одновременно закрыта SQL-инъекция GHSA-jfqc-r63w-28cp (CVSS 7.5), её эксплуатация не подтверждена.",
+      "primary_url": "https://securityonline.info/cubecart-rce-zero-day-ghsa-86w8-pwv3-4vph/",
+      "sources": [
+        {
+          "name": "SecurityOnline",
+          "url": "https://securityonline.info/cubecart-rce-zero-day-ghsa-86w8-pwv3-4vph/"
+        },
+        {
+          "name": "Бюллетень CubeCart на GitHub",
+          "url": "https://github.com/cubecart/v6/security/advisories/GHSA-86w8-pwv3-4vph"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [],
+      "cvss": "",
+      "exploited": true,
+      "patch": "Исправлено в CubeCart 6.8.7. Если обновиться сразу нельзя, SecurityOnline описывает временное исправление в обработке сессий (Session::_decodePhpSession).",
+      "detect": "Проверить папку images/ на файлы .php — там их быть не должно. Сравнить настройки магазина, в том числе текст копирайта, с резервной копией: атакующие возвращают исходный текст, поэтому смотрите журнал изменений и бэкапы. В журналах веб-сервера — POST-запросы к админке с незнакомых адресов и обращения к .php-файлам в images/. На сервере — процесс PHP или веб-сервера, запускающий командную оболочку."
+    },
+    {
+      "title": "HPE закрыла критические уязвимости в Networking Central On-Premises, две — с CVSS 10.0",
+      "body": "1 декабря HPE выпустила версию 2.5.8.13 платформы управления сетью HPE Networking Central On-Premises (COP) с исправлениями сразу пакета критических уязвимостей: 13 по подсчёту The Hacker News, 21 — по данным SecurityOnline. Самые опасные — CVE-2026-137285 и CVE-2026-137286 (CVSS 10.0): зашитые в продукт учётные данные позволяют без аутентификации войти по SSH с правами администратора или получить и изменить чувствительные данные. В списке также внедрение команд, небезопасная десериализация, SSRF и обходы аутентификации в API. По словам HPE, об атаках компании не известно, но платформа управляет сетевой инфраструктурой целиком.",
+      "primary_url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html"
+        },
+        {
+          "name": "SecurityOnline",
+          "url": "https://securityonline.info/hpe-cop-2-5-8-13-central-on-premises-flaws/"
+        },
+        {
+          "name": "Бюллетень HPE HPESBNW05189",
+          "url": "https://support.hpe.com/hpesc/public/docDisplay?docId=hpesbnw05189en_us&docLocale=en_US"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-137285",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137285"
+        },
+        {
+          "id": "CVE-2026-137286",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137286"
+        }
+      ],
+      "cvss": "10.0",
+      "exploited": false,
+      "patch": "Исправлено в COP 2.5.8.13; уязвимы 2.5.8.12 и ниже, а также версии без поддержки. Если обновиться сразу нельзя, HPE советует вынести CLI и веб-портал в отдельный VLAN, закрыть доступ межсетевым экраном и журналировать действия пользователей.",
+      "detect": "Журналы SSH и аутентификации COP: входы с адресов вне сегмента администрирования, особенно под служебными учётными записями, о которых администраторы не знают. Любые подключения к портам управления COP извне разрешённых сетей, новые администраторы и изменения конфигурации без заявки."
+    },
+    {
+      "title": "Django4Shell: в Django третий раз закрывают запись файлов через GeoDjango",
+      "body": "2 декабря Django выпустила версии 6.1.4, 6.0.11 и 5.2.20 с исправлением CVE-2026-124827, которую нашедший её исследователь Мохамед Фатхи назвал Django4Shell. Через поле RasterField из модуля GeoDjango авторизованный пользователь, например сотрудник с доступом к админке, может заставить библиотеку GDAL записать файл в выбранное им место, а это может закончиться выполнением кода на сервере. Исправление уже третье: прошлые патчи (CVE-2026-15307 в августе и CVE-2026-87890) закрыли проблему не полностью. Django оценивает опасность как высокую, The Hacker News приводит CVSS 9.0. Уязвимы только проекты с RasterField на PostGIS, доступным через форму, админку или сериализатор; об атаках не сообщается.",
+      "primary_url": "https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html"
+        },
+        {
+          "name": "Django: выпуск исправлений",
+          "url": "https://www.djangoproject.com/weblog/2026/dec/02/security-releases/"
+        },
+        {
+          "name": "Cybersecurity News Report",
+          "url": "https://cybersecuritynewsreport.com/2026-12-02-django-rasterfield-file-write-third-geodjango-fix.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-124827",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124827"
+        }
+      ],
+      "cvss": "9.0",
+      "exploited": false,
+      "patch": "Исправлено в Django 6.1.4, 6.0.11 и 5.2.20: RasterField больше не редактируется в формах по умолчанию.",
+      "detect": "Сначала проверить, есть ли RasterField в коде: без него уязвимость не применима. На серверах с GeoDjango — контроль целостности файлов: появление sitecustomize.py (исследователь использовал такой файл в примере, Python выполняет его при запуске) или новых .pth-файлов в каталогах Python; процесс веб-приложения (gunicorn, uwsgi), который запускает оболочку."
+    }
+  ],
+  "tools": [
+    {
+      "title": "LOLDrivers — открытый каталог уязвимых драйверов против атак BYOVD",
+      "body": "Сегодняшний VantaCore отключает антивирусы через уязвимый драйвер — это техника BYOVD (Bring Your Own Vulnerable Driver). Открытый проект LOLDrivers собирает такие драйверы в один каталог: около 700 записей об уязвимых и заведомо вредоносных драйверах с хешами, сведениями о подписи и совместимости с HVCI. Для защитников есть готовые правила Sigma, YARA и ClamAV, конфигурация Sysmon, политики WDAC для блокировки и выгрузки в JSON и CSV для SIEM.\n\nКак применить: сверять события загрузки драйверов (Sysmon 6) и установки служб драйверов (System 7045) с каталогом. Splunk предупреждает, что сравнение только по имени файла даёт ложные срабатывания — надёжнее проверять хеш и подпись. В Windows 11 с обновления 2022 года по умолчанию работает и встроенный список блокировки уязвимых драйверов Microsoft.",
+      "primary_url": "https://www.loldrivers.io/",
+      "sources": [
+        {
+          "name": "LOLDrivers",
+          "url": "https://www.loldrivers.io/"
+        },
+        {
+          "name": "README проекта на GitHub",
+          "url": "https://raw.githubusercontent.com/magicsword-io/LOLDrivers/main/README.md"
+        },
+        {
+          "name": "Splunk: как находить вредоносные драйверы",
+          "url": "https://www.splunk.com/en_us/blog/security/these-are-the-drivers-you-are-looking-for-detect-and-prevent-malicious-drivers.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "deep_dive": {
+    "title": "Журнал очищен: что значат события 1102 и 104 перед атакой шифровальщика",
+    "body": "Перед шифрованием вымогатели обычно делают две вещи: лишают жертву возможности восстановиться и стирают следы. Сегодняшний VantaCore делает обе: удаляет теневые копии (Volume Shadow Copies) и по очереди очищает все журналы Windows. В MITRE ATT&CK это T1490 (Inhibit System Recovery) и T1070.001 (Clear Windows Event Logs).\n\nПочему очистку видно, даже когда журналы стёрты. Windows сама записывает факт очистки: в журнал Security — событие 1102 («The audit log was cleared»), в журнал System — событие 104 для каждого другого очищенного журнала. Если агент SIEM пересылает события в реальном времени, эти записи и всё, что было до очистки, уже лежат в SIEM. Отсюда главный вывод: журналы нужно уносить с хоста сразу. В опросе AM Live нехватку логов назвали главной проблемой расследований 28% компаний.\n\nКак это ловят:\n- **1102 и 104.** Штатно журналы на серверах и рабочих станциях почти не чистят. Одно событие — повод выяснить, кто и зачем; десятки событий 104 с одного хоста за минуты — почти наверняка атака.\n- **Теневые копии.** Sysmon 1 или 4688: vssadmin с delete shadows, wmic shadowcopy delete, wbadmin delete catalog, bcdedit с recoveryenabled no. Но многие шифровальщики делают это из своего кода, без утилит, — тогда процессных событий нет и остаётся EDR.\n- **Соседние сигналы.** Массовая остановка служб (System 7036), служба PSEXESVC от PsExec (7045), новые учётные записи (4720).\n\nЧто делает L1: зафиксировать хост, учётную запись и время, посмотреть, что ещё происходило на хосте за последний час, и сразу эскалировать на L2. Тикет «на завтра» здесь не подходит: между очисткой журналов и шифрованием могут пройти минуты.\n\nЗапрос ниже — для Microsoft Sentinel: показывает хосты, где за 10-минутное окно очищали журналы. Учётная запись в 1102 покажет, от чьего имени это сделано.",
+    "tags": [
+      "Defense Evasion",
+      "Impact",
+      "Windows",
+      "Шифровальщики"
+    ],
+    "query": {
+      "lang": "KQL (Microsoft Sentinel)",
+      "code": "// Очистка журналов Windows: Security 1102 и System 104 за сутки\nunion\n    (SecurityEvent | where EventID == 1102 | extend Log = \"Security 1102\"),\n    (Event | where EventLog == \"System\" and EventID == 104 | extend Log = \"System 104\", Account = UserName)\n| where TimeGenerated > ago(1d)\n| summarize Events = count(), Logs = make_set(Log), Accounts = make_set(Account, 5), First = min(TimeGenerated)\n    by Computer, Window = bin(TimeGenerated, 10m)\n| order by Events desc"
+    },
+    "links": [
+      {
+        "name": "MITRE ATT&CK T1070.001 Clear Windows Event Logs",
+        "url": "https://attack.mitre.org/techniques/T1070/001/"
+      },
+      {
+        "name": "MITRE ATT&CK T1490 Inhibit System Recovery",
+        "url": "https://attack.mitre.org/techniques/T1490/"
+      },
+      {
+        "name": "Microsoft: событие 1102",
+        "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102"
+      },
+      {
+        "name": "Правило Sigma «Eventlog Cleared»",
+        "url": "https://detection.fyi/sigmahq/sigma/windows/builtin/system/microsoft_windows_eventlog/win_system_eventlog_cleared/"
+      },
+      {
+        "name": "MITRE CAR-2016-04-002: очистка журналов",
+        "url": "https://car.mitre.org/analytics/CAR-2016-04-002/"
+      },
+      {
+        "name": "Securelist: разбор VantaCore",
+        "url": "https://securelist.ru/tr/vantacore/117830/"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": "BYOVD (Bring Your Own Vulnerable Driver)",
+      "ru": "«принеси свой уязвимый драйвер»",
+      "definition": "Атакующий с правами администратора устанавливает легальный подписанный, но уязвимый драйвер и через его ошибку действует на уровне ядра — например, завершает процессы EDR. Так работает утилита SnowKiller группы VantaCore.",
+      "tags": [
+        "Defense Evasion",
+        "Windows"
+      ]
+    },
+    {
+      "term": "SSRF (Server-Side Request Forgery)",
+      "ru": "подделка запроса на стороне сервера",
+      "definition": "Уязвимость, при которой атакующий заставляет сервер самому сходить по нужному адресу — во внутреннюю сеть или к сервису метаданных облака (169.254.169.254), где лежат временные ключи. Так AI-агент пытался добраться до облачных ключей Perplexity.",
+      "tags": [
+        "Веб-приложения",
+        "Облака"
+      ]
+    },
+    {
+      "term": "Double extortion",
+      "ru": "двойное вымогательство",
+      "definition": "Вымогатели сначала крадут данные, а потом шифруют системы и требуют выкуп и за ключ, и за молчание, угрожая публикацией на сайте утечек. В случае Foxconn, по словам компании, шифрования не было — осталась только кража и требование выкупа.",
+      "tags": [
+        "Шифровальщики"
+      ]
+    }
+  ],
+  "career": [
+    {
+      "title": "Опрос AM Live: SIEM — главный инструмент расследований, а главная проблема — нехватка логов",
+      "body": "Anti-Malware.ru опубликовал результаты опроса зрителей эфира AM Live о расследовании инцидентов. 28% назвали главной проблемой нехватку журналов событий и телеметрии. На дефицит опытных специалистов пожаловались 25% — год назад таких было 36%. SIEM используют 82% участников, это самый популярный инструмент расследования, а классическую цифровую криминалистику стали применять примерно вдвое реже. 43% сталкивались со злоупотреблением правами доступа и данными. Вывод для будущего аналитика L1: уверенная работа с SIEM и понимание, какие журналы нужны для расследования, — базовые навыки первой линии.",
+      "primary_url": "https://www.anti-malware.ru/news/2026-12-02-124824/52261",
+      "sources": [
+        {
+          "name": "Anti-Malware.ru",
+          "url": "https://www.anti-malware.ru/news/2026-12-02-124824/52261"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.anti-malware.ru/files/images/source/cyber-incident-investigation-600x450.png"
+    }
+  ],
+  "quiz": {
+    "question": "Бухгалтер звонит в SOC: на экране появилось окно с QR-кодом и просьбой установить на телефон приложение «Госсертификат», иначе платежи не пройдут. Что вы делаете?",
+    "answer": "Это признак уже заражённого компьютера, а не фишинг «на подходе»: по данным F6, так работает схема, которая перехватывает SMS с кодами подтверждения платежей.\n\nЧто сделать:\n- попросить не сканировать код и ничего не ставить; если приложение уже установлено — отключить телефон от сети и сообщить об этом;\n- изолировать компьютер через EDR, но не выключать его: содержимое памяти пригодится для расследования;\n- по процедуре компании срочно предупредить финансовую службу и банк, чтобы заблокировать сеансы ДБО и проверить последние платежи;\n- по журналам почтового шлюза найти письмо, с которого началось заражение, и других получателей;\n- эскалировать на L2 как инцидент высокого приоритета: счёт идёт на часы и миллионы рублей."
+  }
+}
