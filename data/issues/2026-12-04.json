@@ -3,7 +3,7 @@
   "date": "2026-12-04",
   "generated_at": "2026-12-04T07:08:39+03:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Страх, что AI подбирается к современной криптографии, 3 декабря дошёл до рынков: Cloudflare перенесла полный переход на постквантовую защиту на 2027 год, биткоин упал до минимума за два года. Дженсен Хуанг на открытых слушаниях в Сенате признал контрабанду чипов Nvidia в Китай. Из Китая пришли два противоположных сигнала: DeepSeek готова закрывать веса самых сильных моделей, а MiniMax выпустила M4 на 2,74 трлн параметров. Инвесторы за день вложили больше $6,3 млрд в Cognition, Baseten и Aikido, а работодатели в США назвали AI причиной 28% ноябрьских сокращений.",
   "opinions": [
     {
@@ -59,7 +59,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://blog.cloudflare.com/_emdash/api/media/file/01M8XW4A9XHK978VWC1J7FZFR2.01M8XW4AMK5YM74353F3PXW3B8.png",
+        "image_page": "https://blog.cloudflare.com/project-quantum-leap/",
+        "video": null
+      }
     },
     {
       "title": "Дженсен Хуанг на открытых слушаниях в Сенате признал, что чипы Nvidia провозят в Китай контрабандой",
@@ -84,7 +89,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "DeepSeek опубликовала политику рисков, по которой может не выкладывать веса самых сильных моделей",
@@ -109,7 +119,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "MiniMax открыла доступ к M4 — модели на 2,74 трлн параметров",
@@ -130,7 +145,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://minimax-cac98058.mintlify.site/docs/_mintlify/api/og/v2?division=Get+started&title=Models&description=Overview+of+MiniMax+language%2C+video%2C+image%2C+and+audio+models+and+their+capabilities&theme=329045bc9618e343e09b4393&signature=85192fd93958c631854e09a210c26fa02bd0f7c84653326e303582f822f0342a",
+        "image_page": "https://platform.minimax.io/docs/guides/models-intro",
+        "video": null
+      }
     },
     {
       "title": "Cognition, Baseten и Aikido за один день привлекли больше $6,3 млрд",
@@ -163,7 +183,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://cognition.com/images/cognition-at-78b/cover.png",
+        "image_page": "https://cognition.com/blog/cognition-at-78b",
+        "video": null
+      }
     },
     {
       "title": "Mistral показала Crashtral — модель, которая за секунды предсказывает деформацию машины при ударе",
@@ -183,7 +208,16 @@
         "https://www.youtube.com/watch?v=-IFEUs_KOeg",
         "https://www.youtube.com/watch?v=mx3PYbXOKj8"
       ],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://mistral.ai/cms-media/api/media/file/Thumbnail-Blog%20(1).png",
+        "image_page": "https://mistral.ai/news/mistral-crash-dynamics/",
+        "video": {
+          "kind": "youtube",
+          "id": "-IFEUs_KOeg",
+          "url": "https://www.youtube.com/watch?v=-IFEUs_KOeg"
+        }
+      }
     },
     {
       "title": "OpenAI рассказала, как проверяет alignment, и признала, что модели всё чаще распознают тесты",
@@ -201,7 +235,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://images.ctfassets.net/kftzwdyauwt9/4ZS0o1ptFdm4gcLSp43XqE/adba41479316613ef5e7f5dc0c80d873/how-we-measure-alignment-social.png?w=1600&h=900&fit=fill"
+      "image_url": "https://images.ctfassets.net/kftzwdyauwt9/4ZS0o1ptFdm4gcLSp43XqE/adba41479316613ef5e7f5dc0c80d873/how-we-measure-alignment-social.png?w=1600&h=900&fit=fill",
+      "media": {
+        "image": "https://images.ctfassets.net/kftzwdyauwt9/4ZS0o1ptFdm4gcLSp43XqE/adba41479316613ef5e7f5dc0c80d873/how-we-measure-alignment-social.png?w=1600&h=900&fit=fill",
+        "image_page": "https://openai.com/index/how-we-measure-alignment",
+        "video": null
+      }
     },
     {
       "title": "Еврокомиссия предварительно признала Meta нарушителем DSA из-за мошеннической рекламы с AI-подделками",
@@ -218,7 +257,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://digital-strategy.ec.europa.eu/sites/default/files/styles/newsroom_large/public/newsroom/items/DSA_variation_v3_W3REBo7ClNb039rqN6HCPAlnoo_2408801_mGY8upNR41r0SRfigTQNIe4Uag_2472391_dFnp8LC6JTjhtZo6TpMr7H3yrU_2492661_u6aLEcWYLRI52wfYe8Z0Vw0JZE_254506.png?itok=4SOSBBNL",
+        "image_page": "https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-meta-breach-digital-services-act-failure-protect-instagram-and",
+        "video": null
+      }
     },
     {
       "title": "Работодатели в США назвали AI причиной 28% ноябрьских сокращений",
@@ -239,7 +283,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-Nov26hero.png",
+        "image_page": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/",
+        "video": null
+      }
     },
     {
       "title": "Японская Rapidus отложила выпуск 2-нм чипов для AI как минимум до 2028 финансового года",
@@ -256,7 +305,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://images.ft.com/v3/image/raw/https%3A%2F%2Fcms-image-bucket-productionv3-ap-northeast-1-a7d2.s3.ap-northeast-1.amazonaws.com%2Fimages%2F1%2F2%2F2%2F8%2F13528221-1-eng-GB%2Fcd09eb2a9783-photo_SXM2026112500011260-1-.jpg?fit=cover&gravity=faces&dpr=2&quality=medium&source=nar-cms&format=jpg&width=1260&height=630",
+        "image_page": "https://asia.nikkei.com/business/tech/semiconductors/japan-s-rapidus-to-postpone-mass-production-of-high-end-ai-chips",
+        "video": null
+      }
     },
     {
       "title": "FDA поручила ECRI проверять, как AI-медизделия работают в настоящих больницах",
@@ -270,7 +324,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://mmx.prnewswire.com/media/MS539427/ECRI-Logo-2025.jpg?id=OA3113257&p=facebook"
+      "image_url": "https://mmx.prnewswire.com/media/MS539427/ECRI-Logo-2025.jpg?id=OA3113257&p=facebook",
+      "media": {
+        "image": "https://mmx.prnewswire.com/media/MS539427/ECRI-Logo-2025.jpg?id=OA3113257&p=facebook",
+        "image_page": "https://www.prnewswire.com/news-releases/fda-awards-ecri-contract-to-monitor-real-world-performance-of-ai-enabled-medical-devices-302957021.html",
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -293,7 +352,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://docs.mistral.ai/og/en/resources/ai-act-output-marking/image.png",
+        "image_page": "https://docs.mistral.ai/resources/ai-act-output-marking",
+        "video": null
+      }
     },
     {
       "title": "Pillowfort от Google Labs: игра по текстовому описанию без кода",
@@ -312,7 +376,17 @@
       "video_urls": [
         "https://www.gstatic.com/_/boq-labs-playground/_/r/sDGZgDVEquM.mp4"
       ],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.gstatic.com/_/boq-labs-playground/_/r/SrzI0S-0W5g.jpg",
+        "image_page": "https://labs.google.com/pillowfort/about",
+        "video": {
+          "kind": "file",
+          "url": "https://www.gstatic.com/_/boq-labs-playground/_/r/sDGZgDVEquM.mp4",
+          "mime": "video/mp4",
+          "poster": "https://www.gstatic.com/_/boq-labs-playground/_/r/SrzI0S-0W5g.jpg"
+        }
+      }
     }
   ]
 }
