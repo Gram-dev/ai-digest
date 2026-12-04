@@ -1,0 +1,434 @@
+{
+  "number": 4,
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T07:50:24+03:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Huntress описала фишинг через вход по коду устройства: атакующие зарегистрировали поддельные устройства в 305 организациях на Microsoft 365, и смена пароля их не выгоняет — это тема разбора дня. «Лаборатория Касперского» связала три бэкдора, которыми шпионят за госорганами и организациями России и Беларуси, а «Солар» фиксирует восьмикратный рост атак на сайты добывающих компаний. CISA требует срочно закрыть уже эксплуатируемую уязвимость в плагинах Acronis Backup для хостинг-панелей.",
+  "incidents": [
+    {
+      "title": "Huntress: фишинг через код устройства оставил поддельные «компьютеры» в 305 организациях на Microsoft 365",
+      "body": "Huntress описала кампанию, в которой у жертв не крали пароль, а заставляли их самих подтвердить вход. Приманка — якобы защищённое Adobe соглашение о неразглашении (NDA); пользователь вводит код на настоящей странице Microsoft, и токены достаются атакующему. Затем с помощью открытого инструмента ROADtools он регистрирует в Entra ID поддельное Windows-устройство и получает Primary Refresh Token (PRT) — ключ к Exchange, SharePoint и OneDrive.\n\nМасштаб, по данным Huntress: 468 поддельных устройств, 326 учётных записей, 305 организаций. Устройства в основном называются MH- и 16 шестнадцатеричных символов. Главный вывод для SOC: смена пароля атакующего не выгоняет — PRT работает, пока устройство не удалят вручную и не отзовут сессии. Подробно — в разборе дня.",
+      "primary_url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations",
+      "sources": [
+        {
+          "name": "Huntress",
+          "url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations"
+        },
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://images.huntress.com/asset/file/52a6a88fc07e4726a5df7dd32d3d0cd3",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1566",
+            "name": "Phishing",
+            "url": "https://attack.mitre.org/techniques/T1566/"
+          },
+          {
+            "id": "T1528",
+            "name": "Steal Application Access Token",
+            "url": "https://attack.mitre.org/techniques/T1528/"
+          },
+          {
+            "id": "T1098.005",
+            "name": "Account Manipulation: Device Registration",
+            "url": "https://attack.mitre.org/techniques/T1098/005/"
+          },
+          {
+            "id": "T1550.001",
+            "name": "Use Alternate Authentication Material: Application Access Token",
+            "url": "https://attack.mitre.org/techniques/T1550/001/"
+          }
+        ],
+        "logs": "- Entra ID, журнал входов: AuthenticationProtocol = deviceCode у пользователей, которым такой вход не нужен; ошибка AADSTS50199 при входе в Microsoft Authentication Broker.\n- Неинтерактивные входы: та же сессия вскоре с другого IP, из другой страны и с user agent python-requests или axios.\n- Журнал аудита Entra: регистрация устройства (Register device) с именем MH-…, старой сборкой Windows 10 и без аппаратных идентификаторов.\n- Defender XDR: оповещения о подозрительной регистрации устройства и об использовании украденного сеансового cookie.",
+        "ioc_url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations"
+      }
+    },
+    {
+      "title": "«Лаборатория Касперского»: три связанных бэкдора шпионят за госорганами и организациями России и Беларуси",
+      "body": "Эксперты Kaspersky GReAT связали три инструмента — EAGERBEE, ShadowRelay и PhantomNet — с группой CoughingDown, которую называют китайскоязычной, и с кампанией HelloNet. Цели — госучреждения, научные и образовательные организации и компании в России и Беларуси. Против российских организаций EAGERBEE применяют не позднее чем с июля 2024 года.\n\nЧто важно знать:\n- у EAGERBEE появился плагин HiveMind, который работает только в памяти и поддерживает около 50 команд;\n- ShadowRelay передаёт команды между заражёнными машинами, в том числе к компьютерам без выхода в интернет;\n- одним бэкдором ставили другой: в мае 2026 года через ShadowRelay установили EAGERBEE как службу Windows.\n\nКак атакующие изначально попали в сети, исследователи не установили. Совет «Лаборатории Касперского»: нашли один бэкдор — ищите два других.",
+      "primary_url": "https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/",
+      "sources": [
+        {
+          "name": "Securelist",
+          "url": "https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/"
+        },
+        {
+          "name": "Anti-Malware.ru",
+          "url": "https://www.anti-malware.ru/news/2026-12-03-111332/52265"
+        },
+        {
+          "name": "Cyber Security News",
+          "url": "https://cybersecuritynews.com/chinese-speaking-hackers/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1543.003",
+            "name": "Create or Modify System Process: Windows Service",
+            "url": "https://attack.mitre.org/techniques/T1543/003/"
+          },
+          {
+            "id": "T1090.001",
+            "name": "Proxy: Internal Proxy",
+            "url": "https://attack.mitre.org/techniques/T1090/001/"
+          },
+          {
+            "id": "T1620",
+            "name": "Reflective Code Loading",
+            "url": "https://attack.mitre.org/techniques/T1620/"
+          },
+          {
+            "id": "T1083",
+            "name": "File and Directory Discovery",
+            "url": "https://attack.mitre.org/techniques/T1083/"
+          }
+        ],
+        "logs": "- Новые службы: событие 7045 в журнале System и 4697 в Security — служба с незнакомым именем и DLL в C:\\Windows\\System32.\n- Sysmon 11 и 7: появление и загрузка DLL в System32, которых нет на эталонных машинах.\n- Сетевые соединения между рабочими станциями по нестандартным портам — признак ретрансляции команд внутри сети.\n- Нашли один имплант — проверьте соседние хосты и удалённый доступ к ним: атакующие возвращались через разные бэкдоры.",
+        "ioc_url": "https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/"
+      }
+    },
+    {
+      "title": "DoorDash: атакующие с автоматизированными AI-инструментами месяц искали уязвимость и украли контакты пользователей",
+      "body": "DoorDash уведомляет пользователей об утечке. По словам компании, злоумышленники с помощью автоматизированных AI-инструментов прощупывали её системы с 22 октября по 25 ноября 2026 года и проэксплуатировали уязвимость. Какую именно, DoorDash не раскрывает; доступ атакующих закрыли, системы исправили.\n\nУтекли в основном контакты: имена, почта, телефоны, адреса доставки. У части курьеров (Dashers) — ещё число доставок и суммы реферальных бонусов. Пароли, банковские и платёжные данные, по заявлению компании, не затронуты. Сколько людей пострадало, не сообщается.\n\nДля SOC это пример долгой разведки: месяц сканирования — это месяц сигналов в журналах WAF, которые можно было заметить до взлома.",
+      "primary_url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+      "sources": [
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.bleepstatic.com/content/hl-images/2026/12/03/doordash.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1595.002",
+            "name": "Active Scanning: Vulnerability Scanning",
+            "url": "https://attack.mitre.org/techniques/T1595/002/"
+          },
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          }
+        ],
+        "logs": "- WAF и веб-серверы: длинные серии запросов-проб с перебором путей и параметров, особенно с ротацией IP-адресов.\n- API: нетипичные выборки персональных данных, рост объёма ответов от одного клиента или токена.\n- Почтовый шлюз: украденные контакты используют для целевого фишинга, поэтому полезны правила на домены, похожие на ваш бренд.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Иранская группа CyberAv3ngers расширяет атаки на контроллеры водоканалов и энергетики США и Великобритании",
+      "body": "The Hacker News свела данные Unit 42, DomainTools и Recorded Future о группе, которую связывают с КСИР Ирана (она же Bauxite, UNC5691 и другие названия). По данным Unit 42, за 18 месяцев группа перешла от оборудования одного производителя к нескольким. Схема простая: найти выставленные в интернет программируемые логические контроллеры (ПЛК) и подключиться к ним по штатному промышленному протоколу CIP/EtherNet/IP. Дальше можно выгрузить проект, изменить или удалить логику и исказить показания на экранах HMI и SCADA.\n\nПо данным Recorded Future, группа использует AI для поиска устройств и подбора учётных данных. С ней связывают и атаки на холодильное оборудование французских супермаркетов, а глава МВД Германии 3 декабря заявил, что за похожими атаками в Европе могут стоять государственные хакеры.",
+      "primary_url": "https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html"
+        },
+        {
+          "name": "Unit 42",
+          "url": "https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/"
+        },
+        {
+          "name": "Коммерсантъ",
+          "url": "https://www.kommersant.ru/doc/9148919"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi04wGsOJTMIwKTOmQH5by1t0x9TzcdnaQ6X6eYV332OTXq7HI5GbANSatMxd73imbuFQsIFFY0epLe4_3ePSzAYbTM6WoAHWrgBJs5kAMuHWua3M-HcD_N21k5KcC2xB_wAwP15R9WV4KEGasR5SYKxOyUPmhcqBpuEAexCTg4FyngLQSXov-ajiwVufKk/s1600/iran-hackers.png",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T0883",
+            "name": "Internet Accessible Device (ICS)",
+            "url": "https://attack.mitre.org/techniques/T0883/"
+          },
+          {
+            "id": "T0845",
+            "name": "Program Upload (ICS)",
+            "url": "https://attack.mitre.org/techniques/T0845/"
+          },
+          {
+            "id": "T0889",
+            "name": "Modify Program (ICS)",
+            "url": "https://attack.mitre.org/techniques/T0889/"
+          },
+          {
+            "id": "T0832",
+            "name": "Manipulation of View (ICS)",
+            "url": "https://attack.mitre.org/techniques/T0832/"
+          }
+        ],
+        "logs": "В промышленности главный источник — сетевой мониторинг ОТ, а не журналы Windows.\n- Межсетевой экран на границе: входящие соединения из интернета на порты 44818 (EtherNet/IP), 102 (ISO-TSAP), 4840 (OPC UA) — инцидент сам по себе.\n- Промышленная IDS: выгрузка и загрузка проекта ПЛК, смена режима контроллера, изменение логики вне окна регламентных работ.\n- Расхождение показаний HMI с реальными датчиками или жалобы операторов — тоже сигнал для SOC.",
+        "ioc_url": "https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/"
+      }
+    },
+    {
+      "title": "«Солар»: осенью атаки на веб-приложения добывающих компаний выросли в восемь раз",
+      "body": "По данным сервиса Solar WAF, которые приводит РИА Новости, в сентябре и октябре 2026 года атаки на веб-приложения российских добывающих компаний выросли на 821% и 746% год к году. Речь о корпоративных сайтах, порталах для сотрудников и системах закупок. За январь–октябрь число срабатываний средств защиты в отрасли выросло на 88% — быстрее, чем в любой другой; на втором и третьем местах машиностроение и энергетика.\n\nБольшая часть событий — сканирование уязвимостей. В «Соларе» называют это масштабной разведкой и считают, что AI помогает небольшим группам проверять больше целей за то же время. Цель, по оценке компании, — не только вымогательство, но и доступ к связанным госорганам и госкорпорациям.",
+      "primary_url": "https://ria.ru/20261203/hakery-2135735003.html",
+      "sources": [
+        {
+          "name": "РИА Новости",
+          "url": "https://ria.ru/20261203/hakery-2135735003.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1595.002",
+            "name": "Active Scanning: Vulnerability Scanning",
+            "url": "https://attack.mitre.org/techniques/T1595/002/"
+          },
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          }
+        ],
+        "logs": "- WAF: всплески блокировок по сигнатурам сканеров, перебор путей и параметров с одного адреса или подсети.\n- Само сканирование — фон. Важно, что после него: успешный ответ на запрос, который раньше блокировался, или новый тип запросов к той же системе.\n- События WAF стоит отправлять в SIEM — это прямо советует «Солар»: так сканирование можно связать с последующими входами и действиями.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "BI.ZONE нашла больше 30 сайтов «государственного VPN» с банковскими троянами для Android",
+      "body": "Специалисты BI.ZONE Digital Risk Protection за неполный месяц нашли более 30 сайтов, которые предлагали скачать «защищённый государственный VPN». Такого сервиса не существует: сайты копируют символику и структуру госпорталов и уверяют, что приложение соответствует российскому законодательству. Установочный файл предлагают скачать в обход магазина приложений, и под видом VPN на смартфон может попасть банковский троян.\n\nОпрошенные «Коммерсантом» эксперты напоминают о корпоративном риске: если сотрудник читает рабочую почту или согласует платежи на заражённом телефоне, личный инцидент становится корпоративным — например, через подмену реквизитов в счёте.",
+      "primary_url": "https://www.anti-malware.ru/news/2026-12-03-111332/52268",
+      "sources": [
+        {
+          "name": "Anti-Malware.ru",
+          "url": "https://www.anti-malware.ru/news/2026-12-03-111332/52268"
+        },
+        {
+          "name": "Коммерсантъ",
+          "url": "https://www.kommersant.ru/doc/9148669"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.anti-malware.ru/files/images/source/vpn-russian-flag-600x450.png",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1660",
+            "name": "Phishing (Mobile)",
+            "url": "https://attack.mitre.org/techniques/T1660/"
+          }
+        ],
+        "logs": "- Прокси и DNS: обращения корпоративных устройств к недавно зарегистрированным доменам со словами gos, vpn и похожими, скачивание файлов .apk.\n- MDM/UEM: приложения, установленные не из магазина, и запросы прав на специальные возможности (Accessibility) и чтение SMS.\n- Почта и мессенджеры: ссылки на такие сайты в сообщениях сотрудникам.",
+        "ioc_url": ""
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "title": "CISA: уязвимость в плагинах Acronis Backup для cPanel и Plesk уже эксплуатируют",
+      "body": "3 декабря CISA добавила CVE-2026-87887 в каталог KEV. Это ошибка авторизации (CWE-863) в плагине Acronis Backup для cPanel & WHM и расширении для Plesk на Linux: удалённый атакующий без учётной записи может читать данные, которые плагин должен защищать. По словам Acronis, атаки ограниченные и целевые и направлены на установки cPanel & WHM.\n\nРиск выше, чем кажется: на одном сервере cPanel или Plesk обычно живут сайты многих клиентов. Это вторая эксплуатируемая уязвимость в этих плагинах за год: в сентябре в KEV попала CVE-2026-87886 (повышение привилегий).",
+      "primary_url": "https://securityonline.info/acronis-backup-plugin-cve-2026-87887-exploited/",
+      "sources": [
+        {
+          "name": "SecurityOnline",
+          "url": "https://securityonline.info/acronis-backup-plugin-cve-2026-87887-exploited/"
+        },
+        {
+          "name": "CISA",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog"
+        },
+        {
+          "name": "Бюллетень Acronis SEC-12645",
+          "url": "https://security-advisory.acronis.com/advisories/SEC-12645"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://securityonline.info/wp-content/uploads/2026/12/acronis-backup-plugin-cpanel-whm-plesk-cve-2026-87887-exploited.webp",
+      "ids": [
+        {
+          "id": "CVE-2026-87887",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887"
+        }
+      ],
+      "cvss": "7.5",
+      "exploited": true,
+      "patch": "cPanel & WHM — сборка 1.9.3.1031 (1.9.3 HF4); для ветки 1.9.4 исправления пока нет, Acronis советует вернуться на исправленную 1.9.3. Plesk — сборка 1.8.12.659.",
+      "detect": "Индикаторов компрометации Acronis не публиковала. Проверьте планы защиты на изменения, которых вы не делали, и параметры резервного копирования на незнакомые команды до и после бэкапа. Серверы с необъяснимыми изменениями считайте скомпрометированными. В журналах веб-сервера панели ищите обращения к путям плагина с внешних адресов без авторизованной сессии."
+    },
+    {
+      "title": "Критическая уязвимость в JetBrains TeamCity позволяет выдать себя за агент сборки без входа",
+      "body": "JetBrains закрыла CVE-2026-136858 (CVSS 9.1) во всех версиях TeamCity On-Premises; облачному TeamCity Cloud ничего делать не нужно. Атакующий без аутентификации может выдать себя за авторизованный агент сборки, а значит перехватывать сборки, видеть их секреты и подменять результаты и артефакты. Признаков эксплуатации JetBrains пока не видит.\n\nПочему стоит поторопиться: прошлую критическую уязвимость TeamCity, CVE-2026-63077, раскрытую около четырёх месяцев назад, по данным CISA, позже начали использовать в атаках. Серверы сборки — ценная цель для атак на цепочку поставок.",
+      "primary_url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html"
+        },
+        {
+          "name": "Блог JetBrains",
+          "url": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjz053Z0j1HYC3U-JjMjpcBPw3dwvu6Rxw5xCzBEP4dwm9gXC2z0POpJ3amAYFi7vByABF6d-JdnNHu7mHjZOHx_UPvqxQEoKva9ncXlynDcCwQu1HHyhxXQvS5uejhDMiy3ZpPM5Q_QLZAKWsnCzzj6q2Lb_Bz1AATxCjXIM9JFsktjwgW2NdIu81qX5T4/s1600/teamcity.jpg",
+      "ids": [
+        {
+          "id": "CVE-2026-136858",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858"
+        }
+      ],
+      "cvss": "9.1",
+      "exploited": false,
+      "patch": "Исправлено в версиях 2026.1.7, 2026.2.3 и 2026.3; для серверов, которые нельзя сразу перезапустить, есть плагин-патч (TeamCity 2021.2 и новее). Временная мера — на обратном прокси пускать к /app/agents только адреса известных агентов.",
+      "detect": "Журналы обратного прокси: запросы к /app/agents и вложенным путям с адресов, которых нет в списке агентов сборки. В TeamCity — новые или неожиданные агенты, сборки на незнакомых агентах, изменения артефактов без соответствующих коммитов."
+    },
+    {
+      "title": "Ошибке в ядре Linux почти 21 год: фрагментированный IPv6 мог проходить мимо правил межсетевого экрана",
+      "body": "CVE-2026-139281 (CVSS 9.1 по оценке Red Hat) — целочисленное переполнение в conntrack, модуле Netfilter, который отслеживает соединения для iptables и nftables. При сборке фрагментированного IPv6-пакета conntrack может принять трафик за разрешённый (например, за DNS на 53-м порту), хотя пакет доставляется другому сервису. Так удалённый атакующий без аутентификации обходит правила stateful-фильтрации. Ошибка появилась в Linux 2.6.15 в 2006 году.\n\nИсправления вошли в стабильные ветки ядра; Red Hat Enterprise Linux 8 и AlmaLinux уже обновлены, а стабильные Debian 12 и 13, по данным Anti-Malware.ru на 3 декабря, оставались уязвимыми. Атак пока не зафиксировано.",
+      "primary_url": "https://www.anti-malware.ru/news/2026-12-03-111332/52273",
+      "sources": [
+        {
+          "name": "Anti-Malware.ru",
+          "url": "https://www.anti-malware.ru/news/2026-12-03-111332/52273"
+        },
+        {
+          "name": "Red Hat",
+          "url": "https://access.redhat.com/security/cve/cve-2026-139281"
+        },
+        {
+          "name": "SecurityOnline CVE Watchtower",
+          "url": "https://securityonline.info/cve-watchtower/cve-2026-139281/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.anti-malware.ru/files/images/source/linux-tux-belly-hole-600x450.png",
+      "ids": [
+        {
+          "id": "CVE-2026-139281",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139281"
+        }
+      ],
+      "cvss": "9.1",
+      "exploited": false,
+      "patch": "Исправлено в ядрах 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65, 7.3.6 и 7.4-rc1; ставьте обновление ядра из своего дистрибутива. Если обновиться нельзя, Red Hat советует отключить IPv6 там, где он не нужен.",
+      "detect": "Журналы самого межсетевого экрана тут почти не помогут: обход в том, что трафик неверно классифицируется. Смотрите в IDS (Suricata, Zeek) и NetFlow: фрагментированные IPv6-пакеты с длинной цепочкой заголовков расширения, входящие соединения к сервисам, которые по правилам должны быть закрыты, неожиданные открытые порты на Linux-хостах."
+    }
+  ],
+  "tools": [
+    {
+      "title": "Conditional Access: как запретить вход по коду устройства в Microsoft Entra ID",
+      "body": "Самая прямая защита от сегодняшней кампании — условие Authentication flows в политиках Conditional Access. Оно позволяет заблокировать device code flow (вход по коду устройства) и authentication transfer (перенос сессии между устройствами, например по QR-коду). Microsoft называет device code flow высокорисковым и рекомендует блокировать его везде, где возможно, оставляя точечные исключения — например, для переговорных устройств на Android в определённой сети.\n\nЧем полезно SOC: сессия, начатая через код устройства, помечается и остаётся помеченной после обновления токенов. Перед включением блокировки политику можно запустить в режиме report-only, а в журнале входов отфильтровать поле Authentication protocol = Device code и увидеть, кто этим способом реально пользуется. Huntress дополнительно советует ограничить, кто может регистрировать устройства, и требовать MFA для регистрации.",
+      "primary_url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-authentication-flows",
+      "sources": [
+        {
+          "name": "Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-authentication-flows"
+        },
+        {
+          "name": "Huntress",
+          "url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "deep_dive": {
+    "title": "Вход по коду устройства: как SOC ловит device code phishing в Entra ID",
+    "body": "Device code flow придуман для устройств без клавиатуры: телевизор показывает короткий код, вы вводите его на странице Microsoft со своего телефона, и телевизор получает токены. Атакующий пользуется этим так: сам запускает вход, получает код и присылает его жертве в письме — сегодня это «защищённое NDA». Жертва вводит код на настоящей странице Microsoft, проходит MFA, и токены уходят атакующему. Пароль ему не нужен, а домен настоящий — поэтому привычные признаки фишинга (поддельный сайт, форма ввода пароля) здесь не срабатывают.\n\nВ кампании, описанной Huntress, на этом не остановились: с полученным токеном атакующий регистрировал в Entra ID своё «устройство» и получал Primary Refresh Token. PRT переживает смену пароля и даже выполняет политики, которые требуют зарегистрированное устройство.\n\nКак это выглядит в логах:\n- **SigninLogs:** поле AuthenticationProtocol = deviceCode. У большинства сотрудников таких входов не бывает вообще, поэтому сам факт — уже повод посмотреть.\n- **AADNonInteractiveUserSignInLogs:** та же сессия через минуты с другого IP, из другой страны и с user agent вроде python-requests или axios.\n- **AuditLogs:** операция Register device вскоре после входа по коду, особенно с именем MH-…, старой сборкой Windows 10 и без аппаратных идентификаторов.\n\nЧто делать при срабатывании:\n- удалить поддельное устройство в Entra ID — само оно никуда не денется;\n- отозвать сессии пользователя (Revoke sessions), затем сбросить пароль;\n- проверить методы MFA и правила пересылки в почтовом ящике;\n- эскалировать на L2: у атакующего был доступ к почте и файлам.\n\nПрофилактика — политика Conditional Access, блокирующая device code flow (см. «Инструменты»). Запрос ниже ищет связку «успешный вход по коду → регистрация устройства в течение часа». Если в вашей организации device code flow не используется, достаточно первой части: любой успешный вход по коду — уже оповещение.",
+    "tags": [
+      "Credential Access",
+      "Фишинг",
+      "Облака",
+      "Entra ID"
+    ],
+    "query": {
+      "lang": "KQL",
+      "code": "let lookback = 7d;\nlet devicecode = SigninLogs\n| where TimeGenerated > ago(lookback)\n| where AuthenticationProtocol == \"deviceCode\" and ResultType == \"0\"\n| project CodeTime = TimeGenerated, UPN = UserPrincipalName, IPAddress, AppDisplayName, UserAgent;\nAuditLogs\n| where TimeGenerated > ago(lookback)\n| where OperationName == \"Register device\"\n| extend UPN = tostring(InitiatedBy.user.userPrincipalName),\n         DeviceName = tostring(TargetResources[0].displayName)\n| join kind=inner devicecode on UPN\n| where TimeGenerated >= CodeTime and TimeGenerated <= CodeTime + 1h\n| project TimeGenerated, UPN, DeviceName, CodeTime, IPAddress, AppDisplayName, UserAgent"
+    },
+    "links": [
+      {
+        "name": "Huntress: разбор кампании и индикаторы",
+        "url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations"
+      },
+      {
+        "name": "Microsoft Learn: Conditional Access и authentication flows",
+        "url": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-authentication-flows"
+      },
+      {
+        "name": "Microsoft: Storm-2372 и device code phishing (2025)",
+        "url": "https://www.microsoft.com/en-us/security/blog/2025/02/13/storm-2372-conducts-device-code-phishing-campaign/"
+      },
+      {
+        "name": "MITRE ATT&CK T1528",
+        "url": "https://attack.mitre.org/techniques/T1528/"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": "Device Code Flow",
+      "ru": "вход по коду устройства",
+      "definition": "Способ входа OAuth 2.0 для устройств без клавиатуры: устройство показывает код, человек вводит его на другом устройстве и подтверждает вход. В фишинге код генерирует атакующий, и жертва сама выдаёт ему токены.",
+      "tags": [
+        "Идентификация",
+        "Облака"
+      ]
+    },
+    {
+      "term": "PRT (Primary Refresh Token)",
+      "ru": "основной токен обновления",
+      "definition": "Долгоживущий токен, который Entra ID выдаёт зарегистрированному устройству для единого входа во все приложения Microsoft 365. Смена пароля его не отзывает: нужно удалить устройство и отозвать сессии.",
+      "tags": [
+        "Идентификация",
+        "Credential Access"
+      ]
+    },
+    {
+      "term": "PLC (Programmable Logic Controller)",
+      "ru": "программируемый логический контроллер, ПЛК",
+      "definition": "Промышленный компьютер, который напрямую управляет насосами, клапанами и компрессорами. Если ПЛК доступен из интернета, атакующий может изменить его логику — так действует группа CyberAv3ngers.",
+      "tags": [
+        "АСУ ТП",
+        "OT"
+      ]
+    }
+  ],
+  "career": [
+    {
+      "title": "SANS Holiday Hack Challenge 2026: бесплатное соревнование открыто до 5 января",
+      "body": "SANS проводит Holiday Hack Challenge в 23-й раз, игра этого года называется The Pyramid on the Ice. Участие бесплатное и онлайн. Задания охватывают веб-безопасность, облака и инфраструктуру, сети и системы, реверс, безопасность AI и браузеров; шесть мини-игр можно проходить как обычную игру или «взламывая» саму игру. Можно играть группой со своей таблицей результатов. Решения принимают до 5 января 2027 года, победителей объявят 20 января.\n\nДля будущего аналитика SOC это способ потренироваться на праздниках и добавить решённые задания в резюме: на собеседованиях часто просят рассказать о практическом опыте.",
+      "primary_url": "https://www.sans.org/cyber-ranges/holiday-hack-challenge",
+      "sources": [
+        {
+          "name": "SANS",
+          "url": "https://www.sans.org/cyber-ranges/holiday-hack-challenge"
+        },
+        {
+          "name": "Пресс-релиз SANS",
+          "url": "https://www.helpareporter.com/news-releases/sans-holiday-hack-challenge-opens-today-with-free-hands-on-practice-in"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "quiz": {
+    "question": "Сотрудник пишет в SOC: «Пришло письмо с NDA от партнёра, я ввёл код на сайте Microsoft, вход прошёл. Потом засомневался и сменил пароль — значит, всё в порядке?» Что вы ответите и что сделаете?",
+    "answer": "Нет, не в порядке: просьба ввести код на настоящей странице Microsoft — признак device code phishing, а смена пароля не отзывает токены, которые уже получил атакующий.\n\nЧто сделать:\n- в журнале входов Entra ID найти вход пользователя с AuthenticationProtocol = deviceCode и посмотреть, откуда дальше использовалась сессия (IP, страна, user agent);\n- в журнале аудита проверить, не регистрировалось ли после этого новое устройство, и удалить его;\n- отозвать все сессии пользователя, проверить методы MFA и правила пересылки в почте;\n- найти письмо на почтовом шлюзе, удалить его у других получателей и эскалировать инцидент на L2."
+  }
+}
