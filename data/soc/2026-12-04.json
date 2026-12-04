@@ -3,7 +3,7 @@
   "date": "2026-12-04",
   "generated_at": "2026-12-04T07:50:24+03:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Huntress описала фишинг через вход по коду устройства: атакующие зарегистрировали поддельные устройства в 305 организациях на Microsoft 365, и смена пароля их не выгоняет — это тема разбора дня. «Лаборатория Касперского» связала три бэкдора, которыми шпионят за госорганами и организациями России и Беларуси, а «Солар» фиксирует восьмикратный рост атак на сайты добывающих компаний. CISA требует срочно закрыть уже эксплуатируемую уязвимость в плагинах Acronis Backup для хостинг-панелей.",
   "incidents": [
     {
@@ -48,6 +48,11 @@
         ],
         "logs": "- Entra ID, журнал входов: AuthenticationProtocol = deviceCode у пользователей, которым такой вход не нужен; ошибка AADSTS50199 при входе в Microsoft Authentication Broker.\n- Неинтерактивные входы: та же сессия вскоре с другого IP, из другой страны и с user agent python-requests или axios.\n- Журнал аудита Entra: регистрация устройства (Register device) с именем MH-…, старой сборкой Windows 10 и без аппаратных идентификаторов.\n- Defender XDR: оповещения о подозрительной регистрации устройства и об использовании украденного сеансового cookie.",
         "ioc_url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations"
+      },
+      "media": {
+        "image": "https://images.huntress.com/asset/file/52a6a88fc07e4726a5df7dd32d3d0cd3",
+        "image_page": "https://www.huntress.com/blog/device-code-phishing-m365-registrations",
+        "video": null
       }
     },
     {
@@ -95,6 +100,11 @@
         ],
         "logs": "- Новые службы: событие 7045 в журнале System и 4697 в Security — служба с незнакомым именем и DLL в C:\\Windows\\System32.\n- Sysmon 11 и 7: появление и загрузка DLL в System32, которых нет на эталонных машинах.\n- Сетевые соединения между рабочими станциями по нестандартным портам — признак ретрансляции команд внутри сети.\n- Нашли один имплант — проверьте соседние хосты и удалённый доступ к ним: атакующие возвращались через разные бэкдоры.",
         "ioc_url": "https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/"
+      },
+      "media": {
+        "image": "https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/02205342/eagerbee-phantomnet-backdoors-hellonet_securelist-featured_1200x600_x2.jpg",
+        "image_page": "https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/",
+        "video": null
       }
     },
     {
@@ -125,6 +135,11 @@
         ],
         "logs": "- WAF и веб-серверы: длинные серии запросов-проб с перебором путей и параметров, особенно с ротацией IP-адресов.\n- API: нетипичные выборки персональных данных, рост объёма ответов от одного клиента или токена.\n- Почтовый шлюз: украденные контакты используют для целевого фишинга, поэтому полезны правила на домены, похожие на ваш бренд.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://www.bleepstatic.com/content/hl-images/2026/12/03/doordash.jpg",
+        "image_page": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+        "video": null
       }
     },
     {
@@ -173,6 +188,11 @@
         ],
         "logs": "В промышленности главный источник — сетевой мониторинг ОТ, а не журналы Windows.\n- Межсетевой экран на границе: входящие соединения из интернета на порты 44818 (EtherNet/IP), 102 (ISO-TSAP), 4840 (OPC UA) — инцидент сам по себе.\n- Промышленная IDS: выгрузка и загрузка проекта ПЛК, смена режима контроллера, изменение логики вне окна регламентных работ.\n- Расхождение показаний HMI с реальными датчиками или жалобы операторов — тоже сигнал для SOC.",
         "ioc_url": "https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/"
+      },
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi04wGsOJTMIwKTOmQH5by1t0x9TzcdnaQ6X6eYV332OTXq7HI5GbANSatMxd73imbuFQsIFFY0epLe4_3ePSzAYbTM6WoAHWrgBJs5kAMuHWua3M-HcD_N21k5KcC2xB_wAwP15R9WV4KEGasR5SYKxOyUPmhcqBpuEAexCTg4FyngLQSXov-ajiwVufKk/s1600/iran-hackers.png",
+        "image_page": "https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html",
+        "video": null
       }
     },
     {
@@ -202,6 +222,11 @@
         ],
         "logs": "- WAF: всплески блокировок по сигнатурам сканеров, перебор путей и параметров с одного адреса или подсети.\n- Само сканирование — фон. Важно, что после него: успешный ответ на запрос, который раньше блокировался, или новый тип запросов к той же системе.\n- События WAF стоит отправлять в SIEM — это прямо советует «Солар»: так сканирование можно связать с последующими входами и действиями.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     },
     {
@@ -231,6 +256,11 @@
         ],
         "logs": "- Прокси и DNS: обращения корпоративных устройств к недавно зарегистрированным доменам со словами gos, vpn и похожими, скачивание файлов .apk.\n- MDM/UEM: приложения, установленные не из магазина, и запросы прав на специальные возможности (Accessibility) и чтение SMS.\n- Почта и мессенджеры: ссылки на такие сайты в сообщениях сотрудникам.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://www.anti-malware.ru/files/images/source/vpn-russian-flag-600x450.png",
+        "image_page": "https://www.anti-malware.ru/news/2026-12-03-111332/52268",
+        "video": null
       }
     }
   ],
@@ -265,7 +295,12 @@
       "cvss": "7.5",
       "exploited": true,
       "patch": "cPanel & WHM — сборка 1.9.3.1031 (1.9.3 HF4); для ветки 1.9.4 исправления пока нет, Acronis советует вернуться на исправленную 1.9.3. Plesk — сборка 1.8.12.659.",
-      "detect": "Индикаторов компрометации Acronis не публиковала. Проверьте планы защиты на изменения, которых вы не делали, и параметры резервного копирования на незнакомые команды до и после бэкапа. Серверы с необъяснимыми изменениями считайте скомпрометированными. В журналах веб-сервера панели ищите обращения к путям плагина с внешних адресов без авторизованной сессии."
+      "detect": "Индикаторов компрометации Acronis не публиковала. Проверьте планы защиты на изменения, которых вы не делали, и параметры резервного копирования на незнакомые команды до и после бэкапа. Серверы с необъяснимыми изменениями считайте скомпрометированными. В журналах веб-сервера панели ищите обращения к путям плагина с внешних адресов без авторизованной сессии.",
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Критическая уязвимость в JetBrains TeamCity позволяет выдать себя за агент сборки без входа",
@@ -293,7 +328,12 @@
       "cvss": "9.1",
       "exploited": false,
       "patch": "Исправлено в версиях 2026.1.7, 2026.2.3 и 2026.3; для серверов, которые нельзя сразу перезапустить, есть плагин-патч (TeamCity 2021.2 и новее). Временная мера — на обратном прокси пускать к /app/agents только адреса известных агентов.",
-      "detect": "Журналы обратного прокси: запросы к /app/agents и вложенным путям с адресов, которых нет в списке агентов сборки. В TeamCity — новые или неожиданные агенты, сборки на незнакомых агентах, изменения артефактов без соответствующих коммитов."
+      "detect": "Журналы обратного прокси: запросы к /app/agents и вложенным путям с адресов, которых нет в списке агентов сборки. В TeamCity — новые или неожиданные агенты, сборки на незнакомых агентах, изменения артефактов без соответствующих коммитов.",
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjz053Z0j1HYC3U-JjMjpcBPw3dwvu6Rxw5xCzBEP4dwm9gXC2z0POpJ3amAYFi7vByABF6d-JdnNHu7mHjZOHx_UPvqxQEoKva9ncXlynDcCwQu1HHyhxXQvS5uejhDMiy3ZpPM5Q_QLZAKWsnCzzj6q2Lb_Bz1AATxCjXIM9JFsktjwgW2NdIu81qX5T4/s1600/teamcity.jpg",
+        "image_page": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html",
+        "video": null
+      }
     },
     {
       "title": "Ошибке в ядре Linux почти 21 год: фрагментированный IPv6 мог проходить мимо правил межсетевого экрана",
@@ -325,7 +365,12 @@
       "cvss": "9.1",
       "exploited": false,
       "patch": "Исправлено в ядрах 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65, 7.3.6 и 7.4-rc1; ставьте обновление ядра из своего дистрибутива. Если обновиться нельзя, Red Hat советует отключить IPv6 там, где он не нужен.",
-      "detect": "Журналы самого межсетевого экрана тут почти не помогут: обход в том, что трафик неверно классифицируется. Смотрите в IDS (Suricata, Zeek) и NetFlow: фрагментированные IPv6-пакеты с длинной цепочкой заголовков расширения, входящие соединения к сервисам, которые по правилам должны быть закрыты, неожиданные открытые порты на Linux-хостах."
+      "detect": "Журналы самого межсетевого экрана тут почти не помогут: обход в том, что трафик неверно классифицируется. Смотрите в IDS (Suricata, Zeek) и NetFlow: фрагментированные IPv6-пакеты с длинной цепочкой заголовков расширения, входящие соединения к сервисам, которые по правилам должны быть закрыты, неожиданные открытые порты на Linux-хостах.",
+      "media": {
+        "image": "https://www.anti-malware.ru/files/images/source/linux-tux-belly-hole-600x450.png",
+        "image_page": "https://www.anti-malware.ru/news/2026-12-03-111332/52273",
+        "video": null
+      }
     }
   ],
   "tools": [
@@ -344,7 +389,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://learn.microsoft.com/en-us/media/open-graph-image.png",
+        "image_page": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-authentication-flows",
+        "video": null
+      }
     }
   ],
   "deep_dive": {
@@ -424,7 +474,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://images.contentstack.io/v3/assets/bltabe50a4554f8e97f/blt4aef87f842c23a7f/6a0b10e49cf1ee4e4784f406/SEC536_1514x792.png?width=3840&quality=75&format=webp",
+        "image_page": "https://www.sans.org/cyber-ranges/holiday-hack-challenge",
+        "video": null
+      }
     }
   ],
   "quiz": {
