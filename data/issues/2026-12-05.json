@@ -1,0 +1,330 @@
+{
+  "number": 5,
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T07:06:16+03:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "4 декабря рынок развернулся против AI: отчёт WSJ о том, что выручка OpenAI два месяца стоит на $50 млрд в год, опустил Nasdaq на 2,4%, а Nvidia — на 7,8%. Вечером слух о доказательстве P = BQP, который OpenAI опровергла, помог уронить биткоин ниже $42 тыс. Anthropic ответила OpenAI своей кривой потерь и спором о том, как сдерживать гонку; из Китая пришли компактная открытая Qwen4-35B-A3B и заявка Tencent на 52 решённые открытые задачи по математике; в США апелляционный суд вернул иск изданий к OpenAI, а Chrome назначил дату отказа от сертификатов на ключах P-256.",
+  "opinions": [
+    {
+      "author": "Джин Манстер",
+      "context": "управляющий партнёр Deepwater Asset Management, об отчёте WSJ про выручку OpenAI",
+      "quote": "Новость о том, что выручка OpenAI два месяца не растёт и AI-торговля под угрозой, — в основном шум. По ноябрьскому темпу выручка всё ещё растёт на 150% год к году.",
+      "url": "https://x.com/munster_gene/status/2128847116197900435"
+    },
+    {
+      "author": "Джаред Каплан",
+      "context": "сооснователь и главный научный сотрудник Anthropic, о предложении OpenAI ограничивать гонку по потерям при предобучении",
+      "quote": "Потери при предобучении — отличный исследовательский инструмент, но сами по себе они не годятся, чтобы сдерживать риски передового AI: масштабное обучение с подкреплением сильно поднимает способности, не меняя этот показатель.",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+    },
+    {
+      "author": "Уилл Депью",
+      "context": "бывший исследователь OpenAI, о слухе, что компания доказала P = BQP",
+      "quote": "Источники внутри OpenAI говорят мне, что это неправда и доказательства у них нет. Заявление слишком громкое, его нужно проверить, прежде чем паниковать.",
+      "url": "https://x.com/willdepue/status/2128985750041670117"
+    },
+    {
+      "author": "Мартин Шкрели",
+      "context": "инвестор, автор слуха о P = BQP, в уточнении после опровержения OpenAI",
+      "quote": "Тут две истории: глава крупной техкомпании говорит мне, что эллиптические кривые взламываемы. И есть «галактическое» доказательство P = BQP — его автор связан с OpenAI, но не работает в ней.",
+      "url": "https://x.com/MartinShkreli/status/2129000967035376095"
+    }
+  ],
+  "news": [
+    {
+      "title": "Отчёт WSJ о застоявшейся выручке OpenAI обвалил акции чипмейкеров: Nvidia потеряла 7,8%",
+      "body": "Вечером 3 декабря по нью-йоркскому времени WSJ сообщила, что OpenAI отстаёт от внутреннего плана на IV квартал: в конце ноября её годовая выручка в пересчёте (run rate) была около $50 млрд — примерно как два месяца назад и почти на 20% ниже внутреннего прогноза. Источники газеты связывают застой со сдержанным приёмом GPT-6.2. 4 декабря Nasdaq упал на 2,37%, S&P 500 — на 1,47%.\n\nГлавное:\n- Nvidia подешевела на 7,8%, до $138,81; по данным Semafor, компания снова отложила квартальный отчёт 10-Q, который ждали в пятницу;\n- AMD потеряла больше 7%, CoreWeave и Arm до начала торгов — около 7,5% и 7,3%, Samsung и SK Hynix в Сеуле — больше 6%;\n- по данным WSJ, OpenAI снизила цель нового раунда до $20 млрд при оценке $1,25 трлн (раньше — $30 млрд и не меньше $1,4 трлн);\n- в OpenAI ответили, что на конец III квартала у компании было больше $130 млрд на балансе, а реклама в ChatGPT вышла на $3 млрд годовой выручки;\n- акции Anthropic закрылись в плюсе; по данным Bloomberg, 21 декабря компания войдёт в индекс Nasdaq-100.",
+      "primary_url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html",
+      "sources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html"
+        },
+        {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-november-jobs-report-140951828.html"
+        },
+        {
+          "name": "Implicator",
+          "url": "https://www.implicator.ai/openai-trails-its-own-target-dragging-down-chip-stocks/"
+        },
+        {
+          "name": "CoinDesk",
+          "url": "https://www.coindesk.com/markets/2026/12/04/openai-revenue-said-to-fall-short-of-target-sparking-global-ai-selloff"
+        },
+        {
+          "name": "Unite.AI",
+          "url": "https://www.unite.ai/anthropic-set-for-december-nasdaq-100-debut-under-accelerated-rules/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "OpenAI опровергла слух о доказательстве P = BQP, но биткоин успел упасть ниже $42 тыс.",
+      "body": "Вечером 4 декабря инвестор Мартин Шкрели со ссылкой на анонимные источники написал в X, что OpenAI передала американской разведке доказательство равенства P = BQP: всё, что быстро решает квантовый компьютер, можно быстро решить и на обычном. Тогда алгоритм Шора стал бы классическим и в теории ломал бы RSA и эллиптические кривые. Через несколько часов исследователь OpenAI Дэн Робертс ответил: «Подтверждаю, такого результата у нас нет». Бывший сотрудник компании Уилл Депью написал, что старшие источники внутри OpenAI тоже называют слух ложным.\n\nГлавное:\n- статьи, алгоритма или независимой проверки нет; позже Шкрели уточнил, что автор якобы доказательства связан с OpenAI, но не работает в ней, а само доказательство «галактическое», то есть непрактичное;\n- биткоин в пятницу вечером опускался ниже $42 тыс. — минимум с начала 2024 года;\n- по данным CoinGlass, за сутки на крипторынке ликвидировали позиций примерно на $3,65 млрд;\n- рынок и так нервничал после предупреждения NSA и CISA о находках AI-лабораторий в криптографии; по оценке ведомств, немедленной угрозы нет.",
+      "primary_url": "https://x.com/danintheory/status/2128996152158904401",
+      "sources": [
+        {
+          "name": "Дэн Робертс в X",
+          "url": "https://x.com/danintheory/status/2128996152158904401"
+        },
+        {
+          "name": "Уилл Депью в X",
+          "url": "https://x.com/willdepue/status/2128985750041670117"
+        },
+        {
+          "name": "Мартин Шкрели в X",
+          "url": "https://x.com/MartinShkreli/status/2129000967035376095"
+        },
+        {
+          "name": "Nacionale",
+          "url": "https://www.nacionale.com/en/articles/why-is-crypto-crashing-today-december-4-bitcoin-42000-ethereum-xrp-quantum-liquidations"
+        },
+        {
+          "name": "TMGM",
+          "url": "https://www.tmgm.com/en-eu/analysis/market-news/article/bitcoin-drops-to-45k-as-openai-rumor-sparks-36b-liquidations-202612050111"
+        },
+        {
+          "name": "CISA",
+          "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Anthropic показала кривую потерь своих моделей и предложила ограничивать гонку не одним показателем",
+      "body": "4 декабря главный научный сотрудник Anthropic Джаред Каплан опубликовал данные о потерях при предобучении моделей Claude. Это ответ главному научному сотруднику OpenAI Якубу Пахоцкому, который предложил сделать этот показатель общим «ограничителем скорости» для лабораторий, чтобы не допустить бесконтрольного самоулучшения AI. Каплан считает потери хорошим инструментом прогноза, но плохим лимитом: обучение с подкреплением поднимает способности, не меняя потерь.\n\nГлавное:\n- у Claude 3.5, 3.6 и 3.7 Sonnet почти одинаковые потери, а индекс способностей AECI растёт со 130 до 140;\n- у GPT-4.5 потери ниже, чем у o3 (0,876 против 0,902), а индекс ниже (137 против 149), так что лимит по потерям остановил бы не ту модель;\n- большинство моделей Claude 2026 года обучены меньше чем на 10²⁶ FLOP;\n- по внутреннему индексу Anthropic, её лучшая внутренняя модель ноября набирает 186,3 против 179,4 у Claude Fable 5.2 и 176,4 у GPT-6.2 Astra;\n- вместо одного порога Каплан предлагает тесты способностей после дообучения, проверки на обход мониторинга, учёт ускорения исследований с помощью AI и внешних аудиторов.",
+      "primary_url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "sources": [
+        {
+          "name": "Anthropic",
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+        },
+        {
+          "name": "Anthropic в X",
+          "url": "https://x.com/AnthropicAI/status/2128932614069444731"
+        },
+        {
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/037/338.htm"
+        },
+        {
+          "name": "Digg",
+          "url": "https://digg.com/ai/9pot8bsy"
+        },
+        {
+          "name": "The Independent AI",
+          "url": "https://theindependentai.com/news/2026-12-05"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Alibaba выложила Qwen4-35B-A3B — первую открытую модель среднего размера из линейки Qwen4",
+      "body": "4 декабря команда Qwen выложила Qwen4-35B-A3B под лицензией Apache 2.0 на Hugging Face и ModelScope. Это мультимодальная MoE-модель на 35 млрд параметров, из которых на каждый токен работают 3 млрд; она принимает текст, картинки и видео и держит контекст до 1 млн токенов.\n\nГлавное:\n- по данным Qwen, модель обходит плотную Qwen3.8-27B и сравнима с Qwen3.8-Flash-Next при втрое меньшем размере;\n- в архитектуре 20 млрд параметров приходится на N-граммные эмбеддинги и 2 млрд — на модуль предсказания нескольких токенов (MTP), внимание гибридное линейное;\n- по оценке Artificial Analysis, это самая сильная модель меньше 150 млрд параметров, одна задача обходится в среднем примерно в $0,55;\n- квантованная версия от Unsloth работает на 18 ГБ памяти, модель уже есть в Ollama, а SGLang выдаёт на ней до 512 токенов в секунду на RTX 5090.",
+      "primary_url": "https://x.com/Alibaba_Qwen/status/2128672205282435077",
+      "sources": [
+        {
+          "name": "Qwen в X",
+          "url": "https://x.com/Alibaba_Qwen/status/2128672205282435077"
+        },
+        {
+          "name": "ModelScope в X",
+          "url": "https://x.com/ModelScope2022/status/2128671392749199813"
+        },
+        {
+          "name": "Qwen в X: оценка Artificial Analysis",
+          "url": "https://x.com/Alibaba_Qwen/status/2128689014370918506"
+        },
+        {
+          "name": "Unsloth в X",
+          "url": "https://x.com/UnslothAI/status/2128672937003917660"
+        },
+        {
+          "name": "SGLang в X",
+          "url": "https://x.com/sgl_project/status/2128676813497135222"
+        },
+        {
+          "name": "Pandaily",
+          "url": "https://pandaily.com/qwen4-35b-a3b-open-weights"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Tencent заявила, что Hy4 решила 52 открытые математические задачи, и выложила агентов HyProver",
+      "body": "4 декабря команда Tencent Hunyuan опубликовала результаты модели Hy4 на HYM140 — наборе из 140 открытых математических задач. По данным компании, Hy4 в одиночку решила 52 из них, а рой агентов HyProver на её основе — ещё 12, включая давние задачи по выпуклой геометрии и уравнениям в частных производных.\n\nГлавное:\n- Tencent выложила решения и полные цепочки рассуждений модели, чтобы их могли проверить сторонние математики;\n- систему агентов HyProver для поиска доказательств компания открыла;\n- независимой проверки пока нет, все цифры — данные самой Tencent.",
+      "primary_url": "https://x.com/TencentHunyuan/status/2128698884457402507",
+      "sources": [
+        {
+          "name": "Tencent Hunyuan в X",
+          "url": "https://x.com/TencentHunyuan/status/2128698884457402507"
+        },
+        {
+          "name": "Pandaily",
+          "url": "https://pandaily.com/tencent-hy4-hym140-traces-hyprover"
+        },
+        {
+          "name": "The Independent AI",
+          "url": "https://theindependentai.com/news/2026-12-04/tencent-hyprover-open-math-problems"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Апелляционный суд вернул в работу иск Raw Story и AlterNet к OpenAI",
+      "body": "4 декабря Апелляционный суд второго округа США отменил решение, которым в ноябре 2024 года судья Коллин Макмахон закрыла иск изданий Raw Story и AlterNet к OpenAI. Издания утверждают, что перед обучением ChatGPT компания удаляла из их статей сведения об авторских правах — заголовки, имена авторов и правообладателей, — а потом ChatGPT отвечал по их материалам без ссылок.\n\nГлавное:\n- суд первой инстанции решил, что издания не показали реального вреда; апелляционный суд счёл, что им зря не дали подать исправленный иск, и вернул дело на новое рассмотрение;\n- истцы просят не меньше $2500 за каждое нарушение (их, по словам изданий, тысячи) и удаления своих текстов из обучающих данных;\n- нарушила ли OpenAI авторское право, суд не решал; на запрос TheWrap компания сразу не ответила.",
+      "primary_url": "https://law.justia.com/cases/federal/appellate-courts/ca2/25-1756/25-1756-2026-12-04.html",
+      "sources": [
+        {
+          "name": "Апелляционный суд второго округа (Justia)",
+          "url": "https://law.justia.com/cases/federal/appellate-courts/ca2/25-1756/25-1756-2026-12-04.html"
+        },
+        {
+          "name": "TheWrap",
+          "url": "https://www.thewrap.com/industry-news/public-policy-legal/us-appeals-court-revives-media-copyright-suit-openai/"
+        },
+        {
+          "name": "Law360",
+          "url": "https://www.law360.com/consumerprotection/articles/2563131"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Chrome с 15 марта 2027 года начнёт предупреждать о сайтах с сертификатами на ключах ECDSA P-256",
+      "body": "Google объявила, что с 15 марта 2027 года Chrome перестанет доверять цепочкам сертификатов, где ключ ECDSA P-256 стоит у корневого или промежуточного удостоверяющего центра. Посетители таких сайтов увидят полноэкранное предупреждение. О плане стало известно 4 декабря, на фоне предупреждений властей США о том, что AI-лаборатории нашли слабые места в части нынешней криптографии.\n\nГлавное:\n- владельцам сайтов советуют проверить всю цепочку сертификатов и заранее получить замену у удостоверяющего центра или хостинга;\n- Google также призывает уводить серверные ключи с P-256 и включать гибридный обмен ключами ML-KEM (X25519MLKEM768);\n- Chrome готовит постквантовые сертификаты Merkle Tree: центры сертификации должны предложить их в самом начале 2027 года;\n- 3 декабря Cloudflare тоже перенесла полный переход на постквантовую криптографию на 2027 год.",
+      "primary_url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+      "sources": [
+        {
+          "name": "Google",
+          "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/google-is-forcing-websites-to-upgrade-their-encryption-by-march-2027-or-face-full-screen-chrome-warnings/"
+        },
+        {
+          "name": "Help Net Security",
+          "url": "https://www.helpnetsecurity.com/2026/12/04/google-chrome-ca-trust-changes/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Google открыла Gemini 4 Neon в режиме AI Mode в поиске",
+      "body": "4 декабря Google начала по всему миру открывать Gemini 4 Neon в поиске для подписчиков Google AI Pro и Ultra. Модель выбирают в выпадающем меню режима AI Mode: Google советует её для сложных многошаговых вопросов, где нужен быстрый ответ.\n\nGemini 4 Neon вышла 18 ноября. По данным Google, она занимает третье место в общем индексе Artificial Analysis (в режиме xhigh) и второе — в Vals Index.",
+      "primary_url": "https://x.com/Google/status/2128672364518887798",
+      "sources": [
+        {
+          "name": "Google в X",
+          "url": "https://x.com/Google/status/2128672364518887798"
+        },
+        {
+          "name": "News from Google в X",
+          "url": "https://x.com/NewsFromGoogle/status/2128672031587631412"
+        },
+        {
+          "name": "Google в X: запуск Gemini 4 Neon",
+          "url": "https://x.com/Google/status/2123172282574987698"
+        },
+        {
+          "name": "9to5Google",
+          "url": "https://9to5google.com/2026/11/18/gemini-4-neon-announcement/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Sembcorp и BB Holding начали строить во Вьетнаме дата-центр за $480 млн",
+      "body": "В Хошимине заложили гипермасштабный дата-центр стоимостью $480 млн — по данным Fortune, это первый такой проект с иностранным капиталом во Вьетнаме, где началось строительство. Его строит совместное предприятие StarMason: 49% у сингапурской Sembcorp Development, 51% — у вьетнамской BB Holding.\n\nГлавное:\n- площадка 4,5 га находится в Saigon Hi-Tech Park, где уже работают Intel, Samsung и Nidec;\n- мощность — до 90 МВт, первые 60 МВт заработают в первой половине 2029 года;\n- сейчас у всех дата-центров Вьетнама около 140 МВт;\n- главное ограничение — электричество: мощность энергосистемы страны около 87 ГВт, и к 2030 году её, по оценке отрасли, нужно примерно удвоить.",
+      "primary_url": "https://fortune.com/2026/12/04/vietnam-data-center-ai-ho-chi-minh-city/",
+      "sources": [
+        {
+          "name": "Fortune",
+          "url": "https://fortune.com/2026/12/04/vietnam-data-center-ai-ho-chi-minh-city/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "guides": [
+    {
+      "title": "Gemini Decisions API: ответы «да/нет» и выбор варианта одним вызовом вместо чата",
+      "body": "У Google есть пошаговый codelab по Decisions API (модель gemini-decision-1), а 4 декабря вышел гид для начинающих. API не генерирует текст, а отвечает на ограниченные вопросы: «да/нет» с вероятностью, выбор из вариантов и оценка по шкале. В один вызов можно задать много вопросов к общему контексту — тексту, картинкам, аудио, видео или PDF.\n\nГлавное:\n- выходных токенов нет, общий вход оплачивается один раз за вызов; по данным Google, вычисление занимает 50–100 мс;\n- до 1000 вопросов за вызов, $0,10 за 1 млн входных токенов, в AI Studio есть бесплатный уровень;\n- в codelab три примера: маршрутизация обращений в поддержку, восемь проверок по правилам (prompt injection, персональные данные, право на возврат) и проверка фото и PDF без отдельного OCR;\n- пороги срабатывания задаёт ваш код: API возвращает только вероятности.",
+      "primary_url": "https://codelabs.developers.google.com/getting-started-with-gemini-decisions-api",
+      "sources": [
+        {
+          "name": "Google Codelabs",
+          "url": "https://codelabs.developers.google.com/getting-started-with-gemini-decisions-api"
+        },
+        {
+          "name": "Google AI Studio",
+          "url": "https://aistudio.google.com/docs/decisions-api"
+        },
+        {
+          "name": "Гид в X",
+          "url": "https://x.com/i/status/2128941754313269431"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Как запустить Qwen4-35B-A3B у себя: Unsloth, Ollama и Claude Code",
+      "body": "В день выхода Qwen4-35B-A3B появились готовые способы запустить её локально. Unsloth выложила динамические GGUF-кванты, с которыми модель работает на 18 ГБ оперативной памяти, и MLX-версии для Mac. В Ollama модель запускается командой «ollama run qwen4», а «ollama launch claude --model qwen4» подключает её к Claude Code как локальную модель; так же работает Hermes Agent.\n\nГлавное:\n- модель понимает картинки, поэтому подходит для локальных агентов, которые работают со скриншотами и документами;\n- для быстрого сервинга SGLang показал до 512 токенов в секунду на RTX 5090 в формате NVFP4;\n- лицензия Apache 2.0 разрешает коммерческое использование.",
+      "primary_url": "https://x.com/UnslothAI/status/2128672937003917660",
+      "sources": [
+        {
+          "name": "Unsloth в X",
+          "url": "https://x.com/UnslothAI/status/2128672937003917660"
+        },
+        {
+          "name": "Ollama в X",
+          "url": "https://x.com/ollama/status/2128693037203419444"
+        },
+        {
+          "name": "SGLang в X",
+          "url": "https://x.com/sgl_project/status/2128676813497135222"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "jevmem: общие правила проекта для Claude Code, Cursor и Codex в одном файле",
+      "body": "jevmem — бесплатный инструмент под лицензией MIT, который хранит правила и решения проекта в файле JEVMEM.md и отдаёт их всем агентам: Claude Code, Cursor и Codex. 4 декабря автор показал режим проверки: jevmem сверяет команды и правки агента с правилами до того, как они выполнятся.\n\nГлавное:\n- в тестах автора проверка поймала 66 из 68 нарушений правил;\n- простые правила проверяются локально, для полной проверки нужен ключ TypeSafe;\n- инструмент можно подключить и как MCP-сервер.",
+      "primary_url": "https://github.com/avinash-jetwani/jevmem",
+      "sources": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/avinash-jetwani/jevmem"
+        },
+        {
+          "name": "Автор в X",
+          "url": "https://x.com/i/status/2128732240305946751"
+        },
+        {
+          "name": "The Independent AI",
+          "url": "https://theindependentai.com/news/2026-12-05"
+        },
+        {
+          "name": "MCP Servers",
+          "url": "https://mcpservers.org/servers/avinash-jetwani/jevmem"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ]
+}
