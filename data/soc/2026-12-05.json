@@ -1,0 +1,504 @@
+{
+  "number": 5,
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T07:58:58+03:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "По данным The New York Times, за взломами ЦРУ, ФБР и Минсельхоза США могут стоять связанные с Китаем хакеры с AI-фреймворком ARTEX. Облачный провайдер IONOS признал, что атакующие добрались до учётных данных и конфигураций, а Woolworths — до базы с 14 млн записей клиентов. В России DDoS-атака нарушила работу сайта РБК, а CISA дала ведомствам три дня на уязвимости в PingIDM и Azure API Management.",
+  "incidents": [
+    {
+      "title": "NYT: к взломам ЦРУ, ФБР и Минсельхоза США причастны связанные с Китаем хакеры, возможно — с AI-инструментом ARTEX",
+      "body": "По данным The New York Times со ссылкой на американских чиновников, за серией ноябрьских инцидентов в федеральных ведомствах могут стоять хакеры, связанные с Китаем. В ЦРУ атакующие получили доступ к несекретной системе для анализа открытых источников (по данным AP, к секретным материалам доступа не было). В ФБР затронута база National Crime Information Center, в Минсельхозе на несколько дней отключали системы выплат фермерам и сельхозкредитов.\n\nЧиновники подозревают, что атакующие использовали ARTEX — открытый AI-фреймворк для пентеста, который автоматизирует путь от разведки до закрепления. Microsoft ранее сообщала, что ARTEX пользуются и государственные группы, включая Salt Typhoon, и киберпреступники. Подтверждения, что ARTEX применяли именно в этих взломах, пока нет; масштаб ущерба и способ первоначального доступа не раскрыты. Посольство Китая обвинения отвергло.",
+      "primary_url": "https://interestingengineering.com/ai-robotics/china-linked-hackers-us-government-cyberattacks",
+      "sources": [
+        {
+          "name": "Interesting Engineering",
+          "url": "https://interestingengineering.com/ai-robotics/china-linked-hackers-us-government-cyberattacks"
+        },
+        {
+          "name": "ВЗГЛЯД (пересказ NYT)",
+          "url": "https://vz.ru/news/2026/12/5/1484746.html"
+        },
+        {
+          "name": "Microsoft: что защитникам знать об ARTEX",
+          "url": "https://microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1595.002",
+            "name": "Active Scanning: Vulnerability Scanning",
+            "url": "https://attack.mitre.org/techniques/T1595/002/"
+          },
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          }
+        ],
+        "logs": "Microsoft советует ловить ARTEX по поведению, а не по сигнатурам: он не маскируется, но работает очень быстро.\n- Веб-серверы и WAF: всплеск разнообразных запросов с одного адреса, много ошибок 4xx, переход к следующему этапу атаки за минуты.\n- Прокси и WAF: user agent по умолчанию artex-enrich/ и norma/ — полезный сигнал, но его легко подменить.\n- Entra ID: входы одного сервисного принципала в несколько приложений с одного IP, ошибки неверного секрета (7000215, 7000222), а затем успешный вход.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "80 тысяч команд в истории коммитов: шпионы два года управляли бэкдорами через GitHub",
+      "body": "Компания Apiiro разобрала кампанию Operation ShadowCloud, о которой в ноябре первой сообщила «Лаборатория Касперского». Бэкдор GitDoor получает команды и отправляет результаты через публичные репозитории GitHub — по два на каждую жертву. Операторы удаляли команды через несколько часов, но они оставались в истории коммитов: исследователи восстановили 80 409 команд из 104 репозиториев, самые ранние — от ноября 2024 года.\n\nГлавное:\n- жертвы в 23 странах, в основном госсектор Азии и Африки, а также организации в США, на Тайване и Филиппинах;\n- атакующих интересовали дипломатия, оборона, учётные данные, почта и переписка в мессенджерах, был даже инструмент для расшифровки базы Signal Desktop;\n- для развёртывания загрузчиков использовали задачи групповой политики;\n- около 85% команд отправлены с 8 до 19 часов по пекинскому времени.\n\nKaspersky прямо не приписывает активность конкретной группе, но указывает на китайскоязычного оператора; Sophos отслеживает её как Bronze Sandcastle.",
+      "primary_url": "https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html"
+        },
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/github-history-exposes-two-years-of-chinese-espionage-orders/"
+        },
+        {
+          "name": "Отчёт Apiiro",
+          "url": "https://apiiro.com/blog/gitdoor"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhAUAwYTyuQ6tFeY10Yrxn72_bN7DsrrLJcTi8hIlskE3ipF1pXdp_-07O9zxs9BXS7WBIgrotcjPewdZFuf1I_qXfi1uNDUaqcf7XI1a_p9p146fhwP7S_b3vMZARZAQWjeIuCHDxIlPgZkSAmCo8-KmL1AA489-bJbXiaGh6CKMXM7iU1-sULrwO7zEA/s1600/chinese-github.png",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1102.002",
+            "name": "Web Service: Bidirectional Communication",
+            "url": "https://attack.mitre.org/techniques/T1102/002/"
+          },
+          {
+            "id": "T1567.001",
+            "name": "Exfiltration Over Web Service: Exfiltration to Code Repository",
+            "url": "https://attack.mitre.org/techniques/T1567/001/"
+          },
+          {
+            "id": "T1484.001",
+            "name": "Domain or Tenant Policy Modification: Group Policy Modification",
+            "url": "https://attack.mitre.org/techniques/T1484/001/"
+          }
+        ],
+        "logs": "Трафик к GitHub сам по себе нормален — подозрителен процесс, который его создаёт (подробно — в разборе дня).\n- Sysmon 3 и 22 / EDR: обращения к api.github.com и raw.githubusercontent.com от процессов не из Program Files, особенно из Temp и Users\\Public.\n- Прокси: регулярные запросы к GitHub API с серверов и рабочих станций, где нет разработчиков.\n- Контроллеры домена: событие 5136 об изменении объектов групповой политики и новые запланированные задачи, разосланные через GPO.",
+        "ioc_url": "https://securelist.com/operation-shadowcloud-gitdoor/122004/"
+      }
+    },
+    {
+      "title": "IONOS: атакующие добрались до учётных данных и конфигураций публичного облака",
+      "body": "Немецкий хостинг- и облачный провайдер IONOS 3 декабря подтвердил, что атакующие получили доступ к учётным и конфигурационным данным в части платформы, а в отдельных случаях — к системам клиентов. Несанкционированный доступ заметили во второй половине ноября; с 29 ноября у клиентов перестали работать VPN-шлюзы, сбоили Kubernetes и панель управления.\n\nПо словам компании, признаков шифрования, удаления данных или саботажа пока нет, но проверка, читали ли или меняли данные, продолжается. IONOS сбросила пароли, обновила ключи платформы, пересобирает ключевые компоненты из проверенного состояния и работает с BSI. 4 декабря ограничения ещё действовали, срок восстановления VPN не назван.\n\nВажно для клиентов: сброс паролей на стороне провайдера не меняет секреты в их собственных конфигурациях. API-токены, ключи VPN (PSK), SSH-ключи и ключи объектного хранилища нужно перевыпустить самим.",
+      "primary_url": "https://www.blogspan.net/ionos-angriff-zugangsdaten-kundensysteme/",
+      "sources": [
+        {
+          "name": "Blogspan",
+          "url": "https://www.blogspan.net/ionos-angriff-zugangsdaten-kundensysteme/"
+        },
+        {
+          "name": "Заявление IONOS",
+          "url": "https://www.ionos.de/newsroom/news/angriff-durch-cyberkriminelle-bei-ionos-schutzmassnahmen-fuer-kunden-eingeleitet/"
+        },
+        {
+          "name": "Хронология сбоев (No Limit Cloud)",
+          "url": "https://nolimitcloud.eu/blogs/tech-news/ionos-cyberattack-public-cloud-outage"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.blogspan.net/wp-content/uploads/2026/12/glasfaser-patchfeld-rechenzentrum.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1199",
+            "name": "Trusted Relationship",
+            "url": "https://attack.mitre.org/techniques/T1199/"
+          }
+        ],
+        "logs": "Если ваш облачный провайдер сообщил о взломе, а момент проникновения неизвестен, проверяйте как можно глубже назад.\n- Журналы облака и Kubernetes audit: действия от служебных учёток провайдера и входы с незнакомых адресов.\n- VPN и межсетевые экраны: туннели со старыми PSK и подключения из неожиданных сетей.\n- Серверы: новые ключи в authorized_keys, неизвестные пользователи и cron-задачи.\n- Почта: фишинг «от IONOS» — мошенники быстро подхватывают такие новости.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Woolworths: атакующие получили доступ к базе с 14 млн записей клиентов",
+      "body": "Крупнейшая сеть супермаркетов Австралии и Новой Зеландии Woolworths 4 декабря сообщила о несанкционированном доступе к базе участников программы лояльности Everyday Rewards — около 14 млн записей. В ней имена, даты рождения, адреса, почта, телефоны и номера карт лояльности. Данные банковских карт, банковские реквизиты и пароли, по словам компании, не затронуты; число пострадавших ещё уточняется.\n\nНеобычную активность заметила техническая команда компании. Систему изолировали, доступ к сайту и приложению Everyday Rewards временно ограничили; требований выкупа, по данным Hackread, не было. Как атакующие попали внутрь, не раскрывается. В ноябре об инциденте сообщала и вторая крупнейшая сеть страны, Coles; связаны ли случаи, неизвестно.\n\nДля SOC это сигнал готовиться к волне фишинга от имени бренда: у мошенников теперь есть имена, адреса и номера карт.",
+      "primary_url": "https://bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians",
+      "sources": [
+        {
+          "name": "BleepingComputer",
+          "url": "https://bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians"
+        },
+        {
+          "name": "Hackread",
+          "url": "https://hackread.com/woolworths-database-breach-14m-customer-records/"
+        },
+        {
+          "name": "Заявление Woolworths",
+          "url": "https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html"
+        },
+        {
+          "name": "Reuters: хроника утечек в Австралии",
+          "url": "https://www.yahoo.com/news/world/articles/factbox-australian-cyber-breaches-mount-044218607.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.bleepstatic.com/content/hl-images/2026/12/04/Woolworths-store.jpg",
+      "soc": {
+        "techniques": [],
+        "logs": "Утечку клиентской базы обычно видно как необычную выгрузку.\n- Журналы БД и приложения: массовые выборки из таблиц клиентов, запросы от учёток, которые раньше так не делали.\n- DLP и прокси: крупные исходящие передачи с серверов БД или из сегмента приложений.\n- Почтовый шлюз после утечки: письма с доменов-двойников бренда со ссылками «проверить баллы» — фишинг по украденным данным.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "DDoS-атака нарушила работу сайта РБК",
+      "body": "4 декабря сайт РБК попал под DDoS-атаку: вместо обычного интерфейса пользователи видели упрощённую техническую страницу, разделы и отдельные статьи не открывались. Редакция сообщила об атаке в Telegram-канале и публиковала важные новости там, пока специалисты восстанавливали сайт. Мощность и длительность атаки РБК не раскрывает, ответственность публично никто не взял, о взломе внутренних систем или утечке данных не сообщается.\n\nDDoS остаётся одной из самых частых атак на российские СМИ и госресурсы: в феврале 2026 года так атаковали сайты Роскомнадзора и Минобороны. По данным Positive Technologies, у хактивистов доля DDoS за год выросла с 19 до 34% их активности.",
+      "primary_url": "https://www.anti-malware.ru/news/2026-12-04-111332/52288",
+      "sources": [
+        {
+          "name": "Anti-Malware.ru",
+          "url": "https://www.anti-malware.ru/news/2026-12-04-111332/52288"
+        },
+        {
+          "name": "Фонтанка",
+          "url": "https://www.fontanka.ru/2026/12/04/76810929/"
+        },
+        {
+          "name": "РБК о PT Vector (Новости Mail)",
+          "url": "https://news.mail.ru/society/73107209/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.anti-malware.ru/files/images/source/rbc-ddos-600x450.png",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1498",
+            "name": "Network Denial of Service",
+            "url": "https://attack.mitre.org/techniques/T1498/"
+          }
+        ],
+        "logs": "Аналитик L1 обычно видит DDoS не в SIEM, а в мониторинге доступности и в консоли защиты от DDoS.\n- CDN, anti-DDoS и WAF: резкий рост запросов в секунду, одинаковые user agent, удары по одному «тяжёлому» URL (поиск, фильтры).\n- Веб-серверы и балансировщики: рост ошибок 5xx, таймауты, исчерпание соединений.\n- Не забывайте про другие алерты в это же время: DDoS иногда отвлекает внимание от настоящего взлома.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "UserGate: фишинг под видом новогодних корпоративов нацелен на HR и бухгалтерию",
+      "body": "Эксперты UserGate Factor предупреждают о сезонных рассылках: злоумышленники пишут от имени ивент-агентств и подрядчиков — приглашение на корпоратив, согласование сметы, «выбор новогоднего подарка» или «подтверждение премии». Ссылка ведёт на поддельную страницу входа, а во вложении («программа», «список участников», «смета») бывает ZIP-архив с исполняемым файлом или скриптом. По словам экспертов, AI помогает подставлять в письма реальные имена руководителей и названия отделов, поэтому явных ошибок в тексте нет.\n\nПризнаки: внешнее письмо оформлено как внутренняя рассылка HR, недавно зарегистрированный домен-двойник, жёсткий дедлайн с угрозой лишиться бонуса, архив от внешнего отправителя, просьба ввести корпоративный пароль на внешнем сайте.\n\nФинансовым отделам стоит быть особенно внимательными: по данным F6, пик атак на бухгалтеров придётся на вторую половину декабря.",
+      "primary_url": "https://secpost.ru/zloumyshlenniki-rassylayut-fishing-pod-vidom-priglashenij-na-novogodnie-korporativy",
+      "sources": [
+        {
+          "name": "SecPost",
+          "url": "https://secpost.ru/zloumyshlenniki-rassylayut-fishing-pod-vidom-priglashenij-na-novogodnie-korporativy"
+        },
+        {
+          "name": "ComNews",
+          "url": "https://www.comnews.ru/content/248764/2026-12-04/2026-w49/1018/usergate-factor-preduprezhdaet-zloumyshlenniki-atakuyut-kompanii-pod-vidom-organizatorov-novogodnikh-korporativov"
+        },
+        {
+          "name": "ComNews: атаки на бухгалтеров",
+          "url": "https://www.comnews.ru/content/248757/2026-12-04/2026-w49/1008/milyy-bukhgalter-khakery-grabyat-findepartamenty-10-mln-rub-za-raz"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1566.001",
+            "name": "Phishing: Spearphishing Attachment",
+            "url": "https://attack.mitre.org/techniques/T1566/001/"
+          },
+          {
+            "id": "T1566.002",
+            "name": "Phishing: Spearphishing Link",
+            "url": "https://attack.mitre.org/techniques/T1566/002/"
+          }
+        ],
+        "logs": "Перед праздниками полезно заранее подготовить поиск по сезонным темам.\n- Почтовый шлюз: внешние письма с темами «корпоратив», «смета», «премия», ZIP-вложения, домены моложе 30 дней.\n- Прокси и DNS: переход на свежий домен с формой входа сразу после открытия письма.\n- Sysmon 1 / EDR: запуск .exe, .js, .vbs или .lnk из временной папки архиватора, родитель — explorer.exe или архиватор.\n- Журналы входа: вход сотрудника HR или бухгалтерии с нового IP вскоре после клика.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "«Солар»: в утечках нашли 4,5 тыс. учёток десяти промышленных компаний, у 48% логинов пароль открытым текстом",
+      "body": "Центр мониторинга внешних цифровых угроз Solar AURA проверил открытые и теневые источники, включая даркнет, на упоминания десяти крупных российских промышленных и энергетических компаний. Нашлось 4514 записей с корпоративными логинами и паролями; у 48% логинов пароль указан открытым текстом, ещё в 42 записях есть адрес корпоративного домена. Наличие пары в утечке не значит, что под ней можно войти: часть паролей могла устареть.\n\nКонтекст: по данным Solar 4RAYS, в первом полугодии 2025 года атакующие в 40% случаев проникали в инфраструктуру через скомпрометированные учётные записи, а в I квартале 2026 года на стилеры пришлось 35% угроз, замеченных сенсорами в промышленности. В «Соларе» советуют не блокировать найденные учётки вслепую, а сначала проверять, действует ли пароль.",
+      "primary_url": "https://www.gazeta.press/tech/news/2026/12/04/29896351.shtml",
+      "sources": [
+        {
+          "name": "Газета.Ru",
+          "url": "https://www.gazeta.press/tech/news/2026/12/04/29896351.shtml"
+        },
+        {
+          "name": "Проспект",
+          "url": "https://prospect.com.ru/news/7221331/solar-48-parolej-akkauntov-promyshlennyh-kompanij-nashli-v-otkrytom-dostupe.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://img.gazeta.press/files3/149/19847149/pass1-pic_32ratio_900x600-900x600-33337.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1078",
+            "name": "Valid Accounts",
+            "url": "https://attack.mitre.org/techniques/T1078/"
+          }
+        ],
+        "logs": "Когда приходит список утекших учёток, задача L1 — проверить, не пользовались ли ими.\n- AD (4624, 4625) и VPN: входы этих учёток с новых IP, стран и устройств, особенно ночью.\n- Серия 4625, а затем 4624: перебор паролей из утечки и успешный вход.\n- Почта и SSO: новые правила пересылки и новые методы MFA после входа с незнакомого адреса.",
+        "ioc_url": ""
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "title": "Уязвимость в Azure API Management, через которую атаковали энергетику Норвегии, попала в KEV",
+      "body": "4 декабря CISA добавила в каталог KEV CVE-2026-139934 — ошибку авторизации в Classic-уровнях Azure API Management (Developer, Basic, Standard и Premium), которая позволяет повысить привилегии по сети. Microsoft закрыла проблему на стороне платформы ещё 19 ноября и предупреждала клиентов через Service Health (MZK9-GH0), а CVE опубликовала только 3 декабря. По данным Национальной службы безопасности Норвегии (NSM), уязвимость использовали в атаках на энергетический сектор страны.\n\nЧерез неё можно было прочитать секреты, которые хранятся в APIM: named values с ключами бэкендов и строками подключения, секреты OpenID Connect, ключи подписок, в том числе ключи к AI-моделям. Исправление не отзывает то, что украли до 19 ноября: секреты нужно перевыпустить у того, кто их выдал.",
+      "primary_url": "https://windowsforum.com/news/cisa-flags-three-exploited-vulnerabilities-in-azure-api-management-and-pingidm.455388/",
+      "sources": [
+        {
+          "name": "WindowsForum",
+          "url": "https://windowsforum.com/news/cisa-flags-three-exploited-vulnerabilities-in-azure-api-management-and-pingidm.455388/"
+        },
+        {
+          "name": "Cloud Security Alliance",
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-azure-apim-classic-secret-theft-20261124-c/"
+        },
+        {
+          "name": "CISA",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-139934",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139934"
+        }
+      ],
+      "cvss": "9.8",
+      "exploited": true,
+      "patch": "Исправлено Microsoft на стороне платформы 19 ноября. Клиентам нужно перевыпустить секреты у источника, отключить устаревший direct management API и перегенерировать tenant access keys.",
+      "detect": "Проверьте AzureActivity на операции чтения секретов APIM (namedValues/listValue, subscriptions/listSecrets). Обращения через direct management API туда не попадают, поэтому чистый результат ничего не гарантирует. Смотрите входы сервисных принципалов, чьи секреты хранились в APIM, с новых IP (AADServicePrincipalSignInLogs), новые подписки в APIM и необычный расход у провайдеров AI-моделей — с периода до 19 ноября."
+    },
+    {
+      "title": "CISA дала ведомствам три дня на две уязвимости в PingIDM",
+      "body": "В тот же день в KEV попали две уязвимости в PingIDM — платформе Ping Identity для управления учётными записями и правами. CVE-2026-80325 в модуле Policy позволяет аутентифицированному пользователю запускать произвольные скрипты на сервере IDM через проверку объектов политики. CVE-2026-80326 в модуле Managed Objects даёт пользователю с низкими правами обойти ограничения доступа к полям при копировании объектов. Федеральным ведомствам США дали срок до 7 декабря.\n\nПодробностей об атаках нет: эксплуатацию подтверждает только запись CISA. Но риск понятен — IDM создаёт учётки и раздаёт права по всей компании, поэтому выполнение кода на нём открывает путь к повышению привилегий где угодно.",
+      "primary_url": "https://www.rescana.com/post/pingidm-cve-2026-80325-and-cve-2026-80326-script-execution-and-access-control-bypass-exploited-update-now",
+      "sources": [
+        {
+          "name": "Rescana",
+          "url": "https://www.rescana.com/post/pingidm-cve-2026-80325-and-cve-2026-80326-script-execution-and-access-control-bypass-exploited-update-now"
+        },
+        {
+          "name": "Brandefense",
+          "url": "https://brandefense.io/security-news/cisa-apim-pingidm-kev-additions/"
+        },
+        {
+          "name": "WindowsForum",
+          "url": "https://windowsforum.com/news/cisa-flags-three-exploited-vulnerabilities-in-azure-api-management-and-pingidm.455388/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-80325",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80325"
+        },
+        {
+          "id": "CVE-2026-80326",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80326"
+        }
+      ],
+      "cvss": "9.3 (CVSS 4.0)",
+      "exploited": true,
+      "patch": "Для CVE-2026-80325 — версии 8.1.2, 8.0.3 или 7.5.4 плюс изменение конфигурации по бюллетеню PingIDM-SECADV202607. Для CVE-2026-80326 исправленные версии публично указаны не для всех веток — уточняйте у Ping Identity.",
+      "detect": "В журналах аудита PingIDM ищите изменения объектов политики и скриптов, копирование managed objects пользователями с низкими правами, а сразу после этого — создание учёток и выдачу ролей. Ограничьте сетевой доступ к PingIDM и сохраните журналы до очистки: CISA требует криминалистической проверки."
+    },
+    {
+      "title": "Уязвимость в TeamCity начали эксплуатировать через сутки после раскрытия",
+      "body": "Вчера мы писали о CVE-2026-136858 в JetBrains TeamCity On-Premises — обходе аутентификации, который позволяет выдать себя за агент сборки. Уже через день после раскрытия watchTowr увидела попытки эксплуатации в своей сети ловушек: атакующие перебирали номера агентов — без этого атака не работает, а при последовательной нумерации подобрать их легко. По словам watchTowr, тот же атакующий раньше эксплуатировал уязвимость в PAN-OS.\n\nЧем опасно: перехват сборок, кража секретов, которые передаются агентам, и подмена артефактов — прямой путь к атаке на цепочку поставок. watchTowr советует в первую очередь обновить серверы, доступные из интернета, и те, где сборки работают с учётными данными.",
+      "primary_url": "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/",
+      "sources": [
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/"
+        },
+        {
+          "name": "Бюллетень JetBrains",
+          "url": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/"
+        },
+        {
+          "name": "watchTowr",
+          "url": "https://watchtowr.com/intelligence/jetbrains-teamcity-authentication-bypass-cve-2026-136858/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.securityweek.com/wp-content/uploads/2026/08/Jetbrains.jpeg",
+      "ids": [
+        {
+          "id": "CVE-2026-136858",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858"
+        }
+      ],
+      "cvss": "9.1",
+      "exploited": true,
+      "patch": "Версии 2026.1.7, 2026.2.3 или 2026.3. Для серверов 2021.2 и новее, которые нельзя обновить, — плагин-патч без перезапуска. TeamCity Cloud обновлён автоматически.",
+      "detect": "В журналах веб-доступа TeamCity смотрите запросы к /app/agents и вложенным путям с внешних адресов, особенно серии с перебором ID агентов. Проверьте неизвестные агенты, неожиданные изменения артефактов и результатов сборок. Индикаторы компрометации JetBrains опубликовала в бюллетене; доступ к /app/agents стоит ограничить доверенными адресами."
+    },
+    {
+      "title": "Уязвимости в медицинской системе OpenEMR атакуют с первых суток после раскрытия",
+      "body": "VulnCheck зафиксировала в своих ловушках 1053 атаки на OpenEMR — открытую систему электронных медкарт — с 9 по 27 ноября с 14 IP-адресов. Атакующие использовали восемь уязвимостей: SQL-инъекцию в fee sheet (CVE-2026-124469, 594 атаки), чтение и запись произвольных файлов, обход аутентификации в Patient Finder и внедрение команд ОС. Первые атаки начались через день после присвоения CVE.\n\nПосле взлома злоумышленники крали учётные данные и ставили PHP-веб-шеллы — на это уходило меньше четырёх минут, а в одном случае ставили имплант с SSH-бэкдором. По оценке VulnCheck, OpenEMR пользуются больше 100 тысяч медицинских организаций. В каталоге KEV этих уязвимостей пока нет.",
+      "primary_url": "https://bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft",
+      "sources": [
+        {
+          "name": "BleepingComputer",
+          "url": "https://bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.bleepstatic.com/content/hl-images/2026/12/04/hospital.jpg",
+      "ids": [
+        {
+          "id": "CVE-2026-124469",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124469"
+        },
+        {
+          "id": "CVE-2026-124450",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124450"
+        },
+        {
+          "id": "CVE-2026-124490",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124490"
+        },
+        {
+          "id": "CVE-2026-124446",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124446"
+        },
+        {
+          "id": "CVE-2026-24849",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-24849"
+        },
+        {
+          "id": "CVE-2026-126443",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126443"
+        },
+        {
+          "id": "CVE-2026-32238",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-32238"
+        },
+        {
+          "id": "CVE-2026-124488",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124488"
+        }
+      ],
+      "cvss": "",
+      "exploited": true,
+      "patch": "OpenEMR 8.5.0 закрывает все восемь уязвимостей, пять из них исправлены ещё в 8.3.0. Если обновиться сразу нельзя — закройте прямой доступ из интернета.",
+      "detect": "В журналах веб-сервера ищите запросы к fee sheet и Patient Finder с SQL-конструкциями и параметры с путями вида ../. На сервере — новые .php-файлы в каталогах OpenEMR, запуск оболочки от имени веб-сервера, новые ключи в authorized_keys. Если система была доступна из интернета до обновления, проверьте её по индикаторам из отчёта VulnCheck."
+    }
+  ],
+  "tools": [
+    {
+      "title": "Готовые правила: обращения к GitHub, Dropbox и Telegram от необычных процессов",
+      "body": "Чтобы искать C2 в легитимных сервисах вроде GitDoor, не нужно писать всё с нуля — есть два открытых правила.\n\n- **Elastic, Connection to Commonly Abused Web Services (EQL).** Срабатывает на DNS-запросы к сервисам, которые часто используют для управления и вывода данных: api.github.com, raw.githubusercontent.com, Dropbox API, Telegram API, pastebin, ngrok и другие, — если процесс запущен не из Program Files и не входит в список доверенных подписанных программ. Правило шумное, поэтому его уровень low: это отправная точка, которую дополняют исключениями.\n- **Sigma, Network Communication Initiated To File Sharing Domains From Process Located In Suspicious Folder.** Уровень high: срабатывает, когда к github.com, *.githubusercontent.com, mega.nz, transfer.sh и похожим сервисам обращается программа из Temp, Users\\Public, Perflogs, $Recycle.bin и других странных мест. Sigma можно сконвертировать под любой SIEM.\n\nВ обоих правилах есть подсказки, как разбирать срабатывание: дерево процессов, подпись, хеш, другие алерты на хосте за 48 часов.",
+      "primary_url": "https://www.elastic.co/guide/en/security/current/connection-to-commonly-abused-web-services.html",
+      "sources": [
+        {
+          "name": "Elastic: правило",
+          "url": "https://www.elastic.co/guide/en/security/current/connection-to-commonly-abused-web-services.html"
+        },
+        {
+          "name": "Sigma: правило (detection.fyi)",
+          "url": "https://detection.fyi/sigmahq/sigma/windows/network_connection/net_connection_win_susp_file_sharing_domains_susp_folders"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Microsoft Defender: агент триажа сам разбирает фишинг от пользователей и password spray",
+      "body": "В декабрьском обзоре Microsoft описала агентов для SOC в Defender XDR. Triage Agent анализирует сигналы по поддерживаемым алертам — письма, о которых сообщили пользователи, password spray, подозрительный PowerShell, подозрительные OAuth-приложения — и предлагает вердикт с объяснением, а решение остаётся за аналитиком. Attack Investigation Agent собирает цепочку атаки из нескольких алертов и инцидентов. Агенты Threat Intelligence и Detection Authoring вытаскивают из отчётов индикаторы и KQL-запросы, ищут пробелы в покрытии и предлагают новые правила с оценкой числа срабатываний.\n\nДля будущего L1 вывод простой: рутинный триаж всё больше автоматизируют, и ценится умение проверить вердикт машины — понять, на каких данных он основан и чего в них не хватает.",
+      "primary_url": "https://www.microsoft.com/en-us/security/blog/2026/12/03/whats-new-in-microsoft-security-december-2026/",
+      "sources": [
+        {
+          "name": "Microsoft Security Blog",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/03/whats-new-in-microsoft-security-december-2026/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/12/In-The-Loop_BLOG_DEC.jpg"
+    }
+  ],
+  "deep_dive": {
+    "title": "C2 через GitHub: как SOC замечает бэкдор, который прячется в легитимном трафике",
+    "body": "Бэкдору нужно получать команды и отдавать результаты — это канал управления, C2. Раньше под него поднимали свой сервер, и его домен или IP можно было заблокировать. Теперь всё чаще используют легитимные сервисы: GitHub, SharePoint, Dropbox, Telegram. В кампании GitDoor бэкдор читал команды из коммитов одного репозитория и записывал результаты в другой. Для межсетевого экрана это обычный HTTPS к api.github.com: домен в белых списках, сертификат настоящий, заблокировать сервис целиком нельзя. В ATT&CK это T1102 Web Service.\n\nЗацепка не в том, куда идёт трафик, а в том, кто его создаёт и как.\n\nКак это выглядит в логах:\n- **Процесс.** К GitHub ходят git.exe, браузеры, IDE и программы обновления. Если в Sysmon 3 (сетевое соединение) или 22 (DNS-запрос) к api.github.com обращается powershell.exe, rundll32.exe или неизвестный exe из Temp или Users\\Public — это повод разобраться.\n- **Хост.** Почтовый сервер, контроллер домена или ноутбук бухгалтера, которые регулярно ходят в GitHub API, — аномалия сама по себе.\n- **Ритм (beaconing).** Бэкдор опрашивает канал регулярно, каждые несколько минут, даже ночью. В журналах прокси это ровная «гребёнка» запросов от одного процесса.\n- **Объём.** Долго идут мелкие запросы, а потом — всплеск отправки: выгрузка украденного.\n\nЧто делать при срабатывании:\n- найти процесс, его родителя, путь и подпись, проверить хеш;\n- выяснить, когда файл появился и как закрепился: службы, задачи, автозапуск;\n- поискать тот же процесс или хеш на других хостах;\n- при подтверждении изолировать хост и эскалировать на L2.\n\nЗапрос ниже ищет в Microsoft Defender for Endpoint обращения к GitHub, Dropbox, Telegram и Pastebin от процессов, которые обычно туда не ходят, и считает, в течение скольких разных часов это происходило. Чем больше часов — тем больше похоже на beaconing. Список «обычных» программ придётся подстроить под свою инфраструктуру.",
+    "tags": [
+      "Command and Control",
+      "Сеть",
+      "Windows",
+      "Threat Hunting"
+    ],
+    "query": {
+      "lang": "KQL",
+      "code": "let services = dynamic([\"api.github.com\", \"raw.githubusercontent.com\", \"gist.githubusercontent.com\",\n                         \"api.dropboxapi.com\", \"api.telegram.org\", \"pastebin.com\"]);\nlet usual = dynamic([\"git.exe\", \"chrome.exe\", \"msedge.exe\", \"firefox.exe\", \"code.exe\",\n                      \"devenv.exe\", \"githubdesktop.exe\", \"dropbox.exe\", \"telegram.exe\"]);\nDeviceNetworkEvents\n| where Timestamp > ago(7d)\n| where RemoteUrl has_any (services)\n| where InitiatingProcessFileName !in~ (usual)\n| summarize Connections = count(), ActiveHours = dcount(bin(Timestamp, 1h)),\n            FirstSeen = min(Timestamp), LastSeen = max(Timestamp)\n    by DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, RemoteUrl\n| where ActiveHours >= 6\n| order by ActiveHours desc"
+    },
+    "links": [
+      {
+        "name": "MITRE ATT&CK: T1102 Web Service",
+        "url": "https://attack.mitre.org/techniques/T1102/"
+      },
+      {
+        "name": "Apiiro: как восстановили 80 тысяч команд GitDoor",
+        "url": "https://apiiro.com/blog/gitdoor"
+      },
+      {
+        "name": "Kaspersky: Operation ShadowCloud, часть 1 (GitDoor)",
+        "url": "https://securelist.com/operation-shadowcloud-gitdoor/122004/"
+      },
+      {
+        "name": "Elastic: Connection to Commonly Abused Web Services",
+        "url": "https://www.elastic.co/guide/en/security/current/connection-to-commonly-abused-web-services.html"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": "C2 (Command and Control)",
+      "ru": "канал управления",
+      "definition": "Способ, которым атакующий отдаёт команды заражённым машинам и получает от них данные. Это может быть свой сервер или легитимный сервис вроде GitHub или Telegram.",
+      "tags": [
+        "Тактики",
+        "Сеть"
+      ]
+    },
+    {
+      "term": "Beaconing",
+      "ru": "маячковый трафик",
+      "definition": "Регулярные обращения заражённой машины к C2 через почти равные промежутки времени, чтобы забрать новые команды. Ровный ритм запросов от одного процесса — частый признак бэкдора.",
+      "tags": [
+        "Сеть",
+        "Threat Hunting"
+      ]
+    },
+    {
+      "term": "DDoS (Distributed Denial of Service)",
+      "ru": "распределённая атака типа «отказ в обслуживании»",
+      "definition": "Атака, при которой множество устройств одновременно заваливают сайт или сервис запросами, пока он не перестанет отвечать. Данные при этом обычно не крадут, но DDoS может отвлекать внимание от параллельного взлома.",
+      "tags": [
+        "Сеть",
+        "Impact"
+      ]
+    }
+  ],
+  "career": [],
+  "quiz": {
+    "question": "EDR показывает: на ноутбуке бухгалтера процесс update.exe из C:\\Users\\Public\\ каждые 10 минут обращается к api.github.com. Пользователь говорит, что ничего не устанавливал. Это ложное срабатывание? Что вы сделаете?",
+    "answer": "Скорее всего, нет: бухгалтеру незачем ходить в GitHub API, исполняемый файл лежит в общедоступной папке, а ровный ритм запросов похож на beaconing — опрос C2-канала. Так работают бэкдоры вроде GitDoor, которые прячут управление в легитимном сервисе.\n\nЧто сделать:\n- проверить подпись, хеш и репутацию update.exe, найти родительский процесс и время появления файла;\n- посмотреть, как он закрепился: службы, запланированные задачи, ключи автозапуска;\n- поискать тот же файл и такие же обращения на других хостах;\n- изолировать хост через EDR и эскалировать на L2 с таймлайном. Блокировать GitHub для всей компании не нужно — разбираемся с процессом и хостом."
+  }
+}
