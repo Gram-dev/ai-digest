@@ -3,7 +3,7 @@
   "date": "2026-12-05",
   "generated_at": "2026-12-05T07:58:58+03:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "По данным The New York Times, за взломами ЦРУ, ФБР и Минсельхоза США могут стоять связанные с Китаем хакеры с AI-фреймворком ARTEX. Облачный провайдер IONOS признал, что атакующие добрались до учётных данных и конфигураций, а Woolworths — до базы с 14 млн записей клиентов. В России DDoS-атака нарушила работу сайта РБК, а CISA дала ведомствам три дня на уязвимости в PingIDM и Azure API Management.",
   "incidents": [
     {
@@ -41,6 +41,11 @@
         ],
         "logs": "Microsoft советует ловить ARTEX по поведению, а не по сигнатурам: он не маскируется, но работает очень быстро.\n- Веб-серверы и WAF: всплеск разнообразных запросов с одного адреса, много ошибок 4xx, переход к следующему этапу атаки за минуты.\n- Прокси и WAF: user agent по умолчанию artex-enrich/ и norma/ — полезный сигнал, но его легко подменить.\n- Entra ID: входы одного сервисного принципала в несколько приложений с одного IP, ошибки неверного секрета (7000215, 7000222), а затем успешный вход.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     },
     {
@@ -84,6 +89,11 @@
         ],
         "logs": "Трафик к GitHub сам по себе нормален — подозрителен процесс, который его создаёт (подробно — в разборе дня).\n- Sysmon 3 и 22 / EDR: обращения к api.github.com и raw.githubusercontent.com от процессов не из Program Files, особенно из Temp и Users\\Public.\n- Прокси: регулярные запросы к GitHub API с серверов и рабочих станций, где нет разработчиков.\n- Контроллеры домена: событие 5136 об изменении объектов групповой политики и новые запланированные задачи, разосланные через GPO.",
         "ioc_url": "https://securelist.com/operation-shadowcloud-gitdoor/122004/"
+      },
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhAUAwYTyuQ6tFeY10Yrxn72_bN7DsrrLJcTi8hIlskE3ipF1pXdp_-07O9zxs9BXS7WBIgrotcjPewdZFuf1I_qXfi1uNDUaqcf7XI1a_p9p146fhwP7S_b3vMZARZAQWjeIuCHDxIlPgZkSAmCo8-KmL1AA489-bJbXiaGh6CKMXM7iU1-sULrwO7zEA/s1600/chinese-github.png",
+        "image_page": "https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html",
+        "video": null
       }
     },
     {
@@ -117,6 +127,11 @@
         ],
         "logs": "Если ваш облачный провайдер сообщил о взломе, а момент проникновения неизвестен, проверяйте как можно глубже назад.\n- Журналы облака и Kubernetes audit: действия от служебных учёток провайдера и входы с незнакомых адресов.\n- VPN и межсетевые экраны: туннели со старыми PSK и подключения из неожиданных сетей.\n- Серверы: новые ключи в authorized_keys, неизвестные пользователи и cron-задачи.\n- Почта: фишинг «от IONOS» — мошенники быстро подхватывают такие новости.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://www.blogspan.net/wp-content/uploads/2026/12/glasfaser-patchfeld-rechenzentrum.jpg",
+        "image_page": "https://www.blogspan.net/ionos-angriff-zugangsdaten-kundensysteme/",
+        "video": null
       }
     },
     {
@@ -148,6 +163,11 @@
         "techniques": [],
         "logs": "Утечку клиентской базы обычно видно как необычную выгрузку.\n- Журналы БД и приложения: массовые выборки из таблиц клиентов, запросы от учёток, которые раньше так не делали.\n- DLP и прокси: крупные исходящие передачи с серверов БД или из сегмента приложений.\n- Почтовый шлюз после утечки: письма с доменов-двойников бренда со ссылками «проверить баллы» — фишинг по украденным данным.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://www.bleepstatic.com/content/hl-images/2026/12/04/Woolworths-store.jpg",
+        "image_page": "https://bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians",
+        "video": null
       }
     },
     {
@@ -181,6 +201,11 @@
         ],
         "logs": "Аналитик L1 обычно видит DDoS не в SIEM, а в мониторинге доступности и в консоли защиты от DDoS.\n- CDN, anti-DDoS и WAF: резкий рост запросов в секунду, одинаковые user agent, удары по одному «тяжёлому» URL (поиск, фильтры).\n- Веб-серверы и балансировщики: рост ошибок 5xx, таймауты, исчерпание соединений.\n- Не забывайте про другие алерты в это же время: DDoS иногда отвлекает внимание от настоящего взлома.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://www.anti-malware.ru/files/images/source/rbc-ddos-600x450.png",
+        "image_page": "https://www.anti-malware.ru/news/2026-12-04-111332/52288",
+        "video": null
       }
     },
     {
@@ -218,6 +243,11 @@
         ],
         "logs": "Перед праздниками полезно заранее подготовить поиск по сезонным темам.\n- Почтовый шлюз: внешние письма с темами «корпоратив», «смета», «премия», ZIP-вложения, домены моложе 30 дней.\n- Прокси и DNS: переход на свежий домен с формой входа сразу после открытия письма.\n- Sysmon 1 / EDR: запуск .exe, .js, .vbs или .lnk из временной папки архиватора, родитель — explorer.exe или архиватор.\n- Журналы входа: вход сотрудника HR или бухгалтерии с нового IP вскоре после клика.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     },
     {
@@ -247,6 +277,11 @@
         ],
         "logs": "Когда приходит список утекших учёток, задача L1 — проверить, не пользовались ли ими.\n- AD (4624, 4625) и VPN: входы этих учёток с новых IP, стран и устройств, особенно ночью.\n- Серия 4625, а затем 4624: перебор паролей из утечки и успешный вход.\n- Почта и SSO: новые правила пересылки и новые методы MFA после входа с незнакомого адреса.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://img.gazeta.press/files3/149/19847149/pass1-pic_32ratio_900x600-900x600-33337.jpg",
+        "image_page": "https://www.gazeta.press/tech/news/2026/12/04/29896351.shtml",
+        "video": null
       }
     }
   ],
@@ -280,7 +315,12 @@
       "cvss": "9.8",
       "exploited": true,
       "patch": "Исправлено Microsoft на стороне платформы 19 ноября. Клиентам нужно перевыпустить секреты у источника, отключить устаревший direct management API и перегенерировать tenant access keys.",
-      "detect": "Проверьте AzureActivity на операции чтения секретов APIM (namedValues/listValue, subscriptions/listSecrets). Обращения через direct management API туда не попадают, поэтому чистый результат ничего не гарантирует. Смотрите входы сервисных принципалов, чьи секреты хранились в APIM, с новых IP (AADServicePrincipalSignInLogs), новые подписки в APIM и необычный расход у провайдеров AI-моделей — с периода до 19 ноября."
+      "detect": "Проверьте AzureActivity на операции чтения секретов APIM (namedValues/listValue, subscriptions/listSecrets). Обращения через direct management API туда не попадают, поэтому чистый результат ничего не гарантирует. Смотрите входы сервисных принципалов, чьи секреты хранились в APIM, с новых IP (AADServicePrincipalSignInLogs), новые подписки в APIM и необычный расход у провайдеров AI-моделей — с периода до 19 ноября.",
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "CISA дала ведомствам три дня на две уязвимости в PingIDM",
@@ -315,7 +355,12 @@
       "cvss": "9.3 (CVSS 4.0)",
       "exploited": true,
       "patch": "Для CVE-2026-80325 — версии 8.1.2, 8.0.3 или 7.5.4 плюс изменение конфигурации по бюллетеню PingIDM-SECADV202607. Для CVE-2026-80326 исправленные версии публично указаны не для всех веток — уточняйте у Ping Identity.",
-      "detect": "В журналах аудита PingIDM ищите изменения объектов политики и скриптов, копирование managed objects пользователями с низкими правами, а сразу после этого — создание учёток и выдачу ролей. Ограничьте сетевой доступ к PingIDM и сохраните журналы до очистки: CISA требует криминалистической проверки."
+      "detect": "В журналах аудита PingIDM ищите изменения объектов политики и скриптов, копирование managed objects пользователями с низкими правами, а сразу после этого — создание учёток и выдачу ролей. Ограничьте сетевой доступ к PingIDM и сохраните журналы до очистки: CISA требует криминалистической проверки.",
+      "media": {
+        "image": "https://www.rescana.com/post/img/pingidm-cve-2026-80325-and-cve-2026-80326-script-execution-and-access-control-bypass-exploited-update-now-cover-v1.png",
+        "image_page": "https://www.rescana.com/post/pingidm-cve-2026-80325-and-cve-2026-80326-script-execution-and-access-control-bypass-exploited-update-now",
+        "video": null
+      }
     },
     {
       "title": "Уязвимость в TeamCity начали эксплуатировать через сутки после раскрытия",
@@ -347,7 +392,12 @@
       "cvss": "9.1",
       "exploited": true,
       "patch": "Версии 2026.1.7, 2026.2.3 или 2026.3. Для серверов 2021.2 и новее, которые нельзя обновить, — плагин-патч без перезапуска. TeamCity Cloud обновлён автоматически.",
-      "detect": "В журналах веб-доступа TeamCity смотрите запросы к /app/agents и вложенным путям с внешних адресов, особенно серии с перебором ID агентов. Проверьте неизвестные агенты, неожиданные изменения артефактов и результатов сборок. Индикаторы компрометации JetBrains опубликовала в бюллетене; доступ к /app/agents стоит ограничить доверенными адресами."
+      "detect": "В журналах веб-доступа TeamCity смотрите запросы к /app/agents и вложенным путям с внешних адресов, особенно серии с перебором ID агентов. Проверьте неизвестные агенты, неожиданные изменения артефактов и результатов сборок. Индикаторы компрометации JetBrains опубликовала в бюллетене; доступ к /app/agents стоит ограничить доверенными адресами.",
+      "media": {
+        "image": "https://www.securityweek.com/wp-content/uploads/2026/08/Jetbrains.jpeg",
+        "image_page": "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/",
+        "video": null
+      }
     },
     {
       "title": "Уязвимости в медицинской системе OpenEMR атакуют с первых суток после раскрытия",
@@ -399,7 +449,12 @@
       "cvss": "",
       "exploited": true,
       "patch": "OpenEMR 8.5.0 закрывает все восемь уязвимостей, пять из них исправлены ещё в 8.3.0. Если обновиться сразу нельзя — закройте прямой доступ из интернета.",
-      "detect": "В журналах веб-сервера ищите запросы к fee sheet и Patient Finder с SQL-конструкциями и параметры с путями вида ../. На сервере — новые .php-файлы в каталогах OpenEMR, запуск оболочки от имени веб-сервера, новые ключи в authorized_keys. Если система была доступна из интернета до обновления, проверьте её по индикаторам из отчёта VulnCheck."
+      "detect": "В журналах веб-сервера ищите запросы к fee sheet и Patient Finder с SQL-конструкциями и параметры с путями вида ../. На сервере — новые .php-файлы в каталогах OpenEMR, запуск оболочки от имени веб-сервера, новые ключи в authorized_keys. Если система была доступна из интернета до обновления, проверьте её по индикаторам из отчёта VulnCheck.",
+      "media": {
+        "image": "https://www.bleepstatic.com/content/hl-images/2026/12/04/hospital.jpg",
+        "image_page": "https://bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft",
+        "video": null
+      }
     }
   ],
   "tools": [
@@ -418,7 +473,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.elastic.co/docs/_static/og-default.png?v=9853dc31bc187ecd",
+        "image_page": "https://www.elastic.co/guide/en/security/current/connection-to-commonly-abused-web-services.html",
+        "video": null
+      }
     },
     {
       "title": "Microsoft Defender: агент триажа сам разбирает фишинг от пользователей и password spray",
@@ -432,7 +492,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/12/In-The-Loop_BLOG_DEC.jpg"
+      "image_url": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/12/In-The-Loop_BLOG_DEC.jpg",
+      "media": {
+        "image": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/12/In-The-Loop_BLOG_DEC.jpg",
+        "image_page": "https://www.microsoft.com/en-us/security/blog/2026/12/03/whats-new-in-microsoft-security-december-2026/",
+        "video": null
+      }
     }
   ],
   "deep_dive": {
