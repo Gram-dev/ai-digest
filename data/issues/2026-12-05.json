@@ -3,7 +3,7 @@
   "date": "2026-12-05",
   "generated_at": "2026-12-05T07:06:16+03:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "4 декабря рынок развернулся против AI: отчёт WSJ о том, что выручка OpenAI два месяца стоит на $50 млрд в год, опустил Nasdaq на 2,4%, а Nvidia — на 7,8%. Вечером слух о доказательстве P = BQP, который OpenAI опровергла, помог уронить биткоин ниже $42 тыс. Anthropic ответила OpenAI своей кривой потерь и спором о том, как сдерживать гонку; из Китая пришли компактная открытая Qwen4-35B-A3B и заявка Tencent на 52 решённые открытые задачи по математике; в США апелляционный суд вернул иск изданий к OpenAI, а Chrome назначил дату отказа от сертификатов на ключах P-256.",
   "opinions": [
     {
@@ -59,7 +59,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "OpenAI опровергла слух о доказательстве P = BQP, но биткоин успел упасть ниже $42 тыс.",
@@ -92,7 +97,15 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": {
+          "kind": "x",
+          "url": "https://x.com/danintheory/status/2128996152158904401"
+        }
+      }
     },
     {
       "title": "Anthropic показала кривую потерь своих моделей и предложила ограничивать гонку не одним показателем",
@@ -121,7 +134,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://assets.claude.com/c8b5af0023e406e9fb7799cef1d0662606879353.png",
+        "image_page": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+        "video": null
+      }
     },
     {
       "title": "Alibaba выложила Qwen4-35B-A3B — первую открытую модель среднего размера из линейки Qwen4",
@@ -154,7 +172,15 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": {
+          "kind": "x",
+          "url": "https://x.com/Alibaba_Qwen/status/2128672205282435077"
+        }
+      }
     },
     {
       "title": "Tencent заявила, что Hy4 решила 52 открытые математические задачи, и выложила агентов HyProver",
@@ -175,7 +201,15 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": {
+          "kind": "x",
+          "url": "https://x.com/TencentHunyuan/status/2128698884457402507"
+        }
+      }
     },
     {
       "title": "Апелляционный суд вернул в работу иск Raw Story и AlterNet к OpenAI",
@@ -196,7 +230,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Chrome с 15 марта 2027 года начнёт предупреждать о сайтах с сертификатами на ключах ECDSA P-256",
@@ -217,7 +256,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://blog.google/static/blogv2/images/google-1000x1000.png?version=pr20261202-2024",
+        "image_page": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+        "video": null
+      }
     },
     {
       "title": "Google открыла Gemini 4 Neon в режиме AI Mode в поиске",
@@ -242,7 +286,15 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": {
+          "kind": "x",
+          "url": "https://x.com/Google/status/2128672364518887798"
+        }
+      }
     },
     {
       "title": "Sembcorp и BB Holding начали строить во Вьетнаме дата-центр за $480 млн",
@@ -255,7 +307,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://fortune.com/img-assets/wp-content/uploads/2026/12/GettyImages-2211413767-e1796392639258.jpg?resize=1200,600",
+        "image_page": "https://fortune.com/2026/12/04/vietnam-data-center-ai-ho-chi-minh-city/",
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -278,7 +335,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://codelabs.developers.google.com/_static/images/translated.svg?hl=ru",
+        "image_page": "https://codelabs.developers.google.com/getting-started-with-gemini-decisions-api",
+        "video": null
+      }
     },
     {
       "title": "Как запустить Qwen4-35B-A3B у себя: Unsloth, Ollama и Claude Code",
@@ -299,7 +361,15 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": {
+          "kind": "x",
+          "url": "https://x.com/UnslothAI/status/2128672937003917660"
+        }
+      }
     },
     {
       "title": "jevmem: общие правила проекта для Claude Code, Cursor и Codex в одном файле",
@@ -324,7 +394,17 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://repository-images.githubusercontent.com/1381397567/807c7845-01fa-4f0f-899a-214011031b8f",
+        "image_page": "https://github.com/avinash-jetwani/jevmem",
+        "video": {
+          "kind": "file",
+          "url": "https://private-user-images.githubusercontent.com/56384605/675957957-c8a7eced-c427-4ef6-85f2-124eb34ad291.mp4?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTY0NDM5MDksIm5iZiI6MTc5NjQ0MzYwOSwicGF0aCI6Ii81NjM4NDYwNS82NzU5NTc5NTctYzhhN2VjZWQtYzQyNy00ZWY2LTg1ZjItMTI0ZWIzNGFkMjkxLm1wND9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEyMDUlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMjA1VDA0MDY0OVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTE4YTBhYTBkNGUxYjExZDcxNTNkOWY3NjY5OGUyYjhiMjBiMDFmNzBlNGIyM2QxYjhjZGZjMjRkZWY5Nzk4YTEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT12aWRlbyUyRm1wNCJ9.6osKi3wrNJ93PiUR5Ye5ktPen92_uixd1n6csKRg_Mo",
+          "mime": "video/mp4",
+          "poster": "https://repository-images.githubusercontent.com/1381397567/807c7845-01fa-4f0f-899a-214011031b8f"
+        }
+      }
     }
   ]
 }
