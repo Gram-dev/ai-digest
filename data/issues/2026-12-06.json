@@ -1,0 +1,197 @@
+{
+  "number": 6,
+  "date": "2026-12-06",
+  "generated_at": "2026-12-06T07:19:52+03:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Суббота прошла под знаком криптографии и безопасности: OpenAI и Anthropic признали, что их невыпущенные модели нашли слабости в шифровании интернета, ФБР предупредило об автоматизированных AI-атаках, а глава MI6 предложила Западу и Китаю «горячие линии» по AI. Кроме того, OpenAI выложила заявленное опровержение гладкой 4D-гипотезы Пуанкаре, в Лондоне прошёл марш за регулирование AI, а стенограмма допроса Хуанга показала, как Трамп торговался за долю от продаж Nvidia в Китай.",
+  "opinions": [
+    {
+      "author": "Блейз Метревели",
+      "context": "глава британской разведки MI6, на Doha Forum о том, почему риски AI нельзя решать в одиночку",
+      "quote": "Модель, выпущенная где угодно, может стать угрозой повсюду.",
+      "url": "https://www.cbsnews.com/news/uk-spy-mi6-chief-blaise-metreweli-ai-risks/"
+    },
+    {
+      "author": "Брюс Шнайер",
+      "context": "криптограф, о споре, стоит ли держать в секрете криптографические находки AI",
+      "quote": "Путь к лучшей безопасности — это раскрытие. Прикрываясь двусмысленностью, безопаснее не станешь.",
+      "url": "https://www.digitaltoday.co.kr/en/view/135517/dispute-over-keeping-ai-cryptography-research-secret-vs-disclosure-for-safety"
+    },
+    {
+      "author": "Майк Перл",
+      "context": "журналист Gizmodo, о совместном заявлении OpenAI и Anthropic про слабости в шифровании",
+      "quote": "По сути: это были мы, и поверьте, что открытия реальны, но что именно мы нашли, не скажем.",
+      "url": "https://gizmodo.com/openai-and-anthropic-are-vagueposting-about-cryptography-again-2000849464"
+    }
+  ],
+  "news": [
+    {
+      "title": "OpenAI и Anthropic: невыпущенные модели нашли слабости в шифровании интернета",
+      "body": "5 декабря OpenAI и Anthropic опубликовали совместное заявление: при тестировании ещё не выпущенных моделей исследователи обеих компаний независимо друг от друга нашли слабости в части криптографии, которая защищает интернет. По словам компаний, изъяны заложены в самой математике и существовали всегда, но постквантовые стандарты NIST они не затрагивают, и прямой угрозы для людей сейчас нет.\n\nГлавное:\n- о находках компании сообщили правительству США; на них ссылалось предупреждение АНБ от 2 декабря;\n- свои системы OpenAI и Anthropic переведут на постквантовую криптографию в первой половине 2027 года, а не через «несколько лет», критичные системы — раньше;\n- методы и сроки открытий не раскрываются, доступ к результатам ограничен, защиту самых сильных моделей усилили;\n- какие именно алгоритмы уязвимы, не названо.\n\nGizmodo назвал заявление расплывчатым: проверить его извне невозможно. На фоне страхов вокруг шифрования биткоин 5 декабря, по данным CNBC, опускался ниже $41 тыс. — вдвое ниже уровня месячной давности.",
+      "primary_url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "sources": [
+        {
+          "name": "Anthropic",
+          "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+        },
+        {
+          "name": "OpenAI",
+          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/"
+        },
+        {
+          "name": "Gizmodo",
+          "url": "https://gizmodo.com/openai-and-anthropic-are-vagueposting-about-cryptography-again-2000849464"
+        },
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/05/bitcoin-ai-encryption-quantum-risk.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://assets.claude.com/6d4a0d28992ade92d6fa63646fd9c9d318245c6c.jpg"
+    },
+    {
+      "title": "OpenAI выложила заявленное опровержение гладкой гипотезы Пуанкаре в размерности 4",
+      "body": "4–5 декабря в открытом репозитории OpenAI с математическими работами её модели появилась 177-страничная рукопись «Exotic four-spheres detected by Khovanov homology» с подписью «OpenAI». В ней утверждается, что гладкая четырёхмерная гипотеза Пуанкаре неверна: построены гомотопические 4-сферы, которые инвариант из гомологий Хованова отличает от стандартной, то есть экзотические. Это последний открытый случай обобщённой гипотезы Пуанкаре.\n\nГлавное:\n- рукопись открывает серию из шести работ; к выводу ведут два пути — через гомологии Хованова и через неабелевы монополи;\n- сопутствующие статьи заявляют бесконечно много экзотических 4-сфер;\n- формализация в Lean покрывает только главное утверждение и опирается на монопольный аргумент, а в pull request сказано, что Lean и проверку Comparator при подготовке не запускали;\n- OpenAI называет репозиторий «сырыми исследовательскими данными»; в нём уже 736 рукописей.\n\nК утру 5 декабря публичных оценок от топологов не было: пока это заявка, а не принятая теорема.",
+      "primary_url": "https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026",
+      "sources": [
+        {
+          "name": "OpenAI на GitHub",
+          "url": "https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026"
+        },
+        {
+          "name": "OfficeChai",
+          "url": "https://officechai.com/ai/openai-says-it-has-disproved-the-smooth-4d-poincare-conjecture-the-last-open-piece-of-maths-most-famous-shape-problem/"
+        },
+        {
+          "name": "AI Weekly",
+          "url": "https://aiweekly.co/alerts/openai-posts-claimed-disproof-of-smooth-4d-poincar-conjecture"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Глава MI6 призвала Запад и Китай завести «горячие линии» на случай AI-кризисов",
+      "body": "5 декабря глава британской разведки MI6 Блейз Метревели выступила на Doha Forum в Катаре и заявила, что AI несёт «потенциально катастрофические риски», в том числе через химическое, биологическое и автономное оружие. По её словам, мир ждёт период масштабных и сложных киберпотрясений.\n\nГлавное:\n- Метревели предложила Западу и Китаю договориться о горячих линиях, обмене данными об инцидентах, тестировании и оценке моделей — соглашаться во всём остальном для этого не нужно;\n- рекурсивное самоулучшение AI она назвала делом ближайшего будущего и потребовала механизмов, которые не дадут возможностям моделей выйти из-под надзора;\n- разработчиков она призвала открыть лаборатории для внешних проверок и оставлять за людьми ключевые решения;\n- Великобритания хочет использовать председательство в G20, чтобы добиться глобального соглашения по AI.",
+      "primary_url": "https://www.cbsnews.com/news/uk-spy-mi6-chief-blaise-metreweli-ai-risks/",
+      "sources": [
+        {
+          "name": "CBS News / AP",
+          "url": "https://www.cbsnews.com/news/uk-spy-mi6-chief-blaise-metreweli-ai-risks/"
+        },
+        {
+          "name": "Gizmodo",
+          "url": "https://gizmodo.com/u-k-spy-chief-calls-for-ai-crisis-hotlines-with-china-2000849471"
+        },
+        {
+          "name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-05/mi6-chief-urges-ai-crisis-hotlines-for-unprecedented-danger"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "ФБР: хакеры поручают AI целые этапы атак на госорганы и компании США",
+      "body": "5 декабря ФБР предупредило, что злоумышленники всё чаще доверяют AI-инструментам сразу несколько этапов взлома — от разведки до кражи данных — почти без участия людей и быстрее, чем справились бы операторы. Об этом сообщил Bloomberg; такие кампании отслеживают как минимум с октября.\n\nГлавное:\n- цели — критическая инфраструктура, госорганы и правоохранительные ведомства;\n- среди целей называют несекретную систему ЦРУ для анализа открытых данных, базу Национального центра криминальной информации ФБР (NCIC) и системы Министерства сельского хозяйства США;\n- по подозрениям чиновников, связанные с Китаем хакеры применяли AI-инструмент Artex; официально причастность Китая не подтверждена, масштаб взломов неизвестен;\n- ФБР советует в первую очередь защищать публичные сервисы, порталы для сотрудников и поставщиков и облачные системы.\n\nРанее ФБР уже выпускало отдельное предупреждение об Artex.",
+      "primary_url": "https://www.bloomberg.com/news/articles/2026-12-05/fbi-warns-ai-is-helping-hackers-automate-attacks-on-us-targets",
+      "sources": [
+        {
+          "name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-05/fbi-warns-ai-is-helping-hackers-automate-attacks-on-us-targets"
+        },
+        {
+          "name": "LB.ua",
+          "url": "https://en.lb.ua/news/2026/12/05/53050_fbi_warns_hackers_using_ai.html"
+        },
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/fbi-warns-artex-ai-hacking-tool-is-powering-global-cyberattacks/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Стенограмма допроса Хуанга: Трамп хотел 50% с продаж чипов Nvidia в Китай",
+      "body": "Комитет Палаты представителей по иностранным делам и комитет по КПК поздно вечером 4 декабря по времени США опубликовали стенограмму 11-часового закрытого допроса Дженсена Хуанга от 1 декабря; ключевые детали СМИ разбирали 5 декабря. По подсчёту комитетов, Хуанг 138 раз ответил «не помню» и 122 раза — «не знаю».\n\nГлавное:\n- по словам Хуанга, Трамп сначала хотел, чтобы государство получало 50% с некоторых продаж чипов в Китай; Хуанг предлагал 15%, сошлись на 25%;\n- он рассказал, что оставлял устройства с непубличными данными Nvidia в комнате, куда имела доступ бывшая руководительница Megaspeed, хотя через два дня в Сенате сказал обратное;\n- на Megaspeed, по его словам, приходилось несколько миллиардов долларов выручки Nvidia;\n- вице-президент Вэнс, по словам Хуанга, звонил ему и говорил, что администрация поддерживает его возвращение на пост CEO.\n\nNvidia отложила квартальный отчёт 10-Q из-за «существенных недостатков» внутреннего контроля, а на следующей неделе Хуанг даст закрытые показания комитету по разведке.",
+      "primary_url": "https://www.opb.org/article/2026/12/05/u-s-house-releases-more-details-of-jensen-huangs-testimony/",
+      "sources": [
+        {
+          "name": "NPR / OPB",
+          "url": "https://www.opb.org/article/2026/12/05/u-s-house-releases-more-details-of-jensen-huangs-testimony/"
+        },
+        {
+          "name": "Bloomberg / The Edge",
+          "url": "https://theedgemalaysia.com/node/828594"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "В Лондоне прошёл марш за регулирование AI и против новых дата-центров",
+      "body": "5 декабря в Лондоне прошёл «Марш против машин»: несколько сотен человек собрались у здания BBC Broadcasting House и через Оксфорд-стрит дошли до Даунинг-стрит. Акцию организовали кампания Pull The Plug UK и Extinction Rebellion.\n\nГлавное:\n- требования — государственное регулирование AI, сокращение строительства дата-центров и больше демократического контроля над решениями об AI;\n- приехали жители мест, где планируют дата-центры: Манчестера, Девона, Кардиффа;\n- основательница кампании No Leeds Datacentre Лианна Мари Миз сказала, что неприятие AI объединяет людей самых разных политических взглядов;\n- участники несли гигантские куклы Илона Маска и Марка Цукерберга.\n\nПредыдущая крупная акция, митинг PauseAI 21 ноября, собрала около 1000 человек.",
+      "primary_url": "https://www.theguardian.com/technology/2026/dec/05/protesters-march-london-demand-ai-regulation",
+      "sources": [
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/05/protesters-march-london-demand-ai-regulation"
+        },
+        {
+          "name": "Evening Standard",
+          "url": "https://www.aol.co.uk/articles/protesters-march-downing-street-london-150714000.html"
+        },
+        {
+          "name": "The Brief",
+          "url": "https://www.thebrief.news/en/standard/article/50631/central-london-march-calls-for-government-regulation-of-ai"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    }
+  ],
+  "guides": [
+    {
+      "title": "Как самому проверить математику OpenAI: устройство репозитория openai/math",
+      "body": "В репозиторий openai/math 4–5 декабря добавили заявленное опровержение гладкой 4D-гипотезы Пуанкаре. Он устроен так, чтобы результаты можно было проверять независимо; лицензия — Apache-2.0.\n\nЧто где лежит:\n- preprints/ — PDF и исходники рукописей с инструкциями по сборке и цитированию;\n- lean/ — библиотека Lean, каталог formalization.yaml и инструкции для проверки инструментом Comparator;\n- reasoning_traces/ — сокращённые пересказы рассуждений модели для части результатов;\n- CONTENTS.md и overview.pdf — карта рукописей по разделам математики.\n\nLean-доказательства есть примерно у 42% основных результатов, поэтому сначала стоит открыть formalization.yaml и проверить, формализовано ли нужное утверждение. Сами авторы предупреждают, что в неформализованных результатах возможны ошибки.",
+      "primary_url": "https://github.com/openai/math",
+      "sources": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/openai/math"
+        },
+        {
+          "name": "AI Weekly",
+          "url": "https://aiweekly.co/alerts/openai-posts-claimed-disproof-of-smooth-4d-poincar-conjecture"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Как в Cloudflare проверить, защищён ли сайт постквантовым шифрованием",
+      "body": "После заявления OpenAI и Anthropic полезно понять, какая доля трафика вашего сайта уже идёт с постквантовым обменом ключей. У клиентов Cloudflare это видно прямо в панели.\n\nКак проверить:\n- Observability → Analytics → HTTP Traffic, карточка TLS Key Exchange: там разбивка по группам обмена ключей;\n- отфильтруйте трафик не через гибрид X25519MLKEM768 — это клиенты без поддержки ML-KEM;\n- для детализации по запросам включите в Logpush или Log Explorer поле ClientTLSKeyExchangeGroup, а для соединений с вашим сервером — OriginTLSKeyExchangeGroup;\n- если ML-KEM нет вовсе, проверьте, что в SSL/TLS → Edge Certificates включён TLS 1.3: отдельной настройки для постквантового режима нет.\n\nПо данным Cloudflare Radar, гибридный ML-KEM использует около 70% браузерного трафика, но лишь около 15% серверов-источников.",
+      "primary_url": "https://blog.cloudflare.com/post-quantum-visibility/",
+      "sources": [
+        {
+          "name": "Cloudflare",
+          "url": "https://blog.cloudflare.com/post-quantum-visibility/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ]
+}
