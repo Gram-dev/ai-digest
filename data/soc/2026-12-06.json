@@ -3,7 +3,7 @@
   "date": "2026-12-06",
   "generated_at": "2026-12-06T07:55:28+03:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "ФБР предупредило, что автономные AI-фреймворки уже атакуют госорганы и критическую инфраструктуру, и перечислило признаки, по которым их видно в логах; один из них, password spraying, — тема разбора дня. Два сюжета выходных — о подрядчиках: через поставщика ПО для тюрем группа Handala разослала угрозы на планшеты заключённых, а GL.iNet признала, что пугавшие клиентов reverse shell на роутерах открывала она сама. Канада подтвердила атаки через критические уязвимости в Veeam Service Provider Console.",
   "incidents": [
     {
@@ -47,6 +47,11 @@
         ],
         "logs": "Признаки у ФБР поведенческие, поэтому ищите скорость и масштаб, а не конкретные хеши.\n- Веб-серверы, WAF и API-шлюзы: всплески запросов с одного адреса, сотни обращений к API за минуты, «artex» в User-Agent.\n- Журналы входа (Entra ID, VPN, OWA): много неудачных входов в разные учётные записи с одного IP — password spraying.\n- AD и облачные каталоги: учётные записи, созданные пачкой за секунды (Windows 4720, журнал аудита Entra ID), входы сервисных принципалов с новых IP.",
         "ioc_url": "https://www.ic3.gov/PSA/2026/PSA261205"
+      },
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiY4OONl7PoCaw_4ZU7ft1xIr3ZQ4e1Xzbw4vigJ9jlY_IVIuqX1R4E2WCwnJdSuL6x4v8rfx9r3OQ7AqXJB1cpPd3LyoGhv2eNbO7oDkgTfUbLtO7DKKloy42hRX36XOIrRfcpfOor86dKMbLA9XL8Hiu4RjBPeMS4dQJ22Db78KSZqy9xOe8eOtINGw4/s1600/fbi-ai.png",
+        "image_page": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html",
+        "video": null
       }
     },
     {
@@ -75,6 +80,11 @@
         ],
         "logs": "Атака через подрядчика выглядит как действия доверенного сервиса, поэтому важен контекст.\n- Удалённый доступ подрядчиков (VPN, jump-серверы, RMM): входы в нерабочее время, с новых адресов, действия сразу на многих устройствах.\n- Консоли управления устройствами (MDM, панели вендора): массовая рассылка сообщений или команд на весь парк — сверяйте с плановыми работами.\n- Сетевые журналы: крупные исходящие передачи с серверов, где хранятся записи звонков и видео.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     },
     {
@@ -100,6 +110,11 @@
         ],
         "logs": "Исходящий reverse shell с сетевого устройства — повод для расследования, даже если потом окажется, что это вендор.\n- NetFlow и межсетевой экран: долгие исходящие сессии с роутеров и KVM на незнакомые адреса и редкие порты.\n- Журналы устройства: новые процессы, cron-задачи, изменённые конфигурации, команды из облака управления вне плановых обновлений.\n- Процесс: фиксируйте в тикете, какие удалённые действия поставщик согласовал, чтобы отличать их от атаки.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://www.bleepstatic.com/content/hl-images/2026/11/22/routers-kvms.jpg",
+        "image_page": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
+        "video": null
       }
     },
     {
@@ -125,6 +140,11 @@
         ],
         "logs": "Вымогательство без шифрования держится на краже данных, а её видно по объёмам.\n- Прокси, DLP и межсетевой экран: большие исходящие передачи (десятки гигабайт) с серверов баз данных и файловых хранилищ, особенно в облачные хранилища.\n- Журналы СУБД: массовые выборки из таблиц с IBAN и документами клиентов от сервисных учётных записей в нетипичное время.\n- Почта: письма с требованием выкупа, пришедшие сотрудникам, — тоже сигнал инцидента, их нужно передавать в SOC.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://pasqualepillitteri.it/uploads/img/news/mooney-attacco-hacker-h4x0r-laab-cover-v2.webp",
+        "image_page": "https://pasqualepillitteri.it/en/news/39743/mooney-confirms-cyberattack-no-ransom-paid",
+        "video": null
       }
     },
     {
@@ -151,6 +171,11 @@
         "techniques": [],
         "logs": "После утечки контактов обычно идёт вторая волна — фишинг от имени пострадавшей организации.\n- Почтовый шлюз: письма о «членстве», «взносах» или «проверке данных» с похожих доменов, ссылки на недавно зарегистрированные домены.\n- Журналы входа: попытки входа по адресам из утечки, в том числе password spraying по корпоративной почте.\n- Финансовые процессы: запросы на смену реквизитов от «знакомых» отправителей — проверяйте по второму каналу.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     }
   ],
@@ -189,7 +214,12 @@
       "cvss": "9.5",
       "exploited": true,
       "patch": "Исправлено в Veeam Service Provider Console 9.3.0.35057 (август 2026); уязвимы 9.2.1.33875 и более ранние сборки 9.x. В том же бюллетене среди затронутых продуктов — Veeam ONE 13.1.0.7034 и ранее (см. KB4892).",
-      "detect": "На сервере VSPC смотрите подключения агентов с новых IP и от незнакомых клиентов, повторную регистрацию уже известных агентов, выдачу их учётных данных. На сервере управления — новые файлы в каталогах приложения и веб-сервера и дочерние процессы (cmd.exe, powershell.exe) у служб Veeam (Sysmon 1, Windows 4688). На клиентских серверах — входы с учётными данными агентов из необычных мест и попытки удалить задания или сами резервные копии."
+      "detect": "На сервере VSPC смотрите подключения агентов с новых IP и от незнакомых клиентов, повторную регистрацию уже известных агентов, выдачу их учётных данных. На сервере управления — новые файлы в каталогах приложения и веб-сервера и дочерние процессы (cmd.exe, powershell.exe) у служб Veeam (Sysmon 1, Windows 4688). На клиентских серверах — входы с учётными данными агентов из необычных мест и попытки удалить задания или сами резервные копии.",
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi5U7YGcWksEQiJoUlL40RDdHxbxG-ahWKrS2QVQxxVMREzc3sNAghds2i1f_iVluq-OEKYCW-WKvqDr2ODQHPNW6-H7MxgXCVmsc57pRK3IkkFAfAYprON0CoS05jdc6u1sooXXEBG7aR5z0mKKHBpRd9_VaFZSoweplyANRJtF-rh9DXtpMWbmzs5hK1u/s1600/open-veeam.jpg",
+        "image_page": "https://cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777",
+        "video": null
+      }
     },
     {
       "title": "Zimbra: незакрытая уязвимость оставляет атакующему доступ к ящику даже после смены пароля",
@@ -221,7 +251,12 @@
       "cvss": "8.1",
       "exploited": false,
       "patch": "Для CVE-2026-137843 и CVE-2026-93648 исправлений нет: уязвимы версии 10.1.0–10.1.21, а 10.1.22 закрывает только уязвимости NGINX. Обновитесь до актуальной версии и вручную проверьте права loginAs во всех ящиках.",
-      "detect": "Проверьте списки доступа (ACL) почтовых ящиков на права loginAs, которые никто сознательно не выдавал: по данным Rapid7, вредоносная выдача не видна в разделе Delegates классического клиента. Ищите входы локальных учётных записей в чужие ящики и активность в ящике после того, как владелец сменил пароль. При подозрении на взлом одного сброса пароля мало: удалите лишние права и проверьте правила фильтрации и пересылки."
+      "detect": "Проверьте списки доступа (ACL) почтовых ящиков на права loginAs, которые никто сознательно не выдавал: по данным Rapid7, вредоносная выдача не видна в разделе Delegates классического клиента. Ищите входы локальных учётных записей в чужие ящики и активность в ящике после того, как владелец сменил пароль. При подозрении на взлом одного сброса пароля мало: удалите лишние права и проверьте правила фильтрации и пересылки.",
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh8o9fp1qseiQex27goemcSy12tMswG_U_6P5CyU6jFLFnKyucfmUuHX6Brjt0JW0Jja4vQEr31RJvojOcuFh5T8iPxFHwHdp2vazp54V93JJyaISuzleLQK6byeDaKhfaY0bCKv_Cx2ZWD9Ve99fBve5seQe4RKxqmpbQoEK4cAxsHjpUy7mpkHQmU13g/s1600/zimbra-hacking.png",
+        "image_page": "https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html",
+        "video": null
+      }
     }
   ],
   "tools": [
@@ -236,7 +271,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.elastic.co/docs/_static/og-default.png?v=9853dc31bc187ecd",
+        "image_page": "https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/integrations/azure/credential_access_entra_id_brute_force_activity",
+        "video": null
+      }
     },
     {
       "title": "«Яндекс» выпустил AI-пентестер для непрерывной проверки веб-приложений и API",
@@ -250,7 +290,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://www.anti-malware.ru/files/images/source/yandex_ai_pentester-news.png"
+      "image_url": "https://www.anti-malware.ru/files/images/source/yandex_ai_pentester-news.png",
+      "media": {
+        "image": "https://www.anti-malware.ru/files/images/source/yandex_ai_pentester-news.png",
+        "image_page": "https://www.anti-malware.ru/news/2026-12-04-111332/52278",
+        "video": null
+      }
     }
   ],
   "deep_dive": {
