@@ -1,0 +1,322 @@
+{
+  "number": 6,
+  "date": "2026-12-06",
+  "generated_at": "2026-12-06T07:55:28+03:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "ФБР предупредило, что автономные AI-фреймворки уже атакуют госорганы и критическую инфраструктуру, и перечислило признаки, по которым их видно в логах; один из них, password spraying, — тема разбора дня. Два сюжета выходных — о подрядчиках: через поставщика ПО для тюрем группа Handala разослала угрозы на планшеты заключённых, а GL.iNet признала, что пугавшие клиентов reverse shell на роутерах открывала она сама. Канада подтвердила атаки через критические уязвимости в Veeam Service Provider Console.",
+  "incidents": [
+    {
+      "title": "ФБР: автономные AI-фреймворки атакуют госорганы, полицию и критическую инфраструктуру",
+      "body": "5 декабря ФБР выпустило публичное предупреждение PSA261205. Оно расширяет ноябрьский бюллетень FLASH, который касался одного инструмента, ARTEX, на весь класс AI-фреймворков для атак. По данным ФБР, такие кампании идут как минимум с октября: человек выбирает цели и контролирует процесс, а агент сам планирует шаги, запускает инструменты, читает результаты и переходит к следующему этапу — от разведки до кражи данных. Цели — госорганы, правоохранительные органы и критическая инфраструктура.\n\nФБР перечисляет поведенческие признаки: всплески разведочного трафика, очень быстрые запросы к API, учётные записи, созданные за секунды, строку «artex» в user agent или именах учёток, password spraying против страниц входа. К предупреждению приложены индикаторы в формате STIX, но облачные IP-адреса быстро переходят к другим владельцам, поэтому перед блокировкой их советуют сверять со свежей телеметрией.",
+      "primary_url": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html"
+        },
+        {
+          "name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-05/fbi-warns-ai-is-helping-hackers-automate-attacks-on-us-targets"
+        },
+        {
+          "name": "CISOCLUB",
+          "url": "https://cisoclub.ru/fbr-soobshhilo-ob-atakah-ii-agentov-na-gosorgany-i-kriticheskuju-infrastrukturu"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiY4OONl7PoCaw_4ZU7ft1xIr3ZQ4e1Xzbw4vigJ9jlY_IVIuqX1R4E2WCwnJdSuL6x4v8rfx9r3OQ7AqXJB1cpPd3LyoGhv2eNbO7oDkgTfUbLtO7DKKloy42hRX36XOIrRfcpfOor86dKMbLA9XL8Hiu4RjBPeMS4dQJ22Db78KSZqy9xOe8eOtINGw4/s1600/fbi-ai.png",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1595",
+            "name": "Active Scanning",
+            "url": "https://attack.mitre.org/techniques/T1595/"
+          },
+          {
+            "id": "T1110.003",
+            "name": "Brute Force: Password Spraying",
+            "url": "https://attack.mitre.org/techniques/T1110/003/"
+          },
+          {
+            "id": "T1136",
+            "name": "Create Account",
+            "url": "https://attack.mitre.org/techniques/T1136/"
+          }
+        ],
+        "logs": "Признаки у ФБР поведенческие, поэтому ищите скорость и масштаб, а не конкретные хеши.\n- Веб-серверы, WAF и API-шлюзы: всплески запросов с одного адреса, сотни обращений к API за минуты, «artex» в User-Agent.\n- Журналы входа (Entra ID, VPN, OWA): много неудачных входов в разные учётные записи с одного IP — password spraying.\n- AD и облачные каталоги: учётные записи, созданные пачкой за секунды (Windows 4720, журнал аудита Entra ID), входы сервисных принципалов с новых IP.",
+        "ioc_url": "https://www.ic3.gov/PSA/2026/PSA261205"
+      }
+    },
+    {
+      "title": "Связанная с Ираном Handala через подрядчика разослала угрозы о взрывах на планшеты заключённых в трёх тюрьмах США",
+      "body": "Reuters разобрал заявления группы Handala, которую американские власти и исследователи связывают с Министерством разведки Ирана. По данным агентства, угрозы о взрывах появились на планшетах для заключённых в окружных тюрьмах Техаса, Оклахомы и Айовы. Общее звено — подрядчик Prodigy Solutions из Нью-Джерси: 16 ноября он сообщил властям Айовы и Оклахомы о киберинциденте, часть его серверов отключилась. Гендиректор Prodigy не стал ни подтверждать, ни опровергать взлом.\n\nКак образец Handala передала Reuters около 130 ГБ: фотографии, записи звонков, расшифровки переписки, кадры видеонаблюдения и таблицу с 1644 действующими ордерами на арест. Reuters подтвердил подлинность части материалов, но не всего массива. По словам местных властей, делом занимается ФБР.\n\nУрок для SOC: подрядчик, который управляет вашими устройствами, фактически имеет доступ к вашей сети.",
+      "primary_url": "https://www.tbsnews.net/worldbiz/usa/iran-linked-hackers-steal-us-inmate-data-send-bomb-threats-jails-1623536",
+      "sources": [
+        {
+          "name": "Reuters (The Business Standard)",
+          "url": "https://www.tbsnews.net/worldbiz/usa/iran-linked-hackers-steal-us-inmate-data-send-bomb-threats-jails-1623536"
+        },
+        {
+          "name": "Reuters (Business Insurance)",
+          "url": "https://www.businessinsurance.com/iran-linked-hackers-steal-us-inmate-data-send-bomb-threats-to-jails/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1199",
+            "name": "Trusted Relationship",
+            "url": "https://attack.mitre.org/techniques/T1199/"
+          }
+        ],
+        "logs": "Атака через подрядчика выглядит как действия доверенного сервиса, поэтому важен контекст.\n- Удалённый доступ подрядчиков (VPN, jump-серверы, RMM): входы в нерабочее время, с новых адресов, действия сразу на многих устройствах.\n- Консоли управления устройствами (MDM, панели вендора): массовая рассылка сообщений или команд на весь парк — сверяйте с плановыми работами.\n- Сетевые журналы: крупные исходящие передачи с серверов, где хранятся записи звонков и видео.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "GL.iNet признала: подозрительные reverse shell на роутерах клиентов открывала сама компания",
+      "body": "В ноябре атакующие воспользовались ошибкой в настройке прав облачной платформы GoodCloud, через которую GL.iNet управляет роутерами и KVM-устройствами клиентов, и отправляли на устройства команды. Компания закрыла уязвимость 20 ноября. Затем клиенты и исследователи нашли на роутерах reverse shell с правами root и сочли это продолжением атаки. 4 декабря GL.iNet признала, что эти соединения 20–21 ноября открывала сама, расследуя и устраняя последствия.\n\nRemoteToHome Consulting нашла следы подозрительной активности на 152 из 183 проверенных роутеров. Исследователи считают, что вендор мог использовать ту же уязвимость, что и атакующие. Какие команды выполнялись и на скольких устройствах, GL.iNet не раскрыла. Компания советует обновить прошивку, сменить учётные данные, а при подозрении на взлом переустановить прошивку без сохранения настроек.",
+      "primary_url": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
+      "sources": [
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.bleepstatic.com/content/hl-images/2026/11/22/routers-kvms.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1072",
+            "name": "Software Deployment Tools",
+            "url": "https://attack.mitre.org/techniques/T1072/"
+          }
+        ],
+        "logs": "Исходящий reverse shell с сетевого устройства — повод для расследования, даже если потом окажется, что это вендор.\n- NetFlow и межсетевой экран: долгие исходящие сессии с роутеров и KVM на незнакомые адреса и редкие порты.\n- Журналы устройства: новые процессы, cron-задачи, изменённые конфигурации, команды из облака управления вне плановых обновлений.\n- Процесс: фиксируйте в тикете, какие удалённые действия поставщик согласовал, чтобы отличать их от атаки.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Итальянская платёжная компания Mooney подтвердила атаку вымогателей и отказалась платить",
+      "body": "Mooney — итальянская компания электронных денег, которая обслуживает платежи в точках у дома. 5 декабря она подтвердила атаку преступной группы: вторжение обнаружили и остановили, на работу сервисов оно не повлияло, власти и пострадавшие уведомлены. По словам компании, атакующие несколько раз пытались вымогать деньги, но выкуп она не платила.\n\nОтветственность 4 декабря взяла новая группа h4x0r LAaB. Она утверждает, что вынесла около 66 ГБ: налоговые коды, IBAN и документы проверки клиентов для противодействия отмыванию денег — больше чем на 100 тысяч человек и торговых точек, а также учётные данные продуктивных систем и TLS-сертификаты POS-терминалов. Эти заявления не подтверждены. Как атакующие попали внутрь, Mooney не сообщает.",
+      "primary_url": "https://pasqualepillitteri.it/en/news/39743/mooney-confirms-cyberattack-no-ransom-paid",
+      "sources": [
+        {
+          "name": "Pasquale Pillitteri",
+          "url": "https://pasqualepillitteri.it/en/news/39743/mooney-confirms-cyberattack-no-ransom-paid"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://pasqualepillitteri.it/uploads/img/news/mooney-attacco-hacker-h4x0r-laab-cover-v2.webp",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1657",
+            "name": "Financial Theft",
+            "url": "https://attack.mitre.org/techniques/T1657/"
+          }
+        ],
+        "logs": "Вымогательство без шифрования держится на краже данных, а её видно по объёмам.\n- Прокси, DLP и межсетевой экран: большие исходящие передачи (десятки гигабайт) с серверов баз данных и файловых хранилищ, особенно в облачные хранилища.\n- Журналы СУБД: массовые выборки из таблиц с IBAN и документами клиентов от сервисных учётных записей в нетипичное время.\n- Почта: письма с требованием выкупа, пришедшие сотрудникам, — тоже сигнал инцидента, их нужно передавать в SOC.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Гонконгский институт бухгалтеров: утекли данные 110 тысяч членов, базу уже продают в даркнете",
+      "body": "Гонконгский институт сертифицированных бухгалтеров (HKICPA) 5 декабря сообщил о кибератаке. Под угрозой данные около 110 тысяч нынешних и бывших членов, включая студентов: имена, номера удостоверений личности, адреса, телефоны и email. По данным ТАСС со ссылкой на South China Morning Post, атака произошла 4 декабря, а уже 5 декабря базу выставили на продажу в даркнете за 300 долларов.\n\nИнститут запустил процедуру реагирования, сменил пароли систем и учётных записей, усилил мониторинг сети и уведомил полицию и регуляторов. Членов предупреждают о звонках и письмах от имени института. Эксперт Dracosec Research, по данным ТАСС, отметил сходство тактики с недавней утечкой в Гонконгском столичном университете.",
+      "primary_url": "https://www.dimsumdaily.hk/hong-kong-institute-of-certified-public-accountants-hit-by-cyberattack-exposing-110000-members-data/",
+      "sources": [
+        {
+          "name": "Dimsum Daily",
+          "url": "https://www.dimsumdaily.hk/hong-kong-institute-of-certified-public-accountants-hit-by-cyberattack-exposing-110000-members-data/"
+        },
+        {
+          "name": "Caproasia",
+          "url": "https://www.caproasia.com/2026/12/05/hong-kong-institute-of-certified-public-accountants-hkicpa-reports-data-breach-of-110000-current-former-members-include-students-data-exposed-include-name-id-address-contact-email/"
+        },
+        {
+          "name": "ТАСС (Новости Mail)",
+          "url": "https://news.mail.ru/society/73365657/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [],
+        "logs": "После утечки контактов обычно идёт вторая волна — фишинг от имени пострадавшей организации.\n- Почтовый шлюз: письма о «членстве», «взносах» или «проверке данных» с похожих доменов, ссылки на недавно зарегистрированные домены.\n- Журналы входа: попытки входа по адресам из утечки, в том числе password spraying по корпоративной почте.\n- Финансовые процессы: запросы на смену реквизитов от «знакомых» отправителей — проверяйте по второму каналу.",
+        "ioc_url": ""
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "title": "Канада: две критические уязвимости в Veeam Service Provider Console эксплуатируют в атаках",
+      "body": "Канадский центр кибербезопасности 2 декабря обновил августовский бюллетень AV26-777: по открытым данным, CVE-2026-58072 и CVE-2026-58073 уже эксплуатируют. Veeam Service Provider Console — консоль, через которую сервис-провайдеры управляют резервным копированием многих клиентов сразу. CVE-2026-58073 (CVSS 9.5) позволяет без входа выдать себя за управляемый агент и получить его учётные данные. CVE-2026-58072 (CVSS 9.0) — запись произвольных файлов на сервер управления, которая может привести к выполнению кода; для неё нужна учётная запись с минимальными правами. Как именно атакуют и есть ли успешные взломы, не сообщается.\n\nПочему это важно: резервные копии — одна из первых целей шифровальщиков, а консоль провайдера открывает путь сразу ко многим клиентам.",
+      "primary_url": "https://cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777",
+      "sources": [
+        {
+          "name": "Канадский центр кибербезопасности",
+          "url": "https://cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777"
+        },
+        {
+          "name": "Veeam KB4893",
+          "url": "https://www.veeam.com/kb4893"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi5U7YGcWksEQiJoUlL40RDdHxbxG-ahWKrS2QVQxxVMREzc3sNAghds2i1f_iVluq-OEKYCW-WKvqDr2ODQHPNW6-H7MxgXCVmsc57pRK3IkkFAfAYprON0CoS05jdc6u1sooXXEBG7aR5z0mKKHBpRd9_VaFZSoweplyANRJtF-rh9DXtpMWbmzs5hK1u/s1600/open-veeam.jpg",
+      "ids": [
+        {
+          "id": "CVE-2026-58073",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58073"
+        },
+        {
+          "id": "CVE-2026-58072",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58072"
+        }
+      ],
+      "cvss": "9.5",
+      "exploited": true,
+      "patch": "Исправлено в Veeam Service Provider Console 9.3.0.35057 (август 2026); уязвимы 9.2.1.33875 и более ранние сборки 9.x. В том же бюллетене среди затронутых продуктов — Veeam ONE 13.1.0.7034 и ранее (см. KB4892).",
+      "detect": "На сервере VSPC смотрите подключения агентов с новых IP и от незнакомых клиентов, повторную регистрацию уже известных агентов, выдачу их учётных данных. На сервере управления — новые файлы в каталогах приложения и веб-сервера и дочерние процессы (cmd.exe, powershell.exe) у служб Veeam (Sysmon 1, Windows 4688). На клиентских серверах — входы с учётными данными агентов из необычных мест и попытки удалить задания или сами резервные копии."
+    },
+    {
+      "title": "Zimbra: незакрытая уязвимость оставляет атакующему доступ к ящику даже после смены пароля",
+      "body": "Rapid7 опубликовала новые результаты исследования Zimbra Collaboration Suite. Главная находка — CVE-2026-137843 (CVSS 8.1). Если атакующий захватил ящик, например через XSS в веб-почте, он может выдать подконтрольной локальной учётной записи право loginAs на этот ящик — то есть возможность открывать его своими учётными данными. Такое право переживает и смену пароля, и сброс сессий. Основной путь выдачи закрыли ещё в версии 10.1.20, но обход через устаревший путь запросов не исправлен.\n\nВсего без исправлений остаются пять из девяти находок, в том числе stored XSS в планировщике (CVE-2026-93648, CVSS 9.3). Атак с ними пока не замечено, но Rapid7 выложила PoC для всех девяти.",
+      "primary_url": "https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html"
+        },
+        {
+          "name": "Rapid7: исследование Zimbra, часть 1",
+          "url": "https://www.rapid7.com/blog/post/ve-breaking-zimbra-identity-boundaries-part-1"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh8o9fp1qseiQex27goemcSy12tMswG_U_6P5CyU6jFLFnKyucfmUuHX6Brjt0JW0Jja4vQEr31RJvojOcuFh5T8iPxFHwHdp2vazp54V93JJyaISuzleLQK6byeDaKhfaY0bCKv_Cx2ZWD9Ve99fBve5seQe4RKxqmpbQoEK4cAxsHjpUy7mpkHQmU13g/s1600/zimbra-hacking.png",
+      "ids": [
+        {
+          "id": "CVE-2026-137843",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137843"
+        },
+        {
+          "id": "CVE-2026-93648",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-93648"
+        }
+      ],
+      "cvss": "8.1",
+      "exploited": false,
+      "patch": "Для CVE-2026-137843 и CVE-2026-93648 исправлений нет: уязвимы версии 10.1.0–10.1.21, а 10.1.22 закрывает только уязвимости NGINX. Обновитесь до актуальной версии и вручную проверьте права loginAs во всех ящиках.",
+      "detect": "Проверьте списки доступа (ACL) почтовых ящиков на права loginAs, которые никто сознательно не выдавал: по данным Rapid7, вредоносная выдача не видна в разделе Delegates классического клиента. Ищите входы локальных учётных записей в чужие ящики и активность в ящике после того, как владелец сменил пароль. При подозрении на взлом одного сброса пароля мало: удалите лишние права и проверьте правила фильтрации и пересылки."
+    }
+  ],
+  "tools": [
+    {
+      "title": "Готовое правило Elastic отличает password spraying от перебора в журналах Entra ID",
+      "body": "Правило Entra ID User Sign-in Brute Force Attempted на языке ES|QL раз в 15 минут разбирает неудачные входы из журналов Entra ID (интерактивные и неинтерактивные) и относит всплеск к одному из трёх типов:\n- **password spraying** — не меньше 15 разных пользователей, один тип ошибки, всё укладывается в 30 минут;\n- **credential stuffing** — от 10 пользователей и от 5 IP-адресов за 10 минут;\n- **password guessing** — одна учётная запись и 30+ попыток за 5 минут.\n\nВ описании есть подсказки для триажа: атакуют ли привилегированные учётки, какие ASN и страны, какие user agent (curl, Python-скрипты), прошёл ли кто-то проверку Conditional Access. Ложные срабатывания дают сломанные скрипты, сервисные учётные записи и пентесты. Если у вас не Elastic, логику легко перенести в KQL или SPL — пример в разборе дня.",
+      "primary_url": "https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/integrations/azure/credential_access_entra_id_brute_force_activity",
+      "sources": [
+        {
+          "name": "Elastic: правило",
+          "url": "https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/integrations/azure/credential_access_entra_id_brute_force_activity"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "«Яндекс» выпустил AI-пентестер для непрерывной проверки веб-приложений и API",
+      "body": "Yandex Security (Yandex B2B Tech) представила Yandex AI Pentester: AI-агенты постоянно ищут уязвимости в корпоративных веб-приложениях, API и AI-функциях — от SQL-инъекций до prompt injection. Чтобы агент не сделал лишнего, например не удалил данные и не сменил пароли, предусмотрены четыре уровня контроля. Продукт разворачивают в инфраструктуре заказчика, облачную версию обещают в первом квартале 2027 года; можно подключать локальные или облачные языковые модели.\n\nПо данным компании, эксплуатация известных уязвимостей стала самым частым способом проникнуть в корпоративную сеть, а на исправление в среднем уходит 43 дня. Для SOC это значит: регулярный AI-пентест будет давать всплески «атакующего» трафика, и их нужно заранее согласовывать и помечать, чтобы не путать с настоящими атаками.",
+      "primary_url": "https://www.anti-malware.ru/news/2026-12-04-111332/52278",
+      "sources": [
+        {
+          "name": "Anti-Malware.ru",
+          "url": "https://www.anti-malware.ru/news/2026-12-04-111332/52278"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.anti-malware.ru/files/images/source/yandex_ai_pentester-news.png"
+    }
+  ],
+  "deep_dive": {
+    "title": "Один пароль на сотню учёток: как SOC ловит password spraying",
+    "body": "Обычный перебор (brute force) бьёт по одной учётной записи: сотни паролей подряд. Его быстро останавливает блокировка после нескольких неудачных попыток. Password spraying устроен наоборот: атакующий берёт один-два популярных пароля и пробует их на сотнях учётных записей. На каждую приходится одна-две попытки, поэтому порог блокировки не срабатывает. В ATT&CK это T1110.003. ФБР в предупреждении от 5 декабря называет password spraying против страниц входа среди признаков атак AI-фреймворков: автоматизация делает такой перебор по тысячам учёток почти бесплатным.\n\nКак это выглядит в логах:\n- **Entra ID (SigninLogs):** много неудачных входов с кодом 50126 (неверное имя или пароль) в разные учётные записи с одного IP или подсети, часто к одному приложению.\n- **Active Directory:** на контроллерах домена события 4625 (неудачный вход) и 4771 (сбой предварительной аутентификации Kerberos) — много разных TargetUserName от одного источника за короткое время.\n- **VPN, OWA, веб-порталы:** та же картина в журналах аутентификации.\n- **Главное — что было потом.** Успешный вход с того же адреса после серии неудач означает, что пароль подошёл и учётка скомпрометирована.\n\nЧто делать L1 при срабатывании:\n- оценить масштаб: сколько учёток, какой адрес, чей ASN (хостинг, VPN), какой user agent;\n- найти успешные входы с тех же адресов и проверить эти учётки: MFA, новые устройства, правила пересылки в почте;\n- если вход удался — сбросить пароль, отозвать сессии и эскалировать на L2;\n- предложить блокировку адреса и проверку политик: запрет устаревших протоколов без MFA, Smart Lockout, запрет популярных паролей.\n\nЗапрос ниже для Microsoft Sentinel ищет адреса, с которых за час были неудачные входы в 15 и больше разных учётных записей, и показывает, были ли с того же адреса успешные входы за сутки. Порог подберите под свою инфраструктуру.",
+    "tags": [
+      "Credential Access",
+      "Identity",
+      "Entra ID",
+      "Windows"
+    ],
+    "query": {
+      "lang": "KQL",
+      "code": "let lookback = 1d;\nlet failures = SigninLogs\n| where TimeGenerated > ago(lookback)\n| where ResultType == \"50126\"\n| summarize FailedUsers = dcount(UserPrincipalName), Attempts = count(),\n            FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated)\n            by IPAddress, Window = bin(TimeGenerated, 1h)\n| where FailedUsers >= 15;\nlet successes = SigninLogs\n| where TimeGenerated > ago(lookback)\n| where ResultType == \"0\"\n| summarize SuccessUsers = make_set(UserPrincipalName, 20) by IPAddress;\nfailures\n| join kind=leftouter successes on IPAddress\n| project Window, IPAddress, FailedUsers, Attempts, FirstSeen, LastSeen, SuccessUsers\n| order by FailedUsers desc"
+    },
+    "links": [
+      {
+        "name": "MITRE ATT&CK: T1110.003 Password Spraying",
+        "url": "https://attack.mitre.org/techniques/T1110/003/"
+      },
+      {
+        "name": "Microsoft: плейбук расследования password spray",
+        "url": "https://learn.microsoft.com/security/compass/incident-response-playbook-password-spray"
+      },
+      {
+        "name": "Elastic: правило Entra ID User Sign-in Brute Force Attempted",
+        "url": "https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/integrations/azure/credential_access_entra_id_brute_force_activity"
+      },
+      {
+        "name": "AzureAD-Attack-Defense: Password Spray",
+        "url": "https://github.com/Cloud-Architekt/AzureAD-Attack-Defense/blob/main/PasswordSpray.md"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": "Password Spraying",
+      "ru": "распыление паролей",
+      "definition": "Атака, при которой один-два распространённых пароля пробуют на множестве учётных записей. На каждую приходится мало попыток, поэтому блокировка после неудачных входов не срабатывает.",
+      "tags": [
+        "Credential Access",
+        "Identity"
+      ]
+    },
+    {
+      "term": "Reverse Shell",
+      "ru": "обратная командная оболочка",
+      "definition": "Удалённый доступ к командной строке, при котором заражённое устройство само подключается к серверу атакующего и ждёт команд. Так обходят межсетевые экраны, которые блокируют входящие соединения, но пропускают исходящие.",
+      "tags": [
+        "Execution",
+        "Сеть"
+      ]
+    },
+    {
+      "term": "Supply Chain Attack",
+      "ru": "атака на цепочку поставок",
+      "definition": "Атака через поставщика или подрядчика: взломав его ПО, облачную платформу или удалённый доступ, атакующий добирается сразу до многих клиентов. Для жертвы такие действия выглядят как работа доверенного сервиса.",
+      "tags": [
+        "Initial Access",
+        "Тактики"
+      ]
+    }
+  ],
+  "career": [],
+  "quiz": {
+    "question": "В журналах Entra ID за 20 минут — 240 неудачных входов с ошибкой 50126 в 180 разных учётных записей, все с одного IP-адреса хостинг-провайдера. Ни одна учётка не заблокирована. Что это и что вы сделаете?",
+    "answer": "Это похоже на password spraying: много разных учётных записей, по одной-две попытки на каждую и один источник, поэтому блокировка не сработала. Хостинговый IP и скорость указывают на автоматизацию.\n\nЧто сделать:\n- проверить, был ли с этого адреса успешный вход (ResultType 0), — это главный вопрос;\n- если был: сбросить пароль, отозвать сессии, проверить MFA, новые устройства и правила почты, эскалировать на L2;\n- если нет: заблокировать IP или ASN через Conditional Access или межсетевой экран и взять атакованные учётки под наблюдение;\n- поискать такую же активность с других адресов и передать рекомендации: запретить устаревшие протоколы без MFA и слабые пароли."
+  }
+}
