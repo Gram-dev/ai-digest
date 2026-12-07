@@ -1,0 +1,202 @@
+{
+  "number": 7,
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07T07:05:54+03:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Воскресенье прошло без крупных релизов, но с продолжением истории о криптографии: Reuters сообщил, что АНБ хочет пускать к AI-криптоанализу только людей с госдопуском. Кроме того, генпрокурор США заявил, что не видит преступлений в действиях Nvidia, Тайвань подключился к расследованию реэкспорта AI-серверов в Китай, МВД Китая нашло проблемы с обучающими данными у 60% проверенных AI-компаний, Moore Threads отчиталась о кластере на 20 тысяч GPU, а Zhipu и MiniMax вошли в индексы Hang Seng.",
+  "opinions": [
+    {
+      "author": "Кристофер Согоян",
+      "context": "независимый эксперт по кибербезопасности, о планах АНБ ограничить исследования криптографии с помощью AI",
+      "quote": "Монополию на математику удержать невозможно.",
+      "url": "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/"
+    },
+    {
+      "author": "Тодд Бланш",
+      "context": "генеральный прокурор США, в эфире ABC This Week о расследованиях вокруг Nvidia",
+      "quote": "Nvidia — добросовестная компания и помогает нашим расследованиям. Но завтра это может измениться.",
+      "url": "https://abcnews.com/Politics/blanche-justice-department-absolutely-evidence-huang-nvidia-committed/story?id=138701442"
+    },
+    {
+      "author": "Ян Цзюньцзе",
+      "context": "основатель и CEO MiniMax, на дне партнёров компании о новой модели M4 на 2,7 трлн параметров",
+      "quote": "Внутри компании мы ставим M4 только 50 баллов. Это не финиш, а новая точка старта.",
+      "url": "https://news.aibase.com/zh/news/892524763076671022"
+    },
+    {
+      "author": "Дэн Айвз",
+      "context": "аналитик Wedbush Securities, о квартальном отчёте Nvidia, который компания отложила",
+      "quote": "Важно, чтобы отчёт 10-Q подали на этой неделе. Nvidia — ключевое звено AI-революции.",
+      "url": "https://www.thestar.com.my/business/business-news/2026/12/07/asia-shares-edge-down-with-wary-eye-on-nvidia"
+    }
+  ],
+  "news": [
+    {
+      "title": "Reuters: АНБ хочет пускать к AI-криптоанализу только сотрудников с госдопуском",
+      "body": "6 декабря Reuters со ссылкой на два источника сообщил, что Агентство национальной безопасности США обсуждает широкие ограничения для исследований криптографии с помощью AI в частных компаниях. Предложения уже показали AI-лабораториям.\n\nГлавное:\n- исследователям OpenAI, Anthropic и других компаний, которые работают с чувствительной криптографией, может понадобиться государственный допуск к секретным сведениям;\n- коммерческим моделям хотят ограничить способность находить слабости в криптоалгоритмах;\n- АНБ хочет первым узнавать о значимых результатах AI-криптоанализа;\n- по данным Reuters, по просьбе АНБ Anthropic приостановила такую работу ещё в октябре, Google и OpenAI — в ноябре.\n\nReuters не удалось выяснить, станут ли предложения обязательными и какое ведомство будет за ними следить. Эксперты, опрошенные агентством, сомневаются, что план выполним: математику изучают по всему миру. OpenAI и Anthropic ещё 5 декабря в совместном заявлении предупреждали, что замедление легальных исследований не помешает противникам сделать те же открытия.",
+      "primary_url": "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/"
+        },
+        {
+          "name": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/06/nsa-told-ai-labs-to-halt-ai-enabled-encryption-research-as-it-mulls-tighter-restrictions/"
+        },
+        {
+          "name": "The Block",
+          "url": "https://www.theblock.co/news/regulation/2026-12-06-nsa-weighs-restrictions-on-ai-powered-cryptography-research-as-google-openai-and-anthropic-pause-work-reuters-450823"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Генпрокурор США: у Минюста нет доказательств преступлений Nvidia и Хуанга",
+      "body": "В эфире ABC This Week 6 декабря генеральный прокурор Тодд Бланш заявил, что у Минюста «абсолютно нет» доказательств того, что Nvidia или Дженсен Хуанг совершили преступление. По его словам, ведомство ведёт несколько расследований о нарушениях экспортного контроля, в том числе дело сингапурской Megaspeed: Nvidia в нём фигурирует, но не является целью. Обсуждать, сообщал ли Хуанг о связи с бывшей руководительницей Megaspeed, Бланш отказался.\n\nГлавное:\n- поздно вечером того же дня Министерство экономики Тайваня сообщило Reuters, что вместе с властями США расследует реэкспорт мощных AI-серверов в Китай через третьи страны; несколько дел уже дошли до следствия;\n- Тайвань изучает расширение экспортного контроля и в этом году провёл для компаний 18 разъяснительных встреч;\n- у Nvidia есть время до среды, чтобы подать отложенный квартальный отчёт 10-Q, а в четверг Хуанг даст показания на закрытом заседании.",
+      "primary_url": "https://abcnews.com/Politics/blanche-justice-department-absolutely-evidence-huang-nvidia-committed/story?id=138701442",
+      "sources": [
+        {
+          "name": "ABC News",
+          "url": "https://abcnews.com/Politics/blanche-justice-department-absolutely-evidence-huang-nvidia-committed/story?id=138701442"
+        },
+        {
+          "name": "The Washington Post",
+          "url": "https://www.washingtonpost.com/politics/2026/12/06/doj-has-no-evidence-that-nvidia-or-jensen-huang-broke-law-blanche-says/"
+        },
+        {
+          "name": "Fortune",
+          "url": "https://fortune.com/2026/12/06/attorney-general-todd-blanche-nvidia-jensen-huang-china-spy-scandal-charges-criminal-evidence/"
+        },
+        {
+          "name": "Reuters (Тайвань)",
+          "url": "https://www.investing.com/news/stock-market-news/taiwan-working-with-us-to-investigate-transshipment-of-ai-servers-to-china-5069794"
+        },
+        {
+          "name": "Reuters (рынки)",
+          "url": "https://www.thestar.com.my/business/business-news/2026/12/07/asia-shares-edge-down-with-wary-eye-on-nvidia"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "МВД Китая: у 60% проверенных AI-компаний проблемы с обучающими данными",
+      "body": "Бюро кибербезопасности Министерства общественной безопасности КНР 6 декабря подвело итоги проверок зарегистрированных больших моделей и AI-сервисов за 2026 год. Больше чем у 60% проверенных компаний нашлись нарушения в источниках, разметке или использовании обучающих данных. Сколько компаний проверили, ведомство не сообщило.\n\nГлавное:\n- ведущие разработчики моделей полностью отдавали отбор и обучение разметчиков подрядчикам и не контролировали их;\n- больше 200 AI-сервисов не прошли обязательную оценку по системе многоуровневой защиты информации;\n- политики конфиденциальности расходились с практикой, отдельного согласия пользователей не спрашивали;\n- регистрация базовой модели не освобождает тех, кто строит на ней сервис через API: им нужны своя регистрация и оценка безопасности.\n\nБюро предупредило, что правила безопасности, исполнение которых компания не может доказать, при проверке могут стать доказательством халатности руководства.",
+      "primary_url": "https://www.zaochenbao.com/news/china/202612/0686832.html",
+      "sources": [
+        {
+          "name": "Zaobao",
+          "url": "https://www.zaochenbao.com/news/china/202612/0686832.html"
+        },
+        {
+          "name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-06/china-police-find-ai-data-issues-at-over-60-of-firms-inspected"
+        },
+        {
+          "name": "Data Phoenix",
+          "url": "https://dataphoenix.info/news/china-police-ai-training-data-inspections"
+        },
+        {
+          "name": "AI Affairs",
+          "url": "https://www.aiaffairs.com/government/china-police-ai-training-data-compliance-inspections/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Moore Threads поставила 20 тысяч GPU MTT S5000 для одного AI-кластера",
+      "body": "Китайский производитель GPU Moore Threads сообщил в добровольном раскрытии для биржи (№ 2026-047), что поставил 20 000 ускорителей MTT S5000 для одного вычислительного кластера. Компания называет это своей крупнейшей поставкой в один кластер.\n\nГлавное:\n- заказчик не назван; заказы шли через производителей оборудования и дистрибьюторов, а строительством руководил сам клиент;\n- по словам заказчика, всё оборудование установлено в стойки и включено, но сроков и данных о начале обучения в документе нет;\n- кластер предназначен в основном для обучения больших моделей, часть мощностей пойдёт на инференс.\n\nРаньше Moore Threads заявляла, что её технология MTLink позволяет объединять в кластер до 10 000 GPU. Новая поставка вдвое больше и показывает, что китайские заказчики строят крупные кластеры на отечественных чипах.",
+      "primary_url": "https://static.cninfo.com.cn/finalpage/2026-12-07/1225710450.PDF",
+      "sources": [
+        {
+          "name": "Раскрытие Moore Threads",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-12-07/1225710450.PDF"
+        },
+        {
+          "name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-06/china-s-moore-threads-delivers-20-000-gpus-for-ai-cluster"
+        },
+        {
+          "name": "Data Phoenix",
+          "url": "https://dataphoenix.info/news/moore-threads-discloses-20000-mtt-s5000-gpu-delivery"
+        },
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpus/chinese-gpu-maker-moore-threads-can-now-scale-to-10000-processors-for-ai-clusters-mtlink-fabric-tech-competes-with-nvidias-nvlink"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Zhipu, MiniMax и Biren с сегодняшнего дня входят в индексы Hang Seng",
+      "body": "7 декабря вступили в силу итоги ноябрьского пересмотра индексов Hang Seng. Индекс Hang Seng Tech впервые с запуска в 2020 году расширен — с 30 до 50 компаний, и в него вошли производители чипов и AI-инфраструктуры.\n\nГлавное:\n- среди 20 новичков Hang Seng Tech — разработчик GPU Biren Technology, Montage Technology, Zhongji Innolight, Kingsoft Cloud, GDS, Unisound, UBTech Robotics, Hesai и CATL (у неё самый большой вес — 2,17%);\n- в Hang Seng China Enterprises вошли разработчики моделей Zhipu (вес 0,32%) и MiniMax (0,23%), из индекса исключены Postal Savings Bank и Shenzhou International;\n- Huatai Securities оценивает приток пассивных денег в новых участников Hang Seng Tech примерно в HK$29 млрд.\n\nВместе с расширением сменилась методика: 40 мест получают крупнейшие компании по капитализации, ещё 10 — самые быстрорастущие по выручке за 12 месяцев.",
+      "primary_url": "https://www.thestandard.com.hk/finance/article/349152/Hang-Seng-Tech-Index-expands-to-50-stocks-adding-CATL-and-Luxshare-HSI-unchanged",
+      "sources": [
+        {
+          "name": "The Standard",
+          "url": "https://www.thestandard.com.hk/finance/article/349152/Hang-Seng-Tech-Index-expands-to-50-stocks-adding-CATL-and-Luxshare-HSI-unchanged"
+        },
+        {
+          "name": "10jqka",
+          "url": "https://news.10jqka.com.cn/20261123/c682122076.shtml"
+        },
+        {
+          "name": "CnEVPost",
+          "url": "https://cnevpost.com/2026/11/20/catl-hesai-added-hk-hang-seng-tech-index/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Азиатские рынки начали неделю снижением: инвесторы ждут отчёта Nvidia, биткоин стоит $46 тыс.",
+      "body": "В понедельник, 7 декабря, азиатские биржи снизились: инвесторы следят за Nvidia и за тем, как её проблемы скажутся на финансировании AI-инфраструктуры. Kospi потерял 1,4% после роста на 6,6% за прошлую неделю и по-прежнему более чем на 50% ниже июньского рекорда, Nikkei снизился на 0,3%.\n\nГлавное:\n- в пятницу акции Nvidia упали более чем на 11%; с октября компания потеряла около $2,6 трлн капитализации;\n- акции AI-инфраструктуры из S&P 500 за тот же период подешевели на 22%;\n- по данным Reuters, из-за новых экспортных ограничений США на чипы банки тщательнее проверяют заёмщиков и откладывают синдицированные кредиты азиатским компаниям AI-инфраструктуры;\n- биткоин опустился до $46 070 после падения почти на 22% за прошлую неделю.\n\nНа этой неделе заседают пять центральных банков; ФРС, как ожидается, повысит ставку на 0,25 п. п.",
+      "primary_url": "https://www.thestar.com.my/business/business-news/2026/12/07/asia-shares-edge-down-with-wary-eye-on-nvidia",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.thestar.com.my/business/business-news/2026/12/07/asia-shares-edge-down-with-wary-eye-on-nvidia"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "guides": [
+    {
+      "title": "Чек-лист МВД Китая для AI-сервисов: что проверить у себя",
+      "body": "В итогах проверок 2026 года бюро кибербезопасности МВД КНР перечислило типичные уязвимости AI-сервисов и меры, которых ждёт от операторов. Список пригодится любой команде, которая выводит модель к пользователям, а не только в Китае.\n\n- Изолируйте системный промпт и фильтруйте ответы модели, чтобы через неё нельзя было получить персональные данные, API-ключи и внутренние учётные данные.\n- Закройте интерфейсы модели строгой аутентификацией, уровнями доступа и лимитами запросов.\n- Защищайтесь от prompt injection и проверяйте цепочку поставок: сторонние модели, библиотеки, источники данных.\n- Ведите журнал жизненного цикла данных, чтобы происхождение и использование каждого набора можно было объяснить.\n- Проверяйте подрядчиков по разметке, а не только их результаты.\n- Включите исправление уязвимостей в проверку перед запуском и в регулярные аудиты.\n\nПолитика безопасности только на бумаге, по словам бюро, при проверке работает против компании.",
+      "primary_url": "https://www.zaochenbao.com/news/china/202612/0686832.html",
+      "sources": [
+        {
+          "name": "Zaobao",
+          "url": "https://www.zaochenbao.com/news/china/202612/0686832.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "NeurIPS 2026 идёт на трёх площадках: как следить за конференцией",
+      "body": "NeurIPS 2026 началась в Сиднее: 6 декабря прошёл день выставки, 7 декабря — день туториалов. В этом году у конференции три площадки со своими расписаниями.\n\n- Сидней: выставка 7–10 декабря, основная программа 8–10 декабря, воркшопы и соревнования 11–12 декабря.\n- Атланта: туториалы и начало основной программы 9 декабря, основная программа 10–11 декабря, выставка 9–12 декабря, воркшопы 12–13 декабря.\n- Париж: основная программа и туториалы 9–11 декабря, выставка 9–11 декабря, воркшопы 12–13 декабря.\n\nСтатьи, постеры и расписание сессий по каждой площадке открыты на виртуальном сайте конференции. Живые трансляции доступны после регистрации.",
+      "primary_url": "https://neurips.cc/Conferences/2026/Dates",
+      "sources": [
+        {
+          "name": "NeurIPS",
+          "url": "https://neurips.cc/Conferences/2026/Dates"
+        },
+        {
+          "name": "NeurIPS 2026 (виртуальный сайт)",
+          "url": "https://neurips.cc/virtual/2026"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ]
+}
