@@ -1,0 +1,346 @@
+{
+  "number": 7,
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07T07:50:28+03:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Выходные прошли под знаком вынужденных остановок: LG Energy Solution приостановила все заводы в мире, южноафриканская Transnet объявила форс-мажор в пяти контейнерных терминалах, а страховщик Principal на несколько дней отключил все системы. Microsoft сообщила, что новую уязвимость в Outlook Web Access уже эксплуатируют, а патча пока нет — только автоматическое смягчение. В разборе дня — как найти в почтовом ящике закладки, которые переживают смену пароля.",
+  "incidents": [
+    {
+      "title": "LG Energy Solution остановила все заводы в мире после кибератаки",
+      "body": "Крупнейший южнокорейский производитель аккумуляторов LG Energy Solution рано утром в воскресенье, 6 декабря, обнаружил внешнюю кибератаку. По раскрытию компании, она превентивно отключила сетевые системы и приостановила производство на всех площадках, включая заводы Очан-1 и Очан-2 в Корее. Компания сообщила о нападении властям, применила «решение для реагирования» на всех системах и будет запускать заводы поэтапно после проверки безопасности; сроков нет. Кто атаковал и был ли это шифровальщик, не раскрывается.\n\nМасштаб: на приостановленный сегмент корейской компании пришлось 7,66 трлн вон — 32,4% выручки 2025 года. В понедельник акции падали на торгах в Сеуле до 5,5%. По данным investingLive, около года назад шифровальщик уже атаковал один из зарубежных заводов компании.",
+      "primary_url": "https://www.koreaherald.com/article/10961127",
+      "sources": [
+        {
+          "name": "The Korea Herald",
+          "url": "https://www.koreaherald.com/article/10961127"
+        },
+        {
+          "name": "investingLive",
+          "url": "https://investinglive.com/stocks/lg-energy-solution-halts-global-battery-production-after-cyberattack-shares-fall-5-5"
+        },
+        {
+          "name": "ВЗГЛЯД",
+          "url": "https://vz.ru/news/2026/12/7/1485287.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://wimg.heraldcorp.com/news/cms/2026/12/07/news-p.v1.20261207.85156d9207b94bb88714ec22ce7cf979_P1.jpg",
+      "soc": {
+        "techniques": [],
+        "logs": "Как именно атаковали, пока неизвестно, но решение «отключить всё» обычно принимают при подозрении на шифровальщик или потерю контроля над доменом.\n- EDR: массовое изменение и переименование файлов, удаление теневых копий (vssadmin, wmic), остановка служб резервного копирования.\n- Контроллеры домена: новые привилегированные учётные записи, изменения GPO, входы администраторов в нетипичное время (4720, 4728, 4732, 5136).\n- Граница IT/OT: соединения из офисной сети к системам цехов (MES, SCADA) — их должно быть мало, и каждое должно быть известно.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Transnet объявила форс-мажор в пяти контейнерных терминалах ЮАР из-за вредоносной программы",
+      "body": "Transnet Port Terminals, государственный оператор портов ЮАР, в пятницу обнаружила вредоносное ПО в одной из операционных систем терминалов и в качестве меры предосторожности изолировала её. В воскресенье, 6 декабря, компания объявила форс-мажор: работа пяти национальных контейнерных терминалов нарушена. По данным The Citizen, пострадали системы Navis, которыми управляют терминалами, и среди затронутых — терминалы Дурбана, Кейптауна, Нгкуры и Порт-Элизабет. Терминал Durban Gateway, который работает на собственных системах, не пострадал.\n\nПо оценке Transnet, раннее обнаружение не позволило скомпрометировать данные компании; команды уже восстанавливают системы, работают планы непрерывности, в приоритете — рефрижераторные контейнеры. Был ли это шифровальщик, не сообщается. В 2021 году Transnet уже объявляла форс-мажор после атаки шифровальщика.",
+      "primary_url": "https://www.citizen.co.za/lifestyle/technology/cyberattack-rocks-south-africas-ports-transnet-declares-force-majeure/",
+      "sources": [
+        {
+          "name": "The Citizen",
+          "url": "https://www.citizen.co.za/lifestyle/technology/cyberattack-rocks-south-africas-ports-transnet-declares-force-majeure/"
+        },
+        {
+          "name": "TimesLIVE / Reuters",
+          "url": "https://www.timeslive.co.za/news/2026-12-06-transnet-port-terminals-hit-by-cybersecurity-incident/"
+        },
+        {
+          "name": "Wikipedia: атака на Transnet в 2021 году",
+          "url": "https://en.wikipedia.org/wiki/Transnet_ransomware_attack"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://media.citizen.co.za/wp-content/uploads/2026/12/Transnet-Port-Terminal.jpg",
+      "soc": {
+        "techniques": [],
+        "logs": "Под удар попала операционная система терминала — бизнес-критичное приложение, без которого порт не работает.\n- Серверы приложения: новые исполняемые файлы, службы и задачи планировщика (Sysmon 1 и 11, Windows 7045 и 4698).\n- Учётные записи интеграций и администраторов приложения: входы из необычных сегментов и в нерабочее время.\n- Инвентаризация: SOC должен заранее знать, какие системы критичны для бизнеса, — от этого зависит приоритет алерта и скорость изоляции.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Страховщик Principal Financial на несколько дней отключил все системы после взлома",
+      "body": "Американская Principal Financial Group (пенсионные планы, страхование, управление активами) поздно вечером 2 декабря заметила подозрительную активность и, по словам компании, «проактивно отключила все системы». Несколько дней не работали сайт, клиентские порталы, мобильное приложение и колл-центры. Сначала компания публиковала уведомление о сбое без упоминания инцидента и лишь позже признала атаку.\n\nPrincipal утверждает, что подозрительная активность устранена и признаков доступа к данным и счетам клиентов пока нет; системы постепенно возвращают в работу. Тип атаки и способ проникновения не раскрываются.\n\nУрок для SOC: решение «выключить всё» дорого обходится бизнесу, поэтому его принимают руководство и IR. Задача первой линии — как можно раньше дать им точные факты.",
+      "primary_url": "https://bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline",
+      "sources": [
+        {
+          "name": "BleepingComputer",
+          "url": "https://bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.bleepstatic.com/content/hl-images/2026/12/06/principal.jpg",
+      "soc": {
+        "techniques": [],
+        "logs": "Активность заметили поздно вечером — атакующие любят ночи и выходные, когда смена меньше.\n- Входы администраторов и сервисных учётных записей в нерабочее время и с новых хостов (4624 с типами 3 и 10, 4672).\n- Отклонения от базовой линии: новые средства удалённого доступа, массовые обращения к файловым ресурсам, архивирование данных.\n- Пока порталы лежат, клиенты ищут помощь в соцсетях и почте: следите за похожими доменами и фишингом «от имени компании».",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Liberty Mutual: вымогатели Redwire украли данные у подрядчика и сами написали клиентам",
+      "body": "Страховая компания Liberty Mutual расследует взлом подрядчика, который обрабатывал фотографии для заявлений по страхованию жилья в мобильном приложении. О краже клиенты узнали от самих вымогателей: новая группа Redwire в пятницу разослала им письма со ссылкой на свой сайт утечек. Группа утверждает, что выложила 47 ГБ: 165 014 записей по страховым делам и 257 063 фотографии домов, в том числе интерьеров.\n\nLiberty Mutual заявила, что на её собственные системы инцидент не повлиял, и отключила подрядчику доступ к приложению. Сколько клиентов затронуто, компания не говорит. О Redwire почти ничего не известно, её первые публикации появились в начале декабря. Схема повторяется: на её сайте также медцентр Университета Рочестера и LifeStance Health, пациентам которой группа тоже рассылала письма со ссылкой на утёкшие данные.",
+      "primary_url": "https://bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers",
+      "sources": [
+        {
+          "name": "BleepingComputer",
+          "url": "https://bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers"
+        },
+        {
+          "name": "HIPAA Journal: LifeStance и Redwire",
+          "url": "https://www.hipaajournal.com/lifestance-health-investigating-cyberattack-data-breach/"
+        },
+        {
+          "name": "ZeroHour: профиль Redwire",
+          "url": "https://zerohour.day/group/redwire"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.bleepstatic.com/content/hl-images/2026/12/06/liberty-header.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1657",
+            "name": "Financial Theft",
+            "url": "https://attack.mitre.org/techniques/T1657/"
+          }
+        ],
+        "logs": "Утечка произошла у подрядчика, где у вас нет SIEM, но её последствия придут к вам.\n- Почтовый шлюз: волна писем клиентам и сотрудникам со ссылками на «утёкшие данные», похожие домены, ссылки на .onion-зеркала.\n- Интеграции с подрядчиком: какие API-ключи и токены у него есть, объём выгрузок, необычные IP-адреса запросов.\n- Реестр подрядчиков: у кого есть доступ к персональным данным и как быстро этот доступ можно отозвать.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Греция: атака на госсистемы цифрового управления продолжается, граждан просят сменить пароли Taxisnet",
+      "body": "Атака на информационные системы Министерства цифрового управления Греции началась в пятницу, 4 декабря. В воскресенье генеральный секретарь по информационным системам Димосфенис Анагностопулос заявил гостелерадио ERT, что атака всё ещё идёт. Он призвал граждан сменить пароли — прежде всего от Taxisnet, через который входят и в другие госсервисы, — и обновить телефоны и компьютеры. В ближайшие дни двухфакторная аутентификация с одноразовым кодом по SMS или через цифровой кошелёк появится в большем числе госприложений.\n\nКто атакует, неизвестно; версию о северокорейских хакерах Анагностопулос назвал необоснованной. По информации Proto Thema со ссылкой на источники, атакующие получили логины и пароли налоговых учётных записей; официально утечку персональных данных не подтверждали.",
+      "primary_url": "https://en.protothema.gr/2026/12/06/cyberattack-on-greek-government-systems-ongoing-as-official-urges-users-to-change-taxisnet-passwords/",
+      "sources": [
+        {
+          "name": "Proto Thema",
+          "url": "https://en.protothema.gr/2026/12/06/cyberattack-on-greek-government-systems-ongoing-as-official-urges-users-to-change-taxisnet-passwords/"
+        },
+        {
+          "name": "Dnews",
+          "url": "https://www.dnews.gr/eidhseis/news-in-english/626878/greece-urges-citizens-to-change-passwords-after-cyberattack-on-government-systems"
+        },
+        {
+          "name": "TechQuire: хронология",
+          "url": "https://tech-quire.com/articles/greece-taxisnet-cyberattack-gsis-credentials/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [],
+        "logs": "Taxisnet — единая точка входа во многие госсервисы, поэтому кража паролей опасна каскадом.\n- Журналы аутентификации: успешные входы с новых IP-адресов и стран, особенно сразу после массовой смены паролей.\n- Серверы: следы архиваторов и утилит выгрузки, крупные исходящие передачи данных.\n- Если атака «ещё идёт», смена паролей без вычищения закладок не поможет: ищите новые учётные записи, службы и задачи планировщика.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "МВД: мошенники крадут аккаунты в мессенджерах, выдавая себя за службу поддержки",
+      "body": "МВД предупредило о схеме захвата учётных записей в популярных мессенджерах, сообщил ТАСС 6 декабря. Пользователю пишет «служба поддержки» и сообщает об угрозе утечки личных данных. Для «защиты» предлагают «отключить код», подтвердить данные или выполнить другие действия, а под этим предлогом просят прислать код из SMS или уведомления. С этим кодом злоумышленники входят в аккаунт и получают доступ к переписке и данным.\n\nРекомендации МВД: никому не передавать коды из SMS и уведомлений и не выполнять инструкции незнакомцев, которые называют себя сотрудниками поддержки. Для SOC это напоминание: тот же приём работает и против сотрудников — с «поддержкой» корпоративного мессенджера, почты или VPN.",
+      "primary_url": "https://www.1tv.ru/news/2026-12-06/560814",
+      "sources": [
+        {
+          "name": "Первый канал",
+          "url": "https://www.1tv.ru/news/2026-12-06/560814"
+        },
+        {
+          "name": "Газета.Ru",
+          "url": "https://www.gazeta.press/tech/news/2026/12/06/29904415.shtml"
+        },
+        {
+          "name": "Профиль",
+          "url": "https://profile.ru/news/society/mvd-predupredilo-o-sheme-hishheniya-akkauntov-v-messendzherah-1931790/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1566.003",
+            "name": "Spearphishing via Service",
+            "url": "https://attack.mitre.org/techniques/T1566/003/"
+          }
+        ],
+        "logs": "В компании та же схема выглядит как звонок или сообщение «из ИТ-поддержки» с просьбой продиктовать код.\n- IdP (Entra ID и другие): успешный вход с нового устройства сразу после запроса кода, вход из новой страны, регистрация нового метода MFA.\n- Корпоративные мессенджеры: новые сессии и устройства у учётной записи, массовая рассылка от пользователя коллегам.\n- Обращения пользователей «мне написала поддержка» — повод проверить учётку, а не просто закрыть заявку.",
+        "ioc_url": ""
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "title": "Microsoft: новую уязвимость в Outlook Web Access уже эксплуатируют, патча для Exchange SE пока нет",
+      "body": "6 декабря Microsoft раскрыла CVE-2026-145693 в Outlook Web Access (OWA) локального Exchange Server. Атакующий присылает специально подготовленное письмо; если жертва откроет его в OWA и выполнит определённые действия, в её браузере выполнится произвольный JavaScript. По данным Daily CyberSecurity, это XSS с оценкой CVSS 9.3: через неё можно читать почту и отправлять письма от имени пользователя. Microsoft пишет, что эксплуатация уже обнаружена. Уязвимы Exchange Server Subscription Edition всех версий; Exchange 2016 и 2019 больше не поддерживаются и останутся уязвимыми навсегда. Exchange Online не затронут.\n\nКонтекст: летом уязвимость того же класса в OWA, CVE-2026-42897, использовала российская группа Laundry Bear (Void Blizzard). По данным Proofpoint, её имплант OWAReaper выдавал пользователю Default права Owner на папки ящика, и доступ сохранялся даже после смены пароля.",
+      "primary_url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588",
+      "sources": [
+        {
+          "name": "Microsoft Exchange Team",
+          "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"
+        },
+        {
+          "name": "Daily CyberSecurity",
+          "url": "https://securityonline.info/exchange-server-zero-day-cve-2026-145693/"
+        },
+        {
+          "name": "BleepingComputer: OWAReaper и CVE-2026-42897",
+          "url": "https://www.bleepingcomputer.com/news/security/russian-hackers-exploit-exchange-owa-zero-day-for-long-term-mailbox-access/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-145693",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693"
+        }
+      ],
+      "cvss": "9.3",
+      "exploited": true,
+      "patch": "Исправления пока нет, Microsoft обещает выпустить его для Exchange SE позже. Смягчение то же, что для CVE-2026-42897: служба Exchange Emergency Mitigation применяет его автоматически на серверах SE с обновлением от июня 2026 года и новее; для изолированных серверов — скрипт EOMT. Защита не работает в Internet Explorer и Edge в режиме IE.",
+      "detect": "Проверьте скриптом Exchange Health Checker, что смягчение применено на всех серверах; серверы с обновлениями старше июня 2026 года его не получат. После смягчения health set OWACalendar.Proxy может показывать Unhealthy — Microsoft считает это ожидаемым, такие алерты не надо эскалировать как атаку. Признаки возможной эксплуатации ищите в аудите ящиков: новые правила входящих, изменения прав на папки (особенно для Default и Anonymous), письма от имени пользователя, которых он не отправлял. Подробнее — в разборе дня."
+    },
+    {
+      "title": "Java4Shell: GreyNoise видит первые попытки атак на уязвимость в Java, успешных взломов пока нет",
+      "body": "CVE-2026-114938 (Java4Shell), раскрытая 17 ноября, — переполнение кучи в декодере Base64 OpenJDK. Уязвим быстрый путь кода для процессоров x86-64 с AVX-512: Java 17.0.6 и новее, а также 21, 25 и 27. Опасна она потому, что серверы часто декодируют Base64 до проверки входа, например в заголовке HTTP Basic. Исследователи Calif называют уязвимыми без аутентификации по умолчанию Keycloak, Jira, Confluence, JFrog Artifactory, Jenkins и PingFederate. Эксплойт приходится подгонять под каждое приложение, и это затрудняет массовые атаки.\n\nПо данным трекера GreyNoise на утро 6 декабря, с 17 ноября 10 IP-адресов прислали 311 запросов, похожих на Java4Shell; последние замечены 6 декабря, подтверждённых взломов нет. В Греции, по сведениям местных СМИ, одна из версий атаки на госсистемы — Java-уязвимость, но официально это не подтверждено.",
+      "primary_url": "https://java4shell.events.greynoise.io/",
+      "sources": [
+        {
+          "name": "GreyNoise: трекер Java4Shell",
+          "url": "https://java4shell.events.greynoise.io/"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/java4shell-cve-2026-114938-enables-pre.html"
+        },
+        {
+          "name": "watchTowr: FAQ",
+          "url": "https://watchtowr.com/intelligence/java4shell-cve-2026-114938-faq/"
+        },
+        {
+          "name": "TechQuire: версия о Java в Греции",
+          "url": "https://tech-quire.com/articles/greece-taxisnet-cyberattack-gsis-credentials/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-114938",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114938"
+        }
+      ],
+      "cvss": "8.1",
+      "exploited": false,
+      "patch": "Исправлено в Oracle Java SE 17.0.21.1, 21.0.13.1, 25.0.5.1 и 27.0.1.1, а также в соответствующих сборках Amazon Corretto, Azul Zulu и GraalVM; продукты со встроенной Java обновляет их производитель. Временная мера — флаг JVM -XX:-UseBASE64Intrinsics. Оценки CVSS расходятся: 8.1 у Oracle, предварительно 9.8 у Red Hat.",
+      "detect": "Веб-журналы и WAF: длинные Base64-строки в заголовке Authorization, длина которых не кратна 4. Журналы приложений: всплески IllegalArgumentException из java.util.Base64$Decoder. На серверах — неожиданные аварийные дампы hs_err_pid и серии перезапусков Java-сервисов. Сверяйте адреса источников с трекером GreyNoise. Отсутствие этих признаков не гарантирует, что атаки не было."
+    }
+  ],
+  "tools": [
+    {
+      "title": "Wireshark 5.0 показывает, какой процесс отправил каждый пакет",
+      "body": "2 декабря вышла крупная версия анализатора трафика Wireshark 5.0.0. Главное для SOC, на что 6 декабря обратил внимание хендлер SANS ISC Дидье Стивенс: Wireshark, TShark и dumpcap теперь умеют записывать, какой локальный процесс отправил или получил пакет. Запись включается параметром --process-info или в Capture Options → Output и работает в Windows, Linux и macOS.\n- **basic** (по умолчанию) — PID, имя и время запуска процесса;\n- **full** — ещё путь, командная строка, родительский процесс и пользователь.\n\nДанные сохраняются в pcapng и доступны в полях frame.process, а готовый профиль Processes добавляет колонки PID и Proc Name. Это удобно при разборе заражённого хоста: сразу видно, какая программа делает подозрительные запросы. Ограничения: видны только процессы на машине, где идёт захват, а режим full может раскрыть чувствительные аргументы команд. Перед отправкой файла коллегам эти данные можно удалить командой editcap --discard-process-info.",
+      "primary_url": "https://www.wireshark.org/docs/relnotes/wireshark-5.0.0.html",
+      "sources": [
+        {
+          "name": "Wireshark 5.0.0 Release Notes",
+          "url": "https://www.wireshark.org/docs/relnotes/wireshark-5.0.0.html"
+        },
+        {
+          "name": "SANS ISC: Wireshark 5.0.0 Released",
+          "url": "https://isc.sans.edu/diary/rss/33578"
+        },
+        {
+          "name": "Cyber Security News",
+          "url": "https://cybersecuritynews.com/wireshark-5-0-released/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.wireshark.org/assets/img/og-image.png"
+    }
+  ],
+  "deep_dive": {
+    "title": "Доступ, который переживает смену пароля: как SOC ищет закладки в почтовом ящике",
+    "body": "Получив доступ к почте — через фишинг, украденный токен или уязвимость вроде XSS в OWA, — атакующий старается закрепиться так, чтобы не зависеть от пароля жертвы. Для этого не нужен вредонос на компьютере: достаточно изменить настройки самого ящика, а смена пароля их не отменяет.\n\nТри главные закладки:\n- **Права на папки и делегирование** (ATT&CK T1098.002). Пользователю Default (все сотрудники организации) или Anonymous выдают права на «Входящие», либо постороннему аккаунту дают FullAccess или SendAs. Летний имплант OWAReaper выдавал пользователю Default права Owner на все папки.\n- **Правила пересылки** (T1114.003): копии писем уходят на внешний адрес.\n- **Скрывающие правила** (T1564.008): письма со словами «оплата», «пароль», «безопасность» удаляются или переносятся в редкую папку, чтобы жертва не увидела ответы и предупреждения.\n\nГде смотреть:\n- **Microsoft 365** (единый журнал аудита, в Sentinel — таблица OfficeActivity): операции New-InboxRule, Set-InboxRule, UpdateInboxRules, Add-MailboxPermission, Add-MailboxFolderPermission, Set-MailboxFolderPermission, а также события аудита ящика AddFolderPermissions и ModifyFolderPermissions. Отдельно — Set-Mailbox с параметрами ForwardingSmtpAddress или ForwardingAddress.\n- **Локальный Exchange**: журнал аудита администраторов (Search-AdminAuditLog) и аудит ящиков (Search-MailboxAuditLog).\n\nЧто делать L1:\n- смотреть, кто внёс изменение (сам владелец, администратор или чужая учётка), с какого IP-адреса и из какого клиента;\n- считать красным флагом любые права Default или Anonymous на почтовых папках (по умолчанию там None), пересылку на внешний домен и правила, которые удаляют письма;\n- если изменение не подтверждено, эскалировать: удалить правило или права, отозвать сессии, проверить OAuth-приложения с доступом к почте.\n\nЗапрос ниже для Microsoft Sentinel собирает такие изменения за неделю. Помощники руководителей и общие ящики дают ложные срабатывания — для них стоит вести список разрешённых делегирований.",
+    "tags": [
+      "Persistence",
+      "Почта",
+      "Microsoft 365",
+      "Exchange"
+    ],
+    "query": {
+      "lang": "KQL",
+      "code": "let ops = dynamic([\"New-InboxRule\", \"Set-InboxRule\", \"UpdateInboxRules\",\n  \"Add-MailboxPermission\", \"Add-MailboxFolderPermission\", \"Set-MailboxFolderPermission\",\n  \"AddFolderPermissions\", \"ModifyFolderPermissions\", \"Set-Mailbox\"]);\nOfficeActivity\n| where TimeGenerated > ago(7d)\n| where OfficeWorkload == \"Exchange\" and Operation in~ (ops)\n| extend Params = tostring(Parameters)\n| where Operation !~ \"Set-Mailbox\" or Params has_any (\"ForwardingSmtpAddress\", \"ForwardingAddress\")\n| project TimeGenerated, Operation, UserId, MailboxOwnerUPN, ClientIP, Params\n| order by TimeGenerated desc"
+    },
+    "links": [
+      {
+        "name": "MITRE ATT&CK: T1098.002 Additional Email Delegate Permissions",
+        "url": "https://attack.mitre.org/techniques/T1098/002/"
+      },
+      {
+        "name": "Microsoft: обнаружение вредоносных правил и форм Outlook",
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/detect-and-remediate-outlook-rules-forms-attack"
+      },
+      {
+        "name": "Microsoft Defender XDR: плейбук по правилам пересылки",
+        "url": "https://learn.microsoft.com/en-us/defender-xdr/alert-grading-playbook-inbox-forwarding-rules"
+      },
+      {
+        "name": "Elastic: правило M365 Exchange Mailbox High-Risk Permission Delegated",
+        "url": "https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/integrations/o365/persistence_exchange_suspicious_mailbox_permission_delegation"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": "XSS (Cross-Site Scripting)",
+      "ru": "межсайтовый скриптинг",
+      "definition": "Уязвимость веб-приложения, при которой атакующий внедряет свой JavaScript в страницу или письмо, и этот код выполняется в браузере жертвы с её правами в приложении: может читать данные, отправлять запросы и письма от её имени.",
+      "tags": [
+        "Уязвимости",
+        "Веб"
+      ]
+    },
+    {
+      "term": "Containment",
+      "ru": "сдерживание (локализация) инцидента",
+      "definition": "Этап реагирования, на котором атаку останавливают, не давая ей распространиться: изолируют хосты, блокируют учётные записи, отключают сегменты сети. Крайняя мера — отключить всё, как сделали LG Energy Solution и Principal.",
+      "tags": [
+        "Incident Response"
+      ]
+    },
+    {
+      "term": "Account Takeover (ATO)",
+      "ru": "захват учётной записи",
+      "definition": "Ситуация, когда атакующий получает контроль над чужим аккаунтом — через украденный пароль, выманенный одноразовый код или токен сессии — и действует от имени владельца.",
+      "tags": [
+        "Identity",
+        "Фишинг"
+      ]
+    }
+  ],
+  "career": [
+    {
+      "title": "Advent of Cyber 2026: бесплатный адвент-календарь TryHackMe идёт до 24 декабря",
+      "body": "TryHackMe с 1 декабря проводит Advent of Cyber 2026: каждый день до 24 декабря открывается новое практическое задание. Участие бесплатное, всё работает в браузере, устанавливать ничего не нужно. Программа идёт от основ (компьютеры и пароли, фишинг, базовый Linux) к веб-безопасности, расследованиям, цифровой криминалистике и основам атакующих техник — то есть к тому, чем на практике занимается аналитик L1.\n\nСоздавать или искать команду не обязательно. Хороший способ за праздники набрать практику для резюме и собеседования: задания по фишингу и расследованиям напрямую пригодятся на первой линии.",
+      "primary_url": "https://tryhackme.com/resources/blog/advent-of-cyber-2026-what-to-expect-and-how-to-join",
+      "sources": [
+        {
+          "name": "TryHackMe: Advent of Cyber 2026",
+          "url": "https://tryhackme.com/resources/blog/advent-of-cyber-2026-what-to-expect-and-how-to-join"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blog.tryhackme.com/content/images/2026/11/AoC2026-Blog-Banner.svg"
+    }
+  ],
+  "quiz": {
+    "question": "Пятница, 23:40. За 10 минут EDR присылает 14 алертов: на файловых серверах и нескольких рабочих станциях массово меняются файлы и появляется новое расширение, процесс запущен от сервисной учётной записи. Что вы делаете как аналитик L1?",
+    "answer": "Это похоже на активное шифрование — критичный инцидент, где счёт идёт на минуты.\n- Сразу эскалировать дежурному L2 или IR и руководителю смены по процедуре для критичных инцидентов, не дожидаясь утра.\n- Если плейбук разрешает — изолировать затронутые хосты через EDR и заблокировать сервисную учётную запись.\n- Зафиксировать факты: время, хосты, имя процесса, хеш, родительский процесс, откуда вошла сервисная учётка (4624, типы 3 и 10).\n- Не выключать и не перезагружать машины без команды IR: потеряется содержимое памяти; ничего не удалять.\n- Решение отключить всю сеть или производство, как сделали LG Energy Solution и Principal, принимают руководство и IR. Задача L1 — быстро дать им точные данные."
+  }
+}
