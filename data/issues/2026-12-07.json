@@ -3,7 +3,7 @@
   "date": "2026-12-07",
   "generated_at": "2026-12-07T07:05:54+03:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Воскресенье прошло без крупных релизов, но с продолжением истории о криптографии: Reuters сообщил, что АНБ хочет пускать к AI-криптоанализу только людей с госдопуском. Кроме того, генпрокурор США заявил, что не видит преступлений в действиях Nvidia, Тайвань подключился к расследованию реэкспорта AI-серверов в Китай, МВД Китая нашло проблемы с обучающими данными у 60% проверенных AI-компаний, Moore Threads отчиталась о кластере на 20 тысяч GPU, а Zhipu и MiniMax вошли в индексы Hang Seng.",
   "opinions": [
     {
@@ -51,7 +51,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Генпрокурор США: у Минюста нет доказательств преступлений Nvidia и Хуанга",
@@ -80,7 +85,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "МВД Китая: у 60% проверенных AI-компаний проблемы с обучающими данными",
@@ -105,7 +115,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.zaochenbao.com/uploads/allimg/261206/1635464005-0.jpg",
+        "image_page": "https://www.zaochenbao.com/news/china/202612/0686832.html",
+        "video": null
+      }
     },
     {
       "title": "Moore Threads поставила 20 тысяч GPU MTT S5000 для одного AI-кластера",
@@ -130,7 +145,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Zhipu, MiniMax и Biren с сегодняшнего дня входят в индексы Hang Seng",
@@ -151,7 +171,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://image.hkstandard.com.hk/f/1200p0/0x0/100/none/465fb79de6332a37541bda102b1e04cb/2025-10/SBU01T01P01_CRYPTO.jpg",
+        "image_page": "https://www.thestandard.com.hk/finance/article/349152/Hang-Seng-Tech-Index-expands-to-50-stocks-adding-CATL-and-Luxshare-HSI-unchanged",
+        "video": null
+      }
     },
     {
       "title": "Азиатские рынки начали неделю снижением: инвесторы ждут отчёта Nvidia, биткоин стоит $46 тыс.",
@@ -164,7 +189,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://apicms.thestar.com.my/uploads/images/2026/12/07/4249876.png",
+        "image_page": "https://www.thestar.com.my/business/business-news/2026/12/07/asia-shares-edge-down-with-wary-eye-on-nvidia",
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -179,7 +209,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.zaochenbao.com/uploads/allimg/261206/1635464005-0.jpg",
+        "image_page": "https://www.zaochenbao.com/news/china/202612/0686832.html",
+        "video": null
+      }
     },
     {
       "title": "NeurIPS 2026 идёт на трёх площадках: как следить за конференцией",
@@ -196,7 +231,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     }
   ]
 }
