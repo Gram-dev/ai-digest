@@ -3,7 +3,7 @@
   "date": "2026-12-07",
   "generated_at": "2026-12-07T07:50:28+03:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Выходные прошли под знаком вынужденных остановок: LG Energy Solution приостановила все заводы в мире, южноафриканская Transnet объявила форс-мажор в пяти контейнерных терминалах, а страховщик Principal на несколько дней отключил все системы. Microsoft сообщила, что новую уязвимость в Outlook Web Access уже эксплуатируют, а патча пока нет — только автоматическое смягчение. В разборе дня — как найти в почтовом ящике закладки, которые переживают смену пароля.",
   "incidents": [
     {
@@ -31,6 +31,11 @@
         "techniques": [],
         "logs": "Как именно атаковали, пока неизвестно, но решение «отключить всё» обычно принимают при подозрении на шифровальщик или потерю контроля над доменом.\n- EDR: массовое изменение и переименование файлов, удаление теневых копий (vssadmin, wmic), остановка служб резервного копирования.\n- Контроллеры домена: новые привилегированные учётные записи, изменения GPO, входы администраторов в нетипичное время (4720, 4728, 4732, 5136).\n- Граница IT/OT: соединения из офисной сети к системам цехов (MES, SCADA) — их должно быть мало, и каждое должно быть известно.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://wimg.heraldcorp.com/news/cms/2026/12/07/news-p.v1.20261207.85156d9207b94bb88714ec22ce7cf979_P1.jpg",
+        "image_page": "https://www.koreaherald.com/article/10961127",
+        "video": null
       }
     },
     {
@@ -58,6 +63,11 @@
         "techniques": [],
         "logs": "Под удар попала операционная система терминала — бизнес-критичное приложение, без которого порт не работает.\n- Серверы приложения: новые исполняемые файлы, службы и задачи планировщика (Sysmon 1 и 11, Windows 7045 и 4698).\n- Учётные записи интеграций и администраторов приложения: входы из необычных сегментов и в нерабочее время.\n- Инвентаризация: SOC должен заранее знать, какие системы критичны для бизнеса, — от этого зависит приоритет алерта и скорость изоляции.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://media.citizen.co.za/wp-content/uploads/2026/12/Transnet-Port-Terminal.jpg",
+        "image_page": "https://www.citizen.co.za/lifestyle/technology/cyberattack-rocks-south-africas-ports-transnet-declares-force-majeure/",
+        "video": null
       }
     },
     {
@@ -77,6 +87,11 @@
         "techniques": [],
         "logs": "Активность заметили поздно вечером — атакующие любят ночи и выходные, когда смена меньше.\n- Входы администраторов и сервисных учётных записей в нерабочее время и с новых хостов (4624 с типами 3 и 10, 4672).\n- Отклонения от базовой линии: новые средства удалённого доступа, массовые обращения к файловым ресурсам, архивирование данных.\n- Пока порталы лежат, клиенты ищут помощь в соцсетях и почте: следите за похожими доменами и фишингом «от имени компании».",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://www.bleepstatic.com/content/hl-images/2026/12/06/principal.jpg",
+        "image_page": "https://bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline",
+        "video": null
       }
     },
     {
@@ -110,6 +125,11 @@
         ],
         "logs": "Утечка произошла у подрядчика, где у вас нет SIEM, но её последствия придут к вам.\n- Почтовый шлюз: волна писем клиентам и сотрудникам со ссылками на «утёкшие данные», похожие домены, ссылки на .onion-зеркала.\n- Интеграции с подрядчиком: какие API-ключи и токены у него есть, объём выгрузок, необычные IP-адреса запросов.\n- Реестр подрядчиков: у кого есть доступ к персональным данным и как быстро этот доступ можно отозвать.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://www.bleepstatic.com/content/hl-images/2026/12/06/liberty-header.jpg",
+        "image_page": "https://bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers",
+        "video": null
       }
     },
     {
@@ -136,6 +156,11 @@
         "techniques": [],
         "logs": "Taxisnet — единая точка входа во многие госсервисы, поэтому кража паролей опасна каскадом.\n- Журналы аутентификации: успешные входы с новых IP-адресов и стран, особенно сразу после массовой смены паролей.\n- Серверы: следы архиваторов и утилит выгрузки, крупные исходящие передачи данных.\n- Если атака «ещё идёт», смена паролей без вычищения закладок не поможет: ищите новые учётные записи, службы и задачи планировщика.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     },
     {
@@ -168,6 +193,11 @@
         ],
         "logs": "В компании та же схема выглядит как звонок или сообщение «из ИТ-поддержки» с просьбой продиктовать код.\n- IdP (Entra ID и другие): успешный вход с нового устройства сразу после запроса кода, вход из новой страны, регистрация нового метода MFA.\n- Корпоративные мессенджеры: новые сессии и устройства у учётной записи, массовая рассылка от пользователя коллегам.\n- Обращения пользователей «мне написала поддержка» — повод проверить учётку, а не просто закрыть заявку.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     }
   ],
@@ -201,7 +231,12 @@
       "cvss": "9.3",
       "exploited": true,
       "patch": "Исправления пока нет, Microsoft обещает выпустить его для Exchange SE позже. Смягчение то же, что для CVE-2026-42897: служба Exchange Emergency Mitigation применяет его автоматически на серверах SE с обновлением от июня 2026 года и новее; для изолированных серверов — скрипт EOMT. Защита не работает в Internet Explorer и Edge в режиме IE.",
-      "detect": "Проверьте скриптом Exchange Health Checker, что смягчение применено на всех серверах; серверы с обновлениями старше июня 2026 года его не получат. После смягчения health set OWACalendar.Proxy может показывать Unhealthy — Microsoft считает это ожидаемым, такие алерты не надо эскалировать как атаку. Признаки возможной эксплуатации ищите в аудите ящиков: новые правила входящих, изменения прав на папки (особенно для Default и Anonymous), письма от имени пользователя, которых он не отправлял. Подробнее — в разборе дня."
+      "detect": "Проверьте скриптом Exchange Health Checker, что смягчение применено на всех серверах; серверы с обновлениями старше июня 2026 года его не получат. После смягчения health set OWACalendar.Proxy может показывать Unhealthy — Microsoft считает это ожидаемым, такие алерты не надо эскалировать как атаку. Признаки возможной эксплуатации ищите в аудите ящиков: новые правила входящих, изменения прав на папки (особенно для Default и Anonymous), письма от имени пользователя, которых он не отправлял. Подробнее — в разборе дня.",
+      "media": {
+        "image": "https://techcommunity.microsoft.com/t5/s/gxcuf89792/images/bS00NTc5NTg4LUZtQUs4TQ?revision=3",
+        "image_page": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588",
+        "video": null
+      }
     },
     {
       "title": "Java4Shell: GreyNoise видит первые попытки атак на уязвимость в Java, успешных взломов пока нет",
@@ -236,7 +271,12 @@
       "cvss": "8.1",
       "exploited": false,
       "patch": "Исправлено в Oracle Java SE 17.0.21.1, 21.0.13.1, 25.0.5.1 и 27.0.1.1, а также в соответствующих сборках Amazon Corretto, Azul Zulu и GraalVM; продукты со встроенной Java обновляет их производитель. Временная мера — флаг JVM -XX:-UseBASE64Intrinsics. Оценки CVSS расходятся: 8.1 у Oracle, предварительно 9.8 у Red Hat.",
-      "detect": "Веб-журналы и WAF: длинные Base64-строки в заголовке Authorization, длина которых не кратна 4. Журналы приложений: всплески IllegalArgumentException из java.util.Base64$Decoder. На серверах — неожиданные аварийные дампы hs_err_pid и серии перезапусков Java-сервисов. Сверяйте адреса источников с трекером GreyNoise. Отсутствие этих признаков не гарантирует, что атаки не было."
+      "detect": "Веб-журналы и WAF: длинные Base64-строки в заголовке Authorization, длина которых не кратна 4. Журналы приложений: всплески IllegalArgumentException из java.util.Base64$Decoder. На серверах — неожиданные аварийные дампы hs_err_pid и серии перезапусков Java-сервисов. Сверяйте адреса источников с трекером GreyNoise. Отсутствие этих признаков не гарантирует, что атаки не было.",
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     }
   ],
   "tools": [
@@ -260,7 +300,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://www.wireshark.org/assets/img/og-image.png"
+      "image_url": "https://www.wireshark.org/assets/img/og-image.png",
+      "media": {
+        "image": "https://www.wireshark.org/assets/img/og-image.png",
+        "image_page": "https://www.wireshark.org/docs/relnotes/wireshark-5.0.0.html",
+        "video": null
+      }
     }
   ],
   "deep_dive": {
@@ -336,7 +381,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://blog.tryhackme.com/content/images/2026/11/AoC2026-Blog-Banner.svg"
+      "image_url": "https://blog.tryhackme.com/content/images/2026/11/AoC2026-Blog-Banner.svg",
+      "media": {
+        "image": "https://blog.tryhackme.com/content/images/2026/11/AoC2026-Blog-Banner.svg",
+        "image_page": "https://tryhackme.com/resources/blog/advent-of-cyber-2026-what-to-expect-and-how-to-join",
+        "video": null
+      }
     }
   ],
   "quiz": {
