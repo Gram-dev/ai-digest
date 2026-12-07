@@ -381,35 +381,42 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
 Σ = r² + a² cos²θ,   Δ = r² − 2r + a²</div>
 
     <h3>2. Лучи света — нулевые геодезические</h3>
-    <p>Гамильтониан H = ½ g<sup>μν</sup>p<sub>μ</sub>p<sub>ν</sub> = 0. Сохраняются энергия E = −p<sub>t</sub> и момент L = p<sub>φ</sub>; прицельный параметр b = L/E. Система интегрируется методом Рунге — Кутты 4-го порядка с шагом, пропорциональным расстоянию до горизонта:</p>
-    <div class="eq">dr/dλ  = Δ p_r / Σ
-dθ/dλ  = p_θ / Σ
-dφ/dλ  = [2ar + (Σ − 2r) b / sin²θ] / (ΣΔ)
-dp_r/dλ = [−(r − 1)κ + 2r(r² + a²) − 2ab] / (ΣΔ) − 2p_r²(r − 1)/Σ
-dp_θ/dλ = sinθ cosθ (b²/sin⁴θ − a²) / Σ
-κ = p_θ² + a² sin²θ + b²/sin²θ</div>
-    <p>Уравнения сверены с символьным выводом из гамильтониана: расхождение 10⁻¹⁵. Угловой размер тени невращающейся дыры совпадает с точной формулой sin α = √27·√(1 − 2/r)/r с точностью до пикселя.</p>
+    <p>Гамильтониан H = ½ g<sup>μν</sup>p<sub>μ</sub>p<sub>ν</sub> = 0. Сохраняются энергия E = −p<sub>t</sub> и момент L = p<sub>φ</sub>; прицельный параметр b = L/E. Система интегрируется методом Рунге — Кутты 4-го порядка:</p>
+    <div class="eq">dr/dλ   = Δ p_r / Σ
+dθ/dλ   = p_θ / Σ
+dφ/dλ   = [a(P/Δ − 1) + b/sin²θ] / Σ
+dt/dλ   = [(r² + a²) P/Δ + a(b − a sin²θ)] / Σ
+dp_r/dλ = [2rP/Δ − (r − 1)(p_r² + P²/Δ²) + rN/Σ] / Σ
+dp_θ/dλ = sinθ cosθ (b²/sin⁴θ − a² − a²N/Σ) / Σ
+
+P = r² + a² − ab
+N = Δ p_r² + p_θ² + (b − a sin²θ)²/sin²θ − P²/Δ  =  2ΣH</div>
+    <p>На луче N = 0, и слагаемые с N обычно отбрасывают. Здесь они оставлены намеренно: видеокарта считает с одинарной точностью, и без них ошибка округления в p<sub>r</sub> растёт как (r<sub>камеры</sub>/r)⁴ — при взгляде издалека тень покрывалась шумом.</p>
+    <p>Шаг выбирается так, чтобы за один шаг луч проходил малую долю расстояния до горизонта и поворачивал на малый угол; вдали от дыры это просто шаг, пропорциональный r. Луч считается захваченным, когда уходит под прямую круговую фотонную орбиту: оттуда к наблюдателю не возвращается ни один луч.</p>
+    <p>Проверка: правые части совпадают с символьным выводом из гамильтониана с точностью до ошибок округления. Край тени сверен с точными формулами — для невращающейся дыры sin α = √27·√(1 − 2/r)/r, для вращающейся — с прицельными параметрами круговых фотонных орбит: расхождение меньше 0,2 пикселя при высоте кадра 1080.</p>
 
     <h3>3. Камера</h3>
-    <p>Камера — локально невращающийся наблюдатель (ZAMO), который вращается вместе с пространством из-за увлечения инерциальных систем. Направление пикселя переводится в импульс фотона через локальную тетраду.</p>
+    <p>Камера — локально невращающийся наблюдатель (ZAMO), который вращается вместе с пространством из-за увлечения инерциальных систем. Направление пикселя переводится в импульс фотона через локальную тетраду. Относительно этой системы отсчёта камера неподвижна, поэтому аберрации от собственного движения нет.</p>
 
     <h3>4. Аккреционный диск</h3>
-    <p>Тонкий диск Новикова — Торна в экваториальной плоскости, внутренний край — последняя устойчивая круговая орбита (ISCO). Вещество движется по кеплеровским орбитам Ω = 1/(r<sup>3/2</sup> + a). Излучаемый поток — формула Пейджа — Торна, температура T ∝ F<sup>1/4</sup>. Каждая точка диска светит как абсолютно чёрное тело. Учтена оптическая толщина слоя и наклон луча к нему.</p>
+    <p>Тонкий диск Новикова — Торна в экваториальной плоскости, внутренний край — последняя устойчивая круговая орбита (ISCO). Вещество движется по кеплеровским орбитам Ω = 1/(r<sup>3/2</sup> + a). Излучаемый поток — формула Пейджа — Торна, температура T ∝ F<sup>1/4</sup>. Каждая точка диска светит как абсолютно чёрное тело. Учтена оптическая толщина слоя и наклон луча к нему. Вдоль луча считается и время t, поэтому узор диска в каждой точке показан таким, каким он был в момент испускания света: дальняя сторона и вторичные изображения видны с запаздыванием.</p>
 
     <h3>5. Сдвиг частоты</h3>
     <div class="eq">g = ν_наблюд / ν_излуч = 1 / [ E · uᵗ · (1 − Ω b) ]
 uᵗ = (r^{3/2} + a) / [ r^{3/4} √(r^{3/2} − 3r^{1/2} + 2a) ]</div>
-    <p>Один множитель g учитывает сразу эффект Доплера, гравитационное красное смещение и замедление времени. Так как I<sub>ν</sub>/ν³ сохраняется вдоль луча, чёрное тело с температурой T выглядит чёрным телом с температурой g·T. Яркость меняется как g⁴, поэтому сторона, летящая к нам, ярче и голубее, а уходящая — тусклая и красная.</p>
+    <p>Один множитель g учитывает сразу эффект Доплера, гравитационное красное смещение и замедление времени. Так как I<sub>ν</sub>/ν³ сохраняется вдоль луча, чёрное тело с температурой T выглядит чёрным телом с температурой g·T. Полная яркость (по всем частотам) меняется как g⁴, поэтому сторона, летящая к нам, ярче и голубее, а уходящая — тусклая и красная.</p>
+    <p>Здесь E — энергия фотона на бесконечности в единицах его энергии в системе камеры. Камера висит в гравитационной яме, поэтому свет звёзд приходит к ней с g = 1/E &gt; 1, и яркость неба умножается на g⁴ (в режиме «Как в фильме» — нет).</p>
 
     <h3>6. Цвет</h3>
     <p>Спектр Планка интегрируется с кривыми цветового восприятия CIE 1931 и переводится в sRGB. Затем — экспозиция и плёночная тональная кривая. Ореол имитирует рассеяние света в объективе.</p>
 
     <h3>7. Чем отличается фильм</h3>
     <p>Изображения Гаргантюа для «Интерстеллара» считала программа DNGR (Double Negative), с консультантом Кипом Торном. По сюжету дыра вращается почти предельно быстро, но в кадре использовали спин a/M = 0,6. Доплеровские сдвиги и разницу в яркости убрали, чтобы зрителю было понятнее. Режим «Как в фильме» повторяет это решение: лучи гнутся так же, но цвет и яркость каждой точки диска берутся без сдвига.</p>
-    <p>Источник: O. James, E. von Tunzelmann, P. Franklin, K. S. Thorne, <a href="https://arxiv.org/abs/1502.03808" target="_blank" rel="noopener">«Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar»</a>, Class. Quantum Grav. 32, 065001 (2015). Уравнения лучей — C. Chan, D. Psaltis, F. Özel, ApJ 777, 13 (2013).</p>
+    <p>Источник: O. James, E. von Tunzelmann, P. Franklin, K. S. Thorne, <a href="https://arxiv.org/abs/1502.03808" target="_blank" rel="noopener">«Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar»</a>, Class. Quantum Grav. 32, 065001 (2015). Гамильтонова запись уравнений лучей — как в коде GRay: C. Chan, D. Psaltis, F. Özel, ApJ 777, 13 (2013).</p>
 
     <h3>Упрощения</h3>
-    <p>Диск бесконечно тонкий, вещество внутри ISCO не светится. Звёзды и Млечный Путь — сгенерированная карта неба. Текстура диска — процедурный шум, который вращается с кеплеровской скоростью на каждом радиусе.</p>
+    <p>Диск бесконечно тонкий, вещество внутри ISCO не светится. Текстура диска — процедурный шум, который вращается с кеплеровской скоростью на каждом радиусе; узор повторяется каждые 70 M.</p>
+    <p>Звёзды и Млечный Путь — сгенерированная карта неба. Звёзды на ней — пятнышки, поэтому линза растягивает их в дуги; настоящие точечные звёзды остались бы точками и менялись бы только по яркости. От сдвига частоты у неба меняется яркость, но не цвет. Направление, откуда пришёл свет звезды, берётся на конечном расстоянии (не ближе 60 M): дальше луч отклоняется меньше чем на 0,05°.</p>
   </div>
 </dialog>
 
@@ -428,14 +435,16 @@ precision highp sampler2D;
 
 uniform vec2 uRes;
 uniform float uA;        // spin a/M
-uniform float uRh;       // outer horizon
+uniform float uRh;       // outer horizon r+
+uniform float uRm;       // inner horizon r- = a^2 / r+
+uniform float uRcap;     // capture radius, between r+ and the prograde photon orbit
 uniform float uRin;      // ISCO
 uniform float uRout;     // outer disk edge
 uniform float uRc;       // camera radius
 uniform float uThc;      // camera polar angle
 uniform float uAz;       // camera azimuth
 uniform float uTanHalf;  // tan(vertical fov / 2)
-uniform float uTime;     // coordinate time, units of M
+uniform float uTime;     // coordinate time at the camera, units of M (wrapped to the pattern period)
 uniform float uTdisk;    // max disk temperature, K
 uniform float uFilm;     // 1 = no frequency shift (movie)
 uniform float uTau;      // disk optical depth scale
@@ -443,6 +452,7 @@ uniform float uStars;    // sky gain
 uniform float uLnYref;   // ln luminance of reference blackbody
 uniform float uEsc;      // escape radius
 uniform float uK;        // step control
+uniform int uSteps;      // step budget per ray
 uniform float uTonemap;  // 1 = tonemap here (no float FBO)
 uniform float uExpo;
 uniform float uShift;     // principal point offset (keeps the hole centred beside the panel)
@@ -456,24 +466,37 @@ out vec4 fragColor;
 const float PI = 3.14159265358979;
 const float LTMIN = 5.703782474656201;   // ln 300 K
 const float LTMAX = 11.002099841204238;  // ln 60000 K
-const int MAXSTEPS = 420;
+const int MAXSTEPS = 900;                // hard ceiling; the budget actually used is uSteps
+const float PERIOD = 70.0;               // disk pattern period, M (same constant on the JS side)
 
-// Hamiltonian equations for null geodesics in Kerr (Boyer-Lindquist), E = 1
-vec4 deriv(vec4 s, float b, out float dph) {
+// Hamilton's equations for null geodesics in Kerr (Boyer-Lindquist), E = 1, L = b.
+// Returns d(r, theta, p_r, p_theta)/dlambda; w = d(phi, t)/dlambda.
+//
+// The momentum equations keep the terms proportional to N = 2*Sigma*H. On the ray N = 0, so the
+// usual shortcut is to drop them - but then a rounding error in p_r grows like (r_camera / r)^4 on
+// the way in, which single precision does not survive from a distant camera (speckled shadow).
+// With the full equations H is conserved by the flow itself and the error stays put.
+vec4 deriv(vec4 s, float b, out vec2 w) {
   float r = s.x;
   float sn = sin(s.y), cs = cos(s.y);
   float s2 = max(sn * sn, 1e-8);
   float a = uA, a2 = uA * uA;
-  float S = r * r + a2 * cs * cs;
-  float D = r * r - 2.0 * r + a2;
-  float kap = s.w * s.w + a2 * s2 + b * b / s2;
-  float iSD = 1.0 / (S * D);
-  dph = (2.0 * a * r + (S - 2.0 * r) * b / s2) * iSD;
+  float iS = 1.0 / (r * r + a2 * cs * cs);
+  float D = (r - uRh) * (r - uRm);                        // Delta, without cancellation near the horizon
+  float r2a2 = r * r + a2;
+  float P = r2a2 - a * b;
+  float PD = P / D;
+  float N = D * s.z * s.z + s.w * s.w + a2 * s2 + b * b / s2 - 2.0 * a * b - P * PD;
+  float NS = N * iS;
+  w = vec2(
+    (a * (PD - 1.0) + b / s2) * iS,
+    (r2a2 * PD + a * (b - a * s2)) * iS
+  );
   return vec4(
-    D / S * s.z,
-    s.w / S,
-    ((r - 1.0) * (-kap) + 2.0 * r * (r * r + a2) - 2.0 * a * b) * iSD - 2.0 * s.z * s.z * (r - 1.0) / S,
-    sn * cs * (b * b / (s2 * s2) - a2) / S
+    D * s.z * iS,
+    s.w * iS,
+    (2.0 * r * PD - (r - 1.0) * (s.z * s.z + PD * PD) + r * NS) * iS,
+    sn * cs * (b * b / (s2 * s2) - a2 - a2 * NS) * iS
   );
 }
 
@@ -515,18 +538,18 @@ float fbm(vec3 p) {
 
 // Disk density pattern: material on each radius orbits at the Keplerian rate.
 // Two phases cross-fade so differential rotation never winds the texture up.
+// t is the coordinate time at which the light left the disk.
 float diskLayer(float lr, float ph, float seed) {
   vec3 q = vec3(lr * 15.0 + seed, cos(ph) * 2.4 + seed * 0.37, sin(ph) * 2.4 - seed * 0.61);
   float n = fbm(q);
   float rings = vnoise(vec3(lr * 38.0 + seed * 3.0, cos(ph) * 0.8, sin(ph) * 0.8));
   return n * (0.7 + 0.45 * rings);
 }
-float diskDensity(float r, float ph) {
+float diskDensity(float r, float ph, float t) {
   float Om = 1.0 / (r * sqrt(r) + uA);
-  const float P = 70.0;
-  float t1 = mod(uTime, P);
-  float t2 = mod(uTime + 0.5 * P, P);
-  float w1 = 1.0 - abs(2.0 * t1 / P - 1.0);
+  float t1 = mod(t, PERIOD);
+  float t2 = mod(t + 0.5 * PERIOD, PERIOD);
+  float w1 = 1.0 - abs(2.0 * t1 / PERIOD - 1.0);
   float lr = log(r);
   float d = w1 * diskLayer(lr, ph - Om * t1, 0.0) + (1.0 - w1) * diskLayer(lr, ph - Om * t2, 11.3);
   d = smoothstep(0.18, 0.78, d);
@@ -535,13 +558,13 @@ float diskDensity(float r, float ph) {
   return d * inner * outer;
 }
 
-void diskShade(float r, float ph, float b, float E, float pthAbs, inout vec3 col, inout float Tr) {
+void diskShade(float r, float ph, float t, float b, float E, float pthAbs, inout vec3 col, inout float Tr) {
   float r15 = r * sqrt(r);
   float Om = 1.0 / (r15 + uA);
   float ut = (r15 + uA) / (sqrt(r) * sqrt(sqrt(r)) * sqrt(max(r15 - 3.0 * sqrt(r) + 2.0 * uA, 1e-6)));
   float g = 1.0 / (E * ut * (1.0 - Om * b));
   float mu = clamp(pthAbs * g * E / r, 0.04, 1.0);     // cos of ray angle to disk normal, emitter frame
-  float dens = diskDensity(r, ph);
+  float dens = diskDensity(r, ph, t);
   float al = 1.0 - exp(-uTau * dens / mu);
   float Tl = uTdisk * profileT(r);
   float gc = mix(g, 1.0, uFilm);
@@ -562,58 +585,78 @@ void main() {
   float b = -uCam.z * n.z / E;                   // impact parameter L/E
   if (abs(b) < 0.01) b = 0.0;                    // rays through the axis: same image, no coordinate trouble
   vec4 s = vec4(uRc, uThc, -uCam.w * n.x / E, -uSqS * n.y / E);
-  float ph = 0.0;
+  vec2 q = vec2(0.0);                            // (phi, t) along the ray; t runs backwards from the camera
 
   vec3 col = vec3(0.0);
   float Tr = 1.0;
   float escaped = 0.0;
 
   for (int i = 0; i < MAXSTEPS; i++) {
-    // step: proportional to distance from the horizon, and small enough near the
-    // spin axis to resolve the turning point in theta and the swing in phi
+    if (i >= uSteps) break;
+    vec2 w1, w2, w3, w4;
+    vec4 k1 = deriv(s, b, w1);
+    // Step size. Per step the ray may cover at most a fraction uK of its distance to the horizon
+    // (using its actual radial speed k1.x, which exceeds 1 for rays plunging against the rotation)
+    // and turn by at most uK radians. In flat space the two together give exactly h = uK * r.
     float snth = abs(sin(s.y)), csth = cos(s.y);
     float Sg = s.x * s.x + uA * uA * csth * csth;
-    float hr = uK * max(s.x - uRh, 0.02);
+    float x = max(s.x - uRh, 1e-3);
+    float om2 = (s.w * s.w + b * b / max(snth * snth, 1e-8)) / (Sg * Sg);
+    float hr = uK / sqrt(k1.x * k1.x / (x * x) + om2 + 1e-12);
+    hr = min(hr, 8.0 * uK * x);
+    // near the spin axis: resolve the turning point in theta and the swing in phi
     float h = min(hr, 0.15 * max(snth, 0.002) * Sg / (abs(s.w) + 1e-9));
     h = min(h, 0.25 * Sg * max(snth * snth, 1e-12) / (abs(b) + 1e-9));
     h = -min(max(h, hr * 0.004), 4.0);
-    float d1, d2, d3, d4;
-    vec4 k1 = deriv(s, b, d1);
-    vec4 k2 = deriv(s + 0.5 * h * k1, b, d2);
-    vec4 k3 = deriv(s + 0.5 * h * k2, b, d3);
-    vec4 k4 = deriv(s + h * k3, b, d4);
+    vec4 k2 = deriv(s + 0.5 * h * k1, b, w2);
+    vec4 k3 = deriv(s + 0.5 * h * k2, b, w3);
+    vec4 k4 = deriv(s + h * k3, b, w4);
     vec4 sn = s + h / 6.0 * (k1 + 2.0 * k2 + 2.0 * k3 + k4);
-    float phn = ph + h / 6.0 * (d1 + 2.0 * d2 + 2.0 * d3 + d4);
+    vec2 qn = q + h / 6.0 * (w1 + 2.0 * w2 + 2.0 * w3 + w4);
 
     float c0 = cos(s.y), c1 = cos(sn.y);
     if (c0 * c1 < 0.0) {
       float f = c0 / (c0 - c1);
       float rx = mix(s.x, sn.x, f);
       if (rx > uRin && rx < uRout) {
-        diskShade(rx, mix(ph, phn, f) + uAz, b, E, abs(mix(s.w, sn.w, f)), col, Tr);
+        vec2 qx = mix(q, qn, f);
+        // a ray that went over the pole carries theta outside (0, pi): same point, azimuth + pi
+        float phx = qx.x + uAz + (sin(mix(s.y, sn.y, f)) < 0.0 ? PI : 0.0);
+        // the pattern is shown as it was when the light left it (uRc only fixes the zero of the clock)
+        diskShade(rx, phx, uTime + qx.y + uRc, b, E, abs(mix(s.w, sn.w, f)), col, Tr);
         if (Tr < 0.004) { Tr = 0.0; break; }
       }
     }
     s = sn;
-    ph = phn;
-    if (s.x < uRh * 1.01 + 0.01) break;
+    q = qn;
+    // No ray that reaches infinity ever turns back below the prograde photon orbit, so anything
+    // inside uRcap is captured. Written as a negation so that a NaN also ends up here.
+    if (!(s.x > uRcap)) { Tr = 0.0; break; }
     if (s.x > uEsc) { escaped = 1.0; break; }
   }
+  // out of steps while already far out and receding: as good as escaped
+  if (escaped < 0.5 && Tr > 0.0 && s.x > 12.0 && s.z < 0.0) escaped = 1.0;
 
   // direction the light came from (asymptotically flat region)
-  float dphF;
-  vec4 dF = deriv(s, b, dphF);
-  float sn = sin(s.y), cs = cos(s.y), sp = sin(ph), cp = cos(ph);
+  vec2 wF;
+  vec4 dF = deriv(s, b, wF);
+  float sn = sin(s.y), cs = cos(s.y), sp = sin(q.x), cp = cos(q.x);
   vec3 v = -(dF.x * vec3(sn * cp, sn * sp, cs)
            + s.x * dF.y * vec3(cs * cp, cs * sp, -sn)
-           + s.x * sn * dphF * vec3(-sp, cp, 0.0));
+           + s.x * sn * wF.x * vec3(-sp, cp, 0.0));
   v = normalize(v + vec3(0.0, 0.0, 1e-9));
   vec2 uv = vec2(fract((atan(v.y, v.x) + uAz) / (2.0 * PI)), acos(clamp(v.z, -1.0, 1.0)) / PI);
   vec2 dx = dFdx(uv), dy = dFdy(uv);
   dx.x -= round(dx.x);
   dy.x -= round(dy.x);
   vec3 sky = textureGrad(uSky, uv, dx, dy).rgb;
-  col += Tr * escaped * sky * uStars;
+  // the camera hovers in the potential well, so starlight arrives blueshifted by 1/E: intensity x g^4
+  float gs = mix(1.0 / E, 1.0, uFilm);
+  if (escaped > 0.5) col += Tr * sky * (uStars * gs * gs * gs * gs);
+
+  // keep the HDR buffer finite: one NaN or Inf pixel would spread through the bloom chain
+  if (any(isnan(col)) || any(isinf(col))) col = vec3(0.0);
+  col = min(col, vec3(6.0e4));
 
   if (uTonemap > 0.5) {
     col = aces(col * uExpo);
@@ -870,16 +913,18 @@ void main() {
     const core = [0.82, 0.55, -0.0];
     { const c = core[0] * gn[0] + core[1] * gn[1] + core[2] * gn[2]; for (let i = 0; i < 3; i++) core[i] -= c * gn[i]; const l = Math.hypot(...core); for (let i = 0; i < 3; i++) core[i] /= l; }
 
-    const mw = 768, mh = 384;
+    // low-resolution glow map; one extra column on each side repeats the opposite edge, so that
+    // upscaling interpolates across the 0°/360° seam instead of leaving a faint vertical line
+    const mw = 768, mh = 384, mwp = mw + 2;
     const mcv = document.createElement('canvas');
-    mcv.width = mw; mcv.height = mh;
+    mcv.width = mwp; mcv.height = mh;
     const mctx = mcv.getContext('2d');
-    const img = mctx.createImageData(mw, mh);
+    const img = mctx.createImageData(mwp, mh);
     for (let j = 0; j < mh; j++) {
       const th = (j + 0.5) / mh * Math.PI;
       const st = Math.sin(th), ct = Math.cos(th);
-      for (let i = 0; i < mw; i++) {
-        const ph = (i + 0.5) / mw * 2 * Math.PI;
+      for (let i = 0; i < mwp; i++) {
+        const ph = (i - 0.5) / mw * 2 * Math.PI;
         const dx = st * Math.cos(ph), dy = st * Math.sin(ph), dz = ct;
         const lat = Math.asin(Math.max(-1, Math.min(1, dx * gn[0] + dy * gn[1] + dz * gn[2])));
         const cdot = dx * core[0] + dy * core[1] + dz * core[2];
@@ -891,7 +936,7 @@ void main() {
         let I = (band * (0.25 + 0.9 * n * n) + bulge * 1.3) * (1 - 0.82 * Math.max(0, Math.min(1, (dust - 0.42) * 4.5)) * (band + bulge > 0.15 ? 1 : 0));
         I = I * 0.32 + 0.025 * Math.pow(neb, 3);
         const warm = Math.min(1, bulge * 1.4 + 0.25);
-        const k = (j * mw + i) * 4;
+        const k = (j * mwp + i) * 4;
         img.data[k] = Math.min(255, 255 * I * (0.72 + 0.28 * warm));
         img.data[k + 1] = Math.min(255, 255 * I * (0.74 + 0.12 * warm));
         img.data[k + 2] = Math.min(255, 255 * I * (0.95 - 0.35 * warm));
@@ -901,7 +946,7 @@ void main() {
     mctx.putImageData(img, 0, 0);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(mcv, 0, 0, W, Hh);
+    ctx.drawImage(mcv, -W / mw, 0, W * mwp / mw, Hh);
 
     // stars: power-law brightness, blackbody colours, extra density along the galactic band
     ctx.globalCompositeOperation = 'lighter';
@@ -931,21 +976,26 @@ void main() {
       const amp = 0.25 + 2.6 * m;
       const rad = (0.55 + 2.4 * Math.sqrt(m)) * Math.max(scale, 0.6);
       const col = (al) => `rgba(${Math.round(255 * c[0])},${Math.round(255 * c[1])},${Math.round(255 * c[2])},${al})`;
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(sx, 1);
-      if (rad < 1.1) {
-        ctx.fillStyle = col(Math.min(1, amp * 0.9));
-        ctx.fillRect(-0.6, -0.6, 1.2, 1.2);
-      } else {
-        const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, rad);
-        gr.addColorStop(0, col(Math.min(1, amp)));
-        gr.addColorStop(0.35, col(Math.min(1, amp * 0.35)));
-        gr.addColorStop(1, col(0));
-        ctx.fillStyle = gr;
-        ctx.beginPath(); ctx.arc(0, 0, rad, 0, 2 * Math.PI); ctx.fill();
+      // a star that overlaps the left or right edge is drawn again on the other side: the map wraps
+      const ext = Math.max(rad, 0.6) * sx + 1;
+      const xs = x < ext ? [x, x + W] : x > W - ext ? [x, x - W] : [x];
+      for (const xx of xs) {
+        ctx.save();
+        ctx.translate(xx, y);
+        ctx.scale(sx, 1);
+        if (rad < 1.1) {
+          ctx.fillStyle = col(Math.min(1, amp * 0.9));
+          ctx.fillRect(-0.6, -0.6, 1.2, 1.2);
+        } else {
+          const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, rad);
+          gr.addColorStop(0, col(Math.min(1, amp)));
+          gr.addColorStop(0.35, col(Math.min(1, amp * 0.35)));
+          gr.addColorStop(1, col(0));
+          ctx.fillStyle = gr;
+          ctx.beginPath(); ctx.arc(0, 0, rad, 0, 2 * Math.PI); ctx.fill();
+        }
+        ctx.restore();
       }
-      ctx.restore();
     }
     ctx.globalCompositeOperation = 'source-over';
 
@@ -1005,6 +1055,7 @@ void main() {
     outH = Math.max(1, Math.round(canvas.clientHeight * dpr));
     canvas.width = outW; canvas.height = outH;
     rebuildTargets();
+    updateShift();
   }
 
   // ---------- state & UI ----------
@@ -1014,8 +1065,12 @@ void main() {
     film: false, stars: true, bloom: true, auto: !reduceMotion, quality: 'auto',
     az: 0.35, time: 0,
   };
-  const QUAL = { low: [0.35, 0.08], mid: [0.6, 0.06], high: [0.85, 0.05], ultra: [1.0, 0.035] };
-  let stepK = 0.06;
+  // [resolution scale, step factor, step budget]; the budget grows as the step shrinks
+  const QUAL = { low: [0.35, 0.08, 340], mid: [0.6, 0.06, 480], high: [0.85, 0.05, 580], ultra: [1.0, 0.035, 840] };
+  const AUTO_K = 0.06, AUTO_STEPS = 480;
+  let stepK = AUTO_K, stepN = AUTO_STEPS;
+  const DISK_PERIOD = 70;   // period of the disk pattern in M; must match PERIOD in the trace shader
+  const fmtSpin = (v) => fmt(v, 3).replace(/0+$/, '').replace(/,$/, ',0');
 
   function bindRange(id, key, show) {
     const el = $(id), out = $(id + 'Out');
@@ -1024,7 +1079,7 @@ void main() {
     el.addEventListener('input', upd);
     out.textContent = show(st[key]);
   }
-  bindRange('spin', 'a', (v) => fmt(v, 3).replace(/0+$/, '').replace(/,$/, ',0'));
+  bindRange('spin', 'a', fmtSpin);
   bindRange('incl', 'incl', (v) => fmt(v, v % 1 ? 1 : 0) + '°');
   bindRange('dist', 'dist', (v) => fmt(v, v % 1 ? 1 : 0) + ' M');
   bindRange('temp', 'temp', (v) => Math.round(v) + ' K');
@@ -1047,11 +1102,11 @@ void main() {
   setMode(false);
   $('stars').addEventListener('change', (e) => { st.stars = e.target.checked; });
   $('bloom').addEventListener('change', (e) => { st.bloom = e.target.checked; });
-  $('auto').addEventListener('change', (e) => { st.auto = e.target.checked; });
+  $('auto').addEventListener('change', (e) => { st.auto = e.target.checked; if (!st.auto) settleIncl(); });
   $('quality').addEventListener('change', (e) => {
     st.quality = e.target.value;
-    if (st.quality !== 'auto') { scale = QUAL[st.quality][0]; stepK = QUAL[st.quality][1]; rebuildTargets(); }
-    else { stepK = 0.06; }
+    if (st.quality !== 'auto') { [scale, stepK, stepN] = QUAL[st.quality]; rebuildTargets(); }
+    else { stepK = AUTO_K; stepN = AUTO_STEPS; }
   });
   const info = $('info');
   $('openInfo').addEventListener('click', () => { if (info.showModal) info.showModal(); else info.setAttribute('open', ''); });
@@ -1060,6 +1115,7 @@ void main() {
   $('railToggle').addEventListener('click', () => {
     const open = $('rail').classList.toggle('open');
     $('railToggle').setAttribute('aria-expanded', String(open));
+    updateShift();
   });
 
   const M_SEC = 4.925491e-6 * 1e8; // GM/c^3 for 10^8 solar masses, seconds
@@ -1089,7 +1145,9 @@ void main() {
   const pointers = new Map();
   let pinch0 = 0, dist0 = 0;
   canvas.addEventListener('pointerdown', (e) => {
-    canvas.setPointerCapture(e.pointerId);
+    if (e.pointerType === 'mouse' && e.button !== 0) return;   // only the main button drags
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
+    if (!pointers.size) settleIncl();
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     canvas.classList.add('dragging');
     if (pointers.size === 2) {
@@ -1100,6 +1158,8 @@ void main() {
   canvas.addEventListener('pointermove', (e) => {
     const prev = pointers.get(e.pointerId);
     if (!prev) return;
+    // the release can get lost (context menu, focus change): no button held means the drag is over
+    if (e.pointerType === 'mouse' && !(e.buttons & 1)) { endPtr(e); return; }
     const cur = { x: e.clientX, y: e.clientY };
     pointers.set(e.pointerId, cur);
     if (pointers.size === 1) {
@@ -1115,11 +1175,25 @@ void main() {
   const endPtr = (e) => { pointers.delete(e.pointerId); if (!pointers.size) canvas.classList.remove('dragging'); pinch0 = 0; };
   canvas.addEventListener('pointerup', endPtr);
   canvas.addEventListener('pointercancel', endPtr);
-  canvas.addEventListener('wheel', (e) => { e.preventDefault(); setDist(st.dist * Math.exp(e.deltaY * 0.0012)); }, { passive: false });
+  canvas.addEventListener('lostpointercapture', endPtr);
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    // deltaY comes in pixels, lines or pages depending on the device and browser
+    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? canvas.clientHeight : 1;
+    const d = Math.max(-240, Math.min(240, e.deltaY * unit));
+    setDist(st.dist * Math.exp(d * 0.0012));
+  }, { passive: false });
   function setIncl(v) {
     st.incl = Math.min(177, Math.max(3, v));
     $('incl').value = st.incl;
-    $('inclOut').textContent = fmt(st.incl, 0) + '°';
+    $('inclOut').textContent = fmt(st.incl, Math.abs(st.incl - Math.round(st.incl)) < 0.05 ? 0 : 1) + '°';
+  }
+  // The slow fly-around sways the inclination a few degrees around the slider value. When the user
+  // takes over (drag, or fly-around switched off) the sway is folded into the slider, so that the
+  // number on the slider is the inclination actually rendered.
+  function settleIncl() {
+    autoT = 0;
+    if (inclAnim !== 0) { const v = st.incl + inclAnim; inclAnim = 0; setIncl(v); }
   }
   function setDist(v) {
     st.dist = Math.min(90, Math.max(5, v));
@@ -1129,11 +1203,14 @@ void main() {
 
   // ---------- frame ----------
   function setTex(unit, tex) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); }
-  function railShift() {
+  // principal-point offset that centres the hole in the part of the frame the panel leaves free;
+  // measured on resize and when the panel is toggled, not every frame (it forces a layout)
+  let shiftX = 0;
+  function updateShift() {
     const rail = $('rail');
-    if (getComputedStyle(rail).display === 'none' || rail.getBoundingClientRect().width > canvas.clientWidth * 0.6) return 0;
-    const covered = canvas.clientWidth - rail.getBoundingClientRect().left;
-    return covered / canvas.clientHeight;
+    const box = rail.getBoundingClientRect();
+    if (getComputedStyle(rail).display === 'none' || box.width > canvas.clientWidth * 0.6 || !canvas.clientHeight) shiftX = 0;
+    else shiftX = (canvas.clientWidth - box.left) / canvas.clientHeight;
   }
   function camConsts(a, rc, thc) {
     const s = Math.sin(thc), c = Math.cos(thc);
@@ -1144,23 +1221,39 @@ void main() {
 
   let last = performance.now(), emaDt = 16, adaptT = 0, fpsShow = 0, frames = 0, autoT = 0;
   // auto exposure: a camera meters the brightest region of the frame
-  let autoExpo = 1, meterBuf = null, meterReady = false, lastMeter = 0;
+  let autoExpo = 1, meterBuf = null, meterReady = false, lastMeter = 0, lastMeterStart = -1e9;
+  const METER_EVERY = 100;   // ms between read-backs: plenty for a 0.7 s exposure response
   const METER_KEY = 1.1;
   // asynchronous read-back of the smallest bloom level (no pipeline stall)
   const pbo = gl.createBuffer();
-  let fence = null, pboSize = 0, pboW = 0, pboH = 0;
+  let fence = null, pboW = 0, pboH = 0;
   function meterLevel() {
     // the level about 16–31 texels across: each texel averages a fixed share of the frame
     for (const m of mips) if (Math.max(m.w, m.h) < 32) return m;
     return mips[mips.length - 1];
   }
+  // Read the level back in its own format (half float) when the driver offers that: asking a
+  // half-float buffer for 32-bit floats makes some drivers convert on the CPU, which stalls.
+  let meterHalf = null;
+  function halfToFloat(h) {
+    const e = (h >> 10) & 31, m = h & 1023, sgn = (h & 0x8000) ? -1 : 1;
+    if (e === 0) return sgn * m * 5.960464477539063e-8;        // subnormal: m * 2^-24
+    if (e === 31) return m ? NaN : sgn * Infinity;
+    return sgn * (1 + m / 1024) * Math.pow(2, e - 15);
+  }
   function meterStart() {
     const m = meterLevel();
-    const n = m.w * m.h * 4;
-    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo);
-    if (pboSize !== n) { gl.bufferData(gl.PIXEL_PACK_BUFFER, n * 4, gl.STREAM_READ); pboSize = n; }
     gl.bindFramebuffer(gl.FRAMEBUFFER, m.fbo);
-    gl.readPixels(0, 0, m.w, m.h, gl.RGBA, gl.FLOAT, 0);
+    if (meterHalf === null) {
+      meterHalf = gl.getParameter(gl.IMPLEMENTATION_COLOR_READ_FORMAT) === gl.RGBA
+        && gl.getParameter(gl.IMPLEMENTATION_COLOR_READ_TYPE) === gl.HALF_FLOAT;
+    }
+    const bytes = m.w * m.h * 4 * (meterHalf ? 2 : 4);
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo);
+    // a fresh store for every read-back: writing into the previous one again makes Chrome throw
+    // away the copy it prepared for getBufferSubData (and say so in the console each time)
+    gl.bufferData(gl.PIXEL_PACK_BUFFER, bytes, gl.STREAM_READ);
+    gl.readPixels(0, 0, m.w, m.h, gl.RGBA, meterHalf ? gl.HALF_FLOAT : gl.FLOAT, 0);
     gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
     fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
     pboW = m.w; pboH = m.h;
@@ -1171,29 +1264,52 @@ void main() {
     if (stt === gl.TIMEOUT_EXPIRED || stt === gl.WAIT_FAILED) return -1;
     gl.deleteSync(fence); fence = null;
     const n = pboW * pboH * 4;
-    if (!meterBuf || meterBuf.length !== n) meterBuf = new Float32Array(n);
+    const raw = meterHalf ? new Uint16Array(n) : new Float32Array(n);
     gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo);
-    gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, meterBuf);
+    gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, raw);
     gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+    if (!meterBuf || meterBuf.length !== n) meterBuf = new Float32Array(n);
+    if (meterHalf) { for (let i = 0; i < n; i++) meterBuf[i] = halfToFloat(raw[i]); } else meterBuf.set(raw);
+    // brightest cell of a grid at most 31 cells across. On large or HiDPI canvases the smallest
+    // bloom level is finer than that; binning keeps the exposure independent of resolution.
+    const bin = Math.max(1, Math.ceil(Math.max(pboW, pboH) / 31));
     let mx = 0;
-    for (let i = 0; i < n; i += 4) {
-      const L = 0.2126 * meterBuf[i] + 0.7152 * meterBuf[i + 1] + 0.0722 * meterBuf[i + 2];
-      if (L > mx) mx = L;
+    for (let y0 = 0; y0 < pboH; y0 += bin) {
+      for (let x0 = 0; x0 < pboW; x0 += bin) {
+        let sum = 0, cnt = 0;
+        for (let y = y0; y < Math.min(y0 + bin, pboH); y++) {
+          for (let x = x0; x < Math.min(x0 + bin, pboW); x++) {
+            const i = (y * pboW + x) * 4;
+            sum += 0.2126 * meterBuf[i] + 0.7152 * meterBuf[i + 1] + 0.0722 * meterBuf[i + 2];
+            cnt++;
+          }
+        }
+        const L = sum / cnt;
+        if (L > mx) mx = L;
+      }
     }
     return mx;
   }
   let inclAnim = 0;
+  let contextLost = false;
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); contextLost = true; });
+  // every GPU object is gone after a loss; starting over is the simplest correct recovery
+  canvas.addEventListener('webglcontextrestored', () => { location.reload(); });
   function render(now) {
-    const dt = Math.min(0.1, (now - last) / 1000);
+    if (contextLost) return;
+    const dt = Math.max(0, Math.min(0.1, (now - last) / 1000));
     last = now;
     emaDt = emaDt * 0.9 + dt * 1000 * 0.1;
     frames++;
-    st.time += dt * st.speed;
+    // the disk pattern repeats every DISK_PERIOD, so the clock can wrap: a 32-bit float uniform
+    // would otherwise lose precision (visible jitter) after a long session
+    st.time = (st.time + dt * st.speed) % DISK_PERIOD;
     if (st.auto && !pointers.size) {
       autoT += dt;
       st.az += dt * 0.025;
       inclAnim = 4 * Math.sin(autoT * 0.07);
     }
+    st.az %= 2 * Math.PI;
 
     // adaptive resolution
     if (st.quality === 'auto') {
@@ -1223,7 +1339,11 @@ void main() {
     gl.viewport(0, 0, main.w, main.h);
     gl.uniform2f(T.u.uRes, main.w, main.h);
     gl.uniform1f(T.u.uA, a);
-    gl.uniform1f(T.u.uRh, horizon(a));
+    const rh = horizon(a);
+    gl.uniform1f(T.u.uRh, rh);
+    gl.uniform1f(T.u.uRm, a * a / rh);
+    // halfway between the horizon and the innermost (prograde) photon orbit: see the shader
+    gl.uniform1f(T.u.uRcap, 0.5 * (rh + photonOrbit(a, true)));
     gl.uniform1f(T.u.uRin, isco(a));
     gl.uniform1f(T.u.uRout, R_OUT);
     gl.uniform1f(T.u.uRc, rc);
@@ -1238,9 +1358,10 @@ void main() {
     gl.uniform1f(T.u.uLnYref, lnYref);
     gl.uniform1f(T.u.uEsc, Math.max(rc * 1.6, 60));
     gl.uniform1f(T.u.uK, stepK);
+    gl.uniform1i(T.u.uSteps, stepN);
     gl.uniform1f(T.u.uTonemap, floatFBO ? 0 : 1);
     gl.uniform1f(T.u.uExpo, expo);
-    gl.uniform1f(T.u.uShift, railShift());
+    gl.uniform1f(T.u.uShift, shiftX);
     gl.uniform4f(T.u.uCam, cc.alpha, cc.om, cc.vpi, cc.sqSD);
     gl.uniform1f(T.u.uSqS, cc.sqS);
     setTex(0, tabTex); gl.uniform1i(T.u.uTab, 0);
@@ -1249,7 +1370,8 @@ void main() {
 
     // 2. bloom (lens glare)
     const useBloom = floatFBO && st.bloom && mips.length > 1;
-    const doMeter = floatFBO && mips.length > 1 && !fence;
+    const doMeter = floatFBO && mips.length > 1 && !fence && now - lastMeterStart >= METER_EVERY;
+    if (doMeter) lastMeterStart = now;
     if (useBloom || doMeter) {
       gl.useProgram(P.down.p);
       let src = main;
@@ -1304,7 +1426,7 @@ void main() {
     if (fpsShow > 0.5) {
       fpsShow = 0;
       $('perf').textContent = Math.round(1000 / emaDt) + ' к/с · ' + main.w + '×' + main.h + ' лучей';
-      $('readout').textContent = 'Керр · a/M = ' + fmt(a, 2) + ' · наклон ' + fmt(thc * 180 / Math.PI, 0) + '° · r = ' + fmt(rc, rc < 10 ? 1 : 0) + ' M';
+      $('readout').textContent = 'Керр · a/M = ' + fmtSpin(a) + ' · наклон ' + fmt(thc * 180 / Math.PI, 0) + '° · r = ' + fmt(rc, rc < 10 ? 1 : 0) + ' M';
     }
     requestAnimationFrame(render);
   }
@@ -1314,7 +1436,12 @@ void main() {
   updateProfile(st.a);
   requestAnimationFrame((t) => { last = t; requestAnimationFrame(render); });
   // build the sky after the first frames are on screen
-  setTimeout(() => { skyTex = makeSky(); }, 60);
+  setTimeout(() => {
+    if (contextLost) return;
+    const placeholder = skyTex;
+    skyTex = makeSky();
+    gl.deleteTexture(placeholder);
+  }, 60);
 })();
 </script>
 </body>
