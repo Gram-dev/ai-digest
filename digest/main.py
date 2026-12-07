@@ -164,11 +164,12 @@ def cmd_enrich(args: argparse.Namespace) -> int:
 
 
 def build_all(s) -> None:
-    from .render import build_site, build_soc_site
+    from .render import build_site, build_soc_site, copy_pages
 
     out = build_site(storage.load_all(s.data_dir), s)
     soc = build_soc_site(storage.load_all(s.soc_data_dir), s)
-    log.info("Сайт собран в %s (раздел SOC — %s)", out, soc)
+    extra = copy_pages(s)
+    log.info("Сайт собран в %s (раздел SOC — %s; отдельные страницы: %s)", out, soc, ", ".join(extra) or "нет")
 
 
 def cmd_build(args: argparse.Namespace) -> int:

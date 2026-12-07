@@ -231,3 +231,24 @@ def build_soc_site(issues: list[dict[str, Any]], settings: Settings) -> Path:
     (out / "knowledge.html").write_text(kb, encoding="utf-8")
     _feed(env, out, issues, SOC_KEYS, site_url, site_title=settings.soc_title)
     return out
+
+
+RESERVED = {"issues", "soc", "style.css", "app.js", "feed.xml", "index.html", ".nojekyll"}
+
+
+def copy_pages(settings: Settings, src: Path | None = None) -> list[str]:
+    """Отдельные страницы из папки pages/ (например, pages/gargantua/index.html → /gargantua/) копируются в сайт как есть."""
+    src = src or ROOT / "pages"
+    if not src.is_dir():
+        return []
+    copied = []
+    for item in sorted(src.iterdir()):
+        if item.name.startswith(".") or item.name in RESERVED:
+            continue
+        dest = settings.site_dir / item.name
+        if item.is_dir():
+            shutil.copytree(item, dest, dirs_exist_ok=True)
+        else:
+            shutil.copy(item, dest)
+        copied.append(item.name)
+    return copied

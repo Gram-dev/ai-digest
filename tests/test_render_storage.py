@@ -112,3 +112,16 @@ def test_telegram_message_fits():
     assert len(msg) <= LIMIT + 100
     assert msg.startswith("<b>AI дайджест #2</b>") and "Читать выпуск полностью" in msg
     assert "<script>" not in msg
+
+
+def test_extra_pages_copied(tmp_path):
+    from digest.render import copy_pages
+
+    src = tmp_path / "pages"
+    (src / "demo").mkdir(parents=True)
+    (src / "demo" / "index.html").write_text("<!doctype html><title>demo</title>", encoding="utf-8")
+    (src / "soc").mkdir()  # зарезервированное имя не перезаписывает раздел SOC
+    s = Settings(site_dir=tmp_path / "site")
+    build_site([], s)
+    assert copy_pages(s, src) == ["demo"]
+    assert (tmp_path / "site" / "demo" / "index.html").read_text(encoding="utf-8").startswith("<!doctype html>")

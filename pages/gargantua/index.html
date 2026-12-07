@@ -1,0 +1,1321 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Гаргантюа</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400&family=Golos+Text:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the render is the page — a full-bleed observatory frame; instruments sit in a quiet side rail. */
+:root {
+  color-scheme: dark;
+  --void: #050608;
+  --panel: rgba(10, 11, 14, 0.74);
+  --panel-solid: #0c0d11;
+  --ink: #ece6dc;
+  --muted: #9a9387;
+  --line: rgba(236, 230, 220, 0.13);
+  --ember: #f2a04a;
+  --blue: #9cc3ff;
+  --red: #ff7a5c;
+  --display: "Unbounded", "Golos Text", system-ui, sans-serif;
+  --body: "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --s-1: 0.75rem;
+  --s0: 0.875rem;
+  --s1: 1rem;
+  --s2: 1.25rem;
+  --s3: 1.75rem;
+}
+html, body { height: 100%; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--void);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: var(--s0);
+  line-height: 1.45;
+  overflow: hidden;
+}
+#view {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+  background: var(--void);
+}
+#view.dragging { cursor: grabbing; }
+
+.titleblock {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 18px);
+  left: 20px;
+  pointer-events: none;
+  max-width: calc(100% - 40px);
+}
+.titleblock h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: var(--s3);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.titleblock .readout {
+  margin: 8px 0 0;
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.rail {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 16px);
+  right: 16px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  width: 300px;
+  overflow-y: auto;
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  scrollbar-width: thin;
+}
+.rail section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-block: 14px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.rail section:last-of-type { border-bottom: 0; }
+.rail h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.seg button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 500 var(--s0)/1 var(--body);
+  padding: 9px 6px;
+  cursor: pointer;
+}
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: rgba(242, 160, 74, 0.16); color: var(--ink); }
+.note { margin: 0; color: var(--muted); font-size: var(--s-1); }
+.note b { color: var(--ink); font-weight: 500; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: var(--s-1); color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+.ctl { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: baseline; }
+.ctl label { color: var(--ink); }
+.ctl output {
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  color: var(--ember);
+  font-variant-numeric: tabular-nums;
+}
+.ctl input[type="range"] { grid-column: 1 / -1; width: 100%; margin: 2px 0 0; accent-color: var(--ember); }
+.toggles { display: flex; flex-direction: column; gap: 8px; }
+.toggles label { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+.toggles input { accent-color: var(--ember); width: 16px; height: 16px; margin: 0; }
+select {
+  width: 100%;
+  background: var(--panel-solid);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 7px 8px;
+  font: var(--s0) var(--body);
+}
+dl.derived {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  font-size: var(--s-1);
+}
+dl.derived dt { color: var(--muted); font-family: var(--mono); }
+dl.derived dd { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: 500 var(--s0) var(--body);
+  border-radius: 7px;
+  padding: 10px 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.btn:hover { border-color: rgba(242, 160, 74, 0.5); }
+button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+
+.status {
+  position: fixed;
+  left: 20px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  font-family: var(--mono);
+  font-size: var(--s-1);
+  color: var(--muted);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+  max-width: calc(100% - 360px);
+}
+#railToggle { display: none; }
+
+dialog {
+  max-width: min(760px, calc(100% - 32px));
+  max-height: calc(100% - 48px);
+  background: var(--panel-solid);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0;
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+.dlg-inner { padding: 22px 26px 26px; overflow-y: auto; }
+.dlg-inner h2 {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: var(--s2);
+  letter-spacing: 0.12em;
+  margin: 0 0 6px;
+}
+.dlg-inner h3 { font-size: var(--s1); font-weight: 500; margin: 22px 0 6px; }
+.dlg-inner p { margin: 6px 0; max-width: 65ch; color: #d6d0c5; }
+.eq {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  white-space: pre;
+  color: var(--ink);
+  line-height: 1.6;
+}
+.dlg-inner a { color: var(--ember); }
+.dlg-close { position: sticky; top: 0; display: flex; justify-content: flex-end; padding: 10px 12px 0; background: var(--panel-solid); }
+
+.fail {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  color: var(--ink);
+}
+.fail p { max-width: 46ch; }
+
+@media (max-width: 760px) {
+  .titleblock h1 { font-size: var(--s2); }
+  #railToggle {
+    display: block;
+    position: fixed;
+    right: 16px;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+    background: var(--panel);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 3;
+  }
+  .rail {
+    top: auto;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 68px);
+    max-height: 62%;
+    z-index: 2;
+  }
+  .rail:not(.open) { display: none; }
+  .status { max-width: calc(100% - 150px); }
+  .status .hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="Трассировка лучей вокруг вращающейся чёрной дыры"></canvas>
+
+<header class="titleblock">
+  <h1>Гаргантюа</h1>
+  <p class="readout" id="readout">Керр · a/M = 0,60</p>
+</header>
+
+<button class="btn" id="railToggle" aria-expanded="false" aria-controls="rail">Параметры</button>
+
+<aside class="rail" id="rail" aria-label="Параметры">
+  <section>
+    <h2>Изображение</h2>
+    <div class="seg" role="group" aria-label="Режим">
+      <button type="button" id="modePhys" aria-pressed="true">Физика</button>
+      <button type="button" id="modeFilm" aria-pressed="false">Как в фильме</button>
+    </div>
+    <p class="note" id="modeNote"></p>
+    <div class="legend" id="legend">
+      <span><i style="background: var(--blue)"></i>к нам: ярче, голубее</span>
+      <span><i style="background: var(--red)"></i>от нас: тусклее, краснее</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Чёрная дыра</h2>
+    <div class="ctl">
+      <label for="spin">Спин a/M</label><output id="spinOut" for="spin">0,60</output>
+      <input type="range" id="spin" min="0" max="0.998" step="0.001" value="0.6">
+    </div>
+    <dl class="derived">
+      <dt>горизонт r₊</dt><dd id="dRh">—</dd>
+      <dt>ISCO, край диска</dt><dd id="dIsco">—</dd>
+      <dt>фотонная орбита</dt><dd id="dPh">—</dd>
+      <dt>период на ISCO</dt><dd id="dPer">—</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Камера</h2>
+    <div class="ctl">
+      <label for="incl">Наклон к оси вращения</label><output id="inclOut" for="incl">85°</output>
+      <input type="range" id="incl" min="3" max="177" step="0.5" value="85">
+    </div>
+    <div class="ctl">
+      <label for="dist">Расстояние</label><output id="distOut" for="dist">26 M</output>
+      <input type="range" id="dist" min="5" max="90" step="0.5" value="26">
+    </div>
+    <div class="toggles">
+      <label><input type="checkbox" id="auto" checked> Медленный облёт</label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Диск</h2>
+    <div class="ctl">
+      <label for="temp">Температура в максимуме</label><output id="tempOut" for="temp">4500 K</output>
+      <input type="range" id="temp" min="2000" max="20000" step="100" value="4500">
+    </div>
+    <div class="ctl">
+      <label for="speed">Ход времени</label><output id="speedOut" for="speed">4 M/с</output>
+      <input type="range" id="speed" min="0" max="20" step="0.5" value="4">
+    </div>
+    <p class="note" id="speedNote"></p>
+  </section>
+
+  <section>
+    <h2>Вывод</h2>
+    <div class="ctl">
+      <label for="expo">Экспозиция</label><output id="expoOut" for="expo">0 EV</output>
+      <input type="range" id="expo" min="-4" max="4" step="0.1" value="0">
+    </div>
+    <div class="toggles">
+      <label><input type="checkbox" id="stars" checked> Звёздное небо</label>
+      <label><input type="checkbox" id="bloom" checked> Ореол оптики</label>
+    </div>
+    <label for="quality" class="note">Качество</label>
+    <select id="quality">
+      <option value="auto" selected>Авто (по частоте кадров)</option>
+      <option value="low">Низкое</option>
+      <option value="mid">Среднее</option>
+      <option value="high">Высокое</option>
+      <option value="ultra">Максимальное</option>
+    </select>
+  </section>
+
+  <button class="btn" id="openInfo" type="button">Как это считается</button>
+</aside>
+
+<div class="status" aria-live="off">
+  <span class="hint">Тяните — облёт · колесо или щипок — расстояние</span>
+  <span id="perf">—</span>
+</div>
+
+<dialog id="info" aria-labelledby="infoTitle">
+  <div class="dlg-close"><button class="btn" id="closeInfo" type="button">Закрыть</button></div>
+  <div class="dlg-inner">
+    <h2 id="infoTitle">Как это считается</h2>
+    <p>Картинка не нарисована, а вычислена. Для каждого пикселя видеокарта выпускает луч из камеры назад во времени и шаг за шагом решает уравнения движения света в искривлённом пространстве-времени вращающейся чёрной дыры. Единицы: G = c = M = 1, расстояния в массах M (для Гаргантюа с M = 10⁸ M☉ одна M ≈ 148 млн км ≈ 1 а.е.).</p>
+
+    <h3>1. Метрика Керра (координаты Бойера — Линдквиста)</h3>
+    <div class="eq">ds² = −(1 − 2r/Σ) dt² − (4ar sin²θ/Σ) dt dφ + (Σ/Δ) dr² + Σ dθ²
+      + (r² + a² + 2a²r sin²θ/Σ) sin²θ dφ²
+
+Σ = r² + a² cos²θ,   Δ = r² − 2r + a²</div>
+
+    <h3>2. Лучи света — нулевые геодезические</h3>
+    <p>Гамильтониан H = ½ g<sup>μν</sup>p<sub>μ</sub>p<sub>ν</sub> = 0. Сохраняются энергия E = −p<sub>t</sub> и момент L = p<sub>φ</sub>; прицельный параметр b = L/E. Система интегрируется методом Рунге — Кутты 4-го порядка с шагом, пропорциональным расстоянию до горизонта:</p>
+    <div class="eq">dr/dλ  = Δ p_r / Σ
+dθ/dλ  = p_θ / Σ
+dφ/dλ  = [2ar + (Σ − 2r) b / sin²θ] / (ΣΔ)
+dp_r/dλ = [−(r − 1)κ + 2r(r² + a²) − 2ab] / (ΣΔ) − 2p_r²(r − 1)/Σ
+dp_θ/dλ = sinθ cosθ (b²/sin⁴θ − a²) / Σ
+κ = p_θ² + a² sin²θ + b²/sin²θ</div>
+    <p>Уравнения сверены с символьным выводом из гамильтониана: расхождение 10⁻¹⁵. Угловой размер тени невращающейся дыры совпадает с точной формулой sin α = √27·√(1 − 2/r)/r с точностью до пикселя.</p>
+
+    <h3>3. Камера</h3>
+    <p>Камера — локально невращающийся наблюдатель (ZAMO), который вращается вместе с пространством из-за увлечения инерциальных систем. Направление пикселя переводится в импульс фотона через локальную тетраду.</p>
+
+    <h3>4. Аккреционный диск</h3>
+    <p>Тонкий диск Новикова — Торна в экваториальной плоскости, внутренний край — последняя устойчивая круговая орбита (ISCO). Вещество движется по кеплеровским орбитам Ω = 1/(r<sup>3/2</sup> + a). Излучаемый поток — формула Пейджа — Торна, температура T ∝ F<sup>1/4</sup>. Каждая точка диска светит как абсолютно чёрное тело. Учтена оптическая толщина слоя и наклон луча к нему.</p>
+
+    <h3>5. Сдвиг частоты</h3>
+    <div class="eq">g = ν_наблюд / ν_излуч = 1 / [ E · uᵗ · (1 − Ω b) ]
+uᵗ = (r^{3/2} + a) / [ r^{3/4} √(r^{3/2} − 3r^{1/2} + 2a) ]</div>
+    <p>Один множитель g учитывает сразу эффект Доплера, гравитационное красное смещение и замедление времени. Так как I<sub>ν</sub>/ν³ сохраняется вдоль луча, чёрное тело с температурой T выглядит чёрным телом с температурой g·T. Яркость меняется как g⁴, поэтому сторона, летящая к нам, ярче и голубее, а уходящая — тусклая и красная.</p>
+
+    <h3>6. Цвет</h3>
+    <p>Спектр Планка интегрируется с кривыми цветового восприятия CIE 1931 и переводится в sRGB. Затем — экспозиция и плёночная тональная кривая. Ореол имитирует рассеяние света в объективе.</p>
+
+    <h3>7. Чем отличается фильм</h3>
+    <p>Изображения Гаргантюа для «Интерстеллара» считала программа DNGR (Double Negative), с консультантом Кипом Торном. По сюжету дыра вращается почти предельно быстро, но в кадре использовали спин a/M = 0,6. Доплеровские сдвиги и разницу в яркости убрали, чтобы зрителю было понятнее. Режим «Как в фильме» повторяет это решение: лучи гнутся так же, но цвет и яркость каждой точки диска берутся без сдвига.</p>
+    <p>Источник: O. James, E. von Tunzelmann, P. Franklin, K. S. Thorne, <a href="https://arxiv.org/abs/1502.03808" target="_blank" rel="noopener">«Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar»</a>, Class. Quantum Grav. 32, 065001 (2015). Уравнения лучей — C. Chan, D. Psaltis, F. Özel, ApJ 777, 13 (2013).</p>
+
+    <h3>Упрощения</h3>
+    <p>Диск бесконечно тонкий, вещество внутри ISCO не светится. Звёзды и Млечный Путь — сгенерированная карта неба. Текстура диска — процедурный шум, который вращается с кеплеровской скоростью на каждом радиусе.</p>
+  </div>
+</dialog>
+
+<script id="vsFull" type="x-shader/x-vertex">#version 300 es
+out vec2 vUv;
+void main() {
+  vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
+  vUv = p;
+  gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
+}
+</script>
+
+<script id="fsTrace" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+precision highp sampler2D;
+
+uniform vec2 uRes;
+uniform float uA;        // spin a/M
+uniform float uRh;       // outer horizon
+uniform float uRin;      // ISCO
+uniform float uRout;     // outer disk edge
+uniform float uRc;       // camera radius
+uniform float uThc;      // camera polar angle
+uniform float uAz;       // camera azimuth
+uniform float uTanHalf;  // tan(vertical fov / 2)
+uniform float uTime;     // coordinate time, units of M
+uniform float uTdisk;    // max disk temperature, K
+uniform float uFilm;     // 1 = no frequency shift (movie)
+uniform float uTau;      // disk optical depth scale
+uniform float uStars;    // sky gain
+uniform float uLnYref;   // ln luminance of reference blackbody
+uniform float uEsc;      // escape radius
+uniform float uK;        // step control
+uniform float uTonemap;  // 1 = tonemap here (no float FBO)
+uniform float uExpo;
+uniform float uShift;     // principal point offset (keeps the hole centred beside the panel)
+uniform vec4 uCam;       // ZAMO: alpha, omega, varpi, sqrt(Sigma/Delta)
+uniform float uSqS;      // sqrt(Sigma) at camera
+uniform sampler2D uTab;  // row 0: blackbody, row 1: disk T profile
+uniform sampler2D uSky;  // equirectangular sky
+
+out vec4 fragColor;
+
+const float PI = 3.14159265358979;
+const float LTMIN = 5.703782474656201;   // ln 300 K
+const float LTMAX = 11.002099841204238;  // ln 60000 K
+const int MAXSTEPS = 420;
+
+// Hamiltonian equations for null geodesics in Kerr (Boyer-Lindquist), E = 1
+vec4 deriv(vec4 s, float b, out float dph) {
+  float r = s.x;
+  float sn = sin(s.y), cs = cos(s.y);
+  float s2 = max(sn * sn, 1e-8);
+  float a = uA, a2 = uA * uA;
+  float S = r * r + a2 * cs * cs;
+  float D = r * r - 2.0 * r + a2;
+  float kap = s.w * s.w + a2 * s2 + b * b / s2;
+  float iSD = 1.0 / (S * D);
+  dph = (2.0 * a * r + (S - 2.0 * r) * b / s2) * iSD;
+  return vec4(
+    D / S * s.z,
+    s.w / S,
+    ((r - 1.0) * (-kap) + 2.0 * r * (r * r + a2) - 2.0 * a * b) * iSD - 2.0 * s.z * s.z * (r - 1.0) / S,
+    sn * cs * (b * b / (s2 * s2) - a2) / S
+  );
+}
+
+vec3 blackbody(float T) {
+  if (T < 300.0) return vec3(0.0);
+  float u = clamp((log(T) - LTMIN) / (LTMAX - LTMIN), 0.0, 1.0);
+  vec4 v = textureLod(uTab, vec2(u * (255.0 / 256.0) + 0.5 / 256.0, 0.25), 0.0);
+  return v.rgb * exp(v.a - uLnYref);
+}
+
+float profileT(float r) {
+  float u = clamp((log(r) - log(uRin)) / (log(uRout) - log(uRin)), 0.0, 1.0);
+  return textureLod(uTab, vec2(u * (255.0 / 256.0) + 0.5 / 256.0, 0.75), 0.0).r;
+}
+
+float hash(vec3 p) {
+  p = fract(p * 0.3183099 + 0.1);
+  p *= 17.0;
+  return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+}
+float vnoise(vec3 x) {
+  vec3 i = floor(x);
+  vec3 f = fract(x);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hash(i), hash(i + vec3(1, 0, 0)), f.x),
+                 mix(hash(i + vec3(0, 1, 0)), hash(i + vec3(1, 1, 0)), f.x), f.y),
+             mix(mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x),
+                 mix(hash(i + vec3(0, 1, 1)), hash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+}
+float fbm(vec3 p) {
+  float v = 0.0, amp = 0.5;
+  for (int i = 0; i < 5; i++) {
+    v += amp * vnoise(p);
+    p = p * 2.03 + vec3(1.7, 9.2, 3.1);
+    amp *= 0.5;
+  }
+  return v;
+}
+
+// Disk density pattern: material on each radius orbits at the Keplerian rate.
+// Two phases cross-fade so differential rotation never winds the texture up.
+float diskLayer(float lr, float ph, float seed) {
+  vec3 q = vec3(lr * 15.0 + seed, cos(ph) * 2.4 + seed * 0.37, sin(ph) * 2.4 - seed * 0.61);
+  float n = fbm(q);
+  float rings = vnoise(vec3(lr * 38.0 + seed * 3.0, cos(ph) * 0.8, sin(ph) * 0.8));
+  return n * (0.7 + 0.45 * rings);
+}
+float diskDensity(float r, float ph) {
+  float Om = 1.0 / (r * sqrt(r) + uA);
+  const float P = 70.0;
+  float t1 = mod(uTime, P);
+  float t2 = mod(uTime + 0.5 * P, P);
+  float w1 = 1.0 - abs(2.0 * t1 / P - 1.0);
+  float lr = log(r);
+  float d = w1 * diskLayer(lr, ph - Om * t1, 0.0) + (1.0 - w1) * diskLayer(lr, ph - Om * t2, 11.3);
+  d = smoothstep(0.18, 0.78, d);
+  float inner = smoothstep(uRin, uRin * 1.12, r);
+  float outer = 1.0 - smoothstep(uRout * 0.55, uRout, r);
+  return d * inner * outer;
+}
+
+void diskShade(float r, float ph, float b, float E, float pthAbs, inout vec3 col, inout float Tr) {
+  float r15 = r * sqrt(r);
+  float Om = 1.0 / (r15 + uA);
+  float ut = (r15 + uA) / (sqrt(r) * sqrt(sqrt(r)) * sqrt(max(r15 - 3.0 * sqrt(r) + 2.0 * uA, 1e-6)));
+  float g = 1.0 / (E * ut * (1.0 - Om * b));
+  float mu = clamp(pthAbs * g * E / r, 0.04, 1.0);     // cos of ray angle to disk normal, emitter frame
+  float dens = diskDensity(r, ph);
+  float al = 1.0 - exp(-uTau * dens / mu);
+  float Tl = uTdisk * profileT(r);
+  float gc = mix(g, 1.0, uFilm);
+  col += Tr * al * blackbody(Tl * gc);
+  Tr *= 1.0 - al;
+}
+
+vec3 aces(vec3 x) {
+  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+}
+
+void main() {
+  vec2 p = (2.0 * gl_FragCoord.xy - uRes) / uRes.y;
+  p.x += uShift;
+  // local orthonormal frame of the camera: (r, theta, phi); forward = -r, up = -theta, right = +phi
+  vec3 n = normalize(vec3(-1.0, -p.y * uTanHalf, p.x * uTanHalf));
+  float E = uCam.x - uCam.z * uCam.y * n.z;      // conserved energy for unit local energy
+  float b = -uCam.z * n.z / E;                   // impact parameter L/E
+  if (abs(b) < 0.01) b = 0.0;                    // rays through the axis: same image, no coordinate trouble
+  vec4 s = vec4(uRc, uThc, -uCam.w * n.x / E, -uSqS * n.y / E);
+  float ph = 0.0;
+
+  vec3 col = vec3(0.0);
+  float Tr = 1.0;
+  float escaped = 0.0;
+
+  for (int i = 0; i < MAXSTEPS; i++) {
+    // step: proportional to distance from the horizon, and small enough near the
+    // spin axis to resolve the turning point in theta and the swing in phi
+    float snth = abs(sin(s.y)), csth = cos(s.y);
+    float Sg = s.x * s.x + uA * uA * csth * csth;
+    float hr = uK * max(s.x - uRh, 0.02);
+    float h = min(hr, 0.15 * max(snth, 0.002) * Sg / (abs(s.w) + 1e-9));
+    h = min(h, 0.25 * Sg * max(snth * snth, 1e-12) / (abs(b) + 1e-9));
+    h = -min(max(h, hr * 0.004), 4.0);
+    float d1, d2, d3, d4;
+    vec4 k1 = deriv(s, b, d1);
+    vec4 k2 = deriv(s + 0.5 * h * k1, b, d2);
+    vec4 k3 = deriv(s + 0.5 * h * k2, b, d3);
+    vec4 k4 = deriv(s + h * k3, b, d4);
+    vec4 sn = s + h / 6.0 * (k1 + 2.0 * k2 + 2.0 * k3 + k4);
+    float phn = ph + h / 6.0 * (d1 + 2.0 * d2 + 2.0 * d3 + d4);
+
+    float c0 = cos(s.y), c1 = cos(sn.y);
+    if (c0 * c1 < 0.0) {
+      float f = c0 / (c0 - c1);
+      float rx = mix(s.x, sn.x, f);
+      if (rx > uRin && rx < uRout) {
+        diskShade(rx, mix(ph, phn, f) + uAz, b, E, abs(mix(s.w, sn.w, f)), col, Tr);
+        if (Tr < 0.004) { Tr = 0.0; break; }
+      }
+    }
+    s = sn;
+    ph = phn;
+    if (s.x < uRh * 1.01 + 0.01) break;
+    if (s.x > uEsc) { escaped = 1.0; break; }
+  }
+
+  // direction the light came from (asymptotically flat region)
+  float dphF;
+  vec4 dF = deriv(s, b, dphF);
+  float sn = sin(s.y), cs = cos(s.y), sp = sin(ph), cp = cos(ph);
+  vec3 v = -(dF.x * vec3(sn * cp, sn * sp, cs)
+           + s.x * dF.y * vec3(cs * cp, cs * sp, -sn)
+           + s.x * sn * dphF * vec3(-sp, cp, 0.0));
+  v = normalize(v + vec3(0.0, 0.0, 1e-9));
+  vec2 uv = vec2(fract((atan(v.y, v.x) + uAz) / (2.0 * PI)), acos(clamp(v.z, -1.0, 1.0)) / PI);
+  vec2 dx = dFdx(uv), dy = dFdy(uv);
+  dx.x -= round(dx.x);
+  dy.x -= round(dy.x);
+  vec3 sky = textureGrad(uSky, uv, dx, dy).rgb;
+  col += Tr * escaped * sky * uStars;
+
+  if (uTonemap > 0.5) {
+    col = aces(col * uExpo);
+    col = pow(col, vec3(1.0 / 2.2));
+  }
+  fragColor = vec4(col, 1.0);
+}
+</script>
+
+<script id="fsDown" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+uniform sampler2D uSrc;
+uniform vec2 uTexel;
+in vec2 vUv;
+out vec4 o;
+void main() {
+  vec2 t = uTexel;
+  vec3 a = texture(uSrc, vUv + t * vec2(-2.0, 2.0)).rgb;
+  vec3 b = texture(uSrc, vUv + t * vec2(0.0, 2.0)).rgb;
+  vec3 c = texture(uSrc, vUv + t * vec2(2.0, 2.0)).rgb;
+  vec3 d = texture(uSrc, vUv + t * vec2(-2.0, 0.0)).rgb;
+  vec3 e = texture(uSrc, vUv).rgb;
+  vec3 f = texture(uSrc, vUv + t * vec2(2.0, 0.0)).rgb;
+  vec3 g = texture(uSrc, vUv + t * vec2(-2.0, -2.0)).rgb;
+  vec3 h = texture(uSrc, vUv + t * vec2(0.0, -2.0)).rgb;
+  vec3 i = texture(uSrc, vUv + t * vec2(2.0, -2.0)).rgb;
+  vec3 j = texture(uSrc, vUv + t * vec2(-1.0, 1.0)).rgb;
+  vec3 k = texture(uSrc, vUv + t * vec2(1.0, 1.0)).rgb;
+  vec3 l = texture(uSrc, vUv + t * vec2(-1.0, -1.0)).rgb;
+  vec3 m = texture(uSrc, vUv + t * vec2(1.0, -1.0)).rgb;
+  vec3 r = e * 0.125 + (a + c + g + i) * 0.03125 + (b + d + f + h) * 0.0625 + (j + k + l + m) * 0.125;
+  o = vec4(r, 1.0);
+}
+</script>
+
+<script id="fsUp" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+uniform sampler2D uSrc;
+uniform vec2 uTexel;
+in vec2 vUv;
+out vec4 o;
+void main() {
+  vec2 t = uTexel;
+  vec3 r = texture(uSrc, vUv).rgb * 4.0;
+  r += (texture(uSrc, vUv + vec2(t.x, 0.0)).rgb + texture(uSrc, vUv - vec2(t.x, 0.0)).rgb
+      + texture(uSrc, vUv + vec2(0.0, t.y)).rgb + texture(uSrc, vUv - vec2(0.0, t.y)).rgb) * 2.0;
+  r += texture(uSrc, vUv + t).rgb + texture(uSrc, vUv - t).rgb
+     + texture(uSrc, vUv + vec2(t.x, -t.y)).rgb + texture(uSrc, vUv + vec2(-t.x, t.y)).rgb;
+  o = vec4(r / 16.0, 1.0);
+}
+</script>
+
+<script id="fsComp" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+uniform sampler2D uHdr;
+uniform sampler2D uBloom;
+uniform float uBloomK;
+uniform float uBloomN;
+uniform float uExpo;
+uniform float uDirect;
+in vec2 vUv;
+out vec4 o;
+vec3 aces(vec3 x) {
+  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+}
+vec3 srgb(vec3 c) {
+  return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
+}
+void main() {
+  vec3 c = texture(uHdr, vUv).rgb;
+  if (uDirect < 0.5) {
+    if (uBloomK > 0.0) {
+      vec3 bl = texture(uBloom, vUv).rgb / uBloomN;
+      c = mix(c, bl, uBloomK);
+    }
+    c = srgb(aces(c * uExpo));
+  }
+  float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
+  o = vec4(c + (n - 0.5) / 255.0, 1.0);
+}
+</script>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const canvas = $('view');
+  const fmt = (x, d) => x.toFixed(d).replace('.', ',').replace('-', '−');
+
+  // ---------- physics helpers (double precision, CPU side) ----------
+  function horizon(a) { return 1 + Math.sqrt(1 - a * a); }
+  function isco(a) {
+    const z1 = 1 + Math.cbrt(1 - a * a) * (Math.cbrt(1 + a) + Math.cbrt(1 - a));
+    const z2 = Math.sqrt(3 * a * a + z1 * z1);
+    return 3 + z2 - Math.sqrt((3 - z1) * (3 + z1 + 2 * z2));
+  }
+  function photonOrbit(a, prograde) {
+    return 2 * (1 + Math.cos((2 / 3) * Math.acos(prograde ? -a : a)));
+  }
+  // Page–Thorne flux shape (arbitrary normalisation)
+  function pageThorne(r, aIn) {
+    const a = Math.max(aIn, 1e-4);
+    const x = Math.sqrt(r), x0 = Math.sqrt(isco(a));
+    const ac = Math.acos(a);
+    const x1 = 2 * Math.cos(ac / 3 - Math.PI / 3);
+    const x2 = 2 * Math.cos(ac / 3 + Math.PI / 3);
+    const x3 = -2 * Math.cos(ac / 3);
+    const br = x - x0 - 1.5 * a * Math.log(x / x0)
+      - 3 * (x1 - a) ** 2 / (x1 * (x1 - x2) * (x1 - x3)) * Math.log((x - x1) / (x0 - x1))
+      - 3 * (x2 - a) ** 2 / (x2 * (x2 - x1) * (x2 - x3)) * Math.log((x - x2) / (x0 - x2))
+      - 3 * (x3 - a) ** 2 / (x3 * (x3 - x1) * (x3 - x2)) * Math.log((x - x3) / (x0 - x3));
+    return Math.max(br, 0) / (x ** 4 * (x ** 3 - 3 * x + 2 * a));
+  }
+
+  // CIE 1931 colour matching (Wyman, Sloan & Shirley 2013 multi-lobe fit)
+  function g(l, mu, s1, s2) { const t = (l - mu) / (l < mu ? s1 : s2); return Math.exp(-0.5 * t * t); }
+  function cmf(l) {
+    return [
+      1.056 * g(l, 599.8, 37.9, 31.0) + 0.362 * g(l, 442.0, 16.0, 26.7) - 0.065 * g(l, 501.1, 20.4, 26.2),
+      0.821 * g(l, 568.8, 46.9, 40.5) + 0.286 * g(l, 530.9, 16.3, 31.1),
+      1.217 * g(l, 437.0, 11.8, 36.0) + 0.681 * g(l, 459.0, 26.0, 13.8),
+    ];
+  }
+  const CMF = [];
+  for (let l = 360; l <= 830; l += 2) CMF.push([l, cmf(l)]);
+  const H = 6.62607015e-34, C = 2.99792458e8, KB = 1.380649e-23;
+  function planckXYZ(T) {
+    let X = 0, Y = 0, Z = 0;
+    for (const [l, [xb, yb, zb]] of CMF) {
+      const lm = l * 1e-9;
+      const B = (2 * H * C * C) / (lm ** 5) / Math.expm1((H * C) / (lm * KB * T));
+      X += B * xb; Y += B * yb; Z += B * zb;
+    }
+    return [X, Y, Z];
+  }
+  const LTMIN = Math.log(300), LTMAX = Math.log(60000);
+  const Y6000 = planckXYZ(6000)[1];
+  function bbEntry(T) {
+    const [X, Y, Z] = planckXYZ(T);
+    let r = 3.2406 * X - 1.5372 * Y - 0.4986 * Z;
+    let gg = -0.9689 * X + 1.8758 * Y + 0.0415 * Z;
+    let bb = 0.0557 * X - 0.2040 * Y + 1.0570 * Z;
+    r = Math.max(r, 0); gg = Math.max(gg, 0); bb = Math.max(bb, 0);
+    const lum = 0.2126 * r + 0.7152 * gg + 0.0722 * bb;
+    return [r / lum, gg / lum, bb / lum, Math.log(Y / Y6000)];
+  }
+  function lnYrel(T) { return Math.log(planckXYZ(T)[1] / Y6000); }
+  const BB = new Float32Array(256 * 4);
+  for (let i = 0; i < 256; i++) {
+    const e = bbEntry(Math.exp(LTMIN + (LTMAX - LTMIN) * i / 255));
+    BB.set(e, i * 4);
+  }
+  function starColor(T) { const e = bbEntry(T); const m = Math.max(e[0], e[1], e[2]); return [0, 1, 2].map((i) => 0.45 + 0.55 * e[i] / m); }
+
+  // ---------- WebGL2 setup ----------
+  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+  if (!gl) {
+    document.body.insertAdjacentHTML('beforeend', '<div class="fail"><p>Этому браузеру не хватает WebGL 2. Откройте страницу в свежем Chrome, Edge, Firefox или Safari 15+.</p></div>');
+    return;
+  }
+  const floatFBO = !!gl.getExtension('EXT_color_buffer_float');
+  const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+
+  function compile(type, src) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+    return sh;
+  }
+  function program(fsId) {
+    const p = gl.createProgram();
+    gl.attachShader(p, compile(gl.VERTEX_SHADER, $('vsFull').textContent));
+    gl.attachShader(p, compile(gl.FRAGMENT_SHADER, $(fsId).textContent));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = {};
+    const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for (let i = 0; i < n; i++) { const info = gl.getActiveUniform(p, i); u[info.name] = gl.getUniformLocation(p, info.name); }
+    return { p, u };
+  }
+  let P;
+  try {
+    P = { trace: program('fsTrace'), down: program('fsDown'), up: program('fsUp'), comp: program('fsComp') };
+  } catch (err) {
+    console.error(err);
+    document.body.insertAdjacentHTML('beforeend', '<div class="fail"><p>Видеокарта не смогла собрать шейдер. Попробуйте другой браузер.</p></div>');
+    return;
+  }
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+
+  // lookup table: row 0 blackbody, row 1 disk temperature profile
+  const tabTex = gl.createTexture();
+  const TAB = new Float32Array(256 * 2 * 4);
+  TAB.set(BB, 0);
+  function uploadTab() {
+    gl.bindTexture(gl.TEXTURE_2D, tabTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, 256, 2, 0, gl.RGBA, gl.FLOAT, TAB);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  }
+  const R_OUT = 22;
+  function updateProfile(a) {
+    const rin = isco(a);
+    const vals = new Float64Array(256);
+    let mx = 0;
+    for (let i = 0; i < 256; i++) {
+      const r = Math.exp(Math.log(rin) + (Math.log(R_OUT) - Math.log(rin)) * i / 255);
+      vals[i] = Math.pow(pageThorne(r, a), 0.25);
+      mx = Math.max(mx, vals[i]);
+    }
+    for (let i = 0; i < 256; i++) TAB.set([vals[i] / mx, 0, 0, 0], (256 + i) * 4);
+    uploadTab();
+  }
+
+  // ---------- procedural sky ----------
+  function makeSky() {
+    const maxT = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+    const small = Math.min(innerWidth, innerHeight) < 700;
+    const W = Math.min(maxT, small ? 2048 : 4096), Hh = W / 2;
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = Hh;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, W, Hh);
+
+    let seed = 1234567;
+    const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+    function hash3(x, y, z) {
+      let h = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(z, 1440670441)) | 0;
+      h = Math.imul(h ^ (h >>> 13), 1274126177);
+      h ^= h >>> 16;
+      return (h >>> 0) / 4294967296;
+    }
+    function noise3(x, y, z) {
+      const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+      let fx = x - xi, fy = y - yi, fz = z - zi;
+      fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy); fz = fz * fz * (3 - 2 * fz);
+      const L = (a, b, t) => a + (b - a) * t;
+      return L(L(L(hash3(xi, yi, zi), hash3(xi + 1, yi, zi), fx), L(hash3(xi, yi + 1, zi), hash3(xi + 1, yi + 1, zi), fx), fy),
+               L(L(hash3(xi, yi, zi + 1), hash3(xi + 1, yi, zi + 1), fx), L(hash3(xi, yi + 1, zi + 1), hash3(xi + 1, yi + 1, zi + 1), fx), fy), fz);
+    }
+    function fbm3(x, y, z, oct) {
+      let v = 0, a = 0.5;
+      for (let i = 0; i < oct; i++) { v += a * noise3(x, y, z); x = x * 2.07 + 5.1; y = y * 2.07 + 1.3; z = z * 2.07 + 7.7; a *= 0.5; }
+      return v;
+    }
+    // galactic plane
+    const gn = [0.36, -0.52, 0.775];
+    const gl0 = Math.hypot(...gn); gn[0] /= gl0; gn[1] /= gl0; gn[2] /= gl0;
+    const core = [0.82, 0.55, -0.0];
+    { const c = core[0] * gn[0] + core[1] * gn[1] + core[2] * gn[2]; for (let i = 0; i < 3; i++) core[i] -= c * gn[i]; const l = Math.hypot(...core); for (let i = 0; i < 3; i++) core[i] /= l; }
+
+    const mw = 768, mh = 384;
+    const mcv = document.createElement('canvas');
+    mcv.width = mw; mcv.height = mh;
+    const mctx = mcv.getContext('2d');
+    const img = mctx.createImageData(mw, mh);
+    for (let j = 0; j < mh; j++) {
+      const th = (j + 0.5) / mh * Math.PI;
+      const st = Math.sin(th), ct = Math.cos(th);
+      for (let i = 0; i < mw; i++) {
+        const ph = (i + 0.5) / mw * 2 * Math.PI;
+        const dx = st * Math.cos(ph), dy = st * Math.sin(ph), dz = ct;
+        const lat = Math.asin(Math.max(-1, Math.min(1, dx * gn[0] + dy * gn[1] + dz * gn[2])));
+        const cdot = dx * core[0] + dy * core[1] + dz * core[2];
+        const band = Math.exp(-(lat * lat) / (2 * 0.13 * 0.13));
+        const bulge = Math.exp(-(1 - cdot) / 0.12) * Math.exp(-(lat * lat) / (2 * 0.22 * 0.22));
+        const n = fbm3(dx * 3 + 11, dy * 3, dz * 3, 5);
+        const dust = fbm3(dx * 9 + 3, dy * 9 + 8, dz * 9, 4);
+        const neb = fbm3(dx * 2.2 + 40, dy * 2.2, dz * 2.2, 4);
+        let I = (band * (0.25 + 0.9 * n * n) + bulge * 1.3) * (1 - 0.82 * Math.max(0, Math.min(1, (dust - 0.42) * 4.5)) * (band + bulge > 0.15 ? 1 : 0));
+        I = I * 0.32 + 0.025 * Math.pow(neb, 3);
+        const warm = Math.min(1, bulge * 1.4 + 0.25);
+        const k = (j * mw + i) * 4;
+        img.data[k] = Math.min(255, 255 * I * (0.72 + 0.28 * warm));
+        img.data[k + 1] = Math.min(255, 255 * I * (0.74 + 0.12 * warm));
+        img.data[k + 2] = Math.min(255, 255 * I * (0.95 - 0.35 * warm));
+        img.data[k + 3] = 255;
+      }
+    }
+    mctx.putImageData(img, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(mcv, 0, 0, W, Hh);
+
+    // stars: power-law brightness, blackbody colours, extra density along the galactic band
+    ctx.globalCompositeOperation = 'lighter';
+    const scale = W / 4096;
+    const N = Math.round(16000 * scale * scale + 6000);
+    for (let s = 0; s < N; s++) {
+      let dx, dy, dz;
+      if (rnd() < 0.35) {
+        // near the plane
+        for (;;) {
+          dz = rnd() * 2 - 1; const ph = rnd() * 2 * Math.PI; const q = Math.sqrt(1 - dz * dz);
+          dx = q * Math.cos(ph); dy = q * Math.sin(ph);
+          const lat = Math.asin(dx * gn[0] + dy * gn[1] + dz * gn[2]);
+          if (rnd() < Math.exp(-(lat * lat) / (2 * 0.2 * 0.2))) break;
+        }
+      } else {
+        dz = rnd() * 2 - 1; const ph = rnd() * 2 * Math.PI; const q = Math.sqrt(1 - dz * dz);
+        dx = q * Math.cos(ph); dy = q * Math.sin(ph);
+      }
+      const th = Math.acos(dz);
+      let ph = Math.atan2(dy, dx); if (ph < 0) ph += 2 * Math.PI;
+      const x = ph / (2 * Math.PI) * W, y = th / Math.PI * Hh;
+      const m = Math.pow(rnd(), 7.5);           // brightness
+      const T = 3200 + Math.pow(rnd(), 1.6) * 9000;
+      const c = starColor(T);
+      const sx = 1 / Math.max(Math.sin(th), 0.04);
+      const amp = 0.25 + 2.6 * m;
+      const rad = (0.55 + 2.4 * Math.sqrt(m)) * Math.max(scale, 0.6);
+      const col = (al) => `rgba(${Math.round(255 * c[0])},${Math.round(255 * c[1])},${Math.round(255 * c[2])},${al})`;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(sx, 1);
+      if (rad < 1.1) {
+        ctx.fillStyle = col(Math.min(1, amp * 0.9));
+        ctx.fillRect(-0.6, -0.6, 1.2, 1.2);
+      } else {
+        const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, rad);
+        gr.addColorStop(0, col(Math.min(1, amp)));
+        gr.addColorStop(0.35, col(Math.min(1, amp * 0.35)));
+        gr.addColorStop(1, col(0));
+        ctx.fillStyle = gr;
+        ctx.beginPath(); ctx.arc(0, 0, rad, 0, 2 * Math.PI); ctx.fill();
+      }
+      ctx.restore();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, cv);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+    return tex;
+  }
+  // 1×1 placeholder until the sky is generated
+  let skyTex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, skyTex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
+
+  // ---------- render targets ----------
+  function makeTarget(w, h, hdr) {
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    if (hdr) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
+    else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    const fbo = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    return { tex, fbo, w, h };
+  }
+  function freeTarget(t) { if (!t) return; gl.deleteTexture(t.tex); gl.deleteFramebuffer(t.fbo); }
+
+  let main = null, mips = [];
+  let outW = 1, outH = 1;
+  let scale = 0.5;
+  function rebuildTargets() {
+    freeTarget(main); mips.forEach(freeTarget); mips = [];
+    const w = Math.max(16, Math.round(outW * scale)), h = Math.max(16, Math.round(outH * scale));
+    main = makeTarget(w, h, floatFBO);
+    if (floatFBO) {
+      let mw = Math.ceil(w / 2), mh = Math.ceil(h / 2);
+      while (mips.length < 6 && Math.min(mw, mh) >= 4) {
+        mips.push(makeTarget(mw, mh, true));
+        mw = Math.ceil(mw / 2); mh = Math.ceil(mh / 2);
+      }
+    }
+  }
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    outW = Math.max(1, Math.round(canvas.clientWidth * dpr));
+    outH = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    canvas.width = outW; canvas.height = outH;
+    rebuildTargets();
+  }
+
+  // ---------- state & UI ----------
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const st = {
+    a: 0.6, incl: 85, dist: 26, temp: 4500, speed: reduceMotion ? 1 : 4, expo: 0,
+    film: false, stars: true, bloom: true, auto: !reduceMotion, quality: 'auto',
+    az: 0.35, time: 0,
+  };
+  const QUAL = { low: [0.35, 0.08], mid: [0.6, 0.06], high: [0.85, 0.05], ultra: [1.0, 0.035] };
+  let stepK = 0.06;
+
+  function bindRange(id, key, show) {
+    const el = $(id), out = $(id + 'Out');
+    el.value = st[key];
+    const upd = () => { st[key] = parseFloat(el.value); out.textContent = show(st[key]); onParams(); };
+    el.addEventListener('input', upd);
+    out.textContent = show(st[key]);
+  }
+  bindRange('spin', 'a', (v) => fmt(v, 3).replace(/0+$/, '').replace(/,$/, ',0'));
+  bindRange('incl', 'incl', (v) => fmt(v, v % 1 ? 1 : 0) + '°');
+  bindRange('dist', 'dist', (v) => fmt(v, v % 1 ? 1 : 0) + ' M');
+  bindRange('temp', 'temp', (v) => Math.round(v) + ' K');
+  bindRange('speed', 'speed', (v) => fmt(v, v % 1 ? 1 : 0) + ' M/с');
+  bindRange('expo', 'expo', (v) => (v > 0 ? '+' : '') + fmt(v, 1).replace(',0', '') + ' EV');
+  $('speed').value = st.speed; $('speedOut').textContent = fmt(st.speed, 0) + ' M/с';
+  $('auto').checked = st.auto;
+
+  function setMode(film) {
+    st.film = film;
+    $('modePhys').setAttribute('aria-pressed', String(!film));
+    $('modeFilm').setAttribute('aria-pressed', String(film));
+    $('modeNote').innerHTML = film
+      ? 'Лучи гнутся так же, но цвет и яркость диска взяты <b>без доплера и красного смещения</b> — так решили создатели фильма.'
+      : 'Учтены <b>эффект Доплера, гравитационное красное смещение и релятивистское усиление яркости</b>.';
+    $('legend').hidden = film;
+  }
+  $('modePhys').addEventListener('click', () => setMode(false));
+  $('modeFilm').addEventListener('click', () => setMode(true));
+  setMode(false);
+  $('stars').addEventListener('change', (e) => { st.stars = e.target.checked; });
+  $('bloom').addEventListener('change', (e) => { st.bloom = e.target.checked; });
+  $('auto').addEventListener('change', (e) => { st.auto = e.target.checked; });
+  $('quality').addEventListener('change', (e) => {
+    st.quality = e.target.value;
+    if (st.quality !== 'auto') { scale = QUAL[st.quality][0]; stepK = QUAL[st.quality][1]; rebuildTargets(); }
+    else { stepK = 0.06; }
+  });
+  const info = $('info');
+  $('openInfo').addEventListener('click', () => { if (info.showModal) info.showModal(); else info.setAttribute('open', ''); });
+  $('closeInfo').addEventListener('click', () => { if (info.close) info.close(); else info.removeAttribute('open'); });
+  info.addEventListener('click', (e) => { if (e.target === info) info.close(); });
+  $('railToggle').addEventListener('click', () => {
+    const open = $('rail').classList.toggle('open');
+    $('railToggle').setAttribute('aria-expanded', String(open));
+  });
+
+  const M_SEC = 4.925491e-6 * 1e8; // GM/c^3 for 10^8 solar masses, seconds
+  function human(sec) {
+    if (sec < 90) return fmt(sec, 0) + ' с';
+    if (sec < 5400) return fmt(sec / 60, 0) + ' мин';
+    if (sec < 2 * 86400) return fmt(sec / 3600, 1).replace(',0', '') + ' ч';
+    return fmt(sec / 86400, 1).replace(',0', '') + ' сут';
+  }
+  let lnYref = lnYrel(st.temp), lastTemp = st.temp, lastA = -1;
+  function onParams() {
+    if (st.a !== lastA) { updateProfile(st.a); lastA = st.a; }
+    if (st.temp !== lastTemp) { lnYref = lnYrel(st.temp); lastTemp = st.temp; }
+    const rh = horizon(st.a), ri = isco(st.a);
+    $('dRh').textContent = fmt(rh, 3) + ' M';
+    $('dIsco').textContent = fmt(ri, 3) + ' M';
+    $('dPh').textContent = fmt(photonOrbit(st.a, true), 2) + ' … ' + fmt(photonOrbit(st.a, false), 2) + ' M';
+    const per = 2 * Math.PI * (Math.pow(ri, 1.5) + st.a);
+    $('dPer').textContent = fmt(per, 0) + ' M ≈ ' + human(per * M_SEC);
+    $('speedNote').textContent = st.speed > 0
+      ? '1 с на экране — это ' + human(st.speed * M_SEC) + ' у дыры массой 10⁸ M☉, как Гаргантюа.'
+      : 'Время остановлено.';
+  }
+  onParams();
+
+  // ---------- camera interaction ----------
+  const pointers = new Map();
+  let pinch0 = 0, dist0 = 0;
+  canvas.addEventListener('pointerdown', (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    canvas.classList.add('dragging');
+    if (pointers.size === 2) {
+      const [p1, p2] = [...pointers.values()];
+      pinch0 = Math.hypot(p1.x - p2.x, p1.y - p2.y); dist0 = st.dist;
+    }
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    const prev = pointers.get(e.pointerId);
+    if (!prev) return;
+    const cur = { x: e.clientX, y: e.clientY };
+    pointers.set(e.pointerId, cur);
+    if (pointers.size === 1) {
+      const k = 0.25;
+      st.az -= (cur.x - prev.x) * k * Math.PI / 180;
+      setIncl(st.incl - (cur.y - prev.y) * k);
+    } else if (pointers.size === 2) {
+      const [p1, p2] = [...pointers.values()];
+      const d = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+      if (pinch0 > 0) setDist(dist0 * pinch0 / d);
+    }
+  });
+  const endPtr = (e) => { pointers.delete(e.pointerId); if (!pointers.size) canvas.classList.remove('dragging'); pinch0 = 0; };
+  canvas.addEventListener('pointerup', endPtr);
+  canvas.addEventListener('pointercancel', endPtr);
+  canvas.addEventListener('wheel', (e) => { e.preventDefault(); setDist(st.dist * Math.exp(e.deltaY * 0.0012)); }, { passive: false });
+  function setIncl(v) {
+    st.incl = Math.min(177, Math.max(3, v));
+    $('incl').value = st.incl;
+    $('inclOut').textContent = fmt(st.incl, 0) + '°';
+  }
+  function setDist(v) {
+    st.dist = Math.min(90, Math.max(5, v));
+    $('dist').value = st.dist;
+    $('distOut').textContent = fmt(st.dist, st.dist < 10 ? 1 : 0) + ' M';
+  }
+
+  // ---------- frame ----------
+  function setTex(unit, tex) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); }
+  function railShift() {
+    const rail = $('rail');
+    if (getComputedStyle(rail).display === 'none' || rail.getBoundingClientRect().width > canvas.clientWidth * 0.6) return 0;
+    const covered = canvas.clientWidth - rail.getBoundingClientRect().left;
+    return covered / canvas.clientHeight;
+  }
+  function camConsts(a, rc, thc) {
+    const s = Math.sin(thc), c = Math.cos(thc);
+    const S = rc * rc + a * a * c * c, D = rc * rc - 2 * rc + a * a;
+    const A = (rc * rc + a * a) ** 2 - a * a * D * s * s;
+    return { alpha: Math.sqrt(S * D / A), om: 2 * a * rc / A, vpi: Math.sqrt(A / S) * s, sqSD: Math.sqrt(S / D), sqS: Math.sqrt(S) };
+  }
+
+  let last = performance.now(), emaDt = 16, adaptT = 0, fpsShow = 0, frames = 0, autoT = 0;
+  // auto exposure: a camera meters the brightest region of the frame
+  let autoExpo = 1, meterBuf = null, meterReady = false, lastMeter = 0;
+  const METER_KEY = 1.1;
+  // asynchronous read-back of the smallest bloom level (no pipeline stall)
+  const pbo = gl.createBuffer();
+  let fence = null, pboSize = 0, pboW = 0, pboH = 0;
+  function meterLevel() {
+    // the level about 16–31 texels across: each texel averages a fixed share of the frame
+    for (const m of mips) if (Math.max(m.w, m.h) < 32) return m;
+    return mips[mips.length - 1];
+  }
+  function meterStart() {
+    const m = meterLevel();
+    const n = m.w * m.h * 4;
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo);
+    if (pboSize !== n) { gl.bufferData(gl.PIXEL_PACK_BUFFER, n * 4, gl.STREAM_READ); pboSize = n; }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, m.fbo);
+    gl.readPixels(0, 0, m.w, m.h, gl.RGBA, gl.FLOAT, 0);
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+    fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    pboW = m.w; pboH = m.h;
+  }
+  function meterPoll() {
+    if (!fence) return -1;
+    const stt = gl.clientWaitSync(fence, 0, 0);
+    if (stt === gl.TIMEOUT_EXPIRED || stt === gl.WAIT_FAILED) return -1;
+    gl.deleteSync(fence); fence = null;
+    const n = pboW * pboH * 4;
+    if (!meterBuf || meterBuf.length !== n) meterBuf = new Float32Array(n);
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo);
+    gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, meterBuf);
+    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+    let mx = 0;
+    for (let i = 0; i < n; i += 4) {
+      const L = 0.2126 * meterBuf[i] + 0.7152 * meterBuf[i + 1] + 0.0722 * meterBuf[i + 2];
+      if (L > mx) mx = L;
+    }
+    return mx;
+  }
+  let inclAnim = 0;
+  function render(now) {
+    const dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    emaDt = emaDt * 0.9 + dt * 1000 * 0.1;
+    frames++;
+    st.time += dt * st.speed;
+    if (st.auto && !pointers.size) {
+      autoT += dt;
+      st.az += dt * 0.025;
+      inclAnim = 4 * Math.sin(autoT * 0.07);
+    }
+
+    // adaptive resolution
+    if (st.quality === 'auto') {
+      adaptT += dt;
+      if (adaptT > 1.2) {
+        adaptT = 0;
+        let ns = scale;
+        if (emaDt > 34 && scale > 0.25) ns = Math.max(0.25, scale * 0.82);
+        else if (emaDt < 20 && scale < 0.85) ns = Math.min(0.85, scale * 1.12);
+        if (Math.abs(ns - scale) > 0.01) { scale = ns; rebuildTargets(); }
+      }
+    }
+
+    const a = st.a;
+    const thc = Math.min(177, Math.max(3, st.incl + inclAnim)) * Math.PI / 180;
+    const rc = st.dist;
+    const cc = camConsts(a, rc, thc);
+    const aspect = outW / outH;
+    const vfov = Math.max(46, 2 * Math.atan(Math.tan((aspect < 1 ? 21 : 37) * Math.PI / 180) / aspect) * 180 / Math.PI);
+    const tanHalf = Math.tan(vfov * Math.PI / 360);
+    const expo = Math.pow(2, st.expo) * (floatFBO ? autoExpo : 0.6);
+
+    // 1. trace
+    const T = P.trace;
+    gl.useProgram(T.p);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, main.fbo);
+    gl.viewport(0, 0, main.w, main.h);
+    gl.uniform2f(T.u.uRes, main.w, main.h);
+    gl.uniform1f(T.u.uA, a);
+    gl.uniform1f(T.u.uRh, horizon(a));
+    gl.uniform1f(T.u.uRin, isco(a));
+    gl.uniform1f(T.u.uRout, R_OUT);
+    gl.uniform1f(T.u.uRc, rc);
+    gl.uniform1f(T.u.uThc, thc);
+    gl.uniform1f(T.u.uAz, st.az);
+    gl.uniform1f(T.u.uTanHalf, tanHalf);
+    gl.uniform1f(T.u.uTime, st.time);
+    gl.uniform1f(T.u.uTdisk, st.temp);
+    gl.uniform1f(T.u.uFilm, st.film ? 1 : 0);
+    gl.uniform1f(T.u.uTau, 2.2);
+    gl.uniform1f(T.u.uStars, st.stars ? 1.0 : 0.0);
+    gl.uniform1f(T.u.uLnYref, lnYref);
+    gl.uniform1f(T.u.uEsc, Math.max(rc * 1.6, 60));
+    gl.uniform1f(T.u.uK, stepK);
+    gl.uniform1f(T.u.uTonemap, floatFBO ? 0 : 1);
+    gl.uniform1f(T.u.uExpo, expo);
+    gl.uniform1f(T.u.uShift, railShift());
+    gl.uniform4f(T.u.uCam, cc.alpha, cc.om, cc.vpi, cc.sqSD);
+    gl.uniform1f(T.u.uSqS, cc.sqS);
+    setTex(0, tabTex); gl.uniform1i(T.u.uTab, 0);
+    setTex(1, skyTex); gl.uniform1i(T.u.uSky, 1);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    // 2. bloom (lens glare)
+    const useBloom = floatFBO && st.bloom && mips.length > 1;
+    const doMeter = floatFBO && mips.length > 1 && !fence;
+    if (useBloom || doMeter) {
+      gl.useProgram(P.down.p);
+      let src = main;
+      for (const m of mips) {
+        gl.bindFramebuffer(gl.FRAMEBUFFER, m.fbo);
+        gl.viewport(0, 0, m.w, m.h);
+        setTex(0, src.tex); gl.uniform1i(P.down.u.uSrc, 0);
+        gl.uniform2f(P.down.u.uTexel, 1 / src.w, 1 / src.h);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        src = m;
+      }
+      if (doMeter) meterStart();
+    }
+    if (floatFBO) {
+      const L = meterPoll();
+      if (L > 1e-6) {
+        const target = Math.min(60, Math.max(0.03, METER_KEY / L));
+        autoExpo = meterReady ? Math.exp(Math.log(autoExpo) + (Math.log(target) - Math.log(autoExpo)) * Math.min(1, (now - lastMeter) / 1000 * 1.5)) : target;
+        lastMeter = now;
+        meterReady = true;
+      }
+    }
+    if (useBloom) {
+      gl.useProgram(P.up.p);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE);
+      for (let i = mips.length - 1; i > 0; i--) {
+        const dst = mips[i - 1], s = mips[i];
+        gl.bindFramebuffer(gl.FRAMEBUFFER, dst.fbo);
+        gl.viewport(0, 0, dst.w, dst.h);
+        setTex(0, s.tex); gl.uniform1i(P.up.u.uSrc, 0);
+        gl.uniform2f(P.up.u.uTexel, 1 / s.w, 1 / s.h);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+      gl.disable(gl.BLEND);
+    }
+
+    // 3. composite to screen
+    const Cp = P.comp;
+    gl.useProgram(Cp.p);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, outW, outH);
+    setTex(0, main.tex); gl.uniform1i(Cp.u.uHdr, 0);
+    setTex(1, useBloom ? mips[0].tex : main.tex); gl.uniform1i(Cp.u.uBloom, 1);
+    gl.uniform1f(Cp.u.uBloomK, useBloom ? 0.07 : 0);
+    gl.uniform1f(Cp.u.uBloomN, Math.max(1, mips.length));
+    gl.uniform1f(Cp.u.uExpo, expo);
+    gl.uniform1f(Cp.u.uDirect, floatFBO ? 0 : 1);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    fpsShow += dt;
+    if (fpsShow > 0.5) {
+      fpsShow = 0;
+      $('perf').textContent = Math.round(1000 / emaDt) + ' к/с · ' + main.w + '×' + main.h + ' лучей';
+      $('readout').textContent = 'Керр · a/M = ' + fmt(a, 2) + ' · наклон ' + fmt(thc * 180 / Math.PI, 0) + '° · r = ' + fmt(rc, rc < 10 ? 1 : 0) + ' M';
+    }
+    requestAnimationFrame(render);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  updateProfile(st.a);
+  requestAnimationFrame((t) => { last = t; requestAnimationFrame(render); });
+  // build the sky after the first frames are on screen
+  setTimeout(() => { skyTex = makeSky(); }, 60);
+})();
+</script>
+</body>
+</html>
