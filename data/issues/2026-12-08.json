@@ -3,7 +3,7 @@
   "date": "2026-12-08",
   "generated_at": "2026-12-08T07:05:32+03:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Главное за понедельник — заявления и правила вокруг самых сильных моделей: математик Anthropic объявил, что с помощью Claude доказал гипотезу abc, MiniMax придержала веса M4 из-за рисков для шифрования, а в Калифорнии внесли законопроект, который позволит штату притормаживать фронтирные лаборатории. Кроме того, OpenAI, Nvidia, Microsoft и Notion договорились о переносимом контексте для агентов, Meta запустила Muse в ЕС, NeurIPS вручила награды, а индекс чипмейкеров упал ещё на 4% вслед за Nvidia.",
   "opinions": [
     {
@@ -45,7 +45,15 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": {
+          "kind": "x",
+          "url": "https://x.com/__alpoge__/status/2130080183470411888"
+        }
+      }
     },
     {
       "title": "OpenAI, Nvidia, Microsoft и Notion договорились сделать контекст AI-агентов переносимым",
@@ -70,7 +78,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://interoperable-context.org/opengraph-image.png",
+        "image_page": "https://interoperable-context.org/",
+        "video": null
+      }
     },
     {
       "title": "В Калифорнии внесли законопроект, который даст штату право притормаживать фронтирные AI-лаборатории",
@@ -91,7 +104,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://sd13.senate.ca.gov/sites/sd13.senate.ca.gov/files/website/sd13_sm_banner.jpg",
+        "image_page": "https://sd13.senate.ca.gov/news/press-release/december-7-2026/senator-becker-introduces-first-its-kind-legislation-to-ensure",
+        "video": null
+      }
     },
     {
       "title": "MiniMax ограничила доступ к части возможностей M4 и отложила открытие весов из-за рисков для шифрования",
@@ -116,7 +134,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/07/4df487f0-5462-49e1-82f3-68147bda2140_06605562.jpg?itok=liPZebNg&v=1796648289",
+        "image_page": "https://www.scmp.com/tech/tech-trends/article/3377176/restricted-closed-source-ai-may-be-needed-amid-encryption-concerns-minimax-safety-head",
+        "video": null
+      }
     },
     {
       "title": "NYT: 29 из 85 крупных дата-центров Юго-Восточной Азии связаны с Китаем, в них вложено почти $7,5 млрд из США",
@@ -137,7 +160,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Индекс чипмейкеров упал ещё на 4%: Nvidia потеряла 5,7% из-за отложенного квартального отчёта",
@@ -158,7 +186,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2F68f19fd828e6ae50f1f0e0a61c8c2855d6d4247c-1280x854.jpg&w=1200&op=resize",
+        "image_page": "https://www.fool.com/coverage/stock-market-today/2026/12/07/stock-market-today-dec-7-nvidia-falls-after-delayed-10-q-filing-discloses-material-internal-control-weaknesses/",
+        "video": null
+      }
     },
     {
       "title": "Meta запустила персонального AI-агента Muse в Евросоюзе",
@@ -175,7 +208,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://about.fb.com/wp-content/uploads/2026/12/Jolly-EU-2-1.png?w=1200",
+        "image_page": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+        "video": null
+      }
     },
     {
       "title": "DatologyAI и Viktor привлекли по $100 млн, Higgsfield готовится к оценке около $15 млрд",
@@ -208,7 +246,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.datologyai.com/api/media/file/DatologyAI%20Series%20B%20_LinkedIn%20post%20Rectangle-1200x630-uPk8ZH5dEE2IR1uuBJaGssGKLLxOvt.jpg",
+        "image_page": "https://www.datologyai.com/blog/announcing-our-series-b-to-enable-every-enterprise-to-build-frontier-level-ai-from-its-own-data",
+        "video": null
+      }
     },
     {
       "title": "NeurIPS 2026: премия Сейновски — Хинтона досталась авторам EWC, Nvidia сообщила о награде за лучшую статью",
@@ -233,7 +276,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "WPP Media: реклама в генеративном AI-поиске вырастет до $22,9 млрд в 2027 году и превысит $120 млрд к 2030-му",
@@ -254,7 +302,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.datocms-assets.com/153350/1796407927-newsroom.png",
+        "image_page": "https://www.wppmedia.com/news/report-this-year-next-year-end-of-year-2026",
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -281,7 +334,17 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://cdn.sanity.io/images/rjtqmwfu/web3-prod/37b39b4dbc602a7cf4db2d5034439fec63629787-3840x2160.png?rect=0,72,3840,2016&w=1200&h=630&q=80&fit=crop&auto=format",
+        "image_page": "https://cohere.com/blog/transcribe-2",
+        "video": {
+          "kind": "file",
+          "url": "https://cohere.com/logo_video.mp4",
+          "mime": "video/mp4",
+          "poster": "https://cdn.sanity.io/images/rjtqmwfu/web3-prod/37b39b4dbc602a7cf4db2d5034439fec63629787-3840x2160.png?rect=0,72,3840,2016&w=1200&h=630&q=80&fit=crop&auto=format"
+        }
+      }
     },
     {
       "title": "icm-architect: скилл, который превращает задачу в рабочую папку для агента",
@@ -299,7 +362,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://opengraph.githubassets.com/04bb9c90335616d0e8d58c16e94573c16d11784f9ead267a8fd1c633c467f222/RinDig/icm-architect"
+      "image_url": "https://opengraph.githubassets.com/04bb9c90335616d0e8d58c16e94573c16d11784f9ead267a8fd1c633c467f222/RinDig/icm-architect",
+      "media": {
+        "image": "https://opengraph.githubassets.com/04bb9c90335616d0e8d58c16e94573c16d11784f9ead267a8fd1c633c467f222/RinDig/icm-architect",
+        "image_page": "https://github.com/RinDig/icm-architect",
+        "video": null
+      }
     }
   ]
 }
