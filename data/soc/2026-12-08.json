@@ -3,7 +3,7 @@
   "date": "2026-12-08",
   "generated_at": "2026-12-08T07:57:43+03:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Два крупных корпоративных сюжета за сутки: Woolworths после второго инцидента отключила онлайн-покупки в Австралии и Новой Зеландии, а Nestlé проверяет заявление группировки Emperador о краже 51 ГБ данных и требовании $80 млн. Под ударом цепочки поставок и системы входа: у HashiCorp, по данным Aikido, через бот-аккаунты GitHub украли ключи для выпуска релизов, а CrowdStrike описала атаку с помощью LLM на Apereo CAS с кражей 9 тыс. TOTP-секретов. В разборе дня — DLL side-loading: как подписанная программа запускает чужой код и как это видно в Sysmon.",
   "incidents": [
     {
@@ -30,6 +30,11 @@
         "techniques": [],
         "logs": "Второй эпизод через несколько дней после первого — частый признак того, что атакующих вытеснили не полностью.\n- Учётные записи: входы сервисных и админских учёток, пароли и токены которых не сменили после первого инцидента; новые учётки и ключи доступа (Windows 4720, журналы аудита облака).\n- Закрепление: новые службы, задачи планировщика и веб-шеллы на серверах рядом с первой точкой входа (7045, 4698, Sysmon 11).\n- Сеть: исходящие соединения «изолированных» систем и обращения к ним из других сегментов — изоляцию подтверждают логами, а не только решением.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://insideretail.com.au/wp-content/uploads/2026/12/kiev-ukraine-nov-2018-woolworths-Depositphotos_227140558_S.jpg",
+        "image_page": "https://insideretail.com.au/digital/woolworths-shuts-down-all-online-shopping-services-after-second-cyberattack-202612",
+        "video": null
       }
     },
     {
@@ -52,6 +57,11 @@
         "techniques": [],
         "logs": "Если заявление подтвердится, главный вопрос — как и когда данные вынесли.\n- Microsoft Entra ID: массовое чтение каталога через Graph API или PowerShell, особенно от одной учётки или нового приложения (журналы аудита, MicrosoftGraphActivityLogs).\n- Прокси и DLP: крупные исходящие передачи в облачные хранилища и на незнакомые хосты, большие архивы.\n- Threat Intelligence: мониторинг сайтов утечек на упоминание компании и сверка образцов с реальными системами — так SOC понимает, откуда данные.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://www.cp24.com/resizer/v2/TVMRQD6BRD54KIDZ3WFR2XO7GE.jpg?smart=true&auth=7f1c1fd95a749766586c50352394212fb34f73e99f17058e0b6a1ddd7b017a6a&width=1200&height=630",
+        "image_page": "https://www.cp24.com/news/world/2026/12/07/nestle-probing-possible-cyberattack-after-hackers-demand-us80m/",
+        "video": null
       }
     },
     {
@@ -82,6 +92,11 @@
         ],
         "logs": "- GitHub audit log: коммиты и push от бот-аккаунтов в непривычные репозитории и ветки, новые или изменённые файлы в .github/workflows/.\n- Журналы GitHub Actions: запуски новых workflow, длинные base64-строки в выводе, обращения раннеров к незнакомым доменам.\n- Для потребителей: фиксируйте версии Terraform-провайдеров и Vault, сверяйте контрольные суммы по независимому источнику и следите за неожиданными обновлениями в CI.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://image.theregister.com/1681829.jpg?imageId=1681829&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+        "image_page": "https://www.theregister.com/security/2026/12/07/hashicorps-keys-to-the-kingdom-allegedly-nicked-in-github-raid/5314969",
+        "video": null
       }
     },
     {
@@ -130,6 +145,11 @@
         ],
         "logs": "- Веб-журналы перед CAS: запросы к странице входа с необычными заголовками и выражениями в параметрах темы оформления.\n- Linux-сервер CAS (auditd, EDR): процесс Java/Tomcat запускает оболочку, изменения authorized_keys, исходящие SSH-соединения.\n- Журналы IdP: после кражи TOTP-секретов второй фактор больше не защищает — ищите успешные входы с верным кодом из новых стран и устройств; MFA и ключи подписи нужно перевыпустить.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgewxcrVW-hJrpw0hkl5c2F27rB6feo2_iN77ObcXHTCZQakmzUwsh6BZ4pc4s6Myt9AnAHtgPISIFLdK_QJ-wczfGZh-zcA9543OX1x8d1sqCTZiu_HOJwKtqUCcO_vxP4jS4JRGEJQ-OUCZXssE3k2YBIDldrh4lE72B1XJB5sp1fl720uZIrI_XKTR6W/s1600/apereo.png",
+        "image_page": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html",
+        "video": null
       }
     },
     {
@@ -155,6 +175,11 @@
         ],
         "logs": "- Облачные журналы: вызовы API инструментов управления с необычных адресов и от необычных учёток, выдача новых привилегий.\n- Узлы с GPU: версии драйверов NVIDIA против сентябрьского бюллетеня, сбои драйвера, новые процессы с правами root.\n- Сеть клиента: исходящие соединения своих виртуальных машин на адреса, опубликованные провайдером, — за свои ВМ в облаке отвечает клиент.",
         "ioc_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/"
+      },
+      "media": {
+        "image": "https://www.bleepstatic.com/content/hl-images/2026/12/07/cloud.jpg",
+        "image_page": "https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/",
+        "video": null
       }
     },
     {
@@ -209,6 +234,11 @@
         ],
         "logs": "- Почтовый шлюз: запароленные архивы с паролем в теле письма и LNK внутри — содержимое такого архива шлюз проверить не может.\n- Sysmon 1 и 11: explorer.exe → powershell.exe с обфусцированной командой, новые exe и dll в C:\\Users\\Public и C:\\Windows\\Tasks.\n- Windows 4698 и Sysmon 7: задача с именем «под Google или Microsoft», которая запускается каждую минуту, и неподписанная DLL, загруженная подписанной программой из той же папки.\n- Прокси: обращение к сервису определения внешнего IP, а следом POST на новый домен.",
         "ioc_url": "https://www.group-ib.com/blog/patchwork-exposed/"
+      },
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEghuJ3_xcf3JYVrqvVeZqgForrAV6X3qySPWBEL3Co1WYf1WlVqkqjddhLZGiao2QJxMgHVtKyoRpckZfXDGB2Yo3j8u0PXmJ5eKQ71CnGbmW7L0UA5E_wq6o06ByIbAHkU0ikGZIJSCWsSnTQ8O8xUNxR7DJw6_uTJ0DXtp1Mm4MfoGC-b9e5sW_EJbhBm/s1600/badnews.png",
+        "image_page": "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html",
+        "video": null
       }
     },
     {
@@ -233,6 +263,11 @@
         ],
         "logs": "Для корпоративного SOC это направление Digital Risk Protection — защита бренда и данных за периметром.\n- DNS и прокси: обращения к недавно зарегистрированным доменам (NRD) — многие компании блокируют их как отдельную категорию.\n- Certificate Transparency и сервисы мониторинга доменов: новые домены со словами бренда или ведомства.\n- Обращения клиентов: жалобы на «сайт компании», которого вы не знаете, — повод искать сеть мошеннических копий.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     }
   ],
@@ -263,7 +298,12 @@
       "cvss": "10.0",
       "exploited": false,
       "patch": "Обновить TeamViewer Remote, Tensor и ONE до последней версии; до обновления — остановить приложения и службы TeamViewer.",
-      "detect": "Найдите все установки TeamViewer через инвентаризацию ПО в EDR — программа часто стоит без ведома ИТ. Сверьте версии с бюллетенем. В журналах подключений TeamViewer ищите входящие сессии с новых ID партнёров, в EDR — дочерние процессы службы TeamViewer (cmd.exe, powershell.exe; Sysmon 1, Windows 4688)."
+      "detect": "Найдите все установки TeamViewer через инвентаризацию ПО в EDR — программа часто стоит без ведома ИТ. Сверьте версии с бюллетенем. В журналах подключений TeamViewer ищите входящие сессии с новых ID партнёров, в EDR — дочерние процессы службы TeamViewer (cmd.exe, powershell.exe; Sysmon 1, Windows 4688).",
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhnxxdw3ZtRqpIRCrSVNM6Gq89hr9N6HlKne8Us2UtrXW3tdLr3QvloJ6LRWFztfSa8P-asVjvVnGHUcjASK9QVridSGldTi5i6zITIEG0IzRU3kmUmSAdzFXauqi_RYWN1zpxko2cMb7o2302fbSHeJp7SCV_mpDZqo2nU3gqBzSwakvHcR_ya2_zgzdKN/s1600/teamviewer.png",
+        "image_page": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html",
+        "video": null
+      }
     },
     {
       "title": "Telegram: голосовое сообщение могло запустить код на устройстве после одного нажатия",
@@ -290,7 +330,12 @@
       "cvss": "",
       "exploited": false,
       "patch": "Обновить Telegram на всех устройствах; ошибка исправлена в FFmpeg 8.1.2, мобильные клиенты, по словам Дурова, уже содержат исправление.",
-      "detect": "Через MDM и инвентаризацию проверьте версии Telegram на корпоративных устройствах, включая Telegram Desktop. В EDR ищите дочерние процессы Telegram (cmd.exe, powershell.exe, неизвестные исполняемые файлы) и запись исполняемых файлов из его процесса — для мессенджера это нетипично."
+      "detect": "Через MDM и инвентаризацию проверьте версии Telegram на корпоративных устройствах, включая Telegram Desktop. В EDR ищите дочерние процессы Telegram (cmd.exe, powershell.exe, неизвестные исполняемые файлы) и запись исполняемых файлов из его процесса — для мессенджера это нетипично.",
+      "media": {
+        "image": "https://www.anti-malware.ru/files/images/source/telegram-voice-message-600x450.png",
+        "image_page": "https://www.anti-malware.ru/news/2026-12-07-111332/52302",
+        "video": null
+      }
     },
     {
       "title": "Positive Technologies: подготовленный VHD-файл давал права SYSTEM через EFS в 24 версиях Windows",
@@ -317,7 +362,12 @@
       "cvss": "7.8",
       "exploited": false,
       "patch": "Установить актуальные обновления безопасности Microsoft.",
-      "detect": "Образы дисков (VHD, VHDX, ISO) — давний способ доставки вредоносов: блокируйте их во вложениях на почтовом шлюзе. Sysmon 11 покажет появление .vhd/.vhdx в Downloads и Temp, журнал Microsoft-Windows-VHDMP/Operational — подключение образа. Тревожный признак — процесс с правами SYSTEM, который появляется сразу после подключения образа в сессии пользователя (Sysmon 1, Windows 4688)."
+      "detect": "Образы дисков (VHD, VHDX, ISO) — давний способ доставки вредоносов: блокируйте их во вложениях на почтовом шлюзе. Sysmon 11 покажет появление .vhd/.vhdx в Downloads и Temp, журнал Microsoft-Windows-VHDMP/Operational — подключение образа. Тревожный признак — процесс с правами SYSTEM, который появляется сразу после подключения образа в сессии пользователя (Sysmon 1, Windows 4688).",
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Apache Submarine: критическая уязвимость 9.8 без патча — проект давно в архиве",
@@ -341,7 +391,12 @@
       "cvss": "9.8",
       "exploited": false,
       "patch": "Исправления не будет: проект выведен из поддержки. Ограничьте доступ доверенными пользователями и мигрируйте на другую платформу.",
-      "detect": "Найдите экземпляры Submarine во внутренней инвентаризации и при внешнем сканировании периметра — заброшенные ML-сервисы часто живут без владельца. В журналах API и обратного прокси ищите обращения к API Submarine с адресов вне доверенных сетей и операции создания или изменения задач от неизвестных пользователей."
+      "detect": "Найдите экземпляры Submarine во внутренней инвентаризации и при внешнем сканировании периметра — заброшенные ML-сервисы часто живут без владельца. В журналах API и обратного прокси ищите обращения к API Submarine с адресов вне доверенных сетей и операции создания или изменения задач от неизвестных пользователей.",
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhEOYtA9hgpCmluUuNpVZ1BvJGwDA-6RvMxtB9yUlKuFOVFkESHPVODpLSzMc0fGdKn8jO_xLj9s2xEesqlboju6QJoEohooEYPa-XUMLxYKCc11cAcF7NI19mtmIgjvGvwZiKT632uTbWMoDAOS14dYWjyMR_f20yawooClO456GvIuxYFSKZphr3pfIiH/s1600/apache-submarine.png",
+        "image_page": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html",
+        "video": null
+      }
     }
   ],
   "tools": [
@@ -356,7 +411,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "zizmor: статический анализ workflow GitHub Actions до того, как ими воспользуется атакующий",
@@ -377,7 +437,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://docs.zizmor.sh/assets/images/social/release-notes.png",
+        "image_page": "https://docs.zizmor.sh/release-notes/",
+        "video": null
+      }
     }
   ],
   "deep_dive": {
