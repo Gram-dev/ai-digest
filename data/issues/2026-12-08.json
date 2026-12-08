@@ -1,0 +1,305 @@
+{
+  "number": 8,
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08T07:05:32+03:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Главное за понедельник — заявления и правила вокруг самых сильных моделей: математик Anthropic объявил, что с помощью Claude доказал гипотезу abc, MiniMax придержала веса M4 из-за рисков для шифрования, а в Калифорнии внесли законопроект, который позволит штату притормаживать фронтирные лаборатории. Кроме того, OpenAI, Nvidia, Microsoft и Notion договорились о переносимом контексте для агентов, Meta запустила Muse в ЕС, NeurIPS вручила награды, а индекс чипмейкеров упал ещё на 4% вслед за Nvidia.",
+  "opinions": [
+    {
+      "author": "Дарио Амодеи",
+      "context": "CEO Anthropic, в постах в X о глобальной паузе в развитии AI: по его словам, она имеет смысл, только если проверяема и включает Китай. Там же он рассказал, что в 2024 году инвестор угрожал компании «в мафиозном стиле» из-за калифорнийского законопроекта SB 1047",
+      "quote": "Такие меры могут дать нам как минимум лишний год или два, чтобы продвинуться в безопасности и alignment.",
+      "url": "https://x.com/DarioAmodei/status/2129780817027379486"
+    },
+    {
+      "author": "Джош Беккер",
+      "context": "сенатор штата Калифорния, автор законопроекта Keeping Human Control of AI Act",
+      "quote": "Мы не выиграем гонку AI, если создадим систему, которую не можем ни понять, ни контролировать.",
+      "url": "https://sd13.senate.ca.gov/news/press-release/december-7-2026/senator-becker-introduces-first-its-kind-legislation-to-ensure"
+    },
+    {
+      "author": "Иван Чжао",
+      "context": "сооснователь и CEO Notion, о рабочей группе Interoperable Context вместе с OpenAI, Nvidia и Microsoft",
+      "quote": "Контекст клиентов принадлежит клиентам.",
+      "url": "https://www.implicator.ai/nvidia-openai-microsoft-notion-form-new-consortium-expand/"
+    }
+  ],
+  "news": [
+    {
+      "title": "Математик Anthropic заявил, что с помощью Claude доказал гипотезу abc и ряд других открытых задач",
+      "body": "Поздно вечером 7 декабря (23:21 UTC) математик Anthropic Левент Альпёге написал в X, что вместе с пока анонимным коллегой, «очень активно» используя Claude, получил доказательства нескольких центральных гипотез теории чисел и арифметической геометрии. Опубликован только архив с формулировками утверждений: самих доказательств, кода на Lean и отзывов рецензентов пока нет. Альпёге обещает выложить работу «скоро».\n\nГлавное:\n- в списке — сильная форма гипотезы abc над числовыми полями вместе с гипотезой Шпиро, эффективные версии теорем Рота и Морделла, гипотеза Войты и эффективная гипотеза Зильбера — Пинка;\n- отдельно заявлено новое доказательство расширенной гипотезы Римана;\n- по словам автора, в части результатов его, вероятно, опередили Шольце и соавторы;\n- 20 ноября Альпёге уже заявлял о доказательстве обобщённой гипотезы Римана с помощью Claude, тогда к работе приложили около 175 тыс. файлов Lean.\n\nПока это заявление одного исследователя без независимой проверки: на alphaXiv обратили внимание, что опубликованные файлы содержат формулировки теорем, а не доказательства.",
+      "primary_url": "https://x.com/__alpoge__/status/2130080183470411888",
+      "sources": [
+        {
+          "name": "Левент Альпёге в X",
+          "url": "https://x.com/__alpoge__/status/2130080183470411888"
+        },
+        {
+          "name": "i10x",
+          "url": "https://i10x.ai/news/abc-conjecture-proof-claim-claude-levent-alpoge-what-is-out"
+        },
+        {
+          "name": "The Defiant",
+          "url": "https://thedefiant.io/frontier/ai/anthropic-mathematician-claims-claude-aided-proofs"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "OpenAI, Nvidia, Microsoft и Notion договорились сделать контекст AI-агентов переносимым",
+      "body": "7 декабря четыре компании опубликовали открытое письмо Interoperable Context и создали одноимённую рабочую группу. Цель — чтобы навыки, плагины, инструкции и базы знаний, настроенные для одного агента, работали и в других. Где стандарты уже есть, участники обещают «принять и расширить их», где их нет — разработать вместе.\n\nГлавное:\n- в письме названы MCP, AGENTS.md, Agent Skills и Agent Plugins; три из них уже переданы в Agentic AI Foundation при Linux Foundation;\n- переносимыми должны стать базы знаний, навыки, плагины, инструкции и документы, которые создают агенты; история переписки, память и персонализация могут оставаться внутри платформы;\n- спецификации, сроков и органа управления пока нет, присоединиться может любая компания;\n- Anthropic, автор MCP и Agent Skills, и Google письмо не подписали.\n\nЧарльз Ламанна из Microsoft объяснил участие компании тем, что клиенты должны владеть данными, на которых работают их агенты, и контролировать их.",
+      "primary_url": "https://interoperable-context.org/",
+      "sources": [
+        {
+          "name": "Interoperable Context",
+          "url": "https://interoperable-context.org/"
+        },
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect"
+        },
+        {
+          "name": "i10x",
+          "url": "https://i10x.ai/news/interoperable-context-openai-microsoft-nvidia-notion-agent-memories"
+        },
+        {
+          "name": "Implicator",
+          "url": "https://www.implicator.ai/nvidia-openai-microsoft-notion-form-new-consortium-expand/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "В Калифорнии внесли законопроект, который даст штату право притормаживать фронтирные AI-лаборатории",
+      "body": "7 декабря, в первый день сессии законодательного собрания 2027–2028 годов, сенатор штата Джош Беккер внёс Keeping Human Control of AI Act. Соавторы — генпрокурор Калифорнии Роб Бонта, Encode AI и Secure AI Project.\n\nГлавное:\n- крупные разработчики фронтирных моделей будут ежемесячно отчитываться, сколько вычислений идёт на снижение рисков, на R&D и на обслуживание клиентов; отчёты проверяет независимая сторона;\n- управление по чрезвычайным ситуациям при губернаторе (CalOES) сможет ограничивать вычисления на фронтирные R&D, откладывать внутреннее развёртывание моделей, которые автоматизируют исследования AI, и требовать минимальную долю вычислений на безопасность;\n- вмешиваться можно только после официальных выводов регулятора, а ограничения снимаются, когда угроза уходит;\n- сенатор Джерри Макнерни готовит похожий законопроект с временной паузой на рекурсивное самоулучшение.\n\nВ тот же день отраслевая ассоциация ITI предложила Конгрессу свою рамку для фронтирного AI: программы управления рисками, независимые проверки и единые федеральные правила вместо законов отдельных штатов.",
+      "primary_url": "https://sd13.senate.ca.gov/news/press-release/december-7-2026/senator-becker-introduces-first-its-kind-legislation-to-ensure",
+      "sources": [
+        {
+          "name": "Сенатор Джош Беккер",
+          "url": "https://sd13.senate.ca.gov/news/press-release/december-7-2026/senator-becker-introduces-first-its-kind-legislation-to-ensure"
+        },
+        {
+          "name": "The Almanac (Bay City News)",
+          "url": "https://www.almanacnews.com/technology/2026/12/07/menlo-park-lawmaker-announces-bill-to-slow-development-of-self-improving-ai/"
+        },
+        {
+          "name": "ITI",
+          "url": "https://prnewswire.com/news-releases/iti-outlines-new-federal-frontier-ai-safety-framework-302959483.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "MiniMax ограничила доступ к части возможностей M4 и отложила открытие весов из-за рисков для шифрования",
+      "body": "Руководитель направления AI-безопасности MiniMax Атум Ли рассказал South China Morning Post, что компания закрыла доступ к некоторым возможностям модели M4 и отложила публикацию её весов. По данным SCMP, M4 способна взламывать несколько алгоритмов шифрования, которые ранее подавали в NIST. Модель получили лишь отдельные организации по кибербезопасности, внутри компании ввели дополнительные защитные меры. Новых сроков открытия весов MiniMax не назвала.\n\nГлавное:\n- 7 декабря акции MiniMax в Гонконге закрылись ростом на 11,8%, до HK$173,80;\n- в начале декабря DeepSeek опубликовала политику рисков, по которой может не выкладывать веса самых сильных моделей;\n- поздно вечером 7 декабря The New York Times сообщила, что Anthropic нашла слабость в эллиптической криптографии ещё в октябре, а OpenAI фактически воспроизвела результат в ноябре; публично компании рассказали о находке только 5 декабря. По данным газеты, для атаки не нужен квантовый компьютер.",
+      "primary_url": "https://www.scmp.com/tech/tech-trends/article/3377176/restricted-closed-source-ai-may-be-needed-amid-encryption-concerns-minimax-safety-head",
+      "sources": [
+        {
+          "name": "SCMP",
+          "url": "https://www.scmp.com/tech/tech-trends/article/3377176/restricted-closed-source-ai-may-be-needed-amid-encryption-concerns-minimax-safety-head"
+        },
+        {
+          "name": "TLDR",
+          "url": "https://tldr.tech/story/7cefb45d-aaaf-4b92-86f7-3ae72dca1873"
+        },
+        {
+          "name": "Minutes of AI",
+          "url": "https://minutesofai.com/story/minimax-restricts-some-m4-capabilities-and-delays-open-sourcing-its-ai-s-86e905"
+        },
+        {
+          "name": "Chip Dispatch (о публикации NYT)",
+          "url": "https://chipdispatch.com/articles/anthropic-found-elliptic-curve-weakness-openai-followed"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "NYT: 29 из 85 крупных дата-центров Юго-Восточной Азии связаны с Китаем, в них вложено почти $7,5 млрд из США",
+      "body": "The New York Times 7 декабря опубликовала расследование о крупных дата-центрах в Малайзии, Сингапуре, Индонезии и Таиланде. По подсчётам газеты, как минимум у 29 из 85 объектов есть частичная китайская собственность или китайские клиенты, среди них Alibaba, ByteDance, Tencent и Zhejiang Lab.\n\nГлавное:\n- к концу сентября американские банки, хедж-фонды и пенсионные фонды вложили почти $7,5 млрд в связанные с Китаем компании, которые строят, снабжают или обслуживают такие дата-центры;\n- почти половина отмеченных объектов получила деньги из США; среди инвесторов и кредиторов NYT называет JPMorgan Chase, Bain Capital и Citi;\n- по данным газеты, сингапурская Megaspeed за несколько лет купила чипы Nvidia больше чем на $4 млрд;\n- по оценке Rhodium Group, с 2024 года китайские компании объявили в регионе в 10 раз больше инвестиций в дата-центры, чем за предыдущие восемь лет.\n\nYTL Power отвергает обвинения в том, что её площадка в Джохоре работала на Alibaba в обход ограничений США.",
+      "primary_url": "https://www.nytimes.com/2026/12/07/technology/nvidia-chips-wall-street-china-southeast-asia.html",
+      "sources": [
+        {
+          "name": "The New York Times",
+          "url": "https://www.nytimes.com/2026/12/07/technology/nvidia-chips-wall-street-china-southeast-asia.html"
+        },
+        {
+          "name": "AI Weekly",
+          "url": "https://aiweekly.co/alerts/nyt-finds-29-of-85-se-asia-ai-data-centers-have-china-ties"
+        },
+        {
+          "name": "Zubiqo",
+          "url": "https://zubiqo.com/news/u-s-investors-put-nearly-7-5b-into-china-linked-southeast-asian-ai-data-centers-nyt-reports-nbp1ym"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Индекс чипмейкеров упал ещё на 4%: Nvidia потеряла 5,7% из-за отложенного квартального отчёта",
+      "body": "7 декабря индекс полупроводниковых компаний PHLX упал на 3,96% после падения на 6,4% в пятницу. Сильнее всего рынок тянула вниз Nvidia: акции подешевели на 5,72%, до $130,87. Компания пока не подала квартальный отчёт 10-Q (срок — 9 декабря) и раскрыла существенные недостатки внутреннего контроля; по её словам, пересчитывать прошлую отчётность не придётся.\n\nГлавное:\n- Micron упала на 6,73%, SanDisk — на 11,35%, AMD — на 4,98%; Nasdaq Composite потерял 1,49%, S&P 500 — 1,02%;\n- Citigroup снизил целевую цену Nvidia с $240 до $190, сохранив рекомендацию «покупать»;\n- давление усилило ожидание решения ФРС 9 декабря: рынок закладывает повышение ставки;\n- утром 8 декабря акции Samsung Electronics и SK hynix на предторгах в Сеуле дешевели примерно на 2%.",
+      "primary_url": "https://www.fool.com/coverage/stock-market-today/2026/12/07/stock-market-today-dec-7-nvidia-falls-after-delayed-10-q-filing-discloses-material-internal-control-weaknesses/",
+      "sources": [
+        {
+          "name": "The Motley Fool",
+          "url": "https://www.fool.com/coverage/stock-market-today/2026/12/07/stock-market-today-dec-7-nvidia-falls-after-delayed-10-q-filing-discloses-material-internal-control-weaknesses/"
+        },
+        {
+          "name": "Seoul Economic Daily",
+          "url": "https://en.sedaily.com/market/2026/12/08/samsung-sk-hynix-slide-about-2-percent-in-premarket-after"
+        },
+        {
+          "name": "Chip Dispatch",
+          "url": "https://chipdispatch.com/articles/micron-falls-9-as-nvidia-filing-delay-and-export-curbs-hit-chip-stocks"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Meta запустила персонального AI-агента Muse в Евросоюзе",
+      "body": "7 декабря Meta открыла Muse для пользователей старше 18 лет в ЕС: агент доступен в приложениях для iOS и Android, на сайте muse.ai и в чате WhatsApp. В ближайшие месяцы его обещают добавить в AI-очки Meta. В США Muse работает с сентября.\n\nГлавное:\n- в основе — модель Muse Spark, первая модель Meta Superintelligence Labs;\n- каждому агенту выделяется собственный облачный виртуальный компьютер;\n- базовое использование бесплатно, для интенсивной работы есть подписки;\n- кроме глобальных коннекторов вроде Instagram, почты и календаря подключены местные партнёры и магазины каждой страны;\n- по данным Meta, данные из виртуальной машины не попадают в рекламные системы, личные письма и сообщения в Instagram не используются для обучения, а перед отправкой письма или покупкой агент спрашивает разрешение.\n\n30 ноября Еврокомиссия сообщила, что обсуждает с Meta, как Muse повлияет на соблюдение Закона о цифровых рынках (DMA).",
+      "primary_url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/",
+      "sources": [
+        {
+          "name": "Meta",
+          "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/"
+        },
+        {
+          "name": "Pasquale Pillitteri",
+          "url": "https://pasqualepillitteri.it/en/news/39129/meta-muse-coming-to-eu-brussels-confirms"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "DatologyAI и Viktor привлекли по $100 млн, Higgsfield готовится к оценке около $15 млрд",
+      "body": "7 декабря сразу три AI-компании сообщили о крупных раундах.\n\n- DatologyAI: $100 млн серии B при оценке $1 млрд, раунд возглавили Bain Capital Ventures и NEA. Стартап превращает собственные данные компаний в обучающие наборы для их моделей; за год выручка выросла в 10 раз, до «середины восьмизначных» сумм. Среди клиентов — Thomson Reuters и Hudson River Trading.\n- Viktor из Варшавы: $100 млн серии B при оценке $2 млрд во главе с DST Global — через семь месяцев после серии A на $75 млн при оценке $450 млн. Компания продаёт «AI-сотрудника» для Slack и Microsoft Teams и одновременно запустила Viktor Jobs — многодневные задачи для агента.\n- Higgsfield (генерация видео): по данным Bloomberg, стартап близок к закрытию раунда при оценке около $15 млрд, почти втрое выше августовских $5,4 млрд. Это расширение серии B, общий объём которой, по словам источника агентства, превысит $1,5 млрд. В августе годовая выручка компании составляла $700 млн.",
+      "primary_url": "https://www.datologyai.com/blog/announcing-our-series-b-to-enable-every-enterprise-to-build-frontier-level-ai-from-its-own-data",
+      "sources": [
+        {
+          "name": "DatologyAI",
+          "url": "https://www.datologyai.com/blog/announcing-our-series-b-to-enable-every-enterprise-to-build-frontier-level-ai-from-its-own-data"
+        },
+        {
+          "name": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/07/datologyai-raises-100m-at-1b-valuation-to-help-enterprises-train-their-own-ai-models"
+        },
+        {
+          "name": "Фрыд Вятровский (Viktor) в X",
+          "url": "https://x.com/frydwia/status/2129961438345146695"
+        },
+        {
+          "name": "Dealroom",
+          "url": "https://dealroom.co/news/179659-viktor-raises-100m-series-b-at-2b-valuation-seven-months-after-series-a/"
+        },
+        {
+          "name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-07/ai-video-startup-higgsfield-nears-15-billion-valuation"
+        },
+        {
+          "name": "TNW",
+          "url": "https://thenextweb.com/news/higgsfield-15bn-valuation-series-b-extension"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "NeurIPS 2026: премия Сейновски — Хинтона досталась авторам EWC, Nvidia сообщила о награде за лучшую статью",
+      "body": "7 декабря организаторы NeurIPS 2026 объявили лауреатов премии Сейновски — Хинтона. Ею отмечена статья DeepMind 2017 года «Overcoming catastrophic forgetting in neural networks» (Киркпатрик, Паскану, Хассабис, Хадселл и соавторы). Работа предложила метод elastic weight consolidation (EWC): сеть замедляет изменение весов, важных для прежних задач, и не «забывает» их, когда учится новому.\n\nВ тот же день исследователи Nvidia сообщили, что награду за лучшую статью основного трека получила Nemotron-Cascade. В ней модель после SFT дообучают с подкреплением последовательно, по одной предметной области за раз. По данным авторов, версия 14B-Thinking набирает 77,5% на LiveCodeBench v5 против 74,8% у DeepSeek-R1-0528.\n\nСписок наград на сайте конференции пока обновляется: например, премия Test of Time ещё отмечена как «скоро».",
+      "primary_url": "https://blog.neurips.cc/2026/12/07/announcing-the-2026-sejnowski-hinton-prize/",
+      "sources": [
+        {
+          "name": "NeurIPS",
+          "url": "https://blog.neurips.cc/2026/12/07/announcing-the-2026-sejnowski-hinton-prize/"
+        },
+        {
+          "name": "NeurIPS 2026 Awards",
+          "url": "https://neurips.cc/virtual/2026/awards_detail"
+        },
+        {
+          "name": "Вэй Пин (Nvidia) в X",
+          "url": "https://x.com/_weiping/status/2129849449077956983"
+        },
+        {
+          "name": "arXiv",
+          "url": "https://arxiv.org/abs/2512.13607"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "WPP Media: реклама в генеративном AI-поиске вырастет до $22,9 млрд в 2027 году и превысит $120 млрд к 2030-му",
+      "body": "7 декабря WPP Media выпустила декабрьский прогноз This Year Next Year. Агентство повысило оценку роста мирового рекламного рынка в 2026 году с 8,9% до 11%, а на 2027 год — с 7,1% до 8,5%. Реклама в генеративном поиске, то есть в ответах AI-ассистентов и AI-режимах поисковиков, растёт быстрее всех сегментов.\n\nГлавное:\n- генеративный поиск: $9,8 млрд в 2026 году, $22,9 млрд в 2027-м и больше $120 млрд к 2030-му;\n- весь сегмент поиска, классического и генеративного, вырастет на 10,8%, до $279,5 млрд;\n- соцсети — $453,9 млрд (+21,5%), это 34,5% мировой рекламы;\n- телевизионная реклама стоит на месте: $174,7 млрд (+0,1%).\n\nThe Wall Street Journal связывает рост рынка выше ожиданий в том числе с AI.",
+      "primary_url": "https://www.wppmedia.com/news/report-this-year-next-year-end-of-year-2026",
+      "sources": [
+        {
+          "name": "WPP Media",
+          "url": "https://www.wppmedia.com/news/report-this-year-next-year-end-of-year-2026"
+        },
+        {
+          "name": "The Wall Street Journal",
+          "url": "https://www.wsj.com/cmo-today/ai-helps-spur-ad-growth-to-higher-than-expected-11-in-2026-new-forecast-says-293f3998"
+        },
+        {
+          "name": "PPC Land",
+          "url": "https://ppc.land/ad-market-beats-forecasts-again-as-wpp-media-lifts-2026-growth-to-11/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "guides": [
+    {
+      "title": "Cohere Transcribe 2 и Nano: открытое распознавание речи, которое можно запустить у себя",
+      "body": "7 декабря Cohere выложила вторую версию открытой модели распознавания речи и уменьшенную Nano. Обе доступны на Hugging Face под лицензией Apache 2.0: их можно запускать на своём сервере, в своём облаке или прямо на устройстве, а также через API Cohere.\n\nГлавное:\n- Transcribe 2 — 2 млрд параметров, Nano — 450 млн, она рассчитана на ноутбуки и другие потребительские устройства;\n- средний WER на семи английских наборах: 4,39% у Transcribe 2 и 5,22% у Nano против 6,26% у мартовской версии;\n- 14 языков; средняя ошибка на FLEURS — 2,99%;\n- появились метки времени для каждого слова, автоопределение языка и два режима: дословный и «чистый» без слов-паразитов, для приложений диктовки;\n- по данным Cohere, это лучшая открытая модель в рейтинге Open ASR на Hugging Face; компания также заявляет, что обходит закрытую ElevenLabs Scribe v3.\n\nПеред внедрением проверьте список поддерживаемых языков в карточке модели.",
+      "primary_url": "https://cohere.com/blog/transcribe-2",
+      "sources": [
+        {
+          "name": "Cohere",
+          "url": "https://cohere.com/blog/transcribe-2"
+        },
+        {
+          "name": "Hugging Face",
+          "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/"
+        },
+        {
+          "name": "Unite.AI",
+          "url": "https://www.unite.ai/cohere-releases-open-weight-transcribe-2-models-with-word-timestamps/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "icm-architect: скилл, который превращает задачу в рабочую папку для агента",
+      "body": "Скилл icm-architect 7 декабря оказался среди самых быстрорастущих репозиториев GitHub: около 2,7 тыс. звёзд за сутки. Он строит рабочее пространство по методологии ICM (Interpretable Context Methodology): процесс, идею или проект раскладывают в структуру папок, которая и служит «архитектурой» агента.\n\nКак пользоваться:\n- для Claude Code положите папку icm-architect в ~/.claude/skills/ или в .claude/skills/ проекта, для Codex — в ~/.agents/skills/;\n- в приложениях Claude заархивируйте папку и загрузите её в разделе Customize → Skills; по словам автора, скилл работает и с Gemini CLI, Cursor и GitHub Copilot;\n- попросите агента «ICM this» или «build me a workspace for X»;\n- режим Restructure проверяет существующую папку, репозиторий или базу заметок и предлагает план переноса, ничего не меняя без вашего согласия.\n\nИмя папки должно совпадать с именем скилла. Лицензия — MIT.",
+      "primary_url": "https://github.com/RinDig/icm-architect",
+      "sources": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/RinDig/icm-architect"
+        },
+        {
+          "name": "AI Open Source Trends",
+          "url": "https://github.com/kouweizhu/agents-radar/issues/1266"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://opengraph.githubassets.com/04bb9c90335616d0e8d58c16e94573c16d11784f9ead267a8fd1c633c467f222/RinDig/icm-architect"
+    }
+  ]
+}
