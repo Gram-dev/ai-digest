@@ -1,0 +1,449 @@
+{
+  "number": 8,
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08T07:57:43+03:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Два крупных корпоративных сюжета за сутки: Woolworths после второго инцидента отключила онлайн-покупки в Австралии и Новой Зеландии, а Nestlé проверяет заявление группировки Emperador о краже 51 ГБ данных и требовании $80 млн. Под ударом цепочки поставок и системы входа: у HashiCorp, по данным Aikido, через бот-аккаунты GitHub украли ключи для выпуска релизов, а CrowdStrike описала атаку с помощью LLM на Apereo CAS с кражей 9 тыс. TOTP-секретов. В разборе дня — DLL side-loading: как подписанная программа запускает чужой код и как это видно в Sysmon.",
+  "incidents": [
+    {
+      "title": "Woolworths после второго инцидента отключила онлайн-покупки в Австралии и Новой Зеландии",
+      "body": "Австралийская Woolworths Group 8 декабря временно приостановила онлайн-покупки и программу лояльности Everyday Rewards для супермаркетов в Австралии и Новой Зеландии, а также сервисы Big W и Milkrun. По заявлению компании, она обнаружила признаки несанкционированной активности киберпреступников в дополнительных системах; затронутые системы изолированы, расследование идёт вместе с Australian Signals Directorate и Национальным офисом кибербезопасности. Магазины работают как обычно.\n\nЭто продолжение инцидента, раскрытого 4 декабря: тогда атакующие получили доступ к базе примерно с 14 млн записей клиентов. В обновлении от 7 декабря компания сообщила, что в сети опубликован образец данных, который выдают за клиентскую базу (подлинность не подтверждена), а делом занимается киберподразделение полиции Нового Южного Уэльса.",
+      "primary_url": "https://insideretail.com.au/digital/woolworths-shuts-down-all-online-shopping-services-after-second-cyberattack-202612",
+      "sources": [
+        {
+          "name": "Inside Retail Australia",
+          "url": "https://insideretail.com.au/digital/woolworths-shuts-down-all-online-shopping-services-after-second-cyberattack-202612"
+        },
+        {
+          "name": "Woolworths Group: заявление об инциденте",
+          "url": "https://woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html"
+        },
+        {
+          "name": "BleepingComputer: первый инцидент",
+          "url": "https://bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [],
+        "logs": "Второй эпизод через несколько дней после первого — частый признак того, что атакующих вытеснили не полностью.\n- Учётные записи: входы сервисных и админских учёток, пароли и токены которых не сменили после первого инцидента; новые учётки и ключи доступа (Windows 4720, журналы аудита облака).\n- Закрепление: новые службы, задачи планировщика и веб-шеллы на серверах рядом с первой точкой входа (7045, 4698, Sysmon 11).\n- Сеть: исходящие соединения «изолированных» систем и обращения к ним из других сегментов — изоляцию подтверждают логами, а не только решением.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Nestlé проверяет заявление вымогателей Emperador о краже 51 ГБ и требовании $80 млн",
+      "body": "Группировка Emperador вечером 6 декабря заявила, что украла у Nestlé около 360 тыс. файлов общим объёмом 51 ГБ, и потребовала $80 млн в Bitcoin или Monero, пригрозив опубликовать данные примерно 26 декабря. Nestlé сообщила AFP, что расследует «признаки киберинцидента» вместе с внешними экспертами и пока не видит влияния на работу компании.\n\nЗаявление не подтверждено. По данным Cyberattaque.org, которая разобрала четыре файла-образца, в них есть выгрузки каталога с полями, как в Microsoft Entra ID (500 учётных записей, 61% — гостевые), и журналы платёжного сервиса с частичными данными карт, но без полных номеров. Cyber Security News напоминает: угроза публикации ещё не означает, что системы зашифрованы.",
+      "primary_url": "https://www.cp24.com/news/world/2026/12/07/nestle-probing-possible-cyberattack-after-hackers-demand-us80m/",
+      "sources": [
+        {
+          "name": "CP24 / AFP",
+          "url": "https://www.cp24.com/news/world/2026/12/07/nestle-probing-possible-cyberattack-after-hackers-demand-us80m/"
+        },
+        {
+          "name": "Cyber Security News",
+          "url": "https://cybersecuritynews.com/nestle-faces-80-million-ransom-demand/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [],
+        "logs": "Если заявление подтвердится, главный вопрос — как и когда данные вынесли.\n- Microsoft Entra ID: массовое чтение каталога через Graph API или PowerShell, особенно от одной учётки или нового приложения (журналы аудита, MicrosoftGraphActivityLogs).\n- Прокси и DLP: крупные исходящие передачи в облачные хранилища и на незнакомые хосты, большие архивы.\n- Threat Intelligence: мониторинг сайтов утечек на упоминание компании и сверка образцов с реальными системами — так SOC понимает, откуда данные.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "HashiCorp: через бот-аккаунты GitHub, по данным Aikido, украли ключи для выпуска релизов",
+      "body": "Компания Aikido сообщила, что 5 декабря атакующие использовали два бот-аккаунта HashiCorp, чтобы отправить вредоносный код примерно в десяток репозиториев на GitHub. Добавленные рабочие процессы GitHub Actions выглядели как рутина, например проверка документации, а на деле собирали секреты; часть попала в публичные журналы сборок — значения закодировали, чтобы обойти маскирование GitHub. По данным Aikido, затронуты как минимум шесть репозиториев, включая Vault, Packer и Terraform-провайдеры для AWS, Google Cloud и Azure; среди похищенного — ключи сервиса подписи релизов, токены публикации в Terraform Registry и токен Vercel для сайта разработчиков.\n\nВредоносного кода в основных и релизных ветках исследователи не нашли. HashiCorp на момент публикации The Register не ответила. Aikido советует не обновлять затронутые продукты, пока компания не подтвердит смену ключей.",
+      "primary_url": "https://www.theregister.com/security/2026/12/07/hashicorps-keys-to-the-kingdom-allegedly-nicked-in-github-raid/5314969",
+      "sources": [
+        {
+          "name": "The Register",
+          "url": "https://www.theregister.com/security/2026/12/07/hashicorps-keys-to-the-kingdom-allegedly-nicked-in-github-raid/5314969"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://image.theregister.com/1681829.jpg?imageId=1681829&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1078",
+            "name": "Valid Accounts",
+            "url": "https://attack.mitre.org/techniques/T1078/"
+          },
+          {
+            "id": "T1528",
+            "name": "Steal Application Access Token",
+            "url": "https://attack.mitre.org/techniques/T1528/"
+          }
+        ],
+        "logs": "- GitHub audit log: коммиты и push от бот-аккаунтов в непривычные репозитории и ветки, новые или изменённые файлы в .github/workflows/.\n- Журналы GitHub Actions: запуски новых workflow, длинные base64-строки в выводе, обращения раннеров к незнакомым доменам.\n- Для потребителей: фиксируйте версии Terraform-провайдеров и Vault, сверяйте контрольные суммы по независимому источнику и следите за неожиданными обновлениями в CI.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "CrowdStrike: атакующий с помощью LLM взломал Apereo CAS в трёх компаниях и унёс 9 тыс. TOTP-секретов",
+      "body": "CrowdStrike описала «управляемую человеком агентную атаку»: с 4 по 9 октября атакующий с помощью рабочего процесса на базе большой языковой модели взломал серверы единого входа Apereo CAS у американской логистической компании и двух страховщиков. Начальный доступ напрямую не зафиксирован, но, по оценке исследователей, использовалась уязвимость внедрения выражений SpEL в CAS, закрытая в сентябре 2026 года без номера CVE; по словам разработчиков, затронут любой, кто просто запускает CAS.\n\nАтакующий забрал около 9 тыс. секретов TOTP из базы MFA, keytab-файлы Kerberos, ключи подписи SAML и материалы для подписи OAuth/JWT, добавил свой SSH-ключ, пытался поднять обратный SSH-туннель, повысить привилегии через ядро Linux и войти в VMware vCenter.",
+      "primary_url": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html"
+        },
+        {
+          "name": "CrowdStrike",
+          "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/"
+        },
+        {
+          "name": "Apereo CAS: раскрытие уязвимости",
+          "url": "https://apereo.github.io/2026/09/08/vuln/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgewxcrVW-hJrpw0hkl5c2F27rB6feo2_iN77ObcXHTCZQakmzUwsh6BZ4pc4s6Myt9AnAHtgPISIFLdK_QJ-wczfGZh-zcA9543OX1x8d1sqCTZiu_HOJwKtqUCcO_vxP4jS4JRGEJQ-OUCZXssE3k2YBIDldrh4lE72B1XJB5sp1fl720uZIrI_XKTR6W/s1600/apereo.png",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          },
+          {
+            "id": "T1552.004",
+            "name": "Private Keys",
+            "url": "https://attack.mitre.org/techniques/T1552/004/"
+          },
+          {
+            "id": "T1098.004",
+            "name": "SSH Authorized Keys",
+            "url": "https://attack.mitre.org/techniques/T1098/004/"
+          },
+          {
+            "id": "T1572",
+            "name": "Protocol Tunneling",
+            "url": "https://attack.mitre.org/techniques/T1572/"
+          }
+        ],
+        "logs": "- Веб-журналы перед CAS: запросы к странице входа с необычными заголовками и выражениями в параметрах темы оформления.\n- Linux-сервер CAS (auditd, EDR): процесс Java/Tomcat запускает оболочку, изменения authorized_keys, исходящие SSH-соединения.\n- Журналы IdP: после кражи TOTP-секретов второй фактор больше не защищает — ищите успешные входы с верным кодом из новых стран и устройств; MFA и ключи подписи нужно перевыпустить.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "NHN Cloud: атакующие взломали гипервизор через уязвимости в драйверах NVIDIA",
+      "body": "Южнокорейский облачный провайдер NHN Cloud, у которого больше 7200 клиентов, подтвердил, что внешний атакующий получил несанкционированный доступ к инфраструктуре и установил вредоносное ПО, воспользовавшись уязвимостями в драйверах GPU NVIDIA. Взломаны контейнеры в регионе Кванджу; первая попытка вторжения зафиксирована 29 ноября. Компания нашла следы внешних соединений у части клиентских виртуальных машин на скомпрометированном гипервизоре, но утечку персональных данных не подтвердила.\n\nNHN заблокировала адреса атакующих, отключила API взломанного инструмента управления, изолировала узлы, отозвала возможно утёкшие привилегии и сообщила в KISA. Клиентам советуют проверить соединения с двумя IP-адресами из уведомления. Какие из пяти сентябрьских уязвимостей драйверов NVIDIA использованы, не уточняется.",
+      "primary_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/",
+      "sources": [
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.bleepstatic.com/content/hl-images/2026/12/07/cloud.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1068",
+            "name": "Exploitation for Privilege Escalation",
+            "url": "https://attack.mitre.org/techniques/T1068/"
+          }
+        ],
+        "logs": "- Облачные журналы: вызовы API инструментов управления с необычных адресов и от необычных учёток, выдача новых привилегий.\n- Узлы с GPU: версии драйверов NVIDIA против сентябрьского бюллетеня, сбои драйвера, новые процессы с правами root.\n- Сеть клиента: исходящие соединения своих виртуальных машин на адреса, опубликованные провайдером, — за свои ВМ в облаке отвечает клиент.",
+        "ioc_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/"
+      }
+    },
+    {
+      "title": "Patchwork атаковала 123 организации через взломанные почтовые ящики и бэкдор BADNEWS",
+      "body": "Group-IB нашла два открытых рабочих пространства группировки Patchwork, которую связывают с Индией. Среди целей — 123 организации, больше 100 из них в Пакистане, около трёх пятых — госорганы; также атакованы университеты, аэрокосмические и энергетические компании Китая и военнослужащие Шри-Ланки. Письма приходили со взломанных легитимных ящиков: запароленный RAR-архив (пароль в тексте письма) с ярлыком LNK. Ярлык запускал обфусцированный PowerShell, который показывал документ-приманку, скачивал подписанную программу и вредоносную DLL и создавал задачу планировщика.\n\nПодписанная программа загружала DLL, и в памяти запускался BADNEWS: выполнение команд, передача файлов, снимки экрана, кейлоггер. Задачи маскировались под обновления Google и Microsoft и запускались каждую минуту.",
+      "primary_url": "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html"
+        },
+        {
+          "name": "Group-IB",
+          "url": "https://www.group-ib.com/blog/patchwork-exposed/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEghuJ3_xcf3JYVrqvVeZqgForrAV6X3qySPWBEL3Co1WYf1WlVqkqjddhLZGiao2QJxMgHVtKyoRpckZfXDGB2Yo3j8u0PXmJ5eKQ71CnGbmW7L0UA5E_wq6o06ByIbAHkU0ikGZIJSCWsSnTQ8O8xUNxR7DJw6_uTJ0DXtp1Mm4MfoGC-b9e5sW_EJbhBm/s1600/badnews.png",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1566.001",
+            "name": "Spearphishing Attachment",
+            "url": "https://attack.mitre.org/techniques/T1566/001/"
+          },
+          {
+            "id": "T1204.002",
+            "name": "Malicious File",
+            "url": "https://attack.mitre.org/techniques/T1204/002/"
+          },
+          {
+            "id": "T1059.001",
+            "name": "PowerShell",
+            "url": "https://attack.mitre.org/techniques/T1059/001/"
+          },
+          {
+            "id": "T1053.005",
+            "name": "Scheduled Task",
+            "url": "https://attack.mitre.org/techniques/T1053/005/"
+          },
+          {
+            "id": "T1574.001",
+            "name": "Hijack Execution Flow: DLL",
+            "url": "https://attack.mitre.org/techniques/T1574/001/"
+          },
+          {
+            "id": "T1071.001",
+            "name": "Web Protocols",
+            "url": "https://attack.mitre.org/techniques/T1071/001/"
+          }
+        ],
+        "logs": "- Почтовый шлюз: запароленные архивы с паролем в теле письма и LNK внутри — содержимое такого архива шлюз проверить не может.\n- Sysmon 1 и 11: explorer.exe → powershell.exe с обфусцированной командой, новые exe и dll в C:\\Users\\Public и C:\\Windows\\Tasks.\n- Windows 4698 и Sysmon 7: задача с именем «под Google или Microsoft», которая запускается каждую минуту, и неподписанная DLL, загруженная подписанной программой из той же папки.\n- Прокси: обращение к сервису определения внешнего IP, а следом POST на новый домен.",
+        "ioc_url": "https://www.group-ib.com/blog/patchwork-exposed/"
+      }
+    },
+    {
+      "title": "F6 нашла сеть из более чем 1100 сайтов, которые продают поддельные права и паспорта",
+      "body": "Компания F6 обнаружила сеть из более чем 1100 доменов, где россиянам предлагают «оформить» документы: около 98% сайтов продают водительские удостоверения, около 15 — российские и заграничные паспорта, есть дипломы, аттестаты и свидетельства ЗАГС. Мошенники обещают права за 2–7 дней и «внесение в базу ГИБДД», гарантируют возврат денег, но не возвращают их. Для паспортов просят персональные данные, фото, скан паспорта и образец подписи — по оценке F6, их могут использовать в других схемах.\n\nБольшинство доменов зарегистрированы в 2026 году, многие в зоне .ru, часть уже недоступна. CERT F6 инициировал блокировку действующих сайтов.",
+      "primary_url": "https://safe.cnews.ru/news/line/2026-12-07_f6_raskryla_set_iz_1100_moshennicheskih",
+      "sources": [
+        {
+          "name": "CNews",
+          "url": "https://safe.cnews.ru/news/line/2026-12-07_f6_raskryla_set_iz_1100_moshennicheskih"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1583.001",
+            "name": "Acquire Infrastructure: Domains",
+            "url": "https://attack.mitre.org/techniques/T1583/001/"
+          }
+        ],
+        "logs": "Для корпоративного SOC это направление Digital Risk Protection — защита бренда и данных за периметром.\n- DNS и прокси: обращения к недавно зарегистрированным доменам (NRD) — многие компании блокируют их как отдельную категорию.\n- Certificate Transparency и сервисы мониторинга доменов: новые домены со словами бренда или ведомства.\n- Обращения клиентов: жалобы на «сайт компании», которого вы не знаете, — повод искать сеть мошеннических копий.",
+        "ioc_url": ""
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "title": "TeamViewer: цепочка уязвимостей с оценкой CVSS 10.0 позволяет выполнить код по сети",
+      "body": "TeamViewer выпустила обновления для TeamViewer Remote, Tensor и ONE, которые закрывают цепочку уязвимостей CVE-2026-125690 с максимальной оценкой CVSS 10.0: она позволяет выполнить код по сети. Об ошибке 4 декабря сообщил участник программы bug bounty; технические подробности не раскрываются. По словам компании, признаков эксплуатации нет.\n\nПока клиенты не обновлены, TeamViewer включила защиту на стороне сервера: уязвимые версии принимают подключения только от партнёров, с которыми уже соединялись, а новые подключения блокируются. Если обновиться нельзя, вендор советует остановить приложения и службы TeamViewer. DEX, Frontline и Engage не затронуты.",
+      "primary_url": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html"
+        },
+        {
+          "name": "TeamViewer: бюллетени безопасности",
+          "url": "https://www.teamviewer.com/en/trust-center/security-bulletins/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhnxxdw3ZtRqpIRCrSVNM6Gq89hr9N6HlKne8Us2UtrXW3tdLr3QvloJ6LRWFztfSa8P-asVjvVnGHUcjASK9QVridSGldTi5i6zITIEG0IzRU3kmUmSAdzFXauqi_RYWN1zpxko2cMb7o2302fbSHeJp7SCV_mpDZqo2nU3gqBzSwakvHcR_ya2_zgzdKN/s1600/teamviewer.png",
+      "ids": [
+        {
+          "id": "CVE-2026-125690",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125690"
+        }
+      ],
+      "cvss": "10.0",
+      "exploited": false,
+      "patch": "Обновить TeamViewer Remote, Tensor и ONE до последней версии; до обновления — остановить приложения и службы TeamViewer.",
+      "detect": "Найдите все установки TeamViewer через инвентаризацию ПО в EDR — программа часто стоит без ведома ИТ. Сверьте версии с бюллетенем. В журналах подключений TeamViewer ищите входящие сессии с новых ID партнёров, в EDR — дочерние процессы службы TeamViewer (cmd.exe, powershell.exe; Sysmon 1, Windows 4688)."
+    },
+    {
+      "title": "Telegram: голосовое сообщение могло запустить код на устройстве после одного нажатия",
+      "body": "Исследователь Кирилл Фирсов (FearsOff) 7 декабря раскрыл уязвимость удалённого выполнения кода в Telegram: специально подготовленное голосовое сообщение запускало код, когда получатель нажимал «Воспроизвести». По его словам, были затронуты iOS, Android и десктоп; технические подробности он пока не публикует. Павел Дуров ответил, что причина — ошибка в библиотеке FFmpeg, которую используют и другие мессенджеры, а исправление давно встроено в мобильные приложения Telegram. По данным Crypto Briefing, ошибка закрыта в FFmpeg 8.1.2. Сведений об атаках нет, CVE не присвоен.",
+      "primary_url": "https://www.anti-malware.ru/news/2026-12-07-111332/52302",
+      "sources": [
+        {
+          "name": "Anti-Malware.ru",
+          "url": "https://www.anti-malware.ru/news/2026-12-07-111332/52302"
+        },
+        {
+          "name": "Crypto Briefing",
+          "url": "https://cryptobriefing.com/pavel-durov-telegram-voice-message-flaw-patched/"
+        },
+        {
+          "name": "The Defiant",
+          "url": "https://thedefiant.io/news/security/durov-says-telegram-fixed-voice-message-flaw-on-mobile"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.anti-malware.ru/files/images/source/telegram-voice-message-600x450.png",
+      "ids": [],
+      "cvss": "",
+      "exploited": false,
+      "patch": "Обновить Telegram на всех устройствах; ошибка исправлена в FFmpeg 8.1.2, мобильные клиенты, по словам Дурова, уже содержат исправление.",
+      "detect": "Через MDM и инвентаризацию проверьте версии Telegram на корпоративных устройствах, включая Telegram Desktop. В EDR ищите дочерние процессы Telegram (cmd.exe, powershell.exe, неизвестные исполняемые файлы) и запись исполняемых файлов из его процесса — для мессенджера это нетипично."
+    },
+    {
+      "title": "Positive Technologies: подготовленный VHD-файл давал права SYSTEM через EFS в 24 версиях Windows",
+      "body": "Эксперт Positive Technologies Сергей Тарасов нашёл уязвимость CVE-2026-69898 (BDU:2026-08812, CVSS 3.1 — 7,8) в механизме шифрования файлов EFS, который поддерживается в NTFS и exFAT. Если пользователь откроет специально подготовленный VHD-файл, атакующий может выполнить код с максимальными системными правами. Затронуты Windows 10 (1809, 21H2, 22H2), Windows 11 (от 23H2 до 26H2) и Windows Server 2019, 2022 и 2025 — всего 24 версии и разрядности. Microsoft уже выпустила исправление. По оценке компании, в России под угрозой могли быть около 42,7 млн компьютеров.",
+      "primary_url": "https://safe.cnews.ru/news/line/2026-12-07_ekspert_positive_technologies_obnaruzhil",
+      "sources": [
+        {
+          "name": "CNews",
+          "url": "https://safe.cnews.ru/news/line/2026-12-07_ekspert_positive_technologies_obnaruzhil"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-69898",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-69898"
+        },
+        {
+          "id": "BDU:2026-08812",
+          "url": "https://bdu.fstec.ru/vul/2026-08812"
+        }
+      ],
+      "cvss": "7.8",
+      "exploited": false,
+      "patch": "Установить актуальные обновления безопасности Microsoft.",
+      "detect": "Образы дисков (VHD, VHDX, ISO) — давний способ доставки вредоносов: блокируйте их во вложениях на почтовом шлюзе. Sysmon 11 покажет появление .vhd/.vhdx в Downloads и Temp, журнал Microsoft-Windows-VHDMP/Operational — подключение образа. Тревожный признак — процесс с правами SYSTEM, который появляется сразу после подключения образа в сессии пользователя (Sysmon 1, Windows 4688)."
+    },
+    {
+      "title": "Apache Submarine: критическая уязвимость 9.8 без патча — проект давно в архиве",
+      "body": "Apache предупредила об уязвимости CVE-2026-129817 (CVSS 9.8) в Submarine — платформе для обучения и развёртывания ML-моделей на Kubernetes и Hadoop YARN. Из-за ошибки аутентификации правила авторизации API можно обойти и выполнять операции без прав; затронуты все версии. Исправления не будет: в июле 2024 года проект перенесли в Apache Attic. Об эксплуатации не сообщается, но, как напоминает The Hacker News, уязвимости в других продуктах Apache — Axis и Roller — уже атакуют. Рекомендация — закрыть доступ из интернета, проверить журналы API и перейти на Kubeflow, MLflow, Ray или KServe.",
+      "primary_url": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhEOYtA9hgpCmluUuNpVZ1BvJGwDA-6RvMxtB9yUlKuFOVFkESHPVODpLSzMc0fGdKn8jO_xLj9s2xEesqlboju6QJoEohooEYPa-XUMLxYKCc11cAcF7NI19mtmIgjvGvwZiKT632uTbWMoDAOS14dYWjyMR_f20yawooClO456GvIuxYFSKZphr3pfIiH/s1600/apache-submarine.png",
+      "ids": [
+        {
+          "id": "CVE-2026-129817",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129817"
+        }
+      ],
+      "cvss": "9.8",
+      "exploited": false,
+      "patch": "Исправления не будет: проект выведен из поддержки. Ограничьте доступ доверенными пользователями и мигрируйте на другую платформу.",
+      "detect": "Найдите экземпляры Submarine во внутренней инвентаризации и при внешнем сканировании периметра — заброшенные ML-сервисы часто живут без владельца. В журналах API и обратного прокси ищите обращения к API Submarine с адресов вне доверенных сетей и операции создания или изменения задач от неизвестных пользователей."
+    }
+  ],
+  "tools": [
+    {
+      "title": "Готовое правило Elastic ловит неподписанную DLL рядом с подписанной программой",
+      "body": "Правило Elastic Security «Unsigned DLL Side-Loading from a Suspicious Folder» срабатывает, когда доверенный подписанный процесс загружает недавно созданную или изменённую неподписанную DLL из папки, которую часто используют атакующие: Users\\Public, Downloads, Documents, Windows\\Tasks, PerfLogs и других. Дополнительное условие — DLL лежит в той же папке, что и исполняемый файл. Правило на EQL работает по данным Elastic Defend и сопоставлено с T1574.001 и T1036.001; именно такую схему использовала Patchwork. Ложные срабатывания дают обновления ПО, внутренние приложения и среды разработки — исключения добавляют только после проверки.",
+      "primary_url": "https://www.elastic.co/guide/en/security/current/prebuilt-rule-8-19-15-unsigned-dll-side-loading-from-a-suspicious-folder.html",
+      "sources": [
+        {
+          "name": "Elastic Security: описание правила",
+          "url": "https://www.elastic.co/guide/en/security/current/prebuilt-rule-8-19-15-unsigned-dll-side-loading-from-a-suspicious-folder.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "zizmor: статический анализ workflow GitHub Actions до того, как ими воспользуется атакующий",
+      "body": "История HashiCorp напоминает, что рабочие процессы CI — такая же поверхность атаки, как серверы. Open-source-утилита zizmor (лицензия MIT) проверяет конфигурации GitHub Actions, Dependabot и pre-commit: находит внедрение шаблонов (template injection), сохранение и утечку учётных данных, избыточные права токенов для раннеров, коммиты-самозванцы и путаницу git-ссылок. В версии 1.33 появилась проверка dangerous-checkout для рискованных сценариев actions/checkout. Последняя версия — 1.33.1 от 22 ноября; утилиту ставят через pip или подключают как GitHub Action.",
+      "primary_url": "https://docs.zizmor.sh/release-notes/",
+      "sources": [
+        {
+          "name": "zizmor: release notes",
+          "url": "https://docs.zizmor.sh/release-notes/"
+        },
+        {
+          "name": "PyPI: zizmor",
+          "url": "https://pypi.org/p/zizmor"
+        },
+        {
+          "name": "GitHub Marketplace: zizmor-action",
+          "url": "https://github.com/marketplace/actions/zizmor-action"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "deep_dive": {
+    "title": "Подписанная программа, чужая DLL: как SOC ловит DLL side-loading",
+    "body": "Программа для Windows при запуске подгружает библиотеки DLL и сначала ищет их в собственной папке. Этим пользуются атакующие: копируют легитимный подписанный exe-файл в папку вроде C:\\Users\\Public, кладут рядом вредоносную DLL с ожидаемым именем и запускают программу. Подписанный процесс сам загружает чужой код, и тот работает от его имени. Patchwork в свежем отчёте Group-IB использовала для этого компоненты браузера, утилиту NVIDIA и плеер VLC. Для антивируса и аналитика картина выглядит безобидно: в списке процессов — известная программа с валидной подписью. В MITRE ATT&CK это T1574.001 (Hijack Execution Flow: DLL).\n\n**Как это выглядит в логах**\n- Sysmon 1 / Windows 4688: подписанная программа запущена из нетипичной папки — Users\\Public, Windows\\Tasks, Temp, ProgramData, — хотя обычно живёт в Program Files.\n- Sysmon 11: незадолго до запуска в той же папке появились и exe, и dll.\n- Sysmon 7 (Image loaded): процесс загружает DLL с Signed=false из своей же папки.\n- Дальше обычно идут закрепление (задача планировщика, 4698) и сетевые соединения процесса, которому сеть не нужна.\n\n**Как ловят.** Главная эвристика — три признака вместе: подписанный процесс, неподписанная недавно созданная DLL и общая пользовательская папка. Помогает сравнение с нормой: где эта программа обычно лежит в вашей сети и с каким хешем. Sysmon 7 очень шумный, поэтому в конфигурации обычно собирают только неподписанные DLL или загрузки из пользовательских папок. Ложные срабатывания дают программы обновления, портативные утилиты и самописные приложения.\n\n**Что делать L1.** Выяснить, откуда и когда появились файлы (браузер, почта, архив), есть ли этот exe в Program Files на других хостах, кем подписана DLL и что о её хеше знает TI. Если DLL неизвестна, а процесс ходит в сеть, — эскалировать и изолировать хост по процедуре.",
+    "tags": [
+      "Defense Evasion",
+      "Windows",
+      "Sysmon",
+      "Threat Hunting"
+    ],
+    "query": {
+      "lang": "SPL",
+      "code": "index=sysmon EventCode=7 Signed=false\n    (ImageLoaded=\"C:\\\\Users\\\\Public\\\\*\" OR ImageLoaded=\"C:\\\\Windows\\\\Tasks\\\\*\" OR ImageLoaded=\"*\\\\AppData\\\\Local\\\\Temp\\\\*\")\n| eval dll_dir=lower(replace(ImageLoaded, \"\\\\\\\\[^\\\\\\\\]+$\", \"\")), exe_dir=lower(replace(Image, \"\\\\\\\\[^\\\\\\\\]+$\", \"\"))\n| where dll_dir=exe_dir\n| stats count dc(host) AS hosts values(Image) AS loaders BY ImageLoaded\n| sort - count"
+    },
+    "links": [
+      {
+        "name": "MITRE ATT&CK: T1574.001",
+        "url": "https://attack.mitre.org/techniques/T1574/001/"
+      },
+      {
+        "name": "Elastic: Unsigned DLL Side-Loading from a Suspicious Folder",
+        "url": "https://www.elastic.co/guide/en/security/current/prebuilt-rule-8-19-15-unsigned-dll-side-loading-from-a-suspicious-folder.html"
+      },
+      {
+        "name": "Group-IB: отчёт о Patchwork",
+        "url": "https://www.group-ib.com/blog/patchwork-exposed/"
+      },
+      {
+        "name": "Microsoft Sysinternals: Sysmon",
+        "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": "TOTP Seed",
+      "ru": "Секрет TOTP",
+      "definition": "Общий секретный ключ, из которого приложение-аутентификатор и сервер вычисляют одноразовые коды по текущему времени. Кто украл секрет, тот сам генерирует верные коды, поэтому после утечки MFA перевыпускают, а не только меняют пароль.",
+      "tags": [
+        "Идентификация",
+        "MFA"
+      ]
+    },
+    {
+      "term": "Data Leak Site (DLS)",
+      "ru": "Сайт утечек",
+      "definition": "Сайт вымогательской группировки, где она объявляет жертв, ставит таймер и публикует украденные данные, если выкуп не заплачен. Аналитики Threat Intelligence следят за такими сайтами, чтобы раньше узнать об атаке на свою компанию или подрядчиков.",
+      "tags": [
+        "Вымогатели",
+        "Threat Intelligence"
+      ]
+    },
+    {
+      "term": "Code Signing",
+      "ru": "Подпись кода",
+      "definition": "Цифровая подпись программы или пакета, которая подтверждает издателя и то, что файл не меняли после подписи. Подпись не гарантирует безопасность: подписанную программу можно заставить загрузить чужую DLL, а украденным ключом можно подписать вредонос.",
+      "tags": [
+        "Windows",
+        "Цепочка поставок"
+      ]
+    }
+  ],
+  "career": [],
+  "quiz": {
+    "question": "Алерт: подписанный NVIDIA_Share.exe запущен из C:\\Users\\Public и загрузил неподписанную DLL из той же папки. Подпись у exe валидная — можно закрывать как ложное срабатывание?",
+    "answer": "Нет, валидная подпись говорит только о том, кто выпустил exe, но не о том, какой код он загрузил. Это классическая картина DLL side-loading (T1574.001): программа запущена не из Program Files, рядом лежит неподписанная DLL, а папка Users\\Public доступна на запись всем пользователям. Я бы проверил, откуда и когда появились файлы (Sysmon 11, загрузки браузера, вложения), есть ли рядом задача планировщика или автозапуск, куда процесс ходит в сеть, и что TI знает о хеше DLL. Если DLL неизвестна и есть сетевая активность — эскалация на L2 и изоляция хоста по процедуре."
+  }
+}
