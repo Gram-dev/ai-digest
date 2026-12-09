@@ -1,0 +1,289 @@
+{
+  "number": 9,
+  "date": "2026-12-09",
+  "generated_at": "2026-12-09T07:04:15+03:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Главное за вторник — спор о том, кто и как будет ограничивать самые сильные модели: Microsoft попросила Конгресс до середины 2027 года принять закон о безопасности AI с правом останавливать выпуск опасных моделей, Anthropic запретила использовать Claude для поиска способов взлома распространённой криптографии, а британский AISI выяснил, что открытая китайская Kimi K3.1 Pro сравнялась с Claude Mythos 5 в учебных кибератаках. Кроме того, Google выпустила Nano Banana 3, Meta — Muse Ember 1.1, Alibaba — 45-секундный видеогенератор HappyWan, The New York Times подала в суд на SpaceXSI из-за Grok, Минюст США раскрыл новые обвинения по делу Megaspeed, а Claude помог найти кандидата в карликовые планеты.",
+  "opinions": [
+    {
+      "author": "Мустафа Сулейман",
+      "context": "CEO Microsoft AI, в эссе о том, что государства должны к 2027 году закрепить в законе «безопасный фронтир» развития AI",
+      "quote": "Если люди не могут это понять, люди не могут это контролировать.",
+      "url": "https://microsoft.ai/news/governments-must-now-define-the-safe-frontier-of-ai-development/"
+    },
+    {
+      "author": "Шон Эндикотт",
+      "context": "редактор Windows Central, о призыве Microsoft срочно регулировать AI",
+      "quote": "Призыв Microsoft к срочному регулированию AI выглядит так, будто поджигатель требует ужесточить противопожарные нормы.",
+      "url": "https://www.windowscentral.com/artificial-intelligence/microsoft-spent-years-fueling-the-ai-fire-now-it-wants-congress-to-write-the-safety-codes"
+    },
+    {
+      "author": "Дарио Амодеи",
+      "context": "CEO Anthropic, в X о новых калифорнийских законопроектах о безопасности AI; он ждёт серьёзных усилий в Конгрессе с января",
+      "quote": "Мы участвуем в обсуждении этих законопроектов и в целом рады их появлению.",
+      "url": "https://x.com/DarioAmodei/status/2130409054237298715"
+    },
+    {
+      "author": "Лукаш Олейник",
+      "context": "независимый исследователь и консультант по кибербезопасности, о запрете Anthropic использовать Claude для криптоанализа (цитата по The Register)",
+      "quote": "В лучшем случае эта политика даёт короткую и во многом символическую отсрочку.",
+      "url": "https://www.theregister.com/ai-and-ml/2026/12/08/anthropic-forbids-claude-from-being-used-to-conjure-hostile-math/5315434"
+    }
+  ],
+  "news": [
+    {
+      "title": "Microsoft попросила Конгресс до середины 2027 года принять закон о безопасности AI с правом останавливать выпуск моделей",
+      "body": "8 декабря президент Microsoft Брэд Смит опубликовал программу из пяти пунктов и попросил Конгресс принять комплексный двухпартийный закон о безопасности AI в первой половине 2027 года. Главное требование — дать государству явное право остановить или отложить выпуск модели, которую сочтут слишком опасной, и потребовать доработок.\n\nГлавное:\n- законодательные запреты на самые опасные возможности, в том числе AI для взлома шифрования и автономное рекурсивное самоулучшение;\n- государственные проверки перед выпуском только для моделей на самом фронтире, без требований к небольшим и открытым моделям;\n- правила «знай своего клиента» для облаков, продающих вычисления фронтирного масштаба, а у агентов — отдельные идентичности и внешние «тормоза»;\n- обязательные отчёты о критических инцидентах и международные стандарты по образцу Чикагской конвенции и FATF.\n\nВ тот же день глава Microsoft AI Мустафа Сулейман в отдельном эссе призвал закрепить «безопасный фронтир» в законе к 2027 году, а Сатья Наделла повторил пять пунктов в X. По данным GeekWire, расходы на проверку клиентов лягут на операторов дата-центров, включая саму Microsoft.",
+      "primary_url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+      "sources": [
+        {
+          "name": "Microsoft",
+          "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/"
+        },
+        {
+          "name": "Microsoft AI",
+          "url": "https://microsoft.ai/news/governments-must-now-define-the-safe-frontier-of-ai-development/"
+        },
+        {
+          "name": "Сатья Наделла в X",
+          "url": "https://x.com/satyanadella/status/2130308889682063790"
+        },
+        {
+          "name": "GeekWire",
+          "url": "https://www.geekwire.com/2026/microsoft-calls-for-ai-safety-law-that-would-let-the-government-halt-dangerous-model-releases/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogs.microsoft.com/wp-content/uploads/2026/12/OPTION-A_MOB_BANNER-1024x576.png"
+    },
+    {
+      "title": "Anthropic запретила использовать Claude для поиска способов взлома распространённой криптографии",
+      "body": "8 декабря Anthropic обновила правила использования: Claude больше нельзя применять для разработки новых или улучшенных методов взлома широко используемых криптоалгоритмов и для решения математических задач, на которых держится их стойкость. Фильтры уже работают в Claude Opus 5.5, Fable 5.2 и Mythos 5.2 и действуют для всех клиентов, включая участников Cyber Verification Program.\n\nГлавное:\n- по оценке компании, ограничение затронет менее 0,006% сессий Opus;\n- по данным TechCrunch, запрет касается и нынешних стандартов, и постквантовых алгоритмов, и проектирования протоколов защищённой связи;\n- добавить шифрование в приложение, заменить устаревшие наборы шифров или слабые генераторы случайных чисел по-прежнему можно;\n- компания признаёт, что фильтры могут блокировать и разрешённую работу, например исследования по теории чисел и теории сложности.\n\nРешение последовало за призывом АНБ ускорить переход на постквантовую криптографию и совместным заявлением Anthropic и OpenAI о найденных слабостях в шифровании. Часть специалистов, по данным The Register, считает запрет символическим.",
+      "primary_url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+      "sources": [
+        {
+          "name": "Anthropic",
+          "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/"
+        },
+        {
+          "name": "The Register",
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/08/anthropic-forbids-claude-from-being-used-to-conjure-hostile-math/5315434"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://assets.claude.com/7284704a25ab92d2f45c2614f21f3f8f4c9b70af.png?w=2400&h=1260&fit=crop"
+    },
+    {
+      "title": "Британский AISI: открытая Kimi K3.1 Pro сравнялась с Claude Mythos 5 на новых киберполигонах",
+      "body": "8 декабря Институт безопасности AI Великобритании (AISI) опубликовал результаты тестов на трёх новых учебных корпоративных сетях. По его данным, Kimi K3.1 Pro от китайской Moonshot AI проводит многошаговые атаки на уровне Claude Mythos 5 — это первая модель с открытыми весами, достигшая такого уровня.\n\nГлавное:\n- на полигоне Doing Life (23 шага, антивирус в реальном времени) Kimi прошла всю цепочку в 3 попытках из 10, Mythos 5 — в 2; в среднем модели доходили до 20-го и 19-го шага;\n- на усложнённой версии Kimi решила задачу 1 раз из 10, а лучшая попытка Mythos 5 дошла до 21-го шага;\n- самый сложный полигон Zero Energy не прошла ни одна из двух моделей за 12 попыток, тогда как GPT-6 Astra и GPT-6.2 Astra прошли его во всех завершённых запусках;\n- успешные прогоны Kimi через API стоили в среднем около $42.\n\nAISI оговаривается, что в полигонах нет активных защитников, а Mythos 5 тестировали с отключёнными защитными механизмами. По подсчёту i10x, открытая модель отстала от закрытой примерно на 4,5 месяца.",
+      "primary_url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+      "sources": [
+        {
+          "name": "AISI",
+          "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges"
+        },
+        {
+          "name": "i10x",
+          "url": "https://i10x.ai/news/kimi-k3-1-pro-aisi-cyber-ranges-claude-mythos-5-open-weight-gap"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a48/6b17dd47ae5c36d5fee83763_Copy%20of%20Metacard%20(36).png"
+    },
+    {
+      "title": "Google выпустила Nano Banana 3: правка отдельных объектов, слои и прозрачный фон",
+      "body": "8 декабря Google представила модель для генерации и редактирования изображений Nano Banana 3. Главное отличие от прошлых версий — точечная правка: объект можно выделить касанием, наброском или текстом и изменить, не трогая остальную сцену.\n\nГлавное:\n- плоскую картинку можно разложить на слои (фон, объекты, текст), сделать фон прозрачным, а через API и Flow — выгрузить SVG с редактируемым текстом;\n- цвет объекта задаётся hex-кодом, стиль надписи — названием шрифта;\n- модель сохраняет облик персонажей и товаров при многошаговых правках и принимает несколько референсов для фирменного стиля;\n- нативное разрешение 1K и 2K, апскейл до 4K и 8K.\n\nМодель доступна всем в приложении Gemini, поиске Google и Gemini Notebook, а в Pics, Docs, Slides и Drive — подписчикам AI Pro и Ultra. Разработчикам она открыта через платный Gemini API, AI Studio и Antigravity, а также в Adobe, Figma Weave и Comfy. Цены в анонсе не названы.",
+      "primary_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "sources": [
+        {
+          "name": "Google",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Meta выпустила Muse Ember 1.1: младшая модель стала сильнее и дешевле",
+      "body": "8 декабря Meta обновила свою самую маленькую и дешёвую модель — через месяц после выхода Muse Ember 1.0. По данным компании, версия 1.1 лучше справляется с многошаговой работой с инструментами, пишет более богатый визуальный и 3D-код и быстрее обрабатывает длинные входные данные благодаря разреженному вниманию.\n\nГлавное:\n- цена — $0,07 за 1 млн входных токенов, $0,35 за 1 млн выходных и $0,002 за кэшированный вход, без надбавки за длинный контекст;\n- до 23:59 по тихоокеанскому времени 15 декабря модель бесплатна в Muse Code и Meta Model API;\n- по данным i10x со ссылкой на Artificial Analysis, индекс интеллекта вырос с 36 до 41, а стоимость задачи упала с $0,136 до $0,077;\n- при этом доля галлюцинаций в тесте AA-Omniscience выросла с 17,4% до 24,2%.\n\nМодель также доступна через OpenRouter, OpenCode, Oracle и Vercel.",
+      "primary_url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
+      "sources": [
+        {
+          "name": "Meta",
+          "url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1"
+        },
+        {
+          "name": "AI at Meta в X",
+          "url": "https://x.com/AIatMeta/status/2130332900449001661"
+        },
+        {
+          "name": "i10x",
+          "url": "https://i10x.ai/news/muse-ember-1-1-pricing-benchmarks-hallucination-rate"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Alibaba выпустила видеомодель HappyWan: до 45 секунд ролика за один проход",
+      "body": "8 декабря Alibaba представила видеомодель HappyWan, созданную её лабораторией ATH Multimodal Generation Lab на основе Wan и HappyHorse. Модель генерирует ролик длиной до 45 секунд за один проход и сама расставляет в нём планы и ракурсы; большинство моделей, по данным TechNode, делают клипы до 15 секунд.\n\nГлавное:\n- на одну задачу можно подать до 70 референсов: 50 изображений, 10 видео и 10 аудиофайлов;\n- по временным меткам можно переделать отдельный фрагмент, не генерируя ролик заново;\n- стандартный API стоит 0,3 юаня за секунду в 480p, 0,6 юаня в 720p и 1,2 юаня в 1080p: 45 секунд в 1080p обойдутся в 54 юаня (около $8);\n- на платформе fal модель вышла накануне вечером под названием Wan 4.0, со звуком, диалогами и музыкой более чем на 30 языках и диалектах.\n\nБудут ли открыты веса, компания не сообщила.",
+      "primary_url": "https://technode.com/2026/12/08/alibaba-unveils-happywan-ai-video-model-with-up-to-45-seconds-of-video-generation-in-a-single-run/",
+      "sources": [
+        {
+          "name": "TechNode",
+          "url": "https://technode.com/2026/12/08/alibaba-unveils-happywan-ai-video-model-with-up-to-45-seconds-of-video-generation-in-a-single-run/"
+        },
+        {
+          "name": "fal",
+          "url": "https://www.prnewswire.com/news-releases/fal-launches-alibabas-happywan-ai-video-model-302959545.html"
+        },
+        {
+          "name": "The Next Web",
+          "url": "https://thenextweb.com/news/alibaba-happywan-wan-4-45-second-ai-video-fal"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "The New York Times подала в суд на SpaceXSI: Grok обвиняют в копировании миллионов статей",
+      "body": "The New York Times подала иск о нарушении авторских прав к SpaceX Super Intelligence — AI-подразделению SpaceX, которое разрабатывает чат-бот Grok. Иск зарегистрирован 7 декабря в федеральном суде Северного округа Калифорнии в Сан-Франциско, широко о нём стало известно 8 декабря.\n\nГлавное:\n- газета утверждает, что SpaceXSI без разрешения использовала «миллионы» её статей для обучения Grok;\n- по версии истца, Grok дословно воспроизводит материалы Times, близко их пересказывает и подражает их стилю, а компания продвигает его как источник новостей;\n- SpaceXSI, по словам газеты, уклонялась от переговоров о лицензии;\n- по данным Yahoo Finance, речь идёт о компенсации в миллиарды долларов.\n\nПо данным Yahoo Finance, это первый иск американского СМИ к SpaceXSI из-за обучения AI. Похожее дело Times против OpenAI и Microsoft идёт с 2023 года. SpaceXSI на запрос о комментарии не ответила.",
+      "primary_url": "https://www.claimsjournal.com/news/national/2026/12/08/341704.htm",
+      "sources": [
+        {
+          "name": "Claims Journal (Bloomberg)",
+          "url": "https://www.claimsjournal.com/news/national/2026/12/08/341704.htm"
+        },
+        {
+          "name": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/technology/ai/articles/nyt-sues-spacexsi-over-grok-073541898.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Минюст США обвинил китайского бизнесмена в переправке серверов с GPU Nvidia в Китай через Megaspeed",
+      "body": "8 декабря Министерство юстиции США раскрыло дополненное обвинительное заключение по делу о незаконном вывозе в Китай серверов с ускорителями Nvidia. Новый обвиняемый — 52-летний гражданин Китая Шувэй (Сэм) Шао. По версии следствия, он финансировал закупки серверов для сингапурской Megaspeed International и координировал их отправку в Китай. Одна из его компаний выпускает компоненты для китайских ракетных и радарных систем.\n\nГлавное:\n- в деле также фигурируют сооснователь американского производителя серверов (компания не названа) Уолли Ляо и бывший глава его тайваньского офиса Стивен Чан;\n- в заключении упомянуты два заказа примерно по 1000 серверов, а ранее Ляо и Чану вменили схему примерно на $2,5 млрд;\n- каждому грозит до 20 лет за нарушение закона об экспортном контроле и ещё по 5 лет за контрабанду и сговор против США;\n- Шао и Чан в розыске, Ляо ждёт суда в Южном округе Нью-Йорка.",
+      "primary_url": "https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china",
+      "sources": [
+        {
+          "name": "Минюст США",
+          "url": "https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Claude помог найти за Нептуном кандидата в карликовые планеты размером 700–900 км",
+      "body": "8 декабря Anthropic рассказала, как её исследователь поручил Claude Fable 5.2 искать далёкие объекты Солнечной системы в открытых данных телескопов. Целью была гипотетическая Девятая планета, но вместо неё нашёлся яркий транснептуновый объект диаметром 700–900 км — около трети диаметра Плутона. По оценке автора, по размеру он примерно 20-й среди известных карликовых планет и кандидатов.\n\nГлавное:\n- Claude сам написал программу для сложения сдвинутых кадров с вычитанием звёзд и перебирал до 25 тыс. траекторий на участок неба; на всё ушло чуть меньше пяти часов;\n- впервые объект виден в данных TESS за декабрь 2019 года, его движение подтвердили по архивам ZTF, Pan-STARRS, Subaru и Isaac Newton Telescope;\n- параллельно объект нашла группа Те Ханя из MIT: в её статье он назван TESS TNO-2, и автор из Anthropic стал соавтором;\n- совместная орбита примерно вчетверо точнее первоначальной, измерения отправлены в Центр малых планет.\n\nОфициального обозначения у объекта пока нет.",
+      "primary_url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+      "sources": [
+        {
+          "name": "Anthropic",
+          "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://assets.claude.com/1ee596bd3c9c64a7795ad56105e4f28d31585c95.jpg"
+    },
+    {
+      "title": "MIT: выбросы оксидов азота от дата-центра Colossus 2 измерили со спутника",
+      "body": "Учёные MIT и Carbon Mapper показали, что выбросы оксидов азота (NOx) от AI-дата-центра можно измерить из космоса. Статья вышла в PNAS, MIT рассказал о ней 8 декабря. Авторы изучили Colossus 2 компании SpaceX в Мемфисе, который в основном работает на временных газовых турбинах, установленных на прицепах.\n\nГлавное:\n- данные спутника NASA TEMPO усредняли за две недели и калибровали по измерениям в дымовых трубах семи электростанций США;\n- в среднем площадка выбрасывала около 870 кг NOx в час, в пике в августе 2026 года — 1250 кг в час;\n- это примерно в 19 раз больше, чем при стандартных системах очистки;\n- на июль 2026 года системы каталитической очистки (SCR) стояли лишь на 14 из 69 турбин.",
+      "primary_url": "https://news.mit.edu/2026/data-centers-can-produce-pollution-detectable-from-space-1208",
+      "sources": [
+        {
+          "name": "MIT News",
+          "url": "https://news.mit.edu/2026/data-centers-can-produce-pollution-detectable-from-space-1208"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://news.mit.edu/sites/default/files/images/202612/MIT-DataPollution-01-press.jpg"
+    },
+    {
+      "title": "G42 достроила первые 200 МВт кампуса UAE–US AI Campus в Абу-Даби",
+      "body": "8 декабря Khazna, подразделение G42 по дата-центрам, сообщила о завершении строительства первых двух зданий кампуса UAE–US AI Campus. Они дают первые 200 МВт вычислительной мощности и сейчас проходят пусконаладку.\n\nГлавное:\n- весь кампус рассчитан на 5 ГВт, стоит больше $30 млрд и займёт 19,2 кв. км — примерно девять площадей Монако;\n- первые 200 МВт изначально предназначались для Stargate UAE — кластера на 1 ГВт, объявленного в мае 2025 года с OpenAI, Oracle, Nvidia, Cisco и SoftBank;\n- теперь G42 говорит, что кампус рассчитан на нескольких гиперскейлеров, а изменилась «коммерческая модель» этих мощностей;\n- Khazna уже готовит следующую очередь, а отдельный дата-центр на 100 МВт в Аджмане планирует передать заказчику в ближайшие месяцы.\n\nАрендаторов первой очереди компания не назвала.",
+      "primary_url": "https://www.thenationalnews.com/future/technology/2026/12/08/uaeus-ai-campus-completes-two-buildings-for-first-200-megawatts/",
+      "sources": [
+        {
+          "name": "The National",
+          "url": "https://www.thenationalnews.com/future/technology/2026/12/08/uaeus-ai-campus-completes-two-buildings-for-first-200-megawatts/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Mecka, поставщик видеоданных для обучения роботов, привлекла $126 млн при оценке $1,4 млрд",
+      "body": "8 декабря стартап Mecka объявил о раунде серии C на $126 млн при оценке $1,4 млрд. Раунд возглавила Lightspeed Ventures — примерно через два месяца после серии B на $60 млн во главе с Sequoia.\n\nMecka продаёт AI-лабораториям обучающие данные: видео от первого лица, на которых люди выполняют физическую работу. На таких записях учат модели, управляющие гуманоидными и промышленными роботами.\n\nГлавное:\n- компания основана в апреле 2025 года;\n- её годовая выручка недавно превысила $100 млн;\n- к концу года Mecka рассчитывает выйти на $300 млн годовой выручки.",
+      "primary_url": "https://techcrunch.com/2026/12/08/robotics-startup-mecka-raises-126m-at-1-4b-valuation-just-2-months-after-last-round/",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/08/robotics-startup-mecka-raises-126m-at-1-4b-valuation-just-2-months-after-last-round/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "guides": [
+    {
+      "title": "Anthropic: девять ошибок в обвязке AI-агентов и команды, которые их находят",
+      "body": "8 декабря Лэнс Мартин из Anthropic опубликовал разбор анти-паттернов в харнессах — промптах, инструментах и коде вокруг агента. Многие приёмы, придуманные для старых моделей, теперь только тратят токены.\n\nГлавное:\n- лишнее: ритуалы «перепроверь свою работу», ревьюер на каждом вызове инструмента, принудительные теги для размышлений;\n- мешающее: жёстко заданный порядок шагов, узкие одноцелевые инструменты, обязательное делегирование субагентам;\n- искажённые сигналы: слишком маленький бюджет токенов, таймаут без видимых часов, слова IMPORTANT, MUST и CRITICAL в промптах;\n- на тестовой службе поддержки ревьюер на каждом вызове поднял стоимость тикета на 89%, а при бюджете в 6 тыс. токенов вместо 40 тыс. решалось лишь 41% тикетов поздней смены вместо 100%.\n\nПроверить свой проект можно в Claude Code: после claude update выполнить /doctor prompt-audit для CLAUDE.md и скиллов, /claude-api prompt-audit для промптов на Claude Platform и /claude-api harness-audit для кода харнесса.",
+      "primary_url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+      "sources": [
+        {
+          "name": "claude.dev",
+          "url": "https://claude.dev/blog/unhobbling-agent-harnesses/"
+        },
+        {
+          "name": "GitHub",
+          "url": "https://github.com/anthropics/skills/tree/main/skills/claude-api"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://claude.dev/blog/unhobbling-agent-harnesses/og.png"
+    },
+    {
+      "title": "Trail of Bits: плейбук по исправлению уязвимостей на основе 500+ принятых патчей",
+      "body": "8 декабря Trail of Bits описала, как её команда с помощью AI-агентов готовит патчи, которые мейнтейнеры open-source проектов действительно принимают. Плейбук основан на более чем 500 исправлениях, вошедших в апстрим.\n\nГлавное:\n- дайте агенту модель угроз: в liboqs это отсеяло 7 из 22 найденных проблем и понизило важность ещё 5;\n- разделите роли: отдельные агенты воспроизводят баг, пишут и проверяют исправление, а патч принимается, только если тест падает до исправления, проходит после и снова падает при откате;\n- ищите регрессии: из 130+ патчей самой Trail of Bits 21 ломал прежнее поведение;\n- облегчайте ревью: Scapy принял 80 патчей за три недели, а 79 PR для LiteLLM сгруппировали в девять тематических наборов.\n\nИнструменты — скиллы patching-bugs, regression-hunt и review-walkthrough в маркетплейсе trailofbits/skills на GitHub.",
+      "primary_url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
+      "sources": [
+        {
+          "name": "Trail of Bits",
+          "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/blog-banner-ptp-dither-dark.png"
+    },
+    {
+      "title": "Как Anthropic решает, каким изменениям нужен живой ревьюер: опыт команды Claude Code",
+      "body": "8 декабря Мохамед Хегази из Anthropic рассказал, как команды Claude Code и приложений Claude справлялись с ревью, когда число PR удваивалось каждые 45 дней. Ключевая идея — оценивать ревью по реальным последствиям, а не по количеству комментариев.\n\nГлавное:\n- эталон качества — инциденты, жалобы пользователей, откаты, срочные исправления и заблокированные канареечные релизы;\n- простой классификатор, который спрашивает у модели, нужен ли человек, оказался лучше сложного дерева правил: рискованным изменениям нужны два человека, остальным — один;\n- к началу ноября 96% изменений проходили с одним ревьюером или без него;\n- число откатов на 1000 изменений упало с 4,9 в июне до 1,6 в октябре, хотя изменений в месяц стало 100 788 вместо 13 362.\n\nКоманды могут переопределять общую политику своими вложенными файлами.",
+      "primary_url": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
+      "sources": [
+        {
+          "name": "claude.dev",
+          "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://claude.dev/blog/our-prs-doubled-every-45-days/og.png"
+    }
+  ]
+}
