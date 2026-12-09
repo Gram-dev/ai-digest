@@ -1,0 +1,464 @@
+{
+  "number": 9,
+  "date": "2026-12-09",
+  "generated_at": "2026-12-09T07:46:40+03:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Госдеп США подтвердил атаку на SHIFTS — систему, через которую посольства платят дипломатам, а Australia Post раскрыла утечку данных 5 млн клиентов и 335 тыс. сотрудников. В России Positive Technologies рассказала о группировке APT10051, которая 268 дней управляла серверами через систему мониторинга Zabbix, а RED Security — о взломе больше 10 компаний через необновлённые серверы TrueConf. Microsoft выпустила рекордный Patch Tuesday и описала ClickFix-кампанию с AI-агентом; в разборе дня — как команда, вставленная в окно «Выполнить», выглядит в журналах Windows.",
+  "incidents": [
+    {
+      "title": "Госдеп США подтвердил атаку на SHIFTS — систему выплат для посольств",
+      "body": "Госдепартамент США подтвердил кибератаку на SHIFTS (Secure HTTP Internet File Transfer System). Через эту систему посольства распределяют деньги на жильё, транспорт и зарплаты дипломатов и других сотрудников за рубежом. По данным NBC News, систему отключили примерно две недели назад; пока её восстанавливают, платежи идут через обходную схему.\n\nПредставитель ведомства сообщил, что после обнаружения «потенциально неуместной активности» чувствительную информацию защитили, а уязвимость, через которую прошёл взлом, нашли и закрыли. Кто стоит за атакой, не раскрывается. The Record отмечает, что система интересна атакующим: в ней есть сведения о людях и организациях, публично не связанных с Госдепом.",
+      "primary_url": "https://therecord.media/state-department-confirms-cyberattack-on-diplomat-payment-system",
+      "sources": [
+        {
+          "name": "The Record",
+          "url": "https://therecord.media/state-department-confirms-cyberattack-on-diplomat-payment-system"
+        },
+        {
+          "name": "Газета.Ru",
+          "url": "https://www.gazeta.press/tech/news/2026/12/08/29915869.shtml"
+        },
+        {
+          "name": "Washington Times",
+          "url": "https://www.washingtontimes.com/news/2026/dec/8/state-department-payment-system-shut-hack/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://cms.therecord.media/uploads/State_Department_USA_edbca123cd.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          }
+        ],
+        "logs": "Для платёжных систем важен не только сам вход, но и то, что атакующий успел прочитать или изменить.\n- Журналы веб-приложения и WAF: серии ошибок перед успешным запросом, обращения к административным функциям.\n- Журналы приложения и БД: массовое чтение справочников получателей и реквизитов, выгрузки от сервисных учётных записей.\n- Изменения платёжных реквизитов и шаблонов — отдельный алерт, а не просто строка в журнале.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Australia Post: утекли данные 5 млн клиентов и 335 тыс. сотрудников",
+      "body": "Australia Post во вторник вечером раскрыла взлом, который обнаружила в пятницу, 4 декабря. У клиентов затронуты имена, почтовые и электронные адреса, а также, по данным SBS, телефоны и инструкции по доставке. У 335 тыс. нынешних и бывших сотрудников — контакты, даты рождения и сведения о работе, иногда с зарплатой и названием пенсионного фонда. Банковских данных и документов, по словам компании, в утечке нет.\n\nКак атакующие попали в системы и кто они, не сообщается. Компания говорит, что инцидент локализован, уведомила регулятора OAIC и привлекла внешних экспертов. Эксперты предупреждают о росте мошенничества: у злоумышленников теперь есть адреса и телефоны клиентов.",
+      "primary_url": "https://thenextweb.com/news/australia-post-data-breach-5-million-customers",
+      "sources": [
+        {
+          "name": "The Next Web",
+          "url": "https://thenextweb.com/news/australia-post-data-breach-5-million-customers"
+        },
+        {
+          "name": "SBS News",
+          "url": "https://www.sbs.com.au/news/article/australia-post-cyber-attack-data-breach-what-to-know/z1y3j1qj8"
+        },
+        {
+          "name": "ABC News",
+          "url": "https://www.abc.net.au/news/2026-12-09/woolworths-australia-post-data-breach-asx-markets-live-updates/107477420"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://media.thenextweb.com/2026/12/australia-post-truck-west-gate-bridge.jpg",
+      "soc": {
+        "techniques": [],
+        "logs": "Деталей атаки нет, но для SOC у такой утечки есть понятные последствия.\n- Почтовый шлюз: всплеск писем «от Australia Post» и служб доставки с просьбой оплатить или подтвердить доставку — утёкшие адреса быстро уходят в фишинг.\n- DLP и журналы БД: крупные выгрузки клиентских таблиц, особенно в нерабочее время или на внешние адреса.\n- Четыре дня между обнаружением и раскрытием — обычный срок: SOC за это время собирает таймлайн и объём затронутых данных для уведомлений.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Париж: после предполагаемой атаки шифровальщика клиника Bizet отменила около 150 операций",
+      "body": "Частная клиника Bizet в Париже (группа Hexagone Santé Paris) отменила все операции на понедельник и вторник — около 150 вмешательств. По данным France Inter, атака началась ночью в воскресенье и сопровождалась требованием выкупа; сама клиника причину не называет. Прокуратура Парижа подтвердила кибератаку и начала расследование.\n\nПострадали программы, с которыми работает медперсонал, и телефонная связь. Консультации продолжаются, срочных пациентов переводят в другие клиники. Клиника пока не уверена, можно ли использовать резервные копии, и не знает, затронуты ли данные пациентов.",
+      "primary_url": "https://therecord.media/cyberattack-forces-paris-clinic-cancel-operations",
+      "sources": [
+        {
+          "name": "The Record",
+          "url": "https://therecord.media/cyberattack-forces-paris-clinic-cancel-operations"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://cms.therecord.media/uploads/Clinique_Bizet_ae58ec5c61.png",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1486",
+            "name": "Data Encrypted for Impact",
+            "url": "https://attack.mitre.org/techniques/T1486/"
+          }
+        ],
+        "logs": "Шифровальщики часто запускают ночью и в выходные, когда алерты некому разбирать.\n- EDR и журнал безопасности: удаление теневых копий, остановка служб резервного копирования и баз данных, массовое изменение файлов.\n- Входы администраторов на много серверов подряд (4624 с типом входа 3 или 10) незадолго до сбоя.\n- Резервные копии проверяют заранее: отдельные учётные данные, недоступность из основного домена, регулярные тесты восстановления.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Fortra отозвала все лицензии Cobalt Strike после инцидента, который назвала «AI-driven»",
+      "body": "30 ноября Fortra обнаружила аномальную активность, которую назвала «кибербезопасностным событием с участием AI». Компания отключила сервер загрузки Cobalt Strike и часть внешних сервисов ещё трёх продуктов: Brand Protection, Suspicious Email Analysis и Cloud Email Protection. Теперь Fortra отозвала все действующие ключи Cobalt Strike, выпустила версию 4.13.1, которая не принимает старые лицензии, и перевыпускает ключи клиентам.\n\nПо словам компании, данные клиентов и дистрибутивы не пострадали; что именно сделали атакующие и какую роль сыграл AI, не уточняется. Cobalt Strike — легальный инструмент для red team, но его взломанные копии годами используют вымогатели и APT-группы.",
+      "primary_url": "https://www.helpnetsecurity.com/2026/12/08/cobalt-strike-license-revoked-security-incident/",
+      "sources": [
+        {
+          "name": "Help Net Security",
+          "url": "https://www.helpnetsecurity.com/2026/12/08/cobalt-strike-license-revoked-security-incident/"
+        },
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://img.helpnetsecurity.com/wp-content/uploads/2026/12/08132417/fortra-cobalt_strike-1500.webp",
+      "soc": {
+        "techniques": [],
+        "logs": "Для SOC Cobalt Strike в сети — инцидент, пока не доказано, что это согласованные учения.\n- EDR: сигнатуры Beacon в памяти, характерные именованные каналы (named pipes), rundll32.exe без аргументов командной строки.\n- Прокси и DNS: обращения к редкому домену с почти одинаковым интервалом (beaconing).\n- Держите под рукой список согласованных пентестов: даты, хосты и адреса C2 red team (подробнее — в вопросе дня).",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Microsoft: ClickFix-кампания заставляет AI-агент OpenCode красть cookies браузера",
+      "body": "Microsoft Threat Intelligence описала кампанию против пользователей криптовалют. На взломанных сайтах показывают поддельную reCAPTCHA и просят нажать Win+R, вставить команду и нажать Enter — так запускается PowerShell. Он скачивает скрипт и снимает с него метку Mark-of-the-Web, а установщик ставит в Chrome, Edge, Brave и Opera вредоносное расширение под видом «PDF Viewer» и создаёт задачу планировщика, которая каждый час всё восстанавливает.\n\nНовое — злоупотребление легальным AI-агентом для программистов OpenCode. Его запускают с заданием и автоодобрением всех действий, и агент сам собирает сведения о системе и базы cookies Chrome и Edge, архивирует их и отправляет атакующим. Расширение умеет делать скриншоты, читать историю и поля форм, внедрять скрипты на страницы.",
+      "primary_url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+      "sources": [
+        {
+          "name": "Microsoft Security Blog",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/03/MS_Actional-Insights_AI-agents.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1204.004",
+            "name": "User Execution: Malicious Copy and Paste",
+            "url": "https://attack.mitre.org/techniques/T1204/004/"
+          },
+          {
+            "id": "T1059.001",
+            "name": "PowerShell",
+            "url": "https://attack.mitre.org/techniques/T1059/001/"
+          },
+          {
+            "id": "T1553.005",
+            "name": "Mark-of-the-Web Bypass",
+            "url": "https://attack.mitre.org/techniques/T1553/005/"
+          },
+          {
+            "id": "T1176.001",
+            "name": "Browser Extensions",
+            "url": "https://attack.mitre.org/techniques/T1176/001/"
+          },
+          {
+            "id": "T1053.005",
+            "name": "Scheduled Task",
+            "url": "https://attack.mitre.org/techniques/T1053/005/"
+          },
+          {
+            "id": "T1539",
+            "name": "Steal Web Session Cookie",
+            "url": "https://attack.mitre.org/techniques/T1539/"
+          }
+        ],
+        "logs": "- Реестр (Sysmon 13): новые записи в ключе RunMRU с PowerShell и URL — подробно в разборе дня.\n- Sysmon 1 / 4688: explorer.exe запускает powershell.exe; позже — процесс OpenCode из необычной папки.\n- 4698 и Sysmon 11: новая задача планировщика с ежечасным запуском, изменения файлов настроек в профилях браузеров.\n- Прокси: WebSocket-соединения на нестандартный порт. Если cookies украдены, отзывайте сессии пользователя, а не только меняйте пароль.",
+        "ioc_url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/"
+      }
+    },
+    {
+      "title": "Positive Technologies: APT10051 268 дней управляла серверами российской организации через Zabbix",
+      "body": "Специалисты PT ESC расследовали атаку неизвестной ранее группировки APT10051 на российскую организацию: атакующие оставались незамеченными 268 дней и связали десятки заражённых серверов в скрытую сеть. Сеть была сегментирована, но системе мониторинга Zabbix разрешено ходить во все сегменты — этим и воспользовались. Вредоносный код внедряли в процессы Zabbix, а команды и данные маскировали под обычные сообщения мониторинга, например под запрос загрузки процессора. Так атакующие добирались до серверов без прямого выхода в интернет.\n\nИнструменты — загрузчик ZabLoader, который выполняет код в памяти уже запущенных программ (файлы на диске остаются оригинальными), и туннель ZabTunnel. Расследование началось с неожиданного запуска Python на одном из серверов. PT подчёркивает, что уязвимости в самом Zabbix здесь нет.",
+      "primary_url": "https://www.anti-malware.ru/news/2026-12-08-111332/52325",
+      "sources": [
+        {
+          "name": "Anti-Malware.ru",
+          "url": "https://www.anti-malware.ru/news/2026-12-08-111332/52325"
+        },
+        {
+          "name": "CNews",
+          "url": "https://safe.cnews.ru/news/line/2026-12-08_positive_technologies_hakery_268_dnej"
+        },
+        {
+          "name": "Отчёт Positive Technologies",
+          "url": "https://ptsecurity.com/research/analytics/itogi-proektov-po-rassledovaniyu-inczidentov-i-retrospektivnomu-analizu-2025-2026/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.anti-malware.ru/files/images/source/zabbixnews.png",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1055",
+            "name": "Process Injection",
+            "url": "https://attack.mitre.org/techniques/T1055/"
+          },
+          {
+            "id": "T1572",
+            "name": "Protocol Tunneling",
+            "url": "https://attack.mitre.org/techniques/T1572/"
+          }
+        ],
+        "logs": "Системы с широким доступом — мониторинг, резервное копирование, администрирование — требуют отдельного внимания.\n- Дерево процессов (Sysmon 1, auditd): агент или сервер Zabbix запускает python, sh, cmd или powershell — для мониторинга это нетипично.\n- Сеть: процесс, который должен только принимать подключения, сам обменивается данными с Zabbix; задача планировщика держит удалённое соединение.\n- Инвентаризация: в служебных сообщениях версия Zabbix, которой в компании нет (здесь — 6.4.15).\n- Новые файлы в автозагрузке, появившиеся не через установку ПО.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "RED Security: через необновлённые серверы TrueConf за месяц взломали больше 10 российских компаний",
+      "body": "RED Security вместе с CICADA8 восстановили цепочку атак неизвестной группировки, которая за месяц взломала больше 10 российских компаний из разных отраслей; атаки расширялись и на связанные организации, среди пострадавших — ИТ-интегратор. Входной точкой чаще всего были серверы видеосвязи TrueConf на периметре с уже исправленными уязвимостями (1-day); дальше взломанный сервер служил плацдармом для атак на другие системы.\n\nНа серверах управления нашли новую панель TRIBUNAL, а бэкдор runtime helper.dll открывал обратный SSH-туннель на порт 443, чтобы трафик выглядел как обычный веб. С заражённых машин собирали полные дампы сведений о системе. По скорости сбора данных исследователи предполагают автоматизацию и AI для разведки, но это версия, а не установленный факт.",
+      "primary_url": "https://cisoclub.ru/hakery-za-mesjac-vzlomali-desjatki-kompanij-red-security-sovmestno-s-cicada8-obnaruzhili-infrastrukturu-zloumyshlennikov-i-vosstanovili-cepochku-atak",
+      "sources": [
+        {
+          "name": "CISOCLUB",
+          "url": "https://cisoclub.ru/hakery-za-mesjac-vzlomali-desjatki-kompanij-red-security-sovmestno-s-cicada8-obnaruzhili-infrastrukturu-zloumyshlennikov-i-vosstanovili-cepochku-atak"
+        },
+        {
+          "name": "ТАСС",
+          "url": "https://tass.ru/ekonomika/28394087"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://cisoclub.ru/wp-content/uploads/hakery-za-mesjac-vzlomali-desjatki-kompanij-red-security-sovmestno-s-cicada8-obn.png",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          },
+          {
+            "id": "T1572",
+            "name": "Protocol Tunneling",
+            "url": "https://attack.mitre.org/techniques/T1572/"
+          },
+          {
+            "id": "T1571",
+            "name": "Non-Standard Port",
+            "url": "https://attack.mitre.org/techniques/T1571/"
+          },
+          {
+            "id": "T1082",
+            "name": "System Information Discovery",
+            "url": "https://attack.mitre.org/techniques/T1082/"
+          }
+        ],
+        "logs": "- Инвентаризация периметра: версии TrueConf Server и других сервисов, доступных из интернета. По словам исследователей, производитель не всегда помечает исправления безопасности в списке изменений, поэтому ориентируйтесь на последнюю версию.\n- Сервер ВКС запускает командную оболочку или загружает новые DLL — нетипичное поведение для такого сервиса.\n- NGFW и IDS: долгие сессии на порт 443, где вместо TLS идёт SSH.\n- Исходящие соединения сервера ВКС к незнакомым адресам.",
+        "ioc_url": ""
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "title": "Декабрьский Patch Tuesday: рекордный выпуск, Syncjacking в Entra Connect и RCE в .NET Framework",
+      "body": "8 декабря Microsoft выпустила крупнейший пакет обновлений: по разным подсчётам — от 1329 до 1541 исправления. Из эксплуатируемых в нём уже знакомые нам Exchange OWA (CVE-2026-145693) и Azure API Management; постоянного исправления для Exchange SE в этом выпуске нет, защищает только временная мера (mitigation), а Exchange 2016 и 2019 патч не получат.\n\nЕщё две уязвимости раскрыли публично до выхода патча. CVE-2026-20961 в Entra Connect — Syncjacking: атакующий с правами записи на учётные записи в локальном AD захватывает синхронизированную облачную учётку, вплоть до администратора. CVE-2026-135312 — обход входа через экранный диктор Windows при физическом доступе. Среди критичных — CVE-2026-142748 в .NET Framework (CVSS 9.8, ASP.NET-приложения с компиляцией во время выполнения) и RCE в SharePoint Server.",
+      "primary_url": "https://securityonline.info/december-2026-patch-tuesday/",
+      "sources": [
+        {
+          "name": "SecurityOnline",
+          "url": "https://securityonline.info/december-2026-patch-tuesday/"
+        },
+        {
+          "name": "BreachNews",
+          "url": "https://breachnews.com/research/microsoft-december-2026-patch-tuesday/"
+        },
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/"
+        },
+        {
+          "name": "Comss.ru",
+          "url": "https://www.comss.ru/page.php?id=23333"
+        },
+        {
+          "name": "Semperis о Syncjacking",
+          "url": "https://www.semperis.com/blog/syncjacking-azure-ad-account-takeover/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://securityonline.info/wp-content/uploads/2026/12/microsoft-december-2026-patch-tuesday-1329-cves-107-critical-exchange-zero-day-cve-2026-145693-unpatched.webp",
+      "ids": [
+        {
+          "id": "CVE-2026-20961",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-20961"
+        },
+        {
+          "id": "CVE-2026-142748",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748"
+        },
+        {
+          "id": "CVE-2026-135312",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135312"
+        }
+      ],
+      "cvss": "6.8–9.8",
+      "exploited": false,
+      "patch": "декабрьские обновления Windows (например, KB5135566 для Windows 11 и KB5134635 для Windows Server 2025), .NET Framework и SharePoint Server; исправление Syncjacking блокирует часть сценариев hard match. Для Exchange SE — только временная mitigation через Exchange Emergency Mitigation Service или вручную.",
+      "detect": "- Entra Connect: после обновления Microsoft советует следить за ошибками синхронизации InvalidHardMatch — они могут означать попытку Syncjacking.\n- Журнал аудита Entra ID: «Change user password» и затем «Update user» со сменой DisplayName у той же учётной записи — подозрительная последовательность, по данным Semperis.\n- Локальный AD: проверьте, у кого есть GenericWrite или права записи на синхронизируемые объекты и кто входит в Account Operators — это и есть путь атаки.\n- IIS-серверы с ASP.NET и SharePoint: w3wp.exe запускает командную оболочку — признак эксплуатации RCE."
+    },
+    {
+      "title": "Ivanti закрыла RCE без аутентификации в ITSM (CVSS 10) и обход входа в Virtual Traffic Manager",
+      "body": "Ivanti опубликовала два бюллетеня. В Ivanti ITSM (локальная и облачная версии) CVE-2026-126124 — небезопасная десериализация, которая позволяет выполнить код без учётной записи, CVSS 10.0; ещё три SQL-инъекции (CVSS 8.8) требуют входа. В Virtual Traffic Manager CVE-2026-141275 — отсутствие аутентификации, которое даёт доступ администратора (9.8), и CVE-2026-142393 — внедрение команд ОС с правами администратора (7.2).\n\nIvanti говорит, что не знает о случаях эксплуатации, и индикаторов для ITSM не публиковала. Но продукты Ivanti на периметре часто атакуют вскоре после раскрытия, поэтому обновление лучше не откладывать.",
+      "primary_url": "https://cybersecuritynews.com/ivanti-itsm-security-flaws/",
+      "sources": [
+        {
+          "name": "Cyber Security News",
+          "url": "https://cybersecuritynews.com/ivanti-itsm-security-flaws/"
+        },
+        {
+          "name": "Бюллетень Ivanti ITSM",
+          "url": "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-ITSM-Multiple-CVEs?language=en_US"
+        },
+        {
+          "name": "Бюллетень Ivanti VTM",
+          "url": "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-Virtual-Traffic-Manager-CVE-2026-141275-CVE-2026-142393?language=en_US"
+        },
+        {
+          "name": "Threadlinqs",
+          "url": "https://intel.threadlinqs.com/threat/TL-2026-7706"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://cybersecuritynews.com/wp-content/uploads/2026/12/Ivanti-ITSM-Security-Flaws.webp",
+      "ids": [
+        {
+          "id": "CVE-2026-126124",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126124"
+        },
+        {
+          "id": "CVE-2026-141275",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141275"
+        },
+        {
+          "id": "CVE-2026-142393",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142393"
+        }
+      ],
+      "cvss": "10.0",
+      "exploited": false,
+      "patch": "ITSM on-premise — November 2026 Security Patch для веток 2025.3, 2025.4, 2026.1 и 2026.2 (проверяйте установку самого патча, а не только номер версии); облачная ITSM обновлена автоматически до 2026.3.1.3. Virtual Traffic Manager — версия 22.9R7.",
+      "detect": "- Сервер ITSM на IIS: w3wp.exe запускает cmd.exe, powershell.exe или другие системные утилиты — главный признак RCE.\n- Virtual Traffic Manager: входы в админку без обычной аутентификации, новые администраторы, изменения конфигурации.\n- Интерфейсы управления ITSM и VTM не должны быть доступны из интернета; админку VTM открывайте только с доверенных адресов."
+    },
+    {
+      "title": "SAP: две уязвимости с CVSS 10 в Commerce Cloud и Kyma не требуют аутентификации",
+      "body": "В декабрьский Patch Day SAP выпустила 39 новых и обновлённых заметок безопасности, из них 8 с высшим приоритетом HotNews. Самые опасные — CVE-2026-120171 в SAP Commerce Cloud (компонент yForms, нет проверки авторизации) и CVE-2026-120164 в API Gateway среды SAP BTP Kyma Runtime (обход авторизации). Обе получили оценку 10.0 и не требуют учётной записи.\n\nТакже закрыты повреждение памяти в SAP HANA (9.1, доступно через SQL-порт) и в SAP Web Dispatcher (9.0, до аутентификации). Об атаках на эти уязвимости пока не сообщается.",
+      "primary_url": "https://onapsis.com/blog/sap-security-patch-day-december-2026/",
+      "sources": [
+        {
+          "name": "Onapsis",
+          "url": "https://onapsis.com/blog/sap-security-patch-day-december-2026/"
+        },
+        {
+          "name": "SAP Security Patch Day",
+          "url": "https://support.sap.com/en/my-support/knowledge-base/security-notes-news/december-2026.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://onapsis.com/wp-content/uploads/NEW-BRAND-Blog-images-1070x595-1-1.png",
+      "ids": [
+        {
+          "id": "CVE-2026-120171",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120171"
+        },
+        {
+          "id": "CVE-2026-120164",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120164"
+        },
+        {
+          "id": "CVE-2026-120172",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120172"
+        },
+        {
+          "id": "CVE-2026-120161",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120161"
+        }
+      ],
+      "cvss": "10.0",
+      "exploited": false,
+      "patch": "установить заметки SAP 3847861 (Commerce Cloud) и 3850693 (Kyma Runtime), а также остальные HotNews декабрьского выпуска, включая 3804938 (HANA) и 3808549 (Web Dispatcher).",
+      "detect": "- Журналы веб-доступа Commerce Cloud: запросы к функциям yForms от неаутентифицированных клиентов, особенно изменяющие данные.\n- Kyma и API Gateway: успешные ответы на маршрутах, которые должны требовать токен.\n- SAP-системы часто не подключены к SIEM: первый шаг — убедиться, что их журналы вообще собираются."
+    }
+  ],
+  "tools": [
+    {
+      "title": "В Microsoft Defender появилась вкладка «Похожие кейсы» на странице инцидента",
+      "body": "Microsoft перенесла в единый портал Defender функцию Similar incidents из Microsoft Sentinel. На странице инцидента появилась вкладка Similar cases: до 20 других инцидентов с теми же названиями алертов или сущностями, а столбец Similarity reason объясняет, почему инцидент попал в список. 8 декабря Microsoft обновила уведомление: функция доступна всем, действий администратора не требуется. Карточку Associated incidents переименовали в Recommended correlations.\n\nДля L1 это быстрый способ проверить, было ли такое раньше и чем закончилось: ложным срабатыванием или эскалацией.",
+      "primary_url": "https://mc.merill.net/message/MC1556107",
+      "sources": [
+        {
+          "name": "Microsoft 365 Message Center (MC1556107)",
+          "url": "https://mc.merill.net/message/MC1556107"
+        },
+        {
+          "name": "mwpro",
+          "url": "https://mwpro.co.uk/blog/2026/12/08/mc1556107-microsoft-defender-adds-similar-cases-to-the-unified-security-operations-platform/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://mc.merill.net/zap/og/MC1556107.png?v=1796752256"
+    }
+  ],
+  "deep_dive": {
+    "title": "Нажмите Win+R: как SOC ловит ClickFix по журналам Windows",
+    "body": "ClickFix — социальная инженерия, при которой пользователь сам запускает вредоносную команду. Страница показывает поддельную CAPTCHA или «ошибку» и просит нажать Win+R, Ctrl+V и Enter. Команду заранее положили в буфер обмена, и человек, не читая, запускает её в окне «Выполнить». Файл через браузер не скачивается, вложения нет — поэтому почтовый шлюз и проверка загрузок часто молчат. В MITRE ATT&CK это T1204.004 (Malicious Copy and Paste); с этого начинается и кампания с AI-агентом OpenCode из сегодняшнего отчёта Microsoft.\n\n**Как это выглядит в логах**\n- Реестр: Windows сохраняет команды из окна «Выполнить» в ключ HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RunMRU. Длинная строка с powershell, mshta, curl или URL — сильный сигнал. Видно в Sysmon 13 и в таблице DeviceRegistryEvents; у Microsoft Defender есть отдельный алерт Suspicious command in RunMRU registry.\n- Процессы (Sysmon 1 / 4688): родитель — explorer.exe, дочерний — powershell.exe или mshta.exe со скрытым окном, закодированной командой или загрузкой из сети.\n- PowerShell (4104, если включено журналирование блоков скриптов): полный текст выполненного скрипта.\n- Дальше по цепочке: сетевые соединения PowerShell, новая задача планировщика (4698), изменения в профилях браузера.\n\n**Что делает L1.** Смотрит значение в RunMRU и дерево процессов, уточняет у пользователя, какой сайт просил «пройти проверку». Если команда выполнилась — изоляция хоста по процедуре, эскалация на L2 и отзыв сессий пользователя: такие кампании часто крадут cookies, и одна смена пароля не поможет.\n\n**Как предотвращают.** Обучение («ни одна CAPTCHA не просит открывать Win+R»), отключение окна «Выполнить» групповой политикой там, где оно не нужно, ограничение PowerShell через AppLocker или App Control.\n\nЗапрос ниже ищет подозрительные команды в RunMRU за неделю в Microsoft Defender XDR. Список ключевых слов — пример: дополните его по своим алертам и уберите то, что легитимно запускают ваши администраторы.",
+    "tags": [
+      "Execution",
+      "Windows",
+      "Фишинг"
+    ],
+    "query": {
+      "lang": "KQL (Microsoft Defender XDR)",
+      "code": "// Команды из окна «Выполнить» (Win+R), похожие на ClickFix\nDeviceRegistryEvents\n| where Timestamp > ago(7d)\n| where RegistryKey has \"RunMRU\" and RegistryValueName != \"MRUList\"\n| where RegistryValueData has_any (\"powershell\", \"pwsh\", \"mshta\", \"curl\", \"http\", \"-enc\", \"iex\", \"msiexec\")\n| project Timestamp, DeviceName, InitiatingProcessAccountName, RegistryValueData\n| order by Timestamp desc"
+    },
+    "links": [
+      {
+        "name": "MITRE ATT&CK T1204.004",
+        "url": "https://attack.mitre.org/techniques/T1204/004/"
+      },
+      {
+        "name": "Microsoft: ClickFix-кампания с AI-агентом",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/"
+      },
+      {
+        "name": "Sysmon — документация",
+        "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": "Mark-of-the-Web (MotW)",
+      "ru": "Метка интернета",
+      "definition": "Пометка, которую Windows ставит на файлы, скачанные из интернета (поток Zone.Identifier). По ней работают SmartScreen и защищённый просмотр Office, поэтому атакующие снимают метку, как в ClickFix-кампании из сегодняшнего выпуска (T1553.005).",
+      "tags": [
+        "Windows",
+        "Defense Evasion"
+      ]
+    },
+    {
+      "term": "Process Injection",
+      "ru": "Внедрение в процесс",
+      "definition": "Запуск вредоносного кода в памяти другого, обычно легитимного процесса. Файлы на диске остаются чистыми, а активность выглядит как работа доверенной программы — так действовал ZabLoader из отчёта Positive Technologies (T1055).",
+      "tags": [
+        "Defense Evasion",
+        "EDR"
+      ]
+    },
+    {
+      "term": "N-day (1-day) vulnerability",
+      "ru": "Уязвимость N-day",
+      "definition": "Уязвимость, для которой исправление уже вышло, но многие системы ещё не обновлены. Атакующие изучают патч и быстро делают эксплойт — так взламывали необновлённые серверы TrueConf, поэтому важна скорость установки обновлений, а не только оценка CVSS.",
+      "tags": [
+        "Уязвимости"
+      ]
+    }
+  ],
+  "career": [],
+  "quiz": {
+    "question": "EDR поднял алерт «Cobalt Strike Beacon» на файловом сервере. Коллега говорит: «Наверное, пентестеры — у них же есть лицензия». Как вы поступите?",
+    "answer": "Не закрываю алерт на предположении. Cobalt Strike — легальный инструмент red team, но его взломанные копии годами используют вымогатели и APT-группы, поэтому по умолчанию это инцидент.\n\nПервые шаги:\n- сверяюсь с графиком согласованных пентестов: даты, область работ, хосты и адреса C2 red team — подтверждение должно быть документальным, а не со слов;\n- выясняю, как Beacon появился: родительский процесс, откуда пришёл файл или команда, кто входил на сервер перед этим;\n- проверяю сеть: регулярные обращения к внешнему адресу (beaconing), подключения к другим хостам по SMB, WinRM или RDP;\n- ищу тот же алерт на других машинах.\n\nЕсли учения не подтверждены — изолирую хост по процедуре и эскалирую на L2 с таймлайном."
+  }
+}
