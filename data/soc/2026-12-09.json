@@ -3,7 +3,7 @@
   "date": "2026-12-09",
   "generated_at": "2026-12-09T07:46:40+03:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Госдеп США подтвердил атаку на SHIFTS — систему, через которую посольства платят дипломатам, а Australia Post раскрыла утечку данных 5 млн клиентов и 335 тыс. сотрудников. В России Positive Technologies рассказала о группировке APT10051, которая 268 дней управляла серверами через систему мониторинга Zabbix, а RED Security — о взломе больше 10 компаний через необновлённые серверы TrueConf. Microsoft выпустила рекордный Patch Tuesday и описала ClickFix-кампанию с AI-агентом; в разборе дня — как команда, вставленная в окно «Выполнить», выглядит в журналах Windows.",
   "incidents": [
     {
@@ -37,6 +37,11 @@
         ],
         "logs": "Для платёжных систем важен не только сам вход, но и то, что атакующий успел прочитать или изменить.\n- Журналы веб-приложения и WAF: серии ошибок перед успешным запросом, обращения к административным функциям.\n- Журналы приложения и БД: массовое чтение справочников получателей и реквизитов, выгрузки от сервисных учётных записей.\n- Изменения платёжных реквизитов и шаблонов — отдельный алерт, а не просто строка в журнале.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://cms.therecord.media/uploads/State_Department_USA_edbca123cd.jpg",
+        "image_page": "https://therecord.media/state-department-confirms-cyberattack-on-diplomat-payment-system",
+        "video": null
       }
     },
     {
@@ -64,6 +69,11 @@
         "techniques": [],
         "logs": "Деталей атаки нет, но для SOC у такой утечки есть понятные последствия.\n- Почтовый шлюз: всплеск писем «от Australia Post» и служб доставки с просьбой оплатить или подтвердить доставку — утёкшие адреса быстро уходят в фишинг.\n- DLP и журналы БД: крупные выгрузки клиентских таблиц, особенно в нерабочее время или на внешние адреса.\n- Четыре дня между обнаружением и раскрытием — обычный срок: SOC за это время собирает таймлайн и объём затронутых данных для уведомлений.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://media.thenextweb.com/2026/12/australia-post-truck-west-gate-bridge.jpg",
+        "image_page": "https://thenextweb.com/news/australia-post-data-breach-5-million-customers",
+        "video": null
       }
     },
     {
@@ -89,6 +99,11 @@
         ],
         "logs": "Шифровальщики часто запускают ночью и в выходные, когда алерты некому разбирать.\n- EDR и журнал безопасности: удаление теневых копий, остановка служб резервного копирования и баз данных, массовое изменение файлов.\n- Входы администраторов на много серверов подряд (4624 с типом входа 3 или 10) незадолго до сбоя.\n- Резервные копии проверяют заранее: отдельные учётные данные, недоступность из основного домена, регулярные тесты восстановления.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://cms.therecord.media/uploads/Clinique_Bizet_ae58ec5c61.png",
+        "image_page": "https://therecord.media/cyberattack-forces-paris-clinic-cancel-operations",
+        "video": null
       }
     },
     {
@@ -112,6 +127,11 @@
         "techniques": [],
         "logs": "Для SOC Cobalt Strike в сети — инцидент, пока не доказано, что это согласованные учения.\n- EDR: сигнатуры Beacon в памяти, характерные именованные каналы (named pipes), rundll32.exe без аргументов командной строки.\n- Прокси и DNS: обращения к редкому домену с почти одинаковым интервалом (beaconing).\n- Держите под рукой список согласованных пентестов: даты, хосты и адреса C2 red team (подробнее — в вопросе дня).",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://img.helpnetsecurity.com/wp-content/uploads/2026/12/08132417/fortra-cobalt_strike-1500.webp",
+        "image_page": "https://www.helpnetsecurity.com/2026/12/08/cobalt-strike-license-revoked-security-incident/",
+        "video": null
       }
     },
     {
@@ -162,6 +182,11 @@
         ],
         "logs": "- Реестр (Sysmon 13): новые записи в ключе RunMRU с PowerShell и URL — подробно в разборе дня.\n- Sysmon 1 / 4688: explorer.exe запускает powershell.exe; позже — процесс OpenCode из необычной папки.\n- 4698 и Sysmon 11: новая задача планировщика с ежечасным запуском, изменения файлов настроек в профилях браузеров.\n- Прокси: WebSocket-соединения на нестандартный порт. Если cookies украдены, отзывайте сессии пользователя, а не только меняйте пароль.",
         "ioc_url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/"
+      },
+      "media": {
+        "image": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/03/MS_Actional-Insights_AI-agents.jpg",
+        "image_page": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+        "video": null
       }
     },
     {
@@ -200,6 +225,11 @@
         ],
         "logs": "Системы с широким доступом — мониторинг, резервное копирование, администрирование — требуют отдельного внимания.\n- Дерево процессов (Sysmon 1, auditd): агент или сервер Zabbix запускает python, sh, cmd или powershell — для мониторинга это нетипично.\n- Сеть: процесс, который должен только принимать подключения, сам обменивается данными с Zabbix; задача планировщика держит удалённое соединение.\n- Инвентаризация: в служебных сообщениях версия Zabbix, которой в компании нет (здесь — 6.4.15).\n- Новые файлы в автозагрузке, появившиеся не через установку ПО.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://www.anti-malware.ru/files/images/source/zabbixnews.png",
+        "image_page": "https://www.anti-malware.ru/news/2026-12-08-111332/52325",
+        "video": null
       }
     },
     {
@@ -244,6 +274,11 @@
         ],
         "logs": "- Инвентаризация периметра: версии TrueConf Server и других сервисов, доступных из интернета. По словам исследователей, производитель не всегда помечает исправления безопасности в списке изменений, поэтому ориентируйтесь на последнюю версию.\n- Сервер ВКС запускает командную оболочку или загружает новые DLL — нетипичное поведение для такого сервиса.\n- NGFW и IDS: долгие сессии на порт 443, где вместо TLS идёт SSH.\n- Исходящие соединения сервера ВКС к незнакомым адресам.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://cisoclub.ru/wp-content/uploads/hakery-za-mesjac-vzlomali-desjatki-kompanij-red-security-sovmestno-s-cicada8-obn.png",
+        "image_page": "https://cisoclub.ru/hakery-za-mesjac-vzlomali-desjatki-kompanij-red-security-sovmestno-s-cicada8-obnaruzhili-infrastrukturu-zloumyshlennikov-i-vosstanovili-cepochku-atak",
+        "video": null
       }
     }
   ],
@@ -294,7 +329,12 @@
       "cvss": "6.8–9.8",
       "exploited": false,
       "patch": "декабрьские обновления Windows (например, KB5135566 для Windows 11 и KB5134635 для Windows Server 2025), .NET Framework и SharePoint Server; исправление Syncjacking блокирует часть сценариев hard match. Для Exchange SE — только временная mitigation через Exchange Emergency Mitigation Service или вручную.",
-      "detect": "- Entra Connect: после обновления Microsoft советует следить за ошибками синхронизации InvalidHardMatch — они могут означать попытку Syncjacking.\n- Журнал аудита Entra ID: «Change user password» и затем «Update user» со сменой DisplayName у той же учётной записи — подозрительная последовательность, по данным Semperis.\n- Локальный AD: проверьте, у кого есть GenericWrite или права записи на синхронизируемые объекты и кто входит в Account Operators — это и есть путь атаки.\n- IIS-серверы с ASP.NET и SharePoint: w3wp.exe запускает командную оболочку — признак эксплуатации RCE."
+      "detect": "- Entra Connect: после обновления Microsoft советует следить за ошибками синхронизации InvalidHardMatch — они могут означать попытку Syncjacking.\n- Журнал аудита Entra ID: «Change user password» и затем «Update user» со сменой DisplayName у той же учётной записи — подозрительная последовательность, по данным Semperis.\n- Локальный AD: проверьте, у кого есть GenericWrite или права записи на синхронизируемые объекты и кто входит в Account Operators — это и есть путь атаки.\n- IIS-серверы с ASP.NET и SharePoint: w3wp.exe запускает командную оболочку — признак эксплуатации RCE.",
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Ivanti закрыла RCE без аутентификации в ITSM (CVSS 10) и обход входа в Virtual Traffic Manager",
@@ -338,7 +378,12 @@
       "cvss": "10.0",
       "exploited": false,
       "patch": "ITSM on-premise — November 2026 Security Patch для веток 2025.3, 2025.4, 2026.1 и 2026.2 (проверяйте установку самого патча, а не только номер версии); облачная ITSM обновлена автоматически до 2026.3.1.3. Virtual Traffic Manager — версия 22.9R7.",
-      "detect": "- Сервер ITSM на IIS: w3wp.exe запускает cmd.exe, powershell.exe или другие системные утилиты — главный признак RCE.\n- Virtual Traffic Manager: входы в админку без обычной аутентификации, новые администраторы, изменения конфигурации.\n- Интерфейсы управления ITSM и VTM не должны быть доступны из интернета; админку VTM открывайте только с доверенных адресов."
+      "detect": "- Сервер ITSM на IIS: w3wp.exe запускает cmd.exe, powershell.exe или другие системные утилиты — главный признак RCE.\n- Virtual Traffic Manager: входы в админку без обычной аутентификации, новые администраторы, изменения конфигурации.\n- Интерфейсы управления ITSM и VTM не должны быть доступны из интернета; админку VTM открывайте только с доверенных адресов.",
+      "media": {
+        "image": "https://cybersecuritynews.com/wp-content/uploads/2026/12/Ivanti-ITSM-Security-Flaws.webp",
+        "image_page": "https://cybersecuritynews.com/ivanti-itsm-security-flaws/",
+        "video": null
+      }
     },
     {
       "title": "SAP: две уязвимости с CVSS 10 в Commerce Cloud и Kyma не требуют аутентификации",
@@ -378,7 +423,12 @@
       "cvss": "10.0",
       "exploited": false,
       "patch": "установить заметки SAP 3847861 (Commerce Cloud) и 3850693 (Kyma Runtime), а также остальные HotNews декабрьского выпуска, включая 3804938 (HANA) и 3808549 (Web Dispatcher).",
-      "detect": "- Журналы веб-доступа Commerce Cloud: запросы к функциям yForms от неаутентифицированных клиентов, особенно изменяющие данные.\n- Kyma и API Gateway: успешные ответы на маршрутах, которые должны требовать токен.\n- SAP-системы часто не подключены к SIEM: первый шаг — убедиться, что их журналы вообще собираются."
+      "detect": "- Журналы веб-доступа Commerce Cloud: запросы к функциям yForms от неаутентифицированных клиентов, особенно изменяющие данные.\n- Kyma и API Gateway: успешные ответы на маршрутах, которые должны требовать токен.\n- SAP-системы часто не подключены к SIEM: первый шаг — убедиться, что их журналы вообще собираются.",
+      "media": {
+        "image": "https://onapsis.com/wp-content/uploads/NEW-BRAND-Blog-images-1070x595-1-1.png",
+        "image_page": "https://onapsis.com/blog/sap-security-patch-day-december-2026/",
+        "video": null
+      }
     }
   ],
   "tools": [
@@ -398,7 +448,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://mc.merill.net/zap/og/MC1556107.png?v=1796752256"
+      "image_url": "https://mc.merill.net/zap/og/MC1556107.png?v=1796752256",
+      "media": {
+        "image": "https://mc.merill.net/zap/og/MC1556107.png?v=1796752256",
+        "image_page": "https://mc.merill.net/message/MC1556107",
+        "video": null
+      }
     }
   ],
   "deep_dive": {
