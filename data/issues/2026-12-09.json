@@ -3,7 +3,7 @@
   "date": "2026-12-09",
   "generated_at": "2026-12-09T07:04:15+03:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Главное за вторник — спор о том, кто и как будет ограничивать самые сильные модели: Microsoft попросила Конгресс до середины 2027 года принять закон о безопасности AI с правом останавливать выпуск опасных моделей, Anthropic запретила использовать Claude для поиска способов взлома распространённой криптографии, а британский AISI выяснил, что открытая китайская Kimi K3.1 Pro сравнялась с Claude Mythos 5 в учебных кибератаках. Кроме того, Google выпустила Nano Banana 3, Meta — Muse Ember 1.1, Alibaba — 45-секундный видеогенератор HappyWan, The New York Times подала в суд на SpaceXSI из-за Grok, Минюст США раскрыл новые обвинения по делу Megaspeed, а Claude помог найти кандидата в карликовые планеты.",
   "opinions": [
     {
@@ -56,7 +56,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://blogs.microsoft.com/wp-content/uploads/2026/12/OPTION-A_MOB_BANNER-1024x576.png"
+      "image_url": "https://blogs.microsoft.com/wp-content/uploads/2026/12/OPTION-A_MOB_BANNER-1024x576.png",
+      "media": {
+        "image": "https://blogs.microsoft.com/wp-content/uploads/2026/12/OPTION-A_MOB_BANNER-1024x576.png",
+        "image_page": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+        "video": null
+      }
     },
     {
       "title": "Anthropic запретила использовать Claude для поиска способов взлома распространённой криптографии",
@@ -78,7 +83,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://assets.claude.com/7284704a25ab92d2f45c2614f21f3f8f4c9b70af.png?w=2400&h=1260&fit=crop"
+      "image_url": "https://assets.claude.com/7284704a25ab92d2f45c2614f21f3f8f4c9b70af.png?w=2400&h=1260&fit=crop",
+      "media": {
+        "image": "https://assets.claude.com/7284704a25ab92d2f45c2614f21f3f8f4c9b70af.png?w=2400&h=1260&fit=crop",
+        "image_page": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+        "video": null
+      }
     },
     {
       "title": "Британский AISI: открытая Kimi K3.1 Pro сравнялась с Claude Mythos 5 на новых киберполигонах",
@@ -96,7 +106,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a48/6b17dd47ae5c36d5fee83763_Copy%20of%20Metacard%20(36).png"
+      "image_url": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a48/6b17dd47ae5c36d5fee83763_Copy%20of%20Metacard%20(36).png",
+      "media": {
+        "image": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a48/6b17dd47ae5c36d5fee83763_Copy%20of%20Metacard%20(36).png",
+        "image_page": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+        "video": null
+      }
     },
     {
       "title": "Google выпустила Nano Banana 3: правка отдельных объектов, слои и прозрачный фон",
@@ -109,7 +124,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/nano-banana__blog-header__light__16-9.width-1300.png",
+        "image_page": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+        "video": null
+      }
     },
     {
       "title": "Meta выпустила Muse Ember 1.1: младшая модель стала сильнее и дешевле",
@@ -130,7 +150,17 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://dev.meta.ai/media/80",
+        "image_page": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
+        "video": {
+          "kind": "file",
+          "url": "https://dev.meta.ai/media/82",
+          "mime": "video/mp4",
+          "poster": "https://dev.meta.ai/media/80"
+        }
+      }
     },
     {
       "title": "Alibaba выпустила видеомодель HappyWan: до 45 секунд ролика за один проход",
@@ -151,7 +181,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://technode.com/wp-content/uploads/2026/12/happywan-1.png",
+        "image_page": "https://technode.com/2026/12/08/alibaba-unveils-happywan-ai-video-model-with-up-to-45-seconds-of-video-generation-in-a-single-run/",
+        "video": null
+      }
     },
     {
       "title": "The New York Times подала в суд на SpaceXSI: Grok обвиняют в копировании миллионов статей",
@@ -168,7 +203,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.claimsjournal.com/app/uploads/2026/12/478087416-scaled.jpg",
+        "image_page": "https://www.claimsjournal.com/news/national/2026/12/08/341704.htm",
+        "video": null
+      }
     },
     {
       "title": "Минюст США обвинил китайского бизнесмена в переправке серверов с GPU Nvidia в Китай через Megaspeed",
@@ -181,7 +221,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.justice.gov/themes/custom/usdoj_uswds/images/metatag-image--press-release.png",
+        "image_page": "https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china",
+        "video": null
+      }
     },
     {
       "title": "Claude помог найти за Нептуном кандидата в карликовые планеты размером 700–900 км",
@@ -195,7 +240,17 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://assets.claude.com/1ee596bd3c9c64a7795ad56105e4f28d31585c95.jpg"
+      "image_url": "https://assets.claude.com/1ee596bd3c9c64a7795ad56105e4f28d31585c95.jpg",
+      "media": {
+        "image": "https://assets.claude.com/1ee596bd3c9c64a7795ad56105e4f28d31585c95.jpg",
+        "image_page": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+        "video": {
+          "kind": "file",
+          "url": "https://assets.claude.com/65040097c167a95bbee8c126debe898ffd59cbc6.mp4",
+          "mime": "video/mp4",
+          "poster": "https://assets.claude.com/1ee596bd3c9c64a7795ad56105e4f28d31585c95.jpg"
+        }
+      }
     },
     {
       "title": "MIT: выбросы оксидов азота от дата-центра Colossus 2 измерили со спутника",
@@ -209,7 +264,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://news.mit.edu/sites/default/files/images/202612/MIT-DataPollution-01-press.jpg"
+      "image_url": "https://news.mit.edu/sites/default/files/images/202612/MIT-DataPollution-01-press.jpg",
+      "media": {
+        "image": "https://news.mit.edu/sites/default/files/images/202612/MIT-DataPollution-01-press.jpg",
+        "image_page": "https://news.mit.edu/2026/data-centers-can-produce-pollution-detectable-from-space-1208",
+        "video": null
+      }
     },
     {
       "title": "G42 достроила первые 200 МВт кампуса UAE–US AI Campus в Абу-Даби",
@@ -222,7 +282,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.thenationalnews.com/resizer/v2/Z3GVHYAOPRC5VFKZOXTKXMU5AE.png?auth=75e06755f8f18be3ee671f52b4212931f46449bfde5de9b08561f2e0600a290a&smart=true&width=1200&height=630",
+        "image_page": "https://www.thenationalnews.com/future/technology/2026/12/08/uaeus-ai-campus-completes-two-buildings-for-first-200-megawatts/",
+        "video": null
+      }
     },
     {
       "title": "Mecka, поставщик видеоданных для обучения роботов, привлекла $126 млн при оценке $1,4 млрд",
@@ -235,7 +300,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-2294590819.jpg?resize=1200,675",
+        "image_page": "https://techcrunch.com/2026/12/08/robotics-startup-mecka-raises-126m-at-1-4b-valuation-just-2-months-after-last-round/",
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -255,7 +325,17 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://claude.dev/blog/unhobbling-agent-harnesses/og.png"
+      "image_url": "https://claude.dev/blog/unhobbling-agent-harnesses/og.png",
+      "media": {
+        "image": "https://claude.dev/blog/unhobbling-agent-harnesses/og.png",
+        "image_page": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+        "video": {
+          "kind": "file",
+          "url": "https://claude.dev/media/ed673d996eff9552dbc1d0c6153c8fd47d3117c597fa7895be4d9cc88924e1a7.mp4",
+          "mime": "video/mp4",
+          "poster": "https://claude.dev/media/ebe264e4cde2863fffbbba4cb478494d09aaf7e87680652af6a991194de4e697.png"
+        }
+      }
     },
     {
       "title": "Trail of Bits: плейбук по исправлению уязвимостей на основе 500+ принятых патчей",
@@ -269,7 +349,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/blog-banner-ptp-dither-dark.png"
+      "image_url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/blog-banner-ptp-dither-dark.png",
+      "media": {
+        "image": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/blog-banner-ptp-dither-dark.png",
+        "image_page": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
+        "video": null
+      }
     },
     {
       "title": "Как Anthropic решает, каким изменениям нужен живой ревьюер: опыт команды Claude Code",
@@ -283,7 +368,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://claude.dev/blog/our-prs-doubled-every-45-days/og.png"
+      "image_url": "https://claude.dev/blog/our-prs-doubled-every-45-days/og.png",
+      "media": {
+        "image": "https://claude.dev/blog/our-prs-doubled-every-45-days/og.png",
+        "image_page": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
+        "video": null
+      }
     }
   ]
 }
