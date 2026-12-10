@@ -1,0 +1,564 @@
+{
+  "number": 10,
+  "date": "2026-12-10",
+  "generated_at": "2026-12-10T07:49:39+03:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Главная тема дня — NemesIIS: уязвимость в ASP.NET начали массово эксплуатировать через сутки после патча, и, по данным Huntress, к вечеру 9 декабря она затронула больше 1500 серверов IIS; в тот же день CISA внесла в KEV атакуемые уязвимости в Cisco Secure Email Gateway и F5 BIG-IP APM. Dragos описала TURNTAG — простой вредонос, который тихо менял уставки контроллеров на водоканалах США, а Symantec — инструмент SystemKiller, которым группировка Emperador выключает защиту перед шифрованием; в разборе дня — как SOC замечает такой EDR killer. В России BI.ZONE рассказала, что атаки с ИИ-агентами доходят до кражи данных за 1–3 дня, а «Аэроклуб» — как месяц восстанавливался после атаки с шифрованием.",
+  "incidents": [
+    {
+      "title": "Dragos: вредонос TURNTAG тихо менял уставки контроллеров Rockwell на водоканалах США",
+      "body": "Dragos описала TURNTAG — десятую известную вредоносную программу для промышленных систем — и группировку STRUVITE, которая её применяла. Это простой инструмент на Python на основе открытой библиотеки Pylogic; по оценке Dragos, его писали с помощью LLM. Ему не нужны ни эксплойт, ни пароль — только контроллер, доступный из интернета.\n\nВ первой волне, 26–27 июля, атакующие сменили пароли и IP-адреса почти 2000 контроллеров MicroLogix более чем на 100 водоканалах США. Во второй, 28–31 июля, TURNTAG запустили против примерно 300 контроллеров CompactLogix: он записывал значения, похожие на обычные команды инженера, — менял уставки насосов и клапанов, отключал сигнализацию. Изменённые значения нашли примерно на 97% атакованных контроллеров. Dragos не приписывает STRUVITE конкретной стране; госведомства связывали похожую активность с иранскими группами.",
+      "primary_url": "https://www.dragos.com/blog/turntag-ics-malware-struvite",
+      "sources": [
+        {
+          "name": "Dragos",
+          "url": "https://www.dragos.com/blog/turntag-ics-malware-struvite"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html"
+        },
+        {
+          "name": "BreachNews",
+          "url": "https://breachnews.com/cyber-attacks/dragos-turntag-malware-struvite-water-utility-attacks/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://dragos.brightspotcdn.com/dims4/default/a4e9460/2147483647/strip/true/crop/1120x630+0+0/resize/1440x810!/format/webp/quality/90/?url=https%3A%2F%2Fdragos-production-dragos.s3.us-west-2.amazonaws.com%2Fbrightspot%2F75%2F97%2Facece5ab4bc9bd521b3e01436c27%2Fdragos-turntag-landscape-social0-share-card.png",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T0883",
+            "name": "Internet Accessible Device",
+            "url": "https://attack.mitre.org/techniques/T0883/"
+          },
+          {
+            "id": "T0836",
+            "name": "Modify Parameter",
+            "url": "https://attack.mitre.org/techniques/T0836/"
+          },
+          {
+            "id": "T0878",
+            "name": "Alarm Suppression",
+            "url": "https://attack.mitre.org/techniques/T0878/"
+          }
+        ],
+        "logs": "Для промышленной сети главное — видеть, кто и откуда разговаривает с контроллером.\n- Межсетевой экран на границе ОТ: сессии EtherNet/IP / CIP (порт 44818) между контроллерами и внешними адресами — их быть не должно.\n- Инвентаризация: контроллеры и сотовые модемы подрядчиков, доступные из интернета.\n- SCADA/HMI и журналы контроллера: смена уставок и отключение сигнализаций вне окна работ; сверка с эталонной копией значений.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Symantec: Emperador выключает защиту инструментом SystemKiller и шифрует две компании за минуту",
+      "body": "Symantec описала атаки группировки Imperialis, которая стоит за шифровальщиком Emperador; по данным CP24, именно Emperador заявила о краже данных Nestlé. По данным исследователей, группировка активна как минимум с августа 2026 года и к концу ноября заявила о более чем 60 жертвах. В ноябре атакующие проникли в финансовую компанию в Азии, а за четыре дня до шифрования проверили украденные учётные данные на VPN-портале и в консоли межсетевого экрана связанного с ней производителя. Затем SystemKiller и шифровальщик появились на машинах обеих компаний в пределах примерно минуты.\n\nSystemKiller — инструмент BYOVD: он загружает подписанный Microsoft, но уязвимый драйвер KSLDriver.sys и из ядра завершает процессы защиты. В его списке 1210 хэшей имён процессов, среди них продукты как минимум 30 вендоров. Для туннелей атакующие использовали Chisel, NetBird и Cloudflare.",
+      "primary_url": "https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate",
+      "sources": [
+        {
+          "name": "Symantec (Broadcom)",
+          "url": "https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate"
+        },
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security/"
+        },
+        {
+          "name": "Cyber Security News",
+          "url": "https://cybersecuritynews.com/emperador-ransomware-uses-systemkiller/"
+        },
+        {
+          "name": "CP24 о Nestlé",
+          "url": "https://www.cp24.com/news/world/2026/12/07/nestle-probing-possible-cyberattack-after-hackers-demand-us80m/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.security.com/sites/default/files/styles/blogs_hero_tiny/public/2026-12/Header%20Image%20-%20recoloured.jpg.webp?h=c734a4cd&itok=drMTLJNC",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1078",
+            "name": "Valid Accounts",
+            "url": "https://attack.mitre.org/techniques/T1078/"
+          },
+          {
+            "id": "T1543.003",
+            "name": "Create or Modify System Process: Windows Service",
+            "url": "https://attack.mitre.org/techniques/T1543/003/"
+          },
+          {
+            "id": "T1562.001",
+            "name": "Impair Defenses: Disable or Modify Tools",
+            "url": "https://attack.mitre.org/techniques/T1562/001/"
+          },
+          {
+            "id": "T1572",
+            "name": "Protocol Tunneling",
+            "url": "https://attack.mitre.org/techniques/T1572/"
+          },
+          {
+            "id": "T1490",
+            "name": "Inhibit System Recovery",
+            "url": "https://attack.mitre.org/techniques/T1490/"
+          },
+          {
+            "id": "T1486",
+            "name": "Data Encrypted for Impact",
+            "url": "https://attack.mitre.org/techniques/T1486/"
+          }
+        ],
+        "logs": "- System 7045 и Sysmon 6: новая служба с типом kernel mode driver, файл драйвера во временной папке, старая дата сборки (у KSLDriver.sys — 2011 год).\n- Консоль EDR: агенты «замолчали» на нескольких хостах сразу — это инцидент, а не сбой связи.\n- VPN и консоли межсетевых экранов: входы с учётками дочерних и связанных компаний.\n- Реестр и Defender: LocalAccountTokenFilterPolicy = 1 (атакующие выставили его на ~98 машинах), новые исключения Defender, удаление теневых копий.",
+        "ioc_url": "https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate"
+      }
+    },
+    {
+      "title": "Check Point: Caspian Raven атакует энергетику и оборонку Казахстана, Узбекистана и Кавказа",
+      "body": "Check Point Research описала группировку Caspian Raven и оценивает её как связанную с российским государством: у неё общие приёмы с TAG-110 / UAC-0063, которую связывают с APT28. С апреля по начало ноября 2026 года она атаковала 36 организаций энергетики, оборонной отрасли, госсектора и авиации — прежде всего в Казахстане и Узбекистане, а также в Армении, Азербайджане, Грузии и Турции.\n\nВход — password spraying по Outlook Web Access, письма с документами Word с макросами и атаки на FortiGate и SSL VPN. Макрос копирует документ как шаблон в папку автозагрузки Word и перезапускается при каждом старте программы; дальше работают туннели Plink и cloudflared, а скрипт выкачивает почту через Exchange Web Services. Цель — переписка и рассылка фишинга от имени взломанных ящиков. Кражу данных исследователи подтвердили в двух случаях в Казахстане.",
+      "primary_url": "https://research.checkpoint.com/2026/caspian-raven-targets-energy-and-defense-across-the-caucasus/",
+      "sources": [
+        {
+          "name": "Check Point Research",
+          "url": "https://research.checkpoint.com/2026/caspian-raven-targets-energy-and-defense-across-the-caucasus/"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://research.checkpoint.com/wp-content/uploads/2026/12/caspian_raven_banner-1024x512.png",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1110.003",
+            "name": "Password Spraying",
+            "url": "https://attack.mitre.org/techniques/T1110/003/"
+          },
+          {
+            "id": "T1566.001",
+            "name": "Spearphishing Attachment",
+            "url": "https://attack.mitre.org/techniques/T1566/001/"
+          },
+          {
+            "id": "T1137.001",
+            "name": "Office Template Macros",
+            "url": "https://attack.mitre.org/techniques/T1137/001/"
+          },
+          {
+            "id": "T1572",
+            "name": "Protocol Tunneling",
+            "url": "https://attack.mitre.org/techniques/T1572/"
+          },
+          {
+            "id": "T1550.002",
+            "name": "Pass the Hash",
+            "url": "https://attack.mitre.org/techniques/T1550/002/"
+          },
+          {
+            "id": "T1114.002",
+            "name": "Remote Email Collection",
+            "url": "https://attack.mitre.org/techniques/T1114/002/"
+          }
+        ],
+        "logs": "- OWA и журналы IIS на Exchange: серии неудачных входов по многим учёткам с VPS и диапазонов Starlink.\n- Sysmon 1 / 4688: winword.exe запускает скрытый cmd.exe, а тот — plink.exe из ProgramData; Sysmon 11 — запись шаблона в папку STARTUP Word.\n- System 7045: cloudflared установлен как служба на рабочей станции.\n- Exchange: массовое чтение ящиков через EWS, NTLM-входы с признаками pass-the-hash, SMB-сканирование с одного хоста.",
+        "ioc_url": "https://research.checkpoint.com/2026/caspian-raven-targets-energy-and-defense-across-the-caucasus/"
+      }
+    },
+    {
+      "title": "Hargreaves Lansdown: у крупнейшей инвестплатформы Британии украли данные клиентов",
+      "body": "Британская инвестиционная платформа Hargreaves Lansdown (больше 2,2 млн частных клиентов по данным на июнь) подтвердила, что посторонние получили часть клиентских данных. В письмах клиентам компания перечисляет имена, даты рождения, номера National Insurance, контакты и сведения о счетах, включая остатки по активам. Банковских реквизитов, копий документов, паролей и Secure Number среди украденного, по словам компании, нет.\n\nHL называет инцидент локализованным и устранённым, сайт и приложение работают, уведомление получил британский регулятор ICO. Сколько клиентов пострадало и как атакующие получили доступ, компания не раскрывает. The Register со ссылкой на сообщения СМИ пишет о возможной атаке на AI-чат-бот компании; HL это не подтверждала. Клиентам предложили бесплатный мониторинг кредитной истории и попросили остерегаться фишинга.",
+      "primary_url": "https://www.itv.com/news/2026-12-09/investment-giant-hargreaves-lansdown-hit-by-cyber-attack",
+      "sources": [
+        {
+          "name": "ITV News",
+          "url": "https://www.itv.com/news/2026-12-09/investment-giant-hargreaves-lansdown-hit-by-cyber-attack"
+        },
+        {
+          "name": "The Register",
+          "url": "https://www.theregister.com/security/2026/12/09/hargreaves-lansdown-breach-exposes-investor-details-and-holdings-balances/5315649"
+        },
+        {
+          "name": "BreachNews",
+          "url": "https://breachnews.com/breaches/hargreaves-lansdown-data-breach/"
+        },
+        {
+          "name": "Взгляд",
+          "url": "https://vz.ru/news/2026/12/9/1486751.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://images.ctfassets.net/pjshm78m9jt4/headerImage-5681e172-3ba3-4077-a8e1-15fc3feb7cf8/9e55144917842bcadc1c5486fc753161/headerImage-5681e172-3ba3-4077-a8e1-15fc3feb7cf8?fm=jpg&fit=fill&f=faces&w=1600&h=1067&q=80",
+      "soc": {
+        "techniques": [],
+        "logs": "Вектор не раскрыт, поэтому для SOC здесь важнее последствия утечки.\n- Почтовый шлюз: письма «от имени» компании с настоящими персональными данными клиентов — их легко принять за подлинные.\n- Журналы веб-приложения и чат-бота: массовые запросы к данным клиентов, ответы с персональными данными.\n- Вход в личный кабинет и антифрод: попытки восстановить доступ с подтверждением по дате рождения и номеру NI.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Техасский банк IBC: атакующий выдал себя за коллег, украл данные из облака и потребовал денег",
+      "body": "International Bancshares, материнская компания International Bank of Commerce (165 точек обслуживания в Техасе и Оклахоме), сообщила SEC о краже клиентских данных. По данным компании, атакующий выдал себя за сотрудников банка в переписке с работником и получил доступ к внешнему облачному аккаунту с банковскими записями.\n\n25–26 ноября он выгрузил имена, номера счетов, адреса, номера социального страхования и данные удостоверений личности. Банк узнал об инциденте 26 ноября — из сообщения самого атакующего, который потребовал заплатить за то, что не опубликует данные. Доступа к деньгам клиентов, по словам банка, не было, доступ к облачному аккаунту закрыт. Сколько клиентов пострадало, IBC не сообщает; ответственность пока никто не взял.",
+      "primary_url": "https://therecord.media/texas-bank-cyberattack-ransomware",
+      "sources": [
+        {
+          "name": "The Record",
+          "url": "https://therecord.media/texas-bank-cyberattack-ransomware"
+        },
+        {
+          "name": "SEC, форма 8-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/315709/000110465926135614/iboc-20261202x8k.htm"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://cms.therecord.media/uploads/cash_f097a2d770.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1656",
+            "name": "Impersonation",
+            "url": "https://attack.mitre.org/techniques/T1656/"
+          },
+          {
+            "id": "T1530",
+            "name": "Data from Cloud Storage",
+            "url": "https://attack.mitre.org/techniques/T1530/"
+          }
+        ],
+        "logs": "- Журналы облачного хранилища: вход с нового устройства или IP и массовое скачивание файлов, особенно ночью.\n- Почта, мессенджеры и телефония: обращения «от коллег» или «из ИТ» с просьбой дать доступ, сбросить MFA или поделиться ссылкой.\n- IdP / SSO: сброс MFA или пароля незадолго до аномального доступа к облаку.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "«Аэроклуб» рассказал, как месяц восстанавливался после атаки с шифрованием",
+      "body": "Тревел-компания «Аэроклуб» на конференции «Кибердом» рассказала, как пережила атаку в ночь с 26 на 27 сентября: неизвестные частично зашифровали данные на серверах компании и сервиса Anywayanyday из её группы. По выводам BI.ZONE, которая расследовала инцидент, причиной стал несанкционированный внешний доступ к инфраструктуре Anywayanyday; признаков утечки данных корпоративных клиентов не нашли.\n\nОбычно 65% операций идут без участия людей, а после атаки больше 2800 корпоративных клиентов пришлось обслуживать вручную. К работе с клиентами подключили 191 сотрудника других отделов, включая юристов и финансистов. Помогли примерно 20% мощностей, которые остались незашифрованными. Онлайн-бронирование вернули за десять дней, а всю инфраструктуру восстановили к 27 октября.",
+      "primary_url": "https://www.securitylab.ru/news/585345.php",
+      "sources": [
+        {
+          "name": "SecurityLab.ru",
+          "url": "https://www.securitylab.ru/news/585345.php"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.securitylab.ru/upload/iblock/be1/t6vc5ld43kqunov0z7l4dbqmvnr37wje.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1486",
+            "name": "Data Encrypted for Impact",
+            "url": "https://attack.mitre.org/techniques/T1486/"
+          }
+        ],
+        "logs": "Шифрование — последний шаг, перед ним обычно есть дни разведки.\n- VPN и удалённый доступ, в том числе у дочерних сервисов: входы с новых IP и в нерабочее время.\n- Контроллер домена: новые члены привилегированных групп (4728, 4732), входы одной учёткой на десятки хостов.\n- Резервные копии и гипервизоры: удаление снимков и бэкапов, остановка служб резервного копирования.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "BI.ZONE: атаки с ИИ-агентами доходят до кражи данных за 1–3 дня",
+      "body": "BI.ZONE подвела итоги расследований 2026 года. В первом полугодии атакующие действовали по-старому: в 34% случаев входили через уязвимые сервисы или ошибки в ERP-системах на периметре, затем повышали права и запускали шифровальщик через консоль антивируса или групповые политики. Во втором полугодии появились автономные ИИ-агенты, нацеленные на хранилища секретов, облачные хранилища и конвейеры CI/CD. С ними атакующие доходили до цели за 1–3 дня вместо недель, и во всех таких расследованных атаках целью была кража данных, а не шифрование.\n\nПризнаки агента, по словам Михаила Прохоренко из BI.ZONE: скрипты с характерными для LLM комментариями, тысячи похожих файлов (в одном случае больше 7000 во временной папке), несколько действий в секунду и почти мгновенная смена вектора после ответа защиты.",
+      "primary_url": "https://www.itsec.ru/news/ii-agenty-uskorili-krazhu-dannyh",
+      "sources": [
+        {
+          "name": "ITSec.ru",
+          "url": "https://www.itsec.ru/news/ii-agenty-uskorili-krazhu-dannyh"
+        },
+        {
+          "name": "CNews",
+          "url": "https://safe.cnews.ru/news/line/2026-12-09_v_2026_godu_kiberataki_s_ii-agentami"
+        },
+        {
+          "name": "Российская газета",
+          "url": "https://rg.ru/2026/12/09/ii-agenty-sokratili-vremia-uspeshnoj-kiberataki-do-odnogo-dnia.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.itsec.ru/hubfs/%D0%91%D0%B8%D0%B7%D0%BE%D0%BD-Apr-23-2025-08-51-37-2117-AM.png",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          },
+          {
+            "id": "T1555.006",
+            "name": "Cloud Secrets Management Stores",
+            "url": "https://attack.mitre.org/techniques/T1555/006/"
+          },
+          {
+            "id": "T1530",
+            "name": "Data from Cloud Storage",
+            "url": "https://attack.mitre.org/techniques/T1530/"
+          }
+        ],
+        "logs": "Скорость агента сама по себе — сигнал для детекта.\n- EDR / Sysmon 11: всплеск однотипных файлов во временных папках за минуты.\n- Хранилища секретов и CI/CD (Vault, GitLab, Jenkins): массовое чтение секретов и токенов одной учёткой.\n- Облачные журналы: перебор бакетов и выгрузка данных вскоре после первого входа.",
+        "ioc_url": ""
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "title": "NemesIIS: уязвимость в ASP.NET массово эксплуатируют через сутки после патча",
+      "body": "CVE-2026-142748 (NemesIIS) в .NET Framework позволяет без входа выполнить код на сервере IIS с классическим ASP.NET одним HTTP-запросом; ASP.NET Core не затронут. Microsoft закрыла её 8 декабря, а 9 декабря, после публикации разбора Searchlight Cyber и PoC, началась массовая эксплуатация. По данным Huntress, к вечеру 9 декабря затронуто больше 1579 серверов примерно в 1437 организациях.\n\nБольшинство атакующих лишь проверяли выполнение командой whoami, но на части серверов появились веб-шеллы, майнеры XMRig, RAT и попытки украсть облачные учётные данные. CISA внесла уязвимость в KEV со сроком 12 декабря. Вместе с ней стоит закрыть iis2bleed (CVE-2026-145705, CVSS 7.5) в HTTP.sys: она может раскрыть machine key.",
+      "primary_url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+      "sources": [
+        {
+          "name": "Huntress",
+          "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+        },
+        {
+          "name": "The Record",
+          "url": "https://therecord.media/microsoft-nemesiis-bug-another-patch-tuesday-record"
+        },
+        {
+          "name": "ThreatDefence",
+          "url": "https://threatdefence.com/article/nemesiis-cve-2026-142748-iis-aspnet-rce-patching-hunting"
+        },
+        {
+          "name": "SecurityOnline о добавлении в KEV",
+          "url": "https://securityonline.info/cisa-kev-catalog-additions-net-f5-bigip-cisco/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://images.huntress.com/asset/file/266936e4b61b4dd6821599adf741b9db",
+      "ids": [
+        {
+          "id": "CVE-2026-142748",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748"
+        },
+        {
+          "id": "CVE-2026-145705",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145705"
+        }
+      ],
+      "cvss": "9.8",
+      "exploited": true,
+      "patch": "Обновления .NET Framework от 8 декабря (на большинстве версий Windows идут отдельно от накопительного обновления) и перезагрузка; для iis2bleed — декабрьское накопительное обновление Windows. Для Windows Server 2012 и 2012 R2, по данным ThreatDefence, исправления нет.",
+      "detect": "Процессы: w3wp.exe запускает vbc.exe, а следом cmd.exe, whoami.exe или powershell.exe; вывод команд пишется в C:\\Windows\\TEMP\\o_*.txt. Журналы IIS: очень длинные пути с цепочками /.../ до default.aspx в WinSxS, запросы без User-Agent и GET к файлам o_*.txt; код ответа ничего не доказывает. Сервер, который был открыт в интернет без патча, проверяйте как возможно скомпрометированный и меняйте machine key."
+    },
+    {
+      "title": "Cisco Secure Email Gateway: письмо с особыми заголовками даёт атакующему root, уязвимость уже атакуют",
+      "body": "Cisco сообщила об эксплуатации CVE-2026-131530 в Secure Email Gateway. Ошибка в разборе заголовков письма в движке Anti-Spam позволяет без аутентификации внедрить код: достаточно, чтобы через шлюз прошло специально составленное письмо. Базовая оценка CVSS — 6.5, но Cisco считает проблему критической: вместе с другими слабостями она ведёт к выполнению команд с правами root.\n\nУязвимы физические и виртуальные шлюзы в любой конфигурации с движком Anti-Spam старше 3.13.3-118; клиентам облачного Secure Email Cloud Gateway ничего делать не нужно. Об атаках Cisco узнала в декабре, 9 декабря CISA внесла уязвимость в KEV.",
+      "primary_url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW",
+      "sources": [
+        {
+          "name": "Cisco Security Advisory",
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW"
+        },
+        {
+          "name": "Sophos",
+          "url": "https://www.sophos.com/en-us/vulnerability-advisories/tpc_01m9e003r066nefbbft86spapy"
+        },
+        {
+          "name": "SecurityOnline о добавлении в KEV",
+          "url": "https://securityonline.info/cisa-kev-catalog-additions-net-f5-bigip-cisco/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-131530",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131530"
+        }
+      ],
+      "cvss": "6.5 (Cisco: Critical)",
+      "exploited": true,
+      "patch": "Движок Anti-Spam 3.13.3-118 и новее: приходит автоматическим обновлением движка без перезагрузки, вручную — командой antispamupdate. Обходных мер нет.",
+      "detect": "Cisco советует поискать в system_logs строку System Security — результат встроенной проверки на признаки компрометации — на каждом узле кластера. Root-доступ позволяет стереть следы на самом шлюзе, поэтому смотрите и внешние журналы: межсетевой экран и прокси — неожиданные исходящие соединения и выгрузки со шлюза, загрузки с подозрительных адресов."
+    },
+    {
+      "title": "F5 BIG-IP APM: атакуют уязвимость, которая даёт выполнить код без входа",
+      "body": "F5 предупредила об атаках на CVE-2026-145717 в BIG-IP Access Policy Manager. Уязвимость типа eval injection позволяет без аутентификации выполнить код в Traffic Management Microkernel (TMM) с помощью специально составленных запросов. Уязвимы системы с настроенным профилем VDI в версиях 17.1.0–17.1.3, 17.5.0–17.5.1 и 21.1.0. Об уязвимости сообщил исследователь Mandiant. 9 декабря CISA внесла её в KEV и дала федеральным ведомствам срок до 12 декабря.",
+      "primary_url": "https://my.f5.com/manage/s/article/K000163963",
+      "sources": [
+        {
+          "name": "F5 K000163963",
+          "url": "https://my.f5.com/manage/s/article/K000163963"
+        },
+        {
+          "name": "iSec News",
+          "url": "https://www.isec.news/2026/12/10/f5-big-ip-apm-active-exploitation-cve-2026-145717/"
+        },
+        {
+          "name": "Sophos",
+          "url": "https://www.sophos.com/en-us/vulnerability-advisories/tpc_01m9dyqdf736pz58b5vysvw2rb"
+        },
+        {
+          "name": "SecurityOnline о добавлении в KEV",
+          "url": "https://securityonline.info/cisa-kev-catalog-additions-net-f5-bigip-cisco/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-145717",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717"
+        }
+      ],
+      "cvss": "9.8",
+      "exploited": true,
+      "patch": "Инженерные хотфиксы (EHF) для затронутых веток — см. K000163963.",
+      "detect": "F5 опубликовала индикаторы компрометации и советует искать неожиданные изменения системных файлов автозагрузки и сопоставлять их с действиями в консоли управления. Отсутствие индикаторов не доказывает, что устройство чистое: при сомнениях — по процедуре реагирования F5. В SIEM полезно следить за новыми административными сессиями, изменениями конфигурации BIG-IP и необычными исходящими соединениями с устройства."
+    },
+    {
+      "title": "Positive Technologies закрыла в MaxPatrol SIEM и VM уязвимости NGINX2Root и Java4Shell",
+      "body": "Positive Technologies выпустила версию 28.0.49603 MaxPatrol SIEM и MaxPatrol VM. В версиях 27.2–27.6, включая сертифицированную 27.6.40521, уязвимыми оказались встроенные компоненты: nginx — к NGINX2Root (ошибки обработки HTTP/2, оба продукта) и Java — к Java4Shell (переполнение буфера в куче, только SIEM). По оценке вендора, эксплуатация может дать выполнение кода на сервере без аутентификации; случаев эксплуатации не зафиксировано.\n\nДля SOC это напоминание: сама SIEM — ценная цель. В ней все журналы организации и учётные данные коннекторов к источникам.",
+      "primary_url": "https://www.itsec.ru/news/obnovlenie-bezopasnosti-maxpatrol-siem-vm",
+      "sources": [
+        {
+          "name": "ITSec.ru",
+          "url": "https://www.itsec.ru/news/obnovlenie-bezopasnosti-maxpatrol-siem-vm"
+        },
+        {
+          "name": "Positive Technologies, PT-2026-39",
+          "url": "https://ptsecurity.com/research/threatscape/PT-2026-39/"
+        },
+        {
+          "name": "Positive Technologies, PT-2026-40",
+          "url": "https://ptsecurity.com/research/threatscape/PT-2026-40/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.itsec.ru/hubfs/ITSEC/ITSEC%20Partners%20Logo/Positive_Technologies_logo.png",
+      "ids": [
+        {
+          "id": "CVE-2026-123007",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123007"
+        },
+        {
+          "id": "CVE-2026-123633",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123633"
+        },
+        {
+          "id": "CVE-2026-114938",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114938"
+        },
+        {
+          "id": "BDU:2026-19630",
+          "url": "https://bdu.fstec.ru/vul/2026-19630"
+        },
+        {
+          "id": "BDU:2026-19631",
+          "url": "https://bdu.fstec.ru/vul/2026-19631"
+        },
+        {
+          "id": "BDU:2026-19336",
+          "url": "https://bdu.fstec.ru/vul/2026-19336"
+        }
+      ],
+      "cvss": "8.1 (CVSS 4.0: 9.2)",
+      "exploited": false,
+      "patch": "Обновление до 28.0.49603; для MaxPatrol SIEM дополнительно — настройки защиты от Java4Shell по документации версии 28.0.",
+      "detect": "Ограничьте доступ к веб-интерфейсу и API SIEM сегментом администраторов. Следите за HTTP/2-подключениями к серверу SIEM не из этого сегмента, аварийными перезапусками nginx и Java-служб и новыми процессами от их учётных записей."
+    }
+  ],
+  "tools": [
+    {
+      "title": "Huntress выложила правила Sigma и YARA для поиска NemesIIS",
+      "body": "Эндрю Шварц из Huntress Labs опубликовал три экспериментальных правила Sigma для NemesIIS. Они работают на событии Windows 4663 (доступ к файлу): w3wp.exe читает «спящую» страницу default.aspx в папке WinSxS, через которую идёт атака, а затем в течение 10 секунд компилятор vbc.exe пишет сгенерированный код во временные файлы ASP.NET. Связка двух событий получает уровень critical. Важное условие: нужно включить аудит файловой системы и SACL на этих папках, иначе события 4663 не появятся.\n\nОтдельный набор YARA ищет следы атаки в сгенерированном исходном коде и собранных сборках App_Web_*.dll в Temporary ASP.NET Files. Хороший пример того, как правило детекта опирается на настройку журналирования.",
+      "primary_url": "https://gist.github.com/4ndr3w6/f145c029cba3dadc64c6caeb9c4357f1",
+      "sources": [
+        {
+          "name": "Правила Sigma (GitHub Gist)",
+          "url": "https://gist.github.com/4ndr3w6/f145c029cba3dadc64c6caeb9c4357f1"
+        },
+        {
+          "name": "Правила YARA (GitHub Gist)",
+          "url": "https://gist.github.com/4ndr3w6/d9fbb54f63a38c32ba7817ac47c531b8"
+        },
+        {
+          "name": "Huntress",
+          "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "deep_dive": {
+    "title": "Охранника выключают первым: как SOC замечает EDR killer",
+    "body": "Перед шифрованием атакующие почти всегда отключают защиту — так поступила и Emperador из сегодняшнего отчёта Symantec. Самый популярный способ — BYOVD: имея права администратора, атакующий приносит легитимный, подписанный, но уязвимый драйвер, регистрирует его как службу и из режима ядра завершает процессы EDR и антивируса. Самозащита агента рассчитана на атаки из пользовательского режима, против кода в ядре она помогает не всегда. В MITRE ATT&CK это T1562.001 (Disable or Modify Tools), а установка драйвера-службы — T1543.003.\n\n**Как это выглядит в логах**\n- System 7045 (и Security 4697, если включён аудит): новая служба с типом kernel mode driver. Подозрительно, если файл лежит в Temp, AppData или ProgramData. SystemKiller писал драйвер во временную папку и создавал службу со своим именем.\n- Sysmon 6 (Driver loaded): хэш и подпись драйвера — сверяйте с проектом LOLDrivers. Старая дата сборки (у KSLDriver.sys — 2011 год) — ещё один повод присмотреться.\n- Процессы (Sysmon 1 / 4688): sc.exe create с type= kernel или неизвестный exe от SYSTEM незадолго до тишины.\n- Журнал Defender: 5001 (защита в реальном времени выключена), 5007 (изменены настройки, например исключения).\n- Консоль EDR: агент «замолчал» или сообщил о вмешательстве. Главный сигнал — несколько хостов теряют агента почти одновременно.\n\n**Что делает L1.** Не закрывает «агент offline» как сбой связи, если хостов несколько или это серверы. Смотрит в SIEM, что было на хосте до тишины, и эскалирует как возможную подготовку к шифрованию. Изолировать такой хост надёжнее сетевыми средствами: команда от EDR может не дойти.\n\n**Как предотвращают.** Список блокировки уязвимых драйверов Microsoft вместе с Memory integrity (HVCI), правило ASR «Block abuse of exploited vulnerable signed drivers», tamper protection, минимум локальных администраторов. Журналы уходят в SIEM сразу — атакующий не сотрёт то, что уже покинуло хост.\n\nЗапрос ниже — правило Sigma: новая служба-драйвер, файл которой лежит в папке, куда может писать обычный пользователь.",
+    "tags": [
+      "Defense Evasion",
+      "Windows",
+      "EDR"
+    ],
+    "query": {
+      "lang": "Sigma",
+      "code": "title: Kernel driver service installed from a user-writable folder\nstatus: experimental\nlogsource:\n    product: windows\n    service: system\ndetection:\n    selection:\n        Provider_Name: 'Service Control Manager'\n        EventID: 7045\n        ServiceType: 'kernel mode driver'\n        ImagePath|contains:\n            - '\\Temp\\'\n            - '\\AppData\\'\n            - '\\ProgramData\\'\n            - '\\Users\\Public\\'\n    condition: selection\nfalsepositives:\n    - Установщики легитимных драйверов (проверьте подпись и хэш)\nlevel: high"
+    },
+    "links": [
+      {
+        "name": "MITRE ATT&CK T1562.001",
+        "url": "https://attack.mitre.org/techniques/T1562/001/"
+      },
+      {
+        "name": "Symantec: Emperador и SystemKiller",
+        "url": "https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate"
+      },
+      {
+        "name": "ESET: EDR killers explained",
+        "url": "https://welivesecurity.com/en/eset-research/edr-killers-explained-beyond-the-drivers"
+      },
+      {
+        "name": "LOLDrivers — база уязвимых драйверов",
+        "url": "https://www.loldrivers.io/"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": "Machine Key (ASP.NET)",
+      "ru": "Машинный ключ ASP.NET",
+      "definition": "Секретные ключи, которыми ASP.NET подписывает и шифрует ViewState, cookies и другие данные. Если ключ украден, атакующий может подделать данные так, что сервер выполнит его код даже после патча, — поэтому после NemesIIS и iis2bleed ключи советуют сменить.",
+      "tags": [
+        "Веб",
+        "Windows"
+      ]
+    },
+    {
+      "term": "Protocol Tunneling",
+      "ru": "Туннелирование трафика",
+      "definition": "Передача трафика атакующего внутри разрешённого протокола или через легитимный сервис: SSH на порту 443 (Plink), Cloudflare Tunnel, Chisel, NetBird. Для межсетевого экрана это похоже на обычный HTTPS, поэтому SOC смотрит, какой процесс и с какой машины открыл соединение (T1572).",
+      "tags": [
+        "Command and Control",
+        "Сеть"
+      ]
+    },
+    {
+      "term": "Tamper Protection",
+      "ru": "Защита от вмешательства",
+      "definition": "Функция EDR и антивируса, которая не даёт отключить или удалить агент и поменять его настройки без отдельного разрешения. Против драйвера в режиме ядра (BYOVD) она помогает не всегда, поэтому событие «защита отключена» само по себе повод для проверки.",
+      "tags": [
+        "EDR",
+        "Defense Evasion"
+      ]
+    }
+  ],
+  "career": [
+    {
+      "title": "Кубок CTF России: 1183 команды и отдельная лига для колледжей",
+      "body": "АРСИБ подвела итоги десятого сезона Кубка CTF России. На отбор зарегистрировались 1183 команды из 77 регионов и 13 стран, в финал 4–6 декабря на ВДНХ вышли 40 команд в четырёх лигах: школьной, СПО (её ввели в этом сезоне), академической и смешанной. Участвовать могут школьники, студенты колледжей и вузов и молодые специалисты до 27 лет.\n\nФинал прошёл в формате attack-defense: команды защищали свои сервисы и атаковали инфраструктуру соперников. Задания по реверсу, криптографии и поиску уязвимостей, по словам организаторов, составили так, чтобы ИИ-агенты не решали их в одиночку. Для будущего аналитика SOC такая игра полезна защитной половиной: следить за своими сервисами и быстро замечать атаку.",
+      "primary_url": "https://www.itsec.ru/news/x-kubok-ctf-rossii-pobediteli",
+      "sources": [
+        {
+          "name": "ITSec.ru",
+          "url": "https://www.itsec.ru/news/x-kubok-ctf-rossii-pobediteli"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "quiz": {
+    "question": "В 03:10 консоль EDR показывает, что агенты на четырёх серверах перестали присылать данные с разницей в минуту. Дежурный инженер говорит: «Наверное, сбой сети». Что вы сделаете?",
+    "answer": "Не спишу это на сбой: одновременное «молчание» нескольких серверов ночью — классический признак EDR killer перед шифрованием. Сначала проверю, видны ли эти хосты в других источниках: если журналы Windows и сетевых устройств в SIEM продолжают поступать, значит, отключился только агент. Затем посмотрю события перед тишиной: 7045 с новой службой-драйвером, процессы от SYSTEM, входы администраторов с необычных хостов, удаление теневых копий. Эскалирую на L2 как возможную атаку шифровальщика и предложу изолировать хосты на уровне сети, потому что команда изоляции через EDR может не дойти. Всё зафиксирую в тикете с точным временем каждого события."
+  }
+}
