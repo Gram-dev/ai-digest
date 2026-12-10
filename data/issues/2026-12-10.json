@@ -1,0 +1,313 @@
+{
+  "number": 10,
+  "date": "2026-12-10",
+  "generated_at": "2026-12-10T07:28:07+03:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Google открыла бизнес-агента Gemini компаниям по всему миру и встроила в него Claude, Nvidia в отложенном отчёте предупредила о возможных крупных штрафах за поставки чипов, а в оборонный бюджет США вписали жёсткие правила экспорта AI-чипов, против которых выступил Пекин. На рынке Broadcom подняла прогноз AI-выручки на 2027 год до $125 млрд, а Nscale из-за нехватки денег приостанавливает стройку кампуса, где арендует мощности Anthropic.",
+  "opinions": [
+    {
+      "author": "Пол Грэм",
+      "context": "сооснователь Y Combinator, о том, стоит ли поручать AI писать тексты",
+      "quote": "Избегать новых технологий обычно ошибка. Но не давать AI писать за вас — не ошибка.",
+      "url": "https://x.com/paulg/status/2130665348483665927"
+    },
+    {
+      "author": "Тим Суини",
+      "context": "CEO Epic Games, о запрете Anthropic использовать Claude для поиска способов взлома криптографии",
+      "quote": "Ни одна область математики не должна блокироваться или тормозиться AI-инструментами, которые служат всем.",
+      "url": "https://x.com/TimSweeneyEpic/status/2130655415167770918"
+    },
+    {
+      "author": "Марк Роуэн",
+      "context": "CEO Apollo Global Management, на конференции Goldman Sachs о рисках для стройки AI-инфраструктуры",
+      "quote": "Экосистема под угрозой, потому что одна невероятно доминирующая компания играет не только технологическую, но и финансовую роль.",
+      "url": "https://thestar.com.my/tech/tech-news/2026/12/10/apollo-ceo-warns-of-some-risks-to-ai-ecosystem-if-dominant-player-pulls-back"
+    }
+  ],
+  "news": [
+    {
+      "title": "Google открыла Gemini-агента компаниям по всему миру и добавила в него модели Claude",
+      "body": "9 декабря Сундар Пичаи объявил, что Gemini agent — единый агент для офисной работы, который отвечает на вопросы, создаёт изображения и пишет и запускает код, — становится доступен организациям любого размера по всему миру, в вебе и на телефонах. С октября им пользовались только крупные компании.\n\nГлавное:\n- администраторы могут подключить сторонние модели: Claude Opus 5.5 и Claude Sonnet 5.5 доступны сразу, модели OpenAI появятся в превью на следующей неделе;\n- в превью вышли minis — специализированные агенты-«коллеги»: личные и командные, у командных есть собственные аккаунты Workspace;\n- агент работает в Gmail (AI Inbox) и других приложениях Workspace и умеет запрашивать данные из Databricks и Snowflake (превью);\n- по данным Google, у приложения Gemini 1 млрд пользователей, а Gemini пользуются почти 90% компаний из Fortune 100;\n- инженеры Google, работавшие с моделью Gemini 4 в Antigravity, за четыре недели отправили на 35% больше кода, а откатов стало на 30% меньше.\n\nПосле подключения моделей OpenAI Google Cloud, по словам компании, станет единственным гиперскейлером, где три ведущие закрытые фронтирные модели доступны в одной платформе.",
+      "primary_url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+      "sources": [
+        {
+          "name": "Google",
+          "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+        },
+        {
+          "name": "Google Workspace",
+          "url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace"
+        },
+        {
+          "name": "Google Cloud",
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-agent-hero-enterprise-thumbnail.width-1300.png"
+    },
+    {
+      "title": "Nvidia сдала отложенный квартальный отчёт и предупредила о возможных «существенных» штрафах",
+      "body": "9 декабря, в последний день отсрочки, Nvidia подала в SEC форму 10-Q за квартал, закончившийся 25 октября. Компания признала существенные недостатки внутреннего контроля: на уже опубликованных результатах они, по её словам, не сказались, но в будущих отчётах могут привести к ошибкам.\n\nГлавное:\n- Nvidia проверяет часть поставок контролируемых продуктов на Тайвань, связанных с одним клиентом, и сообщит, если нарушила экспортные правила;\n- штрафы и санкции «достаточно вероятны и могут быть существенными», но оценить их размер на ранней стадии компания не может;\n- расследования ведут SEC, Минюст, Минторг и власти нескольких штатов: проверяются Megaspeed, соблюдение экспортного контроля и решения совета директоров, касающиеся Дженсена Хуанга;\n- в отчёте сказано, что высшее руководство не задало правильный «тон сверху»;\n- по отдельной форме 8-K базовая зарплата Хуанга снижена до $1 до конца 2028 финансового года, а финдиректор Колетт Кресс, временно возглавлявшая компанию, получила акции на $20 млн.\n\nС 4 декабря, когда Nvidia отложила отчёт, её акции подешевели более чем на 4%, по данным Reuters.",
+      "primary_url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm",
+      "sources": [
+        {
+          "name": "SEC: Nvidia 10-Q",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://whbl.com/2026/12/09/nvidia-files-delayed-quarterly-report-as-governance-china-chip-scrutiny-mounts/"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "В оборонный бюджет США вписали жёсткие правила экспорта AI-чипов, Пекин выразил протест",
+      "body": "Палата представителей готовится голосовать за закон об оборонных расходах на 2027 финансовый год (NDAA), в который вошли сразу несколько инициатив об экспорте AI-чипов. Текст опубликовали 8 декабря, а 9 декабря МИД Китая заявил, что решительно против этих пунктов: по словам официального представителя Мао Нин, США политизируют торговлю и технологии и превращают их в оружие.\n\nГлавное:\n- лицензия понадобится и для удалённого доступа: компании из «стран, вызывающих озабоченность», не смогут без разрешения арендовать передовые чипы в зарубежных дата-центрах;\n- Минторг должен будет не позднее чем за 15 дней уведомлять Конгресс о лицензиях на поставку таких чипов в Китай;\n- Chip Security Act требует механизмов, которые позволят проверить, куда попали чипы, вплоть до проверки местоположения через доверенные серверы;\n- в пакет вошли AI Overwatch Act и MATCH Act; по данным Reuters, порог производительности 18 месяцев нельзя будет смягчить, что фактически закрывает Китаю чипы уровня Blackwell;\n- отдельные статьи направлены против дистилляции — извлечения знаний из чужих моделей;\n- максимальный гражданский штраф за нарушение экспортного контроля вырастет с $300 тыс. до $1,2 млн.\n\nЗакон ещё должен пройти Сенат и получить подпись президента.",
+      "primary_url": "https://rules.house.gov/bill/119/NDAA-FY-27",
+      "sources": [
+        {
+          "name": "House Rules Committee",
+          "url": "https://rules.house.gov/bill/119/NDAA-FY-27"
+        },
+        {
+          "name": "МИД КНР",
+          "url": "https://www.fmprc.gov.cn/eng/xw/fyrbt/lxjzh/202612/t20261209_12076058.html"
+        },
+        {
+          "name": "CASRAI",
+          "url": "https://casrai.org/news/ndaa-fy27-text-chip-security-license-requirement-distillation-provisions-2026"
+        },
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/09/chip-export-controls-defense-bill-congress.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Broadcom подняла прогноз AI-выручки на 2027 год до $125 млрд, Adobe разочаровала инвесторов",
+      "body": "9 декабря Broadcom отчиталась о четвёртом квартале 2026 финансового года: выручка $35,4 млрд (+97% за год), из них продажи AI-чипов — $22,3 млрд (+245%). На первый квартал компания ждёт около $38,7 млрд выручки и $26 млрд от AI-полупроводников.\n\nГлавное:\n- гендиректор Хок Тан на звонке с аналитиками поднял прогноз AI-выручки на 2027 финансовый год до $125 млрд с $115 млрд;\n- подтверждать сентябрьский ориентир в $230 млрд на 2028 год он отказался;\n- совет директоров одобрил выкуп акций на сумму до $20 млрд до конца 2027 года и поднял квартальный дивиденд на 11%, до $0,72;\n- выручка за весь 2026 финансовый год — $106,5 млрд (+67%).\n\nAdobe в тот же день, наоборот, огорчила рынок: прогноз выручки на 2027 финансовый год ($27,9–28,1 млрд) оказался ниже ожиданий аналитиков, около $29 млрд. Акции, на которые давят опасения из-за конкуренции с AI, упали в основную сессию на 5,7% и ещё более чем на 6,5% после закрытия торгов.",
+      "primary_url": "https://www.prnewswire.com/news-releases/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026-financial-results-and-quarterly-dividend-302962491.html",
+      "sources": [
+        {
+          "name": "Broadcom",
+          "url": "https://www.prnewswire.com/news-releases/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026-financial-results-and-quarterly-dividend-302962491.html"
+        },
+        {
+          "name": "The Inference",
+          "url": "https://theinference.org/article/broadcom-guides-26-billion-of-ai-chip-revenue-for-next-quarter"
+        },
+        {
+          "name": "AI Stock Wire",
+          "url": "https://aistockwire.com/blog/broadcom-avgo-q4-fy2026-earnings-ai-target-125-billion-december-2026"
+        },
+        {
+          "name": "Investing.com",
+          "url": "https://www.investing.com/news/earnings/adobe-shares-fall-after-q4-beat-as-fy27-outlook-disappoints-5077409"
+        },
+        {
+          "name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-09/adobe-projects-sales-that-miss-expectations-on-ai-competition"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Nscale приостанавливает стройку AI-кампуса в Западной Вирджинии, где арендует мощности Anthropic",
+      "body": "Британский провайдер AI-облака Nscale, которого поддерживает Nvidia, 9 декабря сообщил, что начинает постепенно сворачивать строительство Monarch Compute Campus в Западной Вирджинии. Причина — деньги: «полное финансирование Monarch пока не обеспечено, а текущие рыночные условия требуют больше времени», — говорится в заявлении компании, которое приводит Reuters.\n\nГлавное:\n- остановка временная и поэтапная, стройку планируют возобновить после закрытия финансирования, которое ожидается в первом квартале 2027 года;\n- на кампусе арендует вычисления Anthropic: соглашения стоят до $44,6 млрд и покрывают 460 МВт;\n- в ноябрьской заявке на IPO Nscale писала, что для достройки первого здания ей нужно ещё $9–9,5 млрд;\n- по данным Reuters, компания думает перенести размещение акций на 2027 год.\n\nИнвесторы всё строже смотрят на дата-центры, которые строятся в долг, и неооблачным провайдерам всё труднее финансировать дорогие проекты.",
+      "primary_url": "https://srnnews.com/nscale-to-temporarily-pause-work-at-west-virginia-ai-campus-over-financing-delays/",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://srnnews.com/nscale-to-temporarily-pause-work-at-west-virginia-ai-campus-over-financing-delays/"
+        },
+        {
+          "name": "Nscale",
+          "url": "https://www.nscale.com/ai-infrastructure/monarch"
+        },
+        {
+          "name": "VKTR",
+          "url": "https://www.vktr.com/ai-market/nscale-says-it-needs-more-financing-to-deliver-on-446b-anthropic-deal/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Exa привлекла $500 млн при оценке $7 млрд, бельгийскую Odoo оценили в €10 млрд",
+      "body": "Exa, поисковик с собственным индексом и моделями, рассчитанный не на людей, а на AI-агентов, закрыла раунд D на $500 млн при оценке $7 млрд, сообщил Fortune 9 декабря. Раунд возглавил Menlo Ventures, участвовали TCV, Tiger Global, Evantic Capital и Sapphire Ventures. Семь месяцев назад, в раунде C, Exa оценивали в $2,2 млрд. По данным компании, у неё более 7 тыс. клиентов, среди них AWS, Cognition, Firefox, Vercel и Mercor.\n\nВ Европе бельгийский разработчик бизнес-софта Odoo получил оценку €10 млрд во вторичной сделке: существующие инвесторы General Atlantic и Summit Partners вложат €300 млн, сделка закроется в первом квартале 2027 года. В январе Odoo оценивали в €7 млрд; компания вкладывается в AI-агентов для малого и среднего бизнеса.",
+      "primary_url": "https://fortune.com/2026/12/09/exclusive-exa-search-engine-built-for-ai-agents-raises-500-million-series-d/",
+      "sources": [
+        {
+          "name": "Fortune",
+          "url": "https://fortune.com/2026/12/09/exclusive-exa-search-engine-built-for-ai-agents-raises-500-million-series-d/"
+        },
+        {
+          "name": "Tech.eu",
+          "url": "https://tech.eu/2026/12/09/belgian-software-scaleup-odoo-valued-at-eur10b-in-secondary-sale/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Британский регулятор CMA расследует, не мешает ли Meta чужим AI-агентам в WhatsApp",
+      "body": "9 декабря Управление по конкуренции и рынкам Великобритании (CMA) открыло расследование о возможном злоупотреблении доминирующим положением по Закону о конкуренции 1998 года. Регулятор проверит, не закрывает ли Meta пользователям WhatsApp доступ к конкурирующим AI-агентам.\n\nГлавное:\n- 23 ноября Meta запустила в Британии собственного агента Muse и дала к нему заметный доступ прямо из WhatsApp;\n- по словам CMA, одновременно Meta стала отключать и запрещать доступ к WhatsApp части конкурирующих агентов;\n- регулятор склоняется к временным мерам: вернуть прежние условия и позволить другим агентам работать в WhatsApp, пока идёт расследование;\n- решения о нарушении закона пока нет; Еврокомиссия ведёт похожее дело и уже ввела свои временные меры.\n\n«Нас беспокоит, что Meta может мешать потребителям пользоваться конкурирующими AI-агентами через WhatsApp», — заявила глава CMA Сара Карделл.",
+      "primary_url": "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp",
+      "sources": [
+        {
+          "name": "CMA",
+          "url": "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp"
+        },
+        {
+          "name": "CMA: материалы дела",
+          "url": "https://www.gov.uk/cma-cases/suspected-abuse-of-a-dominant-position-by-meta-in-relation-to-its-treatment-of-third-party-ai-assistants-and-agents-on-its-whatsapp-platform-in-the-uk"
+        },
+        {
+          "name": "AP",
+          "url": "https://www.usnews.com/news/business/articles/2026-12-09/meta-faces-uk-probe-into-allegations-that-it-restricts-access-to-third-party-ai-agents-via-whatsapp"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "ЕЦБ начал проверять, готовы ли банки к взлому шифрования с помощью AI и квантовых компьютеров",
+      "body": "Европейский центробанк начал оценивать, насколько банки еврозоны готовы к угрозам от мощного AI и квантовых вычислений, сообщил 9 декабря зампред Наблюдательного совета ЕЦБ Франк Элдерсон (по данным Reuters). Регулятор уже начал общаться с банками, чтобы понять уровень их готовности, и по итогам спланирует надзорные меры.\n\nГлавное:\n- опасение в том, что всё более сильный AI может находить слабости в распространённых криптостандартах, которые защищают онлайн-счета и платежи;\n- ЕЦБ разбирает планы по кибербезопасности, которые в июле запросил у руководителей крупных банков;\n- переход на постквантовую криптографию занимает годы, а угрозы не обязательно придут по предсказуемому графику, поэтому банкам нельзя ждать, сказал Элдерсон;\n- второй семинар с отраслью пройдёт в начале 2027 года, выводы по сектору опубликуют в первом квартале 2027-го;\n- в 2027 году ЕЦБ также усилит проверку кредитов, связанных с AI: прямое финансирование дата-центров — 1,2% корпоративных кредитов банков еврозоны, но у отдельных банков это заметная доля новых кредитов.",
+      "primary_url": "https://wtbx.com/2026/12/09/ecb-reviews-banks-readiness-for-ai-quantum-era-encryption-risks/",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://wtbx.com/2026/12/09/ecb-reviews-banks-readiness-for-ai-quantum-era-encryption-risks/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "TrendForce: ByteDance, Alibaba, Tencent и Baidu переходят на собственные AI-чипы",
+      "body": "Аналитики TrendForce 9 декабря разобрали, как четыре крупнейших облачных компании Китая уходят от Nvidia на фоне ужесточения экспортного контроля США.\n\nГлавное:\n- ByteDance: собственный чип Ada, по данным отраслевых источников, уже в массовом производстве, Ada 2S рассчитан на стойки по 256 чипов; к 2027 году свои процессоры могут закрыть почти половину потребности компании, а обучение идёт на Huawei Ascend — в начале года заказано около 250 тыс. штук почти на 30 млрд юаней;\n- Alibaba: чип T-Head Zhenwu M890 в этом году развёрнут массово, после 2027 года T-Head должна поставлять основную часть новых AI-чипов;\n- Tencent: чипы Zixiao должны составить 30% новых ускорителей в 2026 году, к концу года — 100 тыс. развёрнутых штук;\n- Baidu: Kunlunxin P800 в массовом производстве, M300 для больших мультимодальных моделей ожидается в 2027 году;\n- главные ограничители — нехватка памяти HBM3E и производственных мощностей: у SMIC дефицит ожидается как минимум до 2027 года.\n\nПараллельно ByteDance перестраивается под AI: по данным TechNode, CEO Лян Жубо лично возглавил подразделение базовых моделей Seed, а продуктовые, инженерные и алгоритмические команды Douyin, TikTok и Toutiao объединены.",
+      "primary_url": "https://www.trendforce.com/news/2026/12/09/deep-dive-beyond-nvidia-inside-the-custom-silicon-and-domestic-sourcing-strategies-of-chinas-four-cloud-giants",
+      "sources": [
+        {
+          "name": "TrendForce",
+          "url": "https://www.trendforce.com/news/2026/12/09/deep-dive-beyond-nvidia-inside-the-custom-silicon-and-domestic-sourcing-strategies-of-chinas-four-cloud-giants"
+        },
+        {
+          "name": "TechNode",
+          "url": "https://technode.com/2026/12/09/bytedance-reorganizes-for-ai-and-bets-on-homegrown-models/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://img.trendforce.com/blog/wp-content/uploads/2026/12/03144603/Alibaba-building-624x416.jpg"
+    },
+    {
+      "title": "OpenAI посчитала: медианный запрос к ChatGPT тратит 0,33 Вт·ч и 0,002 мл воды",
+      "body": "9 декабря OpenAI опубликовала оценку того, сколько энергии, воды и выбросов уходит на ответы ChatGPT и Codex. Расчёт основан на реальных запросах за июль 2026 года на чуть более чем четверти инференс-мощностей компании и учитывает охлаждение и резервное оборудование.\n\nГлавное:\n- медианный запрос — 0,33 Вт·ч, примерно 15 секунд работы телевизора, а средний — 2,9 Вт·ч: немногие тяжёлые запросы сильно тянут среднее вверх;\n- вода в дата-центре: медиана 0,002 мл, в среднем 0,97 мл; с учётом воды на выработку электричества (только площадки в США) — в среднем 11 мл;\n- выбросы: медиана 0,15 г CO₂-эквивалента, в среднем 1,5 г;\n- с марта по июль средний расход электричества на запрос снизился на 27%, воды в дата-центре — на 49%;\n- в расчёт не вошли обучение моделей, трафик API, строительство дата-центров и производство чипов.",
+      "primary_url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+      "sources": [
+        {
+          "name": "OpenAI",
+          "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://images.ctfassets.net/kftzwdyauwt9/7Aae6wokZ2a4HDnvg2n2sD/a3684220c0b37e946e680650fa819426/how-much-water-and-electricity-does-ai-use-social.png?w=1600&h=900&fit=fill"
+    },
+    {
+      "title": "ChatGPT начнёт предупреждать, обрывать чаты и замораживать аккаунты при устойчивом интересе к насилию",
+      "body": "9 декабря OpenAI ввела в ChatGPT новые меры против вреда, связанного с насилием. Их разработали вместе с организацией Moonshot, которая занимается профилактикой насилия: она привлекла клиницистов и специалистов по оценке угроз и проверяла ответы модели на реальных случаях.\n\nГлавное:\n- при устойчивой фиксации на насилии пользователь получает предупреждение прямо в чате;\n- если разговор вызывает опасения за безопасность других, он завершается и становится недоступен, а ChatGPT предлагает обратиться за поддержкой;\n- если тревожное поведение повторяется в разных чатах, аккаунт приостанавливают на 24 часа, в самых серьёзных случаях — удаляют;\n- родители подростков со связанными аккаунтами получают уведомления;\n- по оценке OpenAI, около 60% аккаунтов, дошедших до проверки экспертами, получили бы одну из мер ещё до неё, а при включённых мерах сообщений с признаками риска для других стало на 43% меньше.\n\nКомпания подчёркивает, что само обсуждение насилия не повод завершать чат: меры рассчитаны на настойчивый тревожный интерес.",
+      "primary_url": "https://openai.com/index/violence-interventions-in-chatgpt/",
+      "sources": [
+        {
+          "name": "OpenAI",
+          "url": "https://openai.com/index/violence-interventions-in-chatgpt/"
+        },
+        {
+          "name": "AI Weekly",
+          "url": "https://aiweekly.co/alerts/openai-adds-chatgpt-violence-interventions-with-moonshot"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://images.ctfassets.net/kftzwdyauwt9/6DVsyPAAqIbAIekonBYrY7/c3feed6f527e0580b14a9b3c8061d0b7/violence-interventions-in-chatgpt-social.png?w=1600&h=900&fit=fill"
+    },
+    {
+      "title": "OpenAI и Mazda: агенты Astra сами проектировали детали кузова и снижали аэродинамическое сопротивление",
+      "body": "OpenAI 9 декабря рассказала о совместной работе с Mazda: агент Astra, работающий через Codex, сам вёл инженерные задачи в профессиональных программах — проектировал в Siemens NX, строил сетки в HyperMesh и запускал симуляции.\n\nГлавное:\n- после десятков итераций агент нашёл форму крэш-бокса (энергопоглощающего элемента), который поглощает почти вдвое больше энергии, чем прямоугольная заготовка, при меньшем весе и той же пиковой нагрузке;\n- за 24 часа он перебрал десятки форм передней панели и на 12,8% снизил локальный дефицит давления, но более точная симуляция показала рост общего сопротивления машины;\n- после этого четыре команды по четыре агента работали со всем кузовом Mazda CX-5 2017 года и нашли вариант, у которого расчётное сопротивление на 9,3% ниже исходного;\n- на суррогатных моделях, обученных на датасете DrivAerML из 500 машин, Astra за четыре часа провела более 1200 испытаний.",
+      "primary_url": "https://openai.com/index/mazda-openai-automotive-design-astra/",
+      "sources": [
+        {
+          "name": "OpenAI",
+          "url": "https://openai.com/index/mazda-openai-automotive-design-astra/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://images.ctfassets.net/kftzwdyauwt9/1bnaBYCERiCxW37ZXdSIFr/77e342c3a6ef97573d2b02a24a586029/mazda-openai-automotive-design-astra-social.png?w=1600&h=900&fit=fill"
+    },
+    {
+      "title": "Meta FAIR открыла Universal Brain Model — одну модель для пяти типов записей активности мозга",
+      "body": "Исследователи Meta FAIR 9 декабря выложили Universal Brain Model — фундаментальную модель, которая работает с ЭЭГ, МЭГ, внутричерепной ЭЭГ, фМРТ и fNIRS. Для каждого типа сигнала есть свой входной адаптер, дальше данные обрабатывает общий трансформер.\n\nГлавное:\n- модель предобучена на 113 тыс. часов записей из 526 исследований с участием более 35 тыс. человек;\n- на бенчмарке NeuralBench (74 задачи, 60 моделей для сравнения) она заняла первое место на всех пяти типах устройств;\n- примеры результатов: 79% точности при определении стадий сна, 75% при обнаружении эпилептических приступов (при одной ложной тревоге в час), 71% при наборе текста по сигналам МЭГ;\n- выложены веса четырёх размеров, примерно от 46 до 130 млн параметров, код и туториалы; лицензия CC BY-NC 4.0, только для исследований.",
+      "primary_url": "https://github.com/facebookresearch/universal-brain",
+      "sources": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/facebookresearch/universal-brain"
+        },
+        {
+          "name": "Hugging Face",
+          "url": "https://huggingface.co/facebook/universal-brain-base"
+        },
+        {
+          "name": "AlphaSignal",
+          "url": "https://alphasignal.ai/model/meta-s-universal-brain-reads-five-brain-signal-types-with-one-open-model"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "guides": [
+    {
+      "title": "Асинхронные инструменты в Claude API: модель не ждёт медленный вызов",
+      "body": "9 декабря Anthropic добавила в Messages API асинхронные инструменты. Если инструмент работает долго, приложение может сразу ответить блоком tool_result со статусом \"running\", а сам результат прислать, когда он будет готов. Claude тем временем продолжает работу.\n\nКак включить:\n- объявите в tools новый инструмент ожидания: Claude вызовет его, когда до прихода результата ему больше нечего делать и говорить;\n- поддерживает ли модель такие инструменты, проверьте через Models API по полю capabilities.async_tools.supported;\n- чтобы получить типы, обновите SDK до последней версии;\n- в Claude Managed Agents асинхронные инструменты доступны в бете: задайте async_tools: {\"type\": \"enabled\"} при создании сессии, и агент будет отвечать на сообщения, пока работают инструменты.\n\nВ том же обновлении у пользовательских инструментов в Managed Agents появились политики разрешений: auto — сервер проверяет каждый вызов, always_ask — каждый вызов подтверждаете вы.",
+      "primary_url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "sources": [
+        {
+          "name": "Anthropic",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Как подключить подписку Google AI Ultra к Amp, OpenCode и другим агентам для кода",
+      "body": "Google 9 декабря запустила пилот: подписчики Google AI Ultra получают отдельный месячный лимит на модели Gemini 4 в семи сторонних агентах для программирования — Amp, fx от Vercel, Hermes Agent, omp, OpenClaw, OpenCode и Pi. Лимит не расходует квоты в Antigravity, приложении Gemini и AI Studio. Пилот продлится до 9 января 2027 года.\n\nКак подключить:\n- в настройках поставщика моделей в приложении выберите вариант Google AI Ultra;\n- в открывшемся окне браузера выберите личный аккаунт Google и нажмите Connect;\n- вернитесь в приложение и выберите модель: Gemini 4 Neon, Carbon, Hydrogen или Gemini 3.5 Flash-Lite.\n\nОграничения: участвуют только индивидуальные подписчики Ultra и управляющие семейной подпиской, аккаунты Workspace, Pro и Plus — нет. Доступ даётся только для инференса, без Gmail и Drive. Когда лимит кончится, можно подключить ключ Gemini API; для рабочего кода Google советует платный ключ. Входить через логин Antigravity или неофициальные плагины запрещено условиями.",
+      "primary_url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+      "sources": [
+        {
+          "name": "Google",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/google-ai-ultra-3p-hero-2784x1566_UAm5GAB.width-1300.png"
+    }
+  ]
+}
