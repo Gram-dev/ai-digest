@@ -3,7 +3,7 @@
   "date": "2026-12-10",
   "generated_at": "2026-12-10T07:28:07+03:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Google открыла бизнес-агента Gemini компаниям по всему миру и встроила в него Claude, Nvidia в отложенном отчёте предупредила о возможных крупных штрафах за поставки чипов, а в оборонный бюджет США вписали жёсткие правила экспорта AI-чипов, против которых выступил Пекин. На рынке Broadcom подняла прогноз AI-выручки на 2027 год до $125 млрд, а Nscale из-за нехватки денег приостанавливает стройку кампуса, где арендует мощности Anthropic.",
   "opinions": [
     {
@@ -46,7 +46,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-agent-hero-enterprise-thumbnail.width-1300.png"
+      "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-agent-hero-enterprise-thumbnail.width-1300.png",
+      "media": {
+        "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-agent-hero-enterprise-thumbnail.width-1300.png",
+        "image_page": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+        "video": null
+      }
     },
     {
       "title": "Nvidia сдала отложенный квартальный отчёт и предупредила о возможных «существенных» штрафах",
@@ -67,7 +72,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "В оборонный бюджет США вписали жёсткие правила экспорта AI-чипов, Пекин выразил протест",
@@ -92,7 +102,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://rules.house.gov/profiles/evo/assets/images/Seal_of_the_United_States_House_of_Representatives.png",
+        "image_page": "https://rules.house.gov/bill/119/NDAA-FY-27",
+        "video": null
+      }
     },
     {
       "title": "Broadcom подняла прогноз AI-выручки на 2027 год до $125 млрд, Adobe разочаровала инвесторов",
@@ -121,7 +136,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Nscale приостанавливает стройку AI-кампуса в Западной Вирджинии, где арендует мощности Anthropic",
@@ -142,7 +162,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.srnnews.com/media/2026/12/1796868309338366kjdofPwlGm.jpg?x96505",
+        "image_page": "https://srnnews.com/nscale-to-temporarily-pause-work-at-west-virginia-ai-campus-over-financing-delays/",
+        "video": null
+      }
     },
     {
       "title": "Exa привлекла $500 млн при оценке $7 млрд, бельгийскую Odoo оценили в €10 млрд",
@@ -159,7 +184,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Британский регулятор CMA расследует, не мешает ли Meta чужим AI-агентам в WhatsApp",
@@ -180,7 +210,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.gov.uk/assets/frontend/govuk-opengraph-image-4196a4d6333cf92aaf720047f56cfd91b3532d7635fc21ebcf0d5897df6b5f77.png",
+        "image_page": "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp",
+        "video": null
+      }
     },
     {
       "title": "ЕЦБ начал проверять, готовы ли банки к взлому шифрования с помощью AI и квантовых компьютеров",
@@ -193,7 +228,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-12/09/2026-12-09T173152Z_1_LYNXMPEMB81NZ_RTROPTP_3_ECB-BOARD-CANDIDATES.JPG",
+        "image_page": "https://wtbx.com/2026/12/09/ecb-reviews-banks-readiness-for-ai-quantum-era-encryption-risks/",
+        "video": null
+      }
     },
     {
       "title": "TrendForce: ByteDance, Alibaba, Tencent и Baidu переходят на собственные AI-чипы",
@@ -211,7 +251,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://img.trendforce.com/blog/wp-content/uploads/2026/12/03144603/Alibaba-building-624x416.jpg"
+      "image_url": "https://img.trendforce.com/blog/wp-content/uploads/2026/12/03144603/Alibaba-building-624x416.jpg",
+      "media": {
+        "image": "https://img.trendforce.com/blog/wp-content/uploads/2026/12/03144603/Alibaba-building-624x416.jpg",
+        "image_page": "https://www.trendforce.com/news/2026/12/09/deep-dive-beyond-nvidia-inside-the-custom-silicon-and-domestic-sourcing-strategies-of-chinas-four-cloud-giants",
+        "video": null
+      }
     },
     {
       "title": "OpenAI посчитала: медианный запрос к ChatGPT тратит 0,33 Вт·ч и 0,002 мл воды",
@@ -225,7 +270,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://images.ctfassets.net/kftzwdyauwt9/7Aae6wokZ2a4HDnvg2n2sD/a3684220c0b37e946e680650fa819426/how-much-water-and-electricity-does-ai-use-social.png?w=1600&h=900&fit=fill"
+      "image_url": "https://images.ctfassets.net/kftzwdyauwt9/7Aae6wokZ2a4HDnvg2n2sD/a3684220c0b37e946e680650fa819426/how-much-water-and-electricity-does-ai-use-social.png?w=1600&h=900&fit=fill",
+      "media": {
+        "image": "https://images.ctfassets.net/kftzwdyauwt9/7Aae6wokZ2a4HDnvg2n2sD/a3684220c0b37e946e680650fa819426/how-much-water-and-electricity-does-ai-use-social.png?w=1600&h=900&fit=fill",
+        "image_page": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/",
+        "video": null
+      }
     },
     {
       "title": "ChatGPT начнёт предупреждать, обрывать чаты и замораживать аккаунты при устойчивом интересе к насилию",
@@ -243,7 +293,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://images.ctfassets.net/kftzwdyauwt9/6DVsyPAAqIbAIekonBYrY7/c3feed6f527e0580b14a9b3c8061d0b7/violence-interventions-in-chatgpt-social.png?w=1600&h=900&fit=fill"
+      "image_url": "https://images.ctfassets.net/kftzwdyauwt9/6DVsyPAAqIbAIekonBYrY7/c3feed6f527e0580b14a9b3c8061d0b7/violence-interventions-in-chatgpt-social.png?w=1600&h=900&fit=fill",
+      "media": {
+        "image": "https://images.ctfassets.net/kftzwdyauwt9/6DVsyPAAqIbAIekonBYrY7/c3feed6f527e0580b14a9b3c8061d0b7/violence-interventions-in-chatgpt-social.png?w=1600&h=900&fit=fill",
+        "image_page": "https://openai.com/index/violence-interventions-in-chatgpt/",
+        "video": null
+      }
     },
     {
       "title": "OpenAI и Mazda: агенты Astra сами проектировали детали кузова и снижали аэродинамическое сопротивление",
@@ -257,7 +312,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://images.ctfassets.net/kftzwdyauwt9/1bnaBYCERiCxW37ZXdSIFr/77e342c3a6ef97573d2b02a24a586029/mazda-openai-automotive-design-astra-social.png?w=1600&h=900&fit=fill"
+      "image_url": "https://images.ctfassets.net/kftzwdyauwt9/1bnaBYCERiCxW37ZXdSIFr/77e342c3a6ef97573d2b02a24a586029/mazda-openai-automotive-design-astra-social.png?w=1600&h=900&fit=fill",
+      "media": {
+        "image": "https://images.ctfassets.net/kftzwdyauwt9/1bnaBYCERiCxW37ZXdSIFr/77e342c3a6ef97573d2b02a24a586029/mazda-openai-automotive-design-astra-social.png?w=1600&h=900&fit=fill",
+        "image_page": "https://openai.com/index/mazda-openai-automotive-design-astra/",
+        "video": null
+      }
     },
     {
       "title": "Meta FAIR открыла Universal Brain Model — одну модель для пяти типов записей активности мозга",
@@ -278,7 +338,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://opengraph.githubassets.com/f871c4a1d72a9be57e5654d0af7e2e13582734188767fd037bbf082632966311/facebookresearch/universal-brain",
+        "image_page": "https://github.com/facebookresearch/universal-brain",
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -293,7 +358,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://platform.claude.com/web-api/og/docs/en/release-notes/overview?design-rev=5",
+        "image_page": "https://platform.claude.com/docs/en/release-notes/overview",
+        "video": null
+      }
     },
     {
       "title": "Как подключить подписку Google AI Ultra к Amp, OpenCode и другим агентам для кода",
@@ -307,7 +377,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/google-ai-ultra-3p-hero-2784x1566_UAm5GAB.width-1300.png"
+      "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/google-ai-ultra-3p-hero-2784x1566_UAm5GAB.width-1300.png",
+      "media": {
+        "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/google-ai-ultra-3p-hero-2784x1566_UAm5GAB.width-1300.png",
+        "image_page": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+        "video": null
+      }
     }
   ]
 }
