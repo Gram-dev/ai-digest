@@ -3,7 +3,7 @@
   "date": "2026-12-11",
   "generated_at": "2026-12-11T07:13:55+03:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Главное за 10 декабря: Дженсен Хуанг пообещал Конгрессу, что Nvidia будет оставаться владельцем систем, которые поставляет за рубеж, DeepSeek, по данным Reuters, метит в IPO с оценкой около $250 млрд, а TIME назвал человеком года Дарио Амодеи. Регуляторы тоже не молчали: британский AISI выпустил первые практики для фронтирных лабораторий, апелляционный суд не дал Getty выиграть у Stability AI, а Китай и ЕС заговорили о защите работников от AI.",
   "opinions": [
     {
@@ -51,7 +51,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Reuters: DeepSeek рассчитывает на оценку около $250 млрд при IPO в Шанхае",
@@ -72,7 +77,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://storage.googleapis.com/media.mwcradio.com/mimesis/2026-12/10/2026-12-10T091236Z_2_LYNXMPEMB90TY_RTROPTP_3_CHINA-DEEPSEEK-IPO.JPG",
+        "image_page": "https://kfgo.com/2026/12/10/exclusive-deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say/",
+        "video": null
+      }
     },
     {
       "title": "TIME назвал человеком 2026 года Дарио Амодеи",
@@ -89,7 +99,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Пекин впервые связал AI с занятостью в главных экономических планах на 2027 год",
@@ -106,7 +121,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.news.cn/fortune/20261211/13457cfeb0c3483da82b961ba157f635/zxcode_2026121113457cfeb0c3483da82b961ba157f635.jpg",
+        "image_page": "https://www.news.cn/fortune/20261211/13457cfeb0c3483da82b961ba157f635/c.html",
+        "video": null
+      }
     },
     {
       "title": "Апелляционный суд Великобритании: веса Stable Diffusion не являются контрафактной копией фото Getty",
@@ -127,7 +147,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Британский AISI опубликовал первые три черновика практик безопасности для фронтирных лабораторий",
@@ -148,7 +173,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a48/6b1a84ca33d6207d3d756a2b_Copy%20of%20Metacard%20(37).png",
+        "image_page": "https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices",
+        "video": null
+      }
     },
     {
       "title": "Axios: силовики США считают офисы фронтирных лабораторий плохо защищёнными от шпионажа",
@@ -161,7 +191,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Еврокомиссия готовит закон, по которому решение об увольнении должен принимать человек, а не AI",
@@ -182,7 +217,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Black Forest Labs купила швейцарский стартап mimic и запускает подразделение робототехники",
@@ -199,7 +239,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://bfl.ai/api/og/blog/black-forest-labs-acquires-mimic-robotics",
+        "image_page": "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics",
+        "video": null
+      }
     },
     {
       "title": "ZaiNar привлекла $190 млн при оценке $3,5 млрд, Runlayer — $90 млн на контроль AI-агентов",
@@ -217,7 +262,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://mmx.prnewswire.com/media/MS2051310/ZaiNar-Logo.jpg?id=OA3124125&p=facebook"
+      "image_url": "https://mmx.prnewswire.com/media/MS2051310/ZaiNar-Logo.jpg?id=OA3124125&p=facebook",
+      "media": {
+        "image": "https://mmx.prnewswire.com/media/MS2051310/ZaiNar-Logo.jpg?id=OA3124125&p=facebook",
+        "image_page": "https://www.prnewswire.com/news-releases/zainar-raises-190-million-at-3-5-billion-valuation-to-build-the-missing-infrastructure-for-physical-ai-302962655.html",
+        "video": null
+      }
     },
     {
       "title": "OpenAI и Anthropic дают по $100 млн фонду, который должен оживить стройку жилья в Сан-Франциско",
@@ -234,7 +284,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Implan: нехватка вакансий для молодых из-за AI стоит экономике США $11 млрд в год",
@@ -251,7 +306,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://qz.com/cdn-cgi/image/width=1200,height=630,fit=cover,quality=85,format=auto/https://assets.qz.com/media/entry-level-jobs-1200x630.jpg",
+        "image_page": "https://qz.com/ai-entry-level-job-losses-us-economy-implan-121026",
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -270,7 +330,17 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://blog.github.com/changelog-social/new-releases.jpg",
+        "image_page": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+        "video": {
+          "kind": "file",
+          "url": "https://blog.github.com/media/changelog/programmatic-tool-calling-in-github-copilot/programmatic-tool-calling.mp4",
+          "mime": "video/mp4",
+          "poster": "https://blog.github.com/media/changelog/programmatic-tool-calling-in-github-copilot/programmatic-tool-calling-poster.png"
+        }
+      }
     },
     {
       "title": "Claude Duet без листа ожидания: кому доступен и что нужно знать перед включением",
@@ -291,7 +361,16 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://claude.com/resources/articles/claude-duet-waitlist-lifted/opengraph-image/og",
+        "image_page": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+        "video": {
+          "kind": "youtube",
+          "id": "EGV79NQS7O0",
+          "url": "https://www.youtube.com/watch?v=EGV79NQS7O0"
+        }
+      }
     }
   ]
 }
