@@ -3,7 +3,7 @@
   "date": "2026-12-11",
   "generated_at": "2026-12-11T07:42:07+03:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Атаки на системы пособий по безработице задели как минимум 17 штатов США: власти называют их проведёнными с помощью ИИ, а в учётках заявителей меняли почту и банковские реквизиты. Microsoft выпустила внеплановый патч для атакуемой уязвимости в IIS, и CISA внесла её в KEV вместе с атакуемыми уязвимостями в FortiManager и PAN-OS. По данным F6, NemesIIS добралась до российских организаций; «Ростелеком» закупает платформу на 20 тысяч ловушек — в разборе дня объясняем, как SOC использует honeytokens.",
   "incidents": [
     {
@@ -36,6 +36,11 @@
         ],
         "logs": "При захвате учёток главные данные — журналы самого приложения.\n- Журнал входов портала: много успешных входов с одного IP или ASN в разные учётки, входы из хостингов и VPN, нетипичные user-agent.\n- Журнал изменений профиля: смена почты, телефона и банковских реквизитов вскоре после входа с нового устройства, особенно серией по многим учёткам.\n- API и выгрузки: всплеск запросов на экспорт данных, необычный объём ответов.\n- Серверы подрядчиков: новые процессы и исходящие соединения на машинах, через которые идут платежи.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://cdn.abcotvs.com/dip/images/20142393_121026-wpvi-unemployment-cyberattack-12p-pkg-video-vid.jpg?w=1600",
+        "image_page": "https://abc7.com/story/us-labor-department-says-investigating-ai-assisted-attacks-hit-state-unemployment-systems/20142431/",
+        "video": null
       }
     },
     {
@@ -65,6 +70,11 @@
         ],
         "logs": "Подготовка к шифрованию обычно видна заранее.\n- Windows Security 4624/4625 и журналы VPN: входы администраторов с необычных хостов и в нерабочее время.\n- Sysmon 1 / 4688: vssadmin, wmic shadowcopy, bcdedit — удаление теневых копий и отключение восстановления.\n- EDR: массовое переименование файлов и одинаковые записки с требованием выкупа на многих хостах.\n- Прокси и NetFlow: крупные исходящие передачи перед шифрованием — признак двойного вымогательства.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://cms.therecord.media/uploads/padlock_1_abd8ec786c.jpg",
+        "image_page": "https://therecord.media/germany-ransomware-blacksuit-chaos",
+        "video": null
       }
     },
     {
@@ -90,6 +100,11 @@
         ],
         "logs": "Если есть подозрение на выгрузку каталога Entra ID:\n- Журналы входа Entra ID (SigninLogs): входы в Microsoft Graph и PowerShell-модули от учёток, которые раньше ими не пользовались; новые IP и устройства.\n- Microsoft Graph activity logs: длинные серии постраничных запросов к /users и /groups — признак массового перечисления.\n- Журнал аудита Entra ID: новые приложения, согласия (consent) и секреты сервисных субъектов.\n- После утечки: рост фишинга и password spraying по адресам из каталога на почтовом шлюзе и в журналах входа.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://cms.therecord.media/uploads/nescafe_daniele_d_andreti_unsplash_1bb2fb654f.jpg",
+        "image_page": "https://therecord.media/nestle-data-breach-two-groups-claim-hack",
+        "video": null
       }
     },
     {
@@ -137,6 +152,11 @@
         ],
         "logs": "- Почтовый шлюз: PDF во вложениях к письмам-жалобам и ссылки «на Google Drive», которые ведут не на drive.google.com.\n- Прокси: скачивание .exe сразу после открытия PDF, домены-двойники облачных хранилищ.\n- Sysmon 13 (реестр): новое значение в HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run, указывающее на python.exe, pythonw.exe или exe из AppData.\n- Sysmon 1 и 3: python.exe или pythonw.exe из профиля пользователя на машине, где Python не ставили, и его регулярные исходящие соединения.",
         "ioc_url": "https://www.fortinet.com/blog/threat-research/malicious-customer-complaints-deliver-a-new-rmm-tool-and-purehvnc-rat"
+      },
+      "media": {
+        "image": "https://hackread.com/wp-content/uploads/2026/12/hackers-pose-customers-emails-purehvnc-malware-3.jpg",
+        "image_page": "https://hackread.com/hackers-pose-customers-emails-purehvnc-malware/",
+        "video": null
       }
     },
     {
@@ -183,6 +203,11 @@
         ],
         "logs": "- IIS (W3C): длинные URI с «/.../», cookieless-токенами вида /(X(...))/ и юникод-разделителями; по данным Unit 42, успешная атака может записаться как HTTP 500.\n- Sysmon 1 / 4688: w3wp.exe запускает cmd.exe, powershell.exe, certutil.exe или неподписанные exe; связка w3wp.exe → vbc.exe.\n- Windows Security 4720 и 4732: новая локальная учётка на веб-сервере и её добавление в администраторы.\n- Файлы: новые .aspx в каталогах сайта и в Temporary ASP.NET Files.",
         "ioc_url": "https://www.cynet.com/blog/beyond-recon-what-cynet-telemetry-reveals-about-nemesiis-cve-2026-142748-ransomware-staging-artex-fleet-and-active-post-exploitation/"
+      },
+      "media": {
+        "image": "https://www.securitylab.ru/upload/iblock/2e5/0nxm8enxw5fnfo4dvbdz9exd5xz9vlnx.jpg",
+        "image_page": "https://www.securitylab.ru/news/585379.php",
+        "video": null
       }
     },
     {
@@ -217,6 +242,11 @@
         ],
         "logs": "- NetFlow/sFlow и пограничные маршрутизаторы: резкий рост pps и bps, всплеск UDP-отражений (DNS, NTP) на один адрес.\n- WAF и журналы веб-сервера: лавина однотипных запросов к тяжёлым страницам (поиск, авторизация, корзина), рост ответов 5xx и времени ответа.\n- Во время атаки не забывайте про остальное: входы администраторов, VPN, новые процессы на серверах — DDoS может прикрывать проникновение.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://www.anti-malware.ru/files/images/source/ddos-monitor-600x450.png",
+        "image_page": "https://www.anti-malware.ru/news/2026-12-10-124824/52353",
+        "video": null
       }
     }
   ],
@@ -247,7 +277,12 @@
       "cvss": "8.1",
       "exploited": true,
       "patch": "Внеплановые обновления Windows от 10 декабря: например, KB5143584 для Windows Server 2022, KB5143580 для Windows Server 2025, KB5143582 для Windows Server 2019. Защита работает только после перезагрузки, если пакет её требует.",
-      "detect": "В журналах IIS и WAF ищите необычные формы путей: точки и пробелы в конце, двойные слэши, %5c, точки с запятой, ::$DATA, короткие имена 8.3 (~1). Самый показательный признак — тот же клиент получает 302/401/403 на обычный путь и 200 на его «эквивалентный» вариант, а также ответы 200 на закрытые страницы с пустым полем cs-username. IIS пишет уже декодированный путь, поэтому закодированные варианты видны только в журналах прокси или WAF. После взлома: w3wp.exe запускает оболочки и создаёт новые .aspx, .ashx или .config."
+      "detect": "В журналах IIS и WAF ищите необычные формы путей: точки и пробелы в конце, двойные слэши, %5c, точки с запятой, ::$DATA, короткие имена 8.3 (~1). Самый показательный признак — тот же клиент получает 302/401/403 на обычный путь и 200 на его «эквивалентный» вариант, а также ответы 200 на закрытые страницы с пустым полем cs-username. IIS пишет уже декодированный путь, поэтому закодированные варианты видны только в журналах прокси или WAF. После взлома: w3wp.exe запускает оболочки и создаёт новые .aspx, .ashx или .config.",
+      "media": {
+        "image": "https://www.tenable.com/sites/default/files/styles/640x360/public/images/articles/CVE-2026-105519-microsoft-iis-zero-day-vulnerability-exploited.png?itok=VnKX2z1a",
+        "image_page": "https://tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched",
+        "video": null
+      }
     },
     {
       "title": "FortiManager и FortiAnalyzer: обход аутентификации с выполнением команд уже атакуют",
@@ -279,7 +314,12 @@
       "cvss": "9.6",
       "exploited": true,
       "patch": "FortiManager и FortiAnalyzer (включая Cloud) 8.0.3 и 7.6.9. Временно: пускать к интерфейсу управления только адреса администраторов (local-in policy, trusted hosts) или отключить HTTP/HTTPS-интерфейс.",
-      "detect": "Fortinet называет признаком компрометации файл /tmp/a_auth_keys.bak — проверить его можно командой diagnose system filesystem list tmp. В журналах: обращения к веб-интерфейсу управления с внешних адресов, входы и изменения конфигурации, которых не делали администраторы, новые администраторы, массовые изменения политик на FortiGate, пришедшие с FortiManager."
+      "detect": "Fortinet называет признаком компрометации файл /tmp/a_auth_keys.bak — проверить его можно командой diagnose system filesystem list tmp. В журналах: обращения к веб-интерфейсу управления с внешних адресов, входы и изменения конфигурации, которых не делали администраторы, новые администраторы, массовые изменения политик на FortiGate, пришедшие с FortiManager.",
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiJtjpJkItEOOfW_eIoZxHaHMo3JyUIb8XNeAJ5oGRn-pOVdr6x7GOiG0e_lcbYVEjxybKm9J5oXAZ5qxKlCHTdZ0prvzRDK_JYTHFMDOkeSzHNwnMsezPH3Ibqcthf5PC_IIyZ8tltlaScDckMl0gKCkW-zVT52afn14aGd4Zap-7mwkkOlhYp-pKj50O7/s1600/forti.jpg",
+        "image_page": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html",
+        "video": null
+      }
     },
     {
       "title": "PAN-OS: атакующие пробуют уязвимость в SAML, которая перезагружает межсетевой экран",
@@ -303,7 +343,12 @@
       "cvss": "8.3",
       "exploited": true,
       "patch": "Обновить PAN-OS до исправленных версий (например, 12.2.4-h5, 11.2.16-h4, 11.1.16-h8, 10.2.18-h16 — полный список в бюллетене вендора). Временно: доступ к интерфейсу управления и User-ID Authentication Portal только из доверенных внутренних сетей; по словам вендора, это снижает риск лишь частично.",
-      "detect": "Следите за неожиданными перезагрузками межсетевых экранов и переходом в maintenance mode (системный журнал, мониторинг доступности), всплесками ошибок SAML-аутентификации и SAML-ответами с внешних адресов к порталу аутентификации, а также за необычными запросами самого межсетевого экрана к внутренним сервисам."
+      "detect": "Следите за неожиданными перезагрузками межсетевых экранов и переходом в maintenance mode (системный журнал, мониторинг доступности), всплесками ошибок SAML-аутентификации и SAML-ответами с внешних адресов к порталу аутентификации, а также за необычными запросами самого межсетевого экрана к внутренним сервисам.",
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj48H28WYrEKBb0bxDdo8zArSZx7yHVix4G8d-r8dIOc-fYXVt37XAbpxfuuH3v9rvMV4rq3_Jeg9hrnWfHT_qpgNAN_h30pDSFLOwnlFeOEgOwMmcdb_bd5Jn2v9UO_BKtOlFC7WD3sNLSqxiTn4_FIrTx-up2zNumkcFt0w_apJtQS1SlorHifmHEBFIk/s1600/paloalto-net.jpg",
+        "image_page": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html",
+        "video": null
+      }
     },
     {
       "title": "Positive Technologies признала трендовой уязвимость Outlook, через которую утекает NTLM-хэш",
@@ -330,7 +375,12 @@
       "cvss": "6.5",
       "exploited": true,
       "patch": "Ноябрьские обновления Office от 10 ноября для Microsoft 365 Apps, Office LTSC 2021 и 2024; для Office 2016 и 2019 исправления нет. Дополнительно: запрет исходящего SMB (TCP 445 и 139) в интернет, ограничение исходящего NTLM, группа Protected Users для привилегированных учёток.",
-      "detect": "Ищите соединения outlook.exe с внешними адресами по портам 445 и 139 (межсетевой экран, Sysmon 3); запуск rundll32.exe с davclnt.dll и DavSetCookie — признак отката на WebDAV; событие 8001 в журнале Microsoft-Windows-NTLM/Operational об исходящей NTLM-аутентификации к внешнему серверу. Полезна корреляция: открытие вложения .msg или .oft и внешнее SMB-соединение в течение нескольких минут."
+      "detect": "Ищите соединения outlook.exe с внешними адресами по портам 445 и 139 (межсетевой экран, Sysmon 3); запуск rundll32.exe с davclnt.dll и DavSetCookie — признак отката на WebDAV; событие 8001 в журнале Microsoft-Windows-NTLM/Operational об исходящей NTLM-аутентификации к внешнему серверу. Полезна корреляция: открытие вложения .msg или .oft и внешнее SMB-соединение в течение нескольких минут.",
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     }
   ],
   "tools": [
@@ -346,7 +396,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://www.anti-malware.ru/files/images/source/rostelecom-decoys-600x450.png"
+      "image_url": "https://www.anti-malware.ru/files/images/source/rostelecom-decoys-600x450.png",
+      "media": {
+        "image": "https://www.anti-malware.ru/files/images/source/rostelecom-decoys-600x450.png",
+        "image_page": "https://www.anti-malware.ru/news/2026-12-10-111332/52342",
+        "video": null
+      }
     }
   ],
   "deep_dive": {
