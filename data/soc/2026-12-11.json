@@ -1,0 +1,417 @@
+{
+  "number": 11,
+  "date": "2026-12-11",
+  "generated_at": "2026-12-11T07:42:07+03:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Атаки на системы пособий по безработице задели как минимум 17 штатов США: власти называют их проведёнными с помощью ИИ, а в учётках заявителей меняли почту и банковские реквизиты. Microsoft выпустила внеплановый патч для атакуемой уязвимости в IIS, и CISA внесла её в KEV вместе с атакуемыми уязвимостями в FortiManager и PAN-OS. По данным F6, NemesIIS добралась до российских организаций; «Ростелеком» закупает платформу на 20 тысяч ловушек — в разборе дня объясняем, как SOC использует honeytokens.",
+  "incidents": [
+    {
+      "title": "США: атаки на системы пособий по безработице затронули как минимум 17 штатов",
+      "body": "По данным AP, атаки задели системы страхования по безработице как минимум в 17 штатах, и минимум семь из них отключили порталы — среди них Канзас, Мэриленд, Миссури, Нью-Джерси, Техас и Висконсин. Айова на время вывела из работы систему платежей из-за «подозрительной активности» на сервере подрядчика. Министерство труда США расследует атаки, которые описывают как проведённые с помощью ИИ (AI-assisted).\n\nШтаты заметили всплеск заявок от имени умерших и необычно много изменений почты и банковских реквизитов в учётках заявителей. Нью-Джерси сообщил, что его защита остановила несколько попыток выгрузить данные заявителей. Подтверждённой утечки пока нет. Урок для SOC: мошенничество через захват учёток видно не только в журналах входа, но и в журналах бизнес-операций.",
+      "primary_url": "https://abc7.com/story/us-labor-department-says-investigating-ai-assisted-attacks-hit-state-unemployment-systems/20142431/",
+      "sources": [
+        {
+          "name": "AP (ABC7)",
+          "url": "https://abc7.com/story/us-labor-department-says-investigating-ai-assisted-attacks-hit-state-unemployment-systems/20142431/"
+        },
+        {
+          "name": "Stateline (Eurasia Review)",
+          "url": "https://www.eurasiareview.com/11122026-at-least-17-state-unemployment-systems-hit-by-ai-cyberattacks/"
+        },
+        {
+          "name": "FOX45 Baltimore",
+          "url": "https://foxbaltimore.com/news/local/maryland-unemployment-portal-offline-cyberattack"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1078",
+            "name": "Valid Accounts",
+            "url": "https://attack.mitre.org/techniques/T1078/"
+          }
+        ],
+        "logs": "При захвате учёток главные данные — журналы самого приложения.\n- Журнал входов портала: много успешных входов с одного IP или ASN в разные учётки, входы из хостингов и VPN, нетипичные user-agent.\n- Журнал изменений профиля: смена почты, телефона и банковских реквизитов вскоре после входа с нового устройства, особенно серией по многим учёткам.\n- API и выгрузки: всплеск запросов на экспорт данных, необычный объём ответов.\n- Серверы подрядчиков: новые процессы и исходящие соединения на машинах, через которые идут платежи.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Германия и Украина ударили по Chaos — группировке, которую считают наследницей Royal и BlackSuit",
+      "body": "Полиция и прокуратура Нижней Саксонии объявили, что отключили онлайн-инфраструктуру вымогателей Chaos. По версии следствия, это та же команда, что раньше работала под именами Royal и BlackSuit. Украинская киберполиция в ноябре провела 70 обысков и задержала четырёх подозреваемых в возрасте 24–34 лет, ещё минимум трое на свободе. Операция «Шах и мат» (Checkmate) продолжает удары по BlackSuit в июле 2025 года и по сайтам Chaos в апреле и ноябре 2026-го.\n\nChaos появилась в феврале–марте 2025 года и работала в стиле big game hunting, в основном против компаний США. С ней связывают больше 670 жертв, из них 40 в Германии; по данным The Record, суммарные требования выкупа превысили 500 млн долларов. Урок для SOC: название группировки меняется, а приёмы остаются, поэтому детект строят на поведении, а не на имени.",
+      "primary_url": "https://therecord.media/germany-ransomware-blacksuit-chaos",
+      "sources": [
+        {
+          "name": "The Record",
+          "url": "https://therecord.media/germany-ransomware-blacksuit-chaos"
+        },
+        {
+          "name": "Volksstimme (dpa)",
+          "url": "https://www.volksstimme.de/panorama/schachmatt-ermittler-stoppen-online-erpresser-4370188"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://cms.therecord.media/uploads/padlock_1_abd8ec786c.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1486",
+            "name": "Data Encrypted for Impact",
+            "url": "https://attack.mitre.org/techniques/T1486/"
+          }
+        ],
+        "logs": "Подготовка к шифрованию обычно видна заранее.\n- Windows Security 4624/4625 и журналы VPN: входы администраторов с необычных хостов и в нерабочее время.\n- Sysmon 1 / 4688: vssadmin, wmic shadowcopy, bcdedit — удаление теневых копий и отключение восстановления.\n- EDR: массовое переименование файлов и одинаковые записки с требованием выкупа на многих хостах.\n- Прокси и NetFlow: крупные исходящие передачи перед шифрованием — признак двойного вымогательства.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Nestlé подтвердила утечку, а на атаку претендуют сразу две группировки",
+      "body": "Nestlé подтвердила, что посторонние получили доступ к данным сотрудников, потребителей и деловых партнёров. По словам компании, инцидент локализован, работа не пострадала, власти и пострадавшие уведомлены. Сколько людей затронуто и как атакующие попали внутрь, Nestlé не раскрывает.\n\nНа взлом претендуют две группировки. Emperador заявляет о краже 51 ГБ и требовании выкупа в 80 млн долларов. The Cabal утверждает, что получила больше 987 тыс. записей из каталога Microsoft Entra ID: имена, контакты, должности, офисы и данные корпоративных учёток. Связаны ли группы и одно ли это проникновение, неизвестно; заявления вымогателей не проверены. Если выгрузка каталога подтвердится, у атакующих будет готовая база для целевого фишинга и подбора паролей к учёткам сотрудников.",
+      "primary_url": "https://therecord.media/nestle-data-breach-two-groups-claim-hack",
+      "sources": [
+        {
+          "name": "The Record",
+          "url": "https://therecord.media/nestle-data-breach-two-groups-claim-hack"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://cms.therecord.media/uploads/nescafe_daniele_d_andreti_unsplash_1bb2fb654f.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1087.004",
+            "name": "Account Discovery: Cloud Account",
+            "url": "https://attack.mitre.org/techniques/T1087/004/"
+          }
+        ],
+        "logs": "Если есть подозрение на выгрузку каталога Entra ID:\n- Журналы входа Entra ID (SigninLogs): входы в Microsoft Graph и PowerShell-модули от учёток, которые раньше ими не пользовались; новые IP и устройства.\n- Microsoft Graph activity logs: длинные серии постраничных запросов к /users и /groups — признак массового перечисления.\n- Журнал аудита Entra ID: новые приложения, согласия (consent) и секреты сервисных субъектов.\n- После утечки: рост фишинга и password spraying по адресам из каталога на почтовом шлюзе и в журналах входа.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Фишинг от «недовольных клиентов»: новый инструмент удалённого управления Nvalt ставит троян PureHVNC",
+      "body": "FortiGuard Labs описала кампанию октября–ноября: письма от якобы недовольного клиента с жалобой на брак, «счётом» и «видео дефекта». Вложенный PDF показывает фальшивую ошибку воспроизведения и ведёт на поддельную ссылку Google Drive. Скачанная программа открывает отвлекающий счёт и ролик, а в фоне ставит Nvalt — ранее неизвестный инструмент удалённого управления (RMM) на Python. Он запускается при входе в Windows, выполняет команды, скачивает файлы и запускает в памяти троян PureHVNC с плагином удалённого рабочего стола.\n\nАдреса в PDF принадлежат организациям из 46 стран: ритейлу, производству, научным центрам и НКО. Fortinet считает кампанию массовой, а не целевой. Жалобы клиентов — обычная работа для продаж и поддержки, поэтому такие письма открывают охотно.",
+      "primary_url": "https://hackread.com/hackers-pose-customers-emails-purehvnc-malware/",
+      "sources": [
+        {
+          "name": "Hackread",
+          "url": "https://hackread.com/hackers-pose-customers-emails-purehvnc-malware/"
+        },
+        {
+          "name": "FortiGuard Labs",
+          "url": "https://www.fortinet.com/blog/threat-research/malicious-customer-complaints-deliver-a-new-rmm-tool-and-purehvnc-rat"
+        },
+        {
+          "name": "SC Media",
+          "url": "https://www.scworld.com/brief/phishing-campaign-uses-fake-customer-complaints-to-deploy-new-rmm-tool"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1566.001",
+            "name": "Spearphishing Attachment",
+            "url": "https://attack.mitre.org/techniques/T1566/001/"
+          },
+          {
+            "id": "T1204.002",
+            "name": "User Execution: Malicious File",
+            "url": "https://attack.mitre.org/techniques/T1204/002/"
+          },
+          {
+            "id": "T1547.001",
+            "name": "Registry Run Keys / Startup Folder",
+            "url": "https://attack.mitre.org/techniques/T1547/001/"
+          },
+          {
+            "id": "T1219",
+            "name": "Remote Access Software",
+            "url": "https://attack.mitre.org/techniques/T1219/"
+          }
+        ],
+        "logs": "- Почтовый шлюз: PDF во вложениях к письмам-жалобам и ссылки «на Google Drive», которые ведут не на drive.google.com.\n- Прокси: скачивание .exe сразу после открытия PDF, домены-двойники облачных хранилищ.\n- Sysmon 13 (реестр): новое значение в HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run, указывающее на python.exe, pythonw.exe или exe из AppData.\n- Sysmon 1 и 3: python.exe или pythonw.exe из профиля пользователя на машине, где Python не ставили, и его регулярные исходящие соединения.",
+        "ioc_url": "https://www.fortinet.com/blog/threat-research/malicious-customer-complaints-deliver-a-new-rmm-tool-and-purehvnc-rat"
+      }
+    },
+    {
+      "title": "NemesIIS добралась до России: F6 видела атаки на две организации, Cynet — подготовку к шифрованию",
+      "body": "F6 зафиксировала 9 декабря атаки на серверы двух российских организаций через NemesIIS (CVE-2026-142748) — уязвимость в ASP.NET, которую массово эксплуатируют после патча 8 декабря. Первые подозрительные запросы пришли в 11:36 МСК, примерно через два часа атакующие начали выполнять команды и на одном сервере узнали имя доменной учётки пула приложений IIS; F6 заметила это через 18 секунд. Признаков кражи данных компания не нашла. «Лаборатория Касперского» насчитала по миру больше 1000 атакованных организаций.\n\nДругие команды видят, что бывает дальше. Unit 42 — разведку внутренней сети, поиск машинных ключей ASP.NET и загрузку TDGate и FinalNimAgent. Cynet — веб-шелл, повышение прав через GodPotato, новую учётку администратора и загрузку компонента, связанного с Cobalt Strike, в инциденте с вымогателями. Поэтому после патча серверы нужно проверить, а не только перезагрузить.",
+      "primary_url": "https://www.securitylab.ru/news/585379.php",
+      "sources": [
+        {
+          "name": "SecurityLab (данные F6)",
+          "url": "https://www.securitylab.ru/news/585379.php"
+        },
+        {
+          "name": "Kaspersky",
+          "url": "https://kaspersky.com/about/press-releases/kaspersky-detects-automated-attacks-hitting-more-than-1000-organizations-worldwide-hours-after-microsoft-patch-release"
+        },
+        {
+          "name": "Unit 42",
+          "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/"
+        },
+        {
+          "name": "Cynet",
+          "url": "https://www.cynet.com/blog/beyond-recon-what-cynet-telemetry-reveals-about-nemesiis-cve-2026-142748-ransomware-staging-artex-fleet-and-active-post-exploitation/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          },
+          {
+            "id": "T1505.003",
+            "name": "Server Software Component: Web Shell",
+            "url": "https://attack.mitre.org/techniques/T1505/003/"
+          },
+          {
+            "id": "T1136.001",
+            "name": "Create Account: Local Account",
+            "url": "https://attack.mitre.org/techniques/T1136/001/"
+          }
+        ],
+        "logs": "- IIS (W3C): длинные URI с «/.../», cookieless-токенами вида /(X(...))/ и юникод-разделителями; по данным Unit 42, успешная атака может записаться как HTTP 500.\n- Sysmon 1 / 4688: w3wp.exe запускает cmd.exe, powershell.exe, certutil.exe или неподписанные exe; связка w3wp.exe → vbc.exe.\n- Windows Security 4720 и 4732: новая локальная учётка на веб-сервере и её добавление в администраторы.\n- Файлы: новые .aspx в каталогах сайта и в Temporary ASP.NET Files.",
+        "ioc_url": "https://www.cynet.com/blog/beyond-recon-what-cynet-telemetry-reveals-about-nemesiis-cve-2026-142748-ransomware-staging-artex-fleet-and-active-post-exploitation/"
+      }
+    },
+    {
+      "title": "CURATOR: DDoS-атак мощнее 1 Тбит/с стало втрое больше, самая долгая шла 200 часов",
+      "body": "CURATOR подвела итоги 2026 года по своим клиентам. Атак мощностью больше 1 Тбит/с стало 20 против шести годом ранее, общее число DDoS-атак выросло на 57%, многовекторных — на 78%. Пиковая мощность при этом снизилась с 3,5 до 2,7 Тбит/с: гендиректор компании связывает это с распадом ботнетов после действий правоохранителей. Самая длинная атака на уровне приложений (L7) длилась 200 часов, крупнейший найденный ботнет насчитывал 13,5 млн устройств. Чаще всего атаковали финансовые компании.\n\nВ «Кросстехе» ожидают, что в декабре интенсивность атак на бизнес вырастет на 20–30% к среднему за год, в том числе за счёт DDoS и фишинга с новогодней темой. Для SOC важно помнить: DDoS бывает отвлекающим манёвром, пока атакующие пробуют проникнуть в сеть.",
+      "primary_url": "https://www.anti-malware.ru/news/2026-12-10-124824/52353",
+      "sources": [
+        {
+          "name": "Anti-Malware.ru",
+          "url": "https://www.anti-malware.ru/news/2026-12-10-124824/52353"
+        },
+        {
+          "name": "CNews: прогноз «Кросстеха»",
+          "url": "https://safe.cnews.ru/news/line/2026-12-10_krossteh_zloumyshlenniki"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.anti-malware.ru/files/images/source/ddos-monitor-600x450.png",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1498",
+            "name": "Network Denial of Service",
+            "url": "https://attack.mitre.org/techniques/T1498/"
+          },
+          {
+            "id": "T1499.002",
+            "name": "Service Exhaustion Flood",
+            "url": "https://attack.mitre.org/techniques/T1499/002/"
+          }
+        ],
+        "logs": "- NetFlow/sFlow и пограничные маршрутизаторы: резкий рост pps и bps, всплеск UDP-отражений (DNS, NTP) на один адрес.\n- WAF и журналы веб-сервера: лавина однотипных запросов к тяжёлым страницам (поиск, авторизация, корзина), рост ответов 5xx и времени ответа.\n- Во время атаки не забывайте про остальное: входы администраторов, VPN, новые процессы на серверах — DDoS может прикрывать проникновение.",
+        "ioc_url": ""
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "title": "Microsoft выпустила внеплановый патч для атакуемой уязвимости в IIS",
+      "body": "10 декабря Microsoft выпустила внеплановые (out-of-band) обновления для CVE-2026-105519 в IIS. Уязвимость касается приложений ASP.NET с Forms authentication и ограничениями доступа, заданными в конфигурации: специально составленный запрос без входа и без действий пользователя позволяет обойти эти ограничения. В зависимости от приложения последствия — от доступа к закрытым страницам и данным до выполнения кода.\n\nMicrosoft отмечает уязвимость как публично раскрытую и эксплуатируемую, CISA в тот же день внесла её в KEV со сроком 13 декабря. Кто атакует и сколько жертв, не сообщается. Это отдельная уязвимость, а не NemesIIS: декабрьский патч .NET Framework её не закрывает.",
+      "primary_url": "https://tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched",
+      "sources": [
+        {
+          "name": "Tenable",
+          "url": "https://tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched"
+        },
+        {
+          "name": "ThreatDefence: поиск следов",
+          "url": "https://threatdefence.com/article/iis-cve-2026-105519-forms-auth-bypass-patching-hunting"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.tenable.com/sites/default/files/styles/640x360/public/images/articles/CVE-2026-105519-microsoft-iis-zero-day-vulnerability-exploited.png?itok=VnKX2z1a",
+      "ids": [
+        {
+          "id": "CVE-2026-105519",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105519"
+        }
+      ],
+      "cvss": "8.1",
+      "exploited": true,
+      "patch": "Внеплановые обновления Windows от 10 декабря: например, KB5143584 для Windows Server 2022, KB5143580 для Windows Server 2025, KB5143582 для Windows Server 2019. Защита работает только после перезагрузки, если пакет её требует.",
+      "detect": "В журналах IIS и WAF ищите необычные формы путей: точки и пробелы в конце, двойные слэши, %5c, точки с запятой, ::$DATA, короткие имена 8.3 (~1). Самый показательный признак — тот же клиент получает 302/401/403 на обычный путь и 200 на его «эквивалентный» вариант, а также ответы 200 на закрытые страницы с пустым полем cs-username. IIS пишет уже декодированный путь, поэтому закодированные варианты видны только в журналах прокси или WAF. После взлома: w3wp.exe запускает оболочки и создаёт новые .aspx, .ashx или .config."
+    },
+    {
+      "title": "FortiManager и FortiAnalyzer: обход аутентификации с выполнением команд уже атакуют",
+      "body": "Fortinet предупредила, что CVE-2026-147577 (CVSS 9.6) в FortiManager, FortiAnalyzer и их облачных версиях эксплуатируют в реальных атаках. Ошибка аутентификации в административном интерфейсе позволяет без входа выполнить код или команды через специально составленные HTTP(S)-запросы. CISA внесла уязвимость в KEV со сроком 13 декабря.\n\nFortiManager централизованно управляет межсетевыми экранами FortiGate, поэтому взлом такой консоли может открыть атакующему политики целого парка устройств. Заодно Fortinet закрыла ещё одну критичную уязвимость в этих продуктах (CVE-2026-149137, CVSS 9.8) и обход аутентификации в FortiWeb (CVE-2026-142383, CVSS 9.8).",
+      "primary_url": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html"
+        },
+        {
+          "name": "Бюллетень Fortinet FG-IR-26-290",
+          "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiJtjpJkItEOOfW_eIoZxHaHMo3JyUIb8XNeAJ5oGRn-pOVdr6x7GOiG0e_lcbYVEjxybKm9J5oXAZ5qxKlCHTdZ0prvzRDK_JYTHFMDOkeSzHNwnMsezPH3Ibqcthf5PC_IIyZ8tltlaScDckMl0gKCkW-zVT52afn14aGd4Zap-7mwkkOlhYp-pKj50O7/s1600/forti.jpg",
+      "ids": [
+        {
+          "id": "CVE-2026-147577",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577"
+        },
+        {
+          "id": "CVE-2026-149137",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149137"
+        }
+      ],
+      "cvss": "9.6",
+      "exploited": true,
+      "patch": "FortiManager и FortiAnalyzer (включая Cloud) 8.0.3 и 7.6.9. Временно: пускать к интерфейсу управления только адреса администраторов (local-in policy, trusted hosts) или отключить HTTP/HTTPS-интерфейс.",
+      "detect": "Fortinet называет признаком компрометации файл /tmp/a_auth_keys.bak — проверить его можно командой diagnose system filesystem list tmp. В журналах: обращения к веб-интерфейсу управления с внешних адресов, входы и изменения конфигурации, которых не делали администраторы, новые администраторы, массовые изменения политик на FortiGate, пришедшие с FortiManager."
+    },
+    {
+      "title": "PAN-OS: атакующие пробуют уязвимость в SAML, которая перезагружает межсетевой экран",
+      "body": "Palo Alto Networks сообщила о попытках эксплуатации CVE-2026-0342 (CVSS 8.3) — ошибки проверки подписи в SAML-аутентификации PAN-OS. Уязвимы PA-Series, VM-Series и Panorama, если настроен и используется любой профиль SAML-аутентификации; Cloud NGFW не затронут.\n\nСпециально составленный SAML-ответ без входа позволяет вызвать отказ в обслуживании или отправить запросы от имени межсетевого экрана к внутренним сервисам. Повторные попытки перезагружают устройство и переводят его в режим обслуживания (maintenance mode), а значит, сеть за ним может остаться без связи. CISA внесла уязвимость в KEV со сроком 24 декабря.",
+      "primary_url": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj48H28WYrEKBb0bxDdo8zArSZx7yHVix4G8d-r8dIOc-fYXVt37XAbpxfuuH3v9rvMV4rq3_Jeg9hrnWfHT_qpgNAN_h30pDSFLOwnlFeOEgOwMmcdb_bd5Jn2v9UO_BKtOlFC7WD3sNLSqxiTn4_FIrTx-up2zNumkcFt0w_apJtQS1SlorHifmHEBFIk/s1600/paloalto-net.jpg",
+      "ids": [
+        {
+          "id": "CVE-2026-0342",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342"
+        }
+      ],
+      "cvss": "8.3",
+      "exploited": true,
+      "patch": "Обновить PAN-OS до исправленных версий (например, 12.2.4-h5, 11.2.16-h4, 11.1.16-h8, 10.2.18-h16 — полный список в бюллетене вендора). Временно: доступ к интерфейсу управления и User-ID Authentication Portal только из доверенных внутренних сетей; по словам вендора, это снижает риск лишь частично.",
+      "detect": "Следите за неожиданными перезагрузками межсетевых экранов и переходом в maintenance mode (системный журнал, мониторинг доступности), всплесками ошибок SAML-аутентификации и SAML-ответами с внешних адресов к порталу аутентификации, а также за необычными запросами самого межсетевого экрана к внутренним сервисам."
+    },
+    {
+      "title": "Positive Technologies признала трендовой уязвимость Outlook, через которую утекает NTLM-хэш",
+      "body": "PT добавила в список трендовых CVE-2026-124194 в классическом Outlook для Windows. Если пользователь откроет специально подготовленный файл письма, Outlook без обычного предупреждения обратится к внешнему ресурсу атакующего. Windows при этом может начать NTLM-аутентификацию и отдать NTLMv2-хэш учётки — его подбирают офлайн или используют для relay-атак. Просмотр в области чтения (preview pane) атаку не запускает.\n\nMicrosoft закрыла уязвимость в ноябрьских обновлениях Office и отмечает её эксплуатацию в реальных атаках. Оценка CVSS — всего 6.5, поэтому уязвимость легко недооценить, хотя утёкший хэш открывает путь к учётке.",
+      "primary_url": "https://safe.cnews.ru/news/line/2026-12-10_positive_technologies_priznala_trendovoj",
+      "sources": [
+        {
+          "name": "CNews (Positive Technologies)",
+          "url": "https://safe.cnews.ru/news/line/2026-12-10_positive_technologies_priznala_trendovoj"
+        },
+        {
+          "name": "ThreatDefence: патч и поиск следов",
+          "url": "https://threatdefence.com/article/microsoft-outlook-cve-2026-124194-ntlm-zero-day-patching-hunting"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-124194",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124194"
+        }
+      ],
+      "cvss": "6.5",
+      "exploited": true,
+      "patch": "Ноябрьские обновления Office от 10 ноября для Microsoft 365 Apps, Office LTSC 2021 и 2024; для Office 2016 и 2019 исправления нет. Дополнительно: запрет исходящего SMB (TCP 445 и 139) в интернет, ограничение исходящего NTLM, группа Protected Users для привилегированных учёток.",
+      "detect": "Ищите соединения outlook.exe с внешними адресами по портам 445 и 139 (межсетевой экран, Sysmon 3); запуск rundll32.exe с davclnt.dll и DavSetCookie — признак отката на WebDAV; событие 8001 в журнале Microsoft-Windows-NTLM/Operational об исходящей NTLM-аутентификации к внешнему серверу. Полезна корреляция: открытие вложения .msg или .oft и внешнее SMB-соединение в течение нескольких минут."
+    }
+  ],
+  "tools": [
+    {
+      "title": "«Ростелеком» закупает платформу киберобмана на 20 тысяч ловушек",
+      "body": "«Ростелеком» разместил на «Росэлторге» тендер на распределённую платформу киберобмана (Distributed Deception Platform) с начальной ценой до 150,3 млн рублей. Система управления ложными объектами инфраструктуры (СУОЛИ) должна масштабироваться до 120 тыс. хостов и разместить приманки минимум на 20 тыс. из них. Ловушки будут изображать сетевые службы, СУБД, веб-интерфейсы сетевого оборудования и IoT-устройства, а на реальные рабочие станции и серверы разложат фальшивые учётные данные. Приманки должны подстраиваться под ПО каждого устройства и периодически обновляться.\n\nЦель — замечать атакующих, которые уже прошли периметр, включая NGFW, и инсайдеров с привилегированными учётками. Приём заявок закрылся 9 декабря, итоги ожидаются 25 декабря. Как работают такие ловушки и почему SOC ценит их сигналы, — в разборе дня.",
+      "primary_url": "https://www.anti-malware.ru/news/2026-12-10-111332/52342",
+      "sources": [
+        {
+          "name": "Anti-Malware.ru",
+          "url": "https://www.anti-malware.ru/news/2026-12-10-111332/52342"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.anti-malware.ru/files/images/source/rostelecom-decoys-600x450.png"
+    }
+  ],
+  "deep_dive": {
+    "title": "Ловушка, которую трогает только атакующий: как SOC использует honeytokens и deception",
+    "body": "«Ростелеком» из сегодняшнего выпуска закупает тысячи ловушек не случайно: deception (киберобман) даёт SOC одни из самых чистых сигналов. Идея простая. В сеть кладут объекты, которыми никто легитимно не пользуется: учётку «svc_backup_old», сервер-приманку, файл «пароли_VPN.xlsx», фальшивые учётные данные в конфигурации. Раз этой учёткой не пользуется ни один сотрудник, любое обращение к ней — повод для расследования. Ложных срабатываний почти нет, а сигнал часто приходит на этапах Discovery, Credential Access и Lateral Movement — до шифрования и вывода данных. В MITRE D3FEND это тактика Deceive, например техника Decoy User Credential.\n\n**Как это выглядит в логах**\n- Учётка-приманка в Active Directory: 4625 и 4771 (неудачный вход или предаутентификация Kerberos), 4624 (успешный вход), 4768 (запрос TGT) — любое событие с её именем подозрительно.\n- Приманка для Kerberoasting: учётке назначают SPN, и событие 4769 (запрос сервисного билета) на неё показывает, что кто-то собирает билеты для офлайн-подбора пароля.\n- Сервер-приманка: любое подключение по SMB, RDP, SSH или к веб-интерфейсу; в журналах межсетевого экрана и NetFlow — сканирование, которое «зацепило» ловушку.\n- Документ-приманка: событие 4663 при включённом аудите или обращение документа к внешнему адресу-маяку.\n\n**Что делает L1.** Не закрывает такую сработку как шум. Выясняет, с какого хоста и под какой учёткой пришёл запрос и что ещё этот хост делал за последний час: входы, новые процессы, сканирование. Сработка ловушки почти всегда значит, что кто-то уже внутри, поэтому её эскалируют быстро.\n\n**Как внедряют.** Приманки делают правдоподобными: имя как у настоящих сервисных учёток, старая дата смены пароля, «интересное» описание, но без реальных прав. В Microsoft Defender for Identity такую учётку помечают тегом Honeytoken, и система сама поднимает оповещение при любой активности.\n\nЗапрос ниже — KQL для Microsoft Sentinel: события аутентификации с участием учёток-приманок.",
+    "tags": [
+      "Credential Access",
+      "Active Directory",
+      "Deception"
+    ],
+    "query": {
+      "lang": "KQL",
+      "code": "let Honeytokens = dynamic([\"svc_backup_old\", \"adm_sql_legacy\"]);\nSecurityEvent\n| where EventID in (4624, 4625, 4768, 4769, 4771)\n| where TargetUserName in~ (Honeytokens) or ServiceName in~ (Honeytokens)\n| project TimeGenerated, EventID, Computer, Account, TargetUserName, ServiceName, IpAddress, WorkstationName\n| order by TimeGenerated desc"
+    },
+    "links": [
+      {
+        "name": "MITRE D3FEND: Decoy User Credential",
+        "url": "https://d3fend.mitre.org/technique/d3f:DecoyUserCredential"
+      },
+      {
+        "name": "Microsoft Defender for Identity: теги и учётки Honeytoken",
+        "url": "https://learn.microsoft.com/en-us/defender-for-identity/entity-tags"
+      },
+      {
+        "name": "Pen Test Partners: Honeyroasting — ловушка для Kerberoasting",
+        "url": "https://www.pentestpartners.com/security-blog/honeyroasting-how-to-detect-kerberoast-breaches-with-honeypots/"
+      },
+      {
+        "name": "Anti-Malware.ru: тендер «Ростелекома» на платформу киберобмана",
+        "url": "https://www.anti-malware.ru/news/2026-12-10-111332/52342"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": "Honeytoken",
+      "ru": "Приманка (ловушка-токен)",
+      "definition": "Объект, которым никто легитимно не пользуется: учётка, ключ API, документ, запись в базе данных. Любое обращение к нему означает, что кто-то исследует систему, поэтому ложных срабатываний почти нет.",
+      "tags": [
+        "Deception",
+        "Обнаружение"
+      ]
+    },
+    {
+      "term": "Out-of-Band Update (OOB)",
+      "ru": "Внеплановое обновление",
+      "definition": "Патч, который вендор выпускает вне обычного графика (у Microsoft — вне Patch Tuesday), обычно из-за уже атакуемой уязвимости. Для SOC это сигнал поднять приоритет: найти уязвимые системы и поискать следы эксплуатации до установки патча.",
+      "tags": [
+        "Уязвимости",
+        "Патч-менеджмент"
+      ]
+    },
+    {
+      "term": "Big Game Hunting",
+      "ru": "Охота на крупную дичь",
+      "definition": "Тактика вымогателей, которые выбирают крупные компании ради больших выкупов: долго готовятся внутри сети, крадут данные и шифруют сразу много систем. Так, по данным The Record, действовала группировка Chaos.",
+      "tags": [
+        "Шифровальщики",
+        "Тактики"
+      ]
+    }
+  ],
+  "career": [],
+  "quiz": {
+    "question": "В 02:14 SIEM показывает событие 4769: запрошен сервисный билет Kerberos для учётки svc_backup_old. Это приманка, которой никто не пользуется. Запрос пришёл с рабочей станции бухгалтера. Что вы сделаете?",
+    "answer": "Отнесусь к этому как к серьёзному инциденту: запрос билета для приманки с SPN — типичный признак Kerberoasting, то есть кто-то с этой станции собирает билеты, чтобы подобрать пароли офлайн. Проверю, под какой учёткой шёл запрос и что ещё делал хост: другие события 4769 за те же минуты (массовые запросы к разным сервисам), новые процессы, входы, сетевое сканирование. Посмотрю, не было ли незадолго до этого фишингового письма или запуска подозрительной программы. Эскалирую на L2 как возможную компрометацию хоста и учётки пользователя и предложу изолировать станцию. В тикет запишу точное время, хост, учётку и связанные события."
+  }
+}
