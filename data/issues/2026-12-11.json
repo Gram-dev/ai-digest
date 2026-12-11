@@ -1,0 +1,297 @@
+{
+  "number": 11,
+  "date": "2026-12-11",
+  "generated_at": "2026-12-11T07:13:55+03:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Главное за 10 декабря: Дженсен Хуанг пообещал Конгрессу, что Nvidia будет оставаться владельцем систем, которые поставляет за рубеж, DeepSeek, по данным Reuters, метит в IPO с оценкой около $250 млрд, а TIME назвал человеком года Дарио Амодеи. Регуляторы тоже не молчали: британский AISI выпустил первые практики для фронтирных лабораторий, апелляционный суд не дал Getty выиграть у Stability AI, а Китай и ЕС заговорили о защите работников от AI.",
+  "opinions": [
+    {
+      "author": "Сэм Джейкобс",
+      "context": "главный редактор TIME, о выборе Дарио Амодеи человеком 2026 года",
+      "quote": "Это не приз и не награда за хорошо сделанную работу.",
+      "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei-choice/"
+    },
+    {
+      "author": "Дженсен Хуанг",
+      "context": "CEO Nvidia, в заявлении для комитета по разведке Палаты представителей о новой схеме продаж",
+      "quote": "Облачный провайдер не может перепродать системы, которыми он не владеет.",
+      "url": "https://abcnews.com/Politics/nvidia-ceo-jensen-huang-returning-house-classified-hearing/story?id=138757435"
+    },
+    {
+      "author": "Роксана Мынзату",
+      "context": "еврокомиссар по вопросам занятости, в интервью Financial Times перед представлением закона о качественных рабочих местах",
+      "quote": "Алгоритмическое управление может повышать эффективность и безопасность на работе.",
+      "url": "https://www.ft.com/content/70a56cf2-6803-4d38-9956-6685c023752e"
+    },
+    {
+      "author": "Робин Ромбах",
+      "context": "сооснователь и CEO Black Forest Labs, о покупке mimic robotics",
+      "quote": "Мы хотим, чтобы робототехника масштабировалась так же, как цифровой AI.",
+      "url": "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics"
+    }
+  ],
+  "news": [
+    {
+      "title": "Хуанг рассказал Конгрессу, что Nvidia будет оставаться владельцем систем, которые поставляет за рубеж",
+      "body": "10 декабря Дженсен Хуанг выступил на закрытых слушаниях в комитете по разведке Палаты представителей. В подготовленном заявлении он сообщил, что Nvidia меняет модель продаж: партнёры будут получать не отдельные чипы, а готовые вычислительные системы, и компания сохранит право собственности на них на весь срок службы. По словам Хуанга, такая схема закрыла бы проблему с облачным провайдером Megaspeed, через который, по версии Минюста, серверы с GPU Nvidia уходили в Китай. По данным Wired, переход начнётся с систем Vera Rubin.\n\nГлавное:\n- слушания засекречены, публиковать стенограмму комитет не планирует;\n- допуска к гостайне у Хуанга больше нет, для слушаний комитет запрашивал разовое разрешение;\n- на допросах в Конгрессе неделей ранее Хуанг 260 раз ответил «не знаю» или «не помню»;\n- Джим Хаймс, который в январе возглавит комитет, говорит, что вопросов о связи Хуанга с Элис Хуанг, которую подозревают в шпионаже, по-прежнему много.",
+      "primary_url": "https://abcnews.com/Politics/nvidia-ceo-jensen-huang-returning-house-classified-hearing/story?id=138757435",
+      "sources": [
+        {
+          "name": "ABC News",
+          "url": "https://abcnews.com/Politics/nvidia-ceo-jensen-huang-returning-house-classified-hearing/story?id=138757435"
+        },
+        {
+          "name": "NPR",
+          "url": "https://www.npr.org/2026/12/10/nx-s1-6070743/nvidia-jensen-huang-house-intelligence-hearing"
+        },
+        {
+          "name": "Wired",
+          "url": "https://www.wired.com/story/the-nvidia-scandal-is-reshaping-the-chipmakers-business-model"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Reuters: DeepSeek рассчитывает на оценку около $250 млрд при IPO в Шанхае",
+      "body": "DeepSeek обсуждает выход на шанхайскую биржу STAR Market с оценкой примерно $250 млрд, сообщило Reuters 10 декабря со ссылкой на двух осведомлённых собеседников. Подать заявку компания может до начала китайского Нового года 6 февраля 2027 года, а дебют ожидается примерно в середине 2027-го. По словам источников, сроки и оценка ещё не утверждены; сама DeepSeek на запрос агентства не ответила.\n\nДля сравнения: в июне 2026 года, в первом внешнем раунде на $7,4 млрд, компанию оценили в 350,9 млрд юаней (около $52 млрд), а в октябре, по данным Reuters, — уже более чем в 600 млрд юаней (около $90 млрд). Новая цель почти втрое выше октябрьской оценки.",
+      "primary_url": "https://kfgo.com/2026/12/10/exclusive-deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say/",
+      "sources": [
+        {
+          "name": "Reuters (KFGO)",
+          "url": "https://kfgo.com/2026/12/10/exclusive-deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say/"
+        },
+        {
+          "name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-10/deepseek-plans-ipo-at-250-billion-valuation-reuters-reports"
+        },
+        {
+          "name": "The Japan Times",
+          "url": "https://www.japantimes.co.jp/business/2026/12/11/companies/deepseek-ipo-valuation/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "TIME назвал человеком 2026 года Дарио Амодеи",
+      "body": "10 декабря журнал TIME выбрал человеком года сооснователя и CEO Anthropic Дарио Амодеи. Главный редактор Сэм Джейкобс объясняет выбор тем, что Амодеи сильнее других повлиял на AI в этом году: ещё в OpenAI он продвигал ставку на законы масштабирования, а в 2026-м с Anthropic связаны многие главные сюжеты — конфликт с Пентагоном, модели Mythos, лидерство на рынке корпоративных инструментов и выход на биржу. Джейкобс подчёркивает, что звание отражает влияние, а не одобрение, и описывает Амодеи как человека противоречий: он призывает к осторожности, но продолжает гонку.\n\nAnthropic вышла на Nasdaq 19 ноября по $111,50 за акцию; по данным ABC News, с тех пор бумаги выросли примерно на 24%.",
+      "primary_url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei-choice/",
+      "sources": [
+        {
+          "name": "TIME",
+          "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei-choice/"
+        },
+        {
+          "name": "ABC News",
+          "url": "https://abcnews.com/US/anthropics-dario-amodei-named-times-2026-person-year/story?id=138815382"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Пекин впервые связал AI с занятостью в главных экономических планах на 2027 год",
+      "body": "9–10 декабря в Пекине прошло Центральное совещание по экономической работе, которое задаёт курс экономики Китая на следующий год. AI упомянут в его итогах трижды, тогда как год назад — один раз, подсчитало издание 21st Century Business Herald.\n\nГлавное:\n- в разделе о приоритете занятости появилось новое требование: усилить мониторинг и оценку влияния AI на рабочие места и эффективно на него реагировать;\n- в разделе об экономической трансформации — дальше развивать программу «AI+»;\n- в разделе о развитии и безопасности — выстроить систему управления AI, предотвращения и устранения рисков, обеспечить безопасность сетей и данных.\n\nЭксперты, которых цитирует Синьхуа, видят в формулировках сигнал: технологический прогресс и рост занятости должны поддерживать друг друга. Ещё в октябре Госсовет поручил ведомствам отслеживать риски AI для занятости и обмениваться данными.",
+      "primary_url": "https://www.news.cn/fortune/20261211/13457cfeb0c3483da82b961ba157f635/c.html",
+      "sources": [
+        {
+          "name": "Синьхуа",
+          "url": "https://www.news.cn/fortune/20261211/13457cfeb0c3483da82b961ba157f635/c.html"
+        },
+        {
+          "name": "21st Century Business Herald",
+          "url": "https://m.21jingji.com/article/20261210/herald/8565d3ee369b186411143a945c410476.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Апелляционный суд Великобритании: веса Stable Diffusion не являются контрафактной копией фото Getty",
+      "body": "10 декабря Апелляционный суд Англии и Уэльса единогласно отклонил апелляцию Getty Images по делу против Stability AI. Решение написал лорд-судья Арнольд, с ним согласились судьи Мид и Мойлан.\n\nГлавное:\n- контрафактной копией может быть только то, что содержит копию произведения или его существенной части, а Getty ещё в первой инстанции признала, что в Stable Diffusion таких копий нет;\n- в одном пункте суд разошёлся с Высоким судом: «изделие» в законе об авторском праве 1988 года — это материальный объект, поэтому нормы о ввозе и распространении к весам модели не применяются;\n- законно ли обучать модели на чужих работах без лицензии, британские суды так и не решили: эти требования Getty сняла раньше;\n- суд оговорил, что при других фактах, например если модель запоминает произведения, исход может быть иным.\n\nПараллельный иск Getty к Stability в США продолжается.",
+      "primary_url": "https://www.worldipreview.com/copyright/breaking-court-of-appeal-dismisses-gettys-bid-to-revive-copyright-fight",
+      "sources": [
+        {
+          "name": "World IP Review",
+          "url": "https://www.worldipreview.com/copyright/breaking-court-of-appeal-dismisses-gettys-bid-to-revive-copyright-fight"
+        },
+        {
+          "name": "Let's Data Science",
+          "url": "https://letsdatascience.com/news/uk-court-of-appeal-rejects-gettys-copyright-claim-against-st-660762cc"
+        },
+        {
+          "name": "The Next Web",
+          "url": "https://thenextweb.com/news/getty-images-stability-ai-uk-appeal-stable-diffusion"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Британский AISI опубликовал первые три черновика практик безопасности для фронтирных лабораторий",
+      "body": "10 декабря британский Институт безопасности AI (AISI) выложил первые версии трёх добровольных технических практик для разработчиков фронтирных моделей. Их готовили при участии Anthropic, Google DeepMind, Meta и OpenAI; юридических обязательств документы не создают. Институт хочет обсудить их до саммита G20 в Майами на следующей неделе.\n\nГлавное:\n- мониторинг рискованного внутреннего использования: разработчик должен показать, что вредные действия AI будут вовремя замечены и остановлены, даже если система пытается их скрыть;\n- прозрачность автоматизации AI R&D: единые метрики того, как быстро растут возможности и какая доля исследований уже автоматизирована, и план действий на случай ускорения;\n- документирование рисков: перед крупным обучением или новым внутренним развёртыванием описать риски и защиту, отдать их на независимую проверку и назначить ответственного руководителя.\n\nОтзывы AISI будет собирать в ближайшие месяцы, срок не назван.",
+      "primary_url": "https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices",
+      "sources": [
+        {
+          "name": "AI Security Institute",
+          "url": "https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices"
+        },
+        {
+          "name": "We Are The Frontier",
+          "url": "https://wearethefrontier.org/world/2026/12/10/uk-ai-security-institute-frontier-ai-best-practices"
+        },
+        {
+          "name": "ExplainX",
+          "url": "https://explainx.ai/blog/uk-aisi-first-three-technical-best-practices-monitoring-ai-rd-automation-risk-documentation-december-2026"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Axios: силовики США считают офисы фронтирных лабораторий плохо защищёнными от шпионажа",
+      "body": "10 декабря Axios опубликовал материал, в котором несколько чиновников из сферы национальной безопасности критикуют защиту в Anthropic, OpenAI и Google. По их словам, самые мощные модели создаются в обычных офисных зданиях в районе залива Сан-Франциско: у многих сотрудников широкий доступ к закрытым моделям, в том числе удалённо с ноутбуков, а на входе нет досмотра, как в федеральных зданиях. Один высокопоставленный чиновник назвал компании «безрассудными». АНБ уже призывало американские компании срочно усилить защиту.\n\nОбсуждаемые варианты:\n- обучать самые мощные модели на объектах под охраной АНБ, по образцу Лос-Аламоса;\n- ввести для лабораторий режим безопасности как на атомных станциях;\n- лицензирование с обязательными стандартами защиты весов, контрразведывательным мониторингом и проверкой сотрудников с доступом к самым чувствительным системам.\n\nПока, отмечает Axios, безопасность AI остаётся на самоконтроле компаний.",
+      "primary_url": "https://www.axios.com/2026/12/10/ai-nsa-safety-offices",
+      "sources": [
+        {
+          "name": "Axios",
+          "url": "https://www.axios.com/2026/12/10/ai-nsa-safety-offices"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Еврокомиссия готовит закон, по которому решение об увольнении должен принимать человек, а не AI",
+      "body": "Еврокомиссар по вопросам занятости Роксана Мынзату в интервью Financial Times 10 декабря сказала, что компании не должны отдавать AI кадровые процессы без контроля человека: найм, увольнения, оценку работы, поощрения и взыскания, сбор данных и распределение нагрузки. Комиссия собирается представить Quality Jobs Act 15 декабря.\n\nГлавное:\n- это будет один целевой документ с главами об алгоритмическом управлении, субподряде и рисках для здоровья на работе, а не большой пакет;\n- по данным Euronews, проект запрещает работодателям с помощью AI оценивать когнитивные способности сотрудников и следить за их когнитивным состоянием;\n- в утёкшем проекте сказано, что решение об увольнении или дисциплинарном взыскании принимает человек;\n- после публикации текст ещё должны одобрить Европарламент и страны ЕС, а затем перенести в национальное право.",
+      "primary_url": "https://www.ft.com/content/70a56cf2-6803-4d38-9956-6685c023752e",
+      "sources": [
+        {
+          "name": "Financial Times",
+          "url": "https://www.ft.com/content/70a56cf2-6803-4d38-9956-6685c023752e"
+        },
+        {
+          "name": "Euronews",
+          "url": "https://www.euronews.com/2026/12/09/youre-fired-eu-moves-to-ban-algorithmic-sacking"
+        },
+        {
+          "name": "AI Weekly",
+          "url": "https://aiweekly.co/alerts/eus-mnzatu-warns-firms-not-to-hand-hr-to-ai-ahead-of-dec-15-act"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Black Forest Labs купила швейцарский стартап mimic и запускает подразделение робототехники",
+      "body": "Немецкая Black Forest Labs, разработчик моделей изображений FLUX, 10 декабря объявила о покупке цюрихской mimic robotics. Сумму стороны не раскрыли; по данным Robotics 24/7, она девятизначная, а сами компании называют сделку крупнейшей покупкой робототехнического стартапа в Европе. На её основе появится подразделение Black Forest Labs Robotics.\n\nmimic делает ловкие роботизированные кисти и софт для обучения роботов. В июле компании вместе показали модель FLUX-mimic, которую проверили на заводе Audi. Новое подразделение займётся базовыми моделями для универсальных роботов, железом, системами управления и промышленными внедрениями. Ключевая цель — обучение в контексте: робот должен осваивать новую операцию по короткому видео, где её показывает человек.",
+      "primary_url": "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics",
+      "sources": [
+        {
+          "name": "Black Forest Labs",
+          "url": "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics"
+        },
+        {
+          "name": "Robotics 24/7",
+          "url": "https://www.robotics247.com/article/black-forest-labs-acquires-mimic-robotics-in-nine-figure-deal"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "ZaiNar привлекла $190 млн при оценке $3,5 млрд, Runlayer — $90 млн на контроль AI-агентов",
+      "body": "10 декабря объявили о двух крупных раундах в инфраструктуре для AI.\n\nГлавное:\n- ZaiNar получила $190 млн в раунде Series A2 при оценке $3,5 млрд после сделки. Раунд возглавили Стив Джурветсон и IfMagic Ventures. Софт компании превращает существующие сети 5G и Wi-Fi в 3D-сенсоры для роботов и физического AI без нового сетевого оборудования; по её данным, за последние 90 дней подписаны соглашения более чем на $5 млрд, а среди партнёров — 20 крупнейших операторов связи;\n- Runlayer привлекла $90 млн в раунде Series B при оценке $850 млн, ведущий инвестор — Iconiq, среди бизнес-ангелов — Сатья Наделла и Мустафа Сулейман из Microsoft. Стартап даёт AI-агентам собственные идентификаторы, ограничивает их права при работе через MCP-серверы, журналирует действия и находит «теневых» агентов сотрудников. Всего компания привлекла $132 млн, это третий раунд за год.",
+      "primary_url": "https://www.prnewswire.com/news-releases/zainar-raises-190-million-at-3-5-billion-valuation-to-build-the-missing-infrastructure-for-physical-ai-302962655.html",
+      "sources": [
+        {
+          "name": "ZaiNar",
+          "url": "https://www.prnewswire.com/news-releases/zainar-raises-190-million-at-3-5-billion-valuation-to-build-the-missing-infrastructure-for-physical-ai-302962655.html"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/10/runlayer-nabs-90m-from-iconiq-satya-nadella-and-mustafa-suleyman/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://mmx.prnewswire.com/media/MS2051310/ZaiNar-Logo.jpg?id=OA3124125&p=facebook"
+    },
+    {
+      "title": "OpenAI и Anthropic дают по $100 млн фонду, который должен оживить стройку жилья в Сан-Франциско",
+      "body": "OpenAI и Anthropic стали якорными инвесторами нового San Francisco Housing Catalyst Fund и вносят по $100 млн, сообщили 10 декабря Axios и WSJ. Ещё $30 млн дают некоммерческие Crankstart и Rippleworks, остальное — частные филантропы; общий размер фонда Axios оценивает в $240 млн. Управляет им некоммерческий San Francisco Housing Accelerator Fund.\n\nДеньги пойдут на дешёвое финансирование жилых проектов, вставших из-за роста затрат: около 20% — на доступное жильё, остальное — на проекты со смешанной ценой. Первая инвестиция — $30 млн в Alma Cove, дом на 100 квартир для пожилых на острове Treasure Island. По данным WSJ, в этом году в городе построено лишь 545 единиц жилья, минимум за десятилетия. Критики, в том числе член наблюдательного совета города Джеки Филдер, считают взносы скромными для компаний с триллионными оценками.",
+      "primary_url": "https://www.axios.com/local/san-francisco/2026/12/10/openai-anthropic-san-francisco-housing-fund",
+      "sources": [
+        {
+          "name": "Axios",
+          "url": "https://www.axios.com/local/san-francisco/2026/12/10/openai-anthropic-san-francisco-housing-fund"
+        },
+        {
+          "name": "CBS News San Francisco",
+          "url": "https://www.cbsnews.com/sanfrancisco/news/san-francisco-housing-fund-openai-anthropic/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Implan: нехватка вакансий для молодых из-за AI стоит экономике США $11 млрд в год",
+      "body": "Аналитическая компания Implan оценила, во что обходится экономике США сокращение вакансий начального уровня в отраслях, наиболее подверженных влиянию AI; расчёты 10 декабря опубликовали Quartz и CNBC.\n\nГлавное:\n- не хватает около 159 тыс. рабочих мест для работников 22–24 лет;\n- косвенный эффект добавляет ещё 79,5 тыс. потерянных мест;\n- суммарные потери ВВП — $11,1 млрд в год;\n- недополученные налоги — $2,5 млрд в год.\n\nРазбивки по отраслям и штатам в публикации нет, а методику Implan подробно не раскрывает.",
+      "primary_url": "https://qz.com/ai-entry-level-job-losses-us-economy-implan-121026",
+      "sources": [
+        {
+          "name": "Quartz",
+          "url": "https://qz.com/ai-entry-level-job-losses-us-economy-implan-121026"
+        },
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/10/ai-entry-level-jobs-us-economy.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "guides": [
+    {
+      "title": "Программные вызовы инструментов в GitHub Copilot: что это и как включить",
+      "body": "10 декабря GitHub открыл в публичном превью программные вызовы инструментов. Обычно Copilot возвращает модели результат каждого вызова, прежде чем сделать следующий шаг. В новом режиме модель пишет короткую программу на JavaScript, а Copilot исполняет её через инструмент run_program: программа может связать зависимые вызовы, пройти циклом по списку, отфильтровать большой вывод и вернуть только итог. По словам GitHub, так меньше обращений к модели, мусора в контексте и расхода токенов; замеров компания не приводит.\n\nКак включить:\n- Copilot CLI 1.0.123+: команда /settings programmaticToolCalling on или переключатель в разделе Behavior, затем перезапуск;\n- приложение Copilot 1.7.0+: Settings → Experimental, действует для новых сессий;\n- Copilot SDK 2.0.11+: tools.programmaticToolCalling.enabled = true в настройках сессии.\n\nФункция доступна на всех планах. Программы выполняются локально в ограниченной среде без прямого доступа к файлам, сети и shell, а каждый вызов проходит обычные запросы разрешений.",
+      "primary_url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
+      "sources": [
+        {
+          "name": "GitHub Changelog",
+          "url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/"
+        },
+        {
+          "name": "Let's Data Science",
+          "url": "https://letsdatascience.com/news/github-copilot-adds-opt-in-programmatic-tool-calling-in-publ-6080d949"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Claude Duet без листа ожидания: кому доступен и что нужно знать перед включением",
+      "body": "10 декабря Anthropic вывела из превью Claude Duet — проактивного агента, который продолжает работу, пока пользователь занят другим. Он доступен подписчикам Pro, Max, Ultra и Team более чем в 150 странах в приложениях для iOS, Android, Mac и в вебе; ЕЭЗ, Великобритания и Швейцария пока не входят. Enterprise-клиенты могут запросить закрытую бету через отдел продаж.\n\nЧто важно знать:\n- по умолчанию Duet работает на Claude Opus 5.5, у него свой облачный компьютер и браузер, которым можно управлять вручную и затем вернуть агенту;\n- к сервисам он подключается через более чем 15 тыс. коннекторов и плагинов и умеет запускать сессии Claude Code и писать в них;\n- лимиты общие с Claude и Claude Code, но до 8 января планы Pro, Max, Ultra и Team получают по $500 кредита в неделю;\n- на планах Team в поддерживаемых странах Duet включится по умолчанию 17 декабря, если владелец заранее не откажется.",
+      "primary_url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+      "sources": [
+        {
+          "name": "Claude",
+          "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+        },
+        {
+          "name": "TestingCatalog",
+          "url": "https://www.testingcatalog.com/anthropic-takes-claude-duet-out-of-research-preview/"
+        },
+        {
+          "name": "Android Authority",
+          "url": "https://www.androidauthority.com/claude-duet-waitlist-3745442/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ]
+}
