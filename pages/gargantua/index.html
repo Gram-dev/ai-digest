@@ -2,1447 +2,173 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Гаргантюа</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Гаргантюа · версии</title>
+<meta name="description" content="Трассировка лучей вокруг вращающейся чёрной дыры Керра: две версии и сравнение рядом">
+<meta property="og:title" content="Гаргантюа · две версии чёрной дыры Керра">
+<meta property="og:image" content="https://gram-dev.github.io/ai-digest/gargantua/v2.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400&family=Golos+Text:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400&family=Golos+Text:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
 <style>
-/* Layout: the render is the page — a full-bleed observatory frame; instruments sit in a quiet side rail. */
-:root {
-  color-scheme: dark;
-  --void: #050608;
-  --panel: rgba(10, 11, 14, 0.74);
-  --panel-solid: #0c0d11;
-  --ink: #ece6dc;
-  --muted: #9a9387;
-  --line: rgba(236, 230, 220, 0.13);
-  --ember: #f2a04a;
-  --blue: #9cc3ff;
-  --red: #ff7a5c;
-  --display: "Unbounded", "Golos Text", system-ui, sans-serif;
-  --body: "Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --s-1: 0.75rem;
-  --s0: 0.875rem;
-  --s1: 1rem;
-  --s2: 1.25rem;
-  --s3: 1.75rem;
-}
-html, body { height: 100%; }
-[hidden] { display: none !important; }
-body {
-  margin: 0;
-  background: var(--void);
-  color: var(--ink);
-  font-family: var(--body);
-  font-size: var(--s0);
-  line-height: 1.45;
-  overflow: hidden;
-}
-#view {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  touch-action: none;
-  cursor: grab;
-  background: var(--void);
-}
-#view.dragging { cursor: grabbing; }
+/*
+VOICE  тихая обсерватория: тёмный зал, два прибора на столе
+IDEA   стенд с двумя снимками одного объекта, сделанными разными инструментами
+PICTURE живые кадры каждой версии; в режиме сравнения — оба расчёта рядом
+COLOUR почти чёрный фон, тёплый янтарь диска как единственный акцент
+TYPE   Unbounded для заголовков, Golos Text для текста, JetBrains Mono для меток
+*/
+:root{color-scheme:dark;--void:#050608;--panel:#0c0d11;--ink:#ece6dc;--muted:#a8a296;--line:rgba(236,230,220,.13);--ember:#f2a04a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--void);color:var(--ink)}
+body{font:16px/1.55 "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--ember)}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,64px) max(4vw,16px) 48px}
+h1{margin:0;font:300 clamp(30px,5vw,46px)/1.05 Unbounded,"Golos Text",sans-serif;letter-spacing:.3em;text-transform:uppercase}
+.lead{margin:16px 0 0;max-width:62ch;color:var(--muted);font-size:17px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px/1 "Golos Text",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:rgba(242,160,74,.6)}
+.btn.primary{background:var(--ember);border-color:var(--ember);color:#160d03}
+.btn.primary:hover{background:#f6b46a}
+.btn:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.shot{position:relative;display:block;aspect-ratio:690/570;background:#000}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;left:14px;top:14px;padding:5px 10px;border-radius:999px;background:rgba(5,6,8,.78);font:400 12.5px/1.2 "JetBrains Mono",monospace;color:var(--ink);backdrop-filter:blur(6px)}
+.tag.new{background:var(--ember);color:#160d03}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.sign{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.sign h2{margin:0;font:400 19px/1.2 Unbounded,"Golos Text",sans-serif;letter-spacing:.02em}
+.sign .date{font:400 14px "JetBrains Mono",monospace;color:var(--ember);white-space:nowrap}
+.made{margin:-6px 0 0;color:var(--muted);font-size:14.5px}
+ul{margin:0;padding-left:20px;color:#d6d0c5;font-size:15px}
+li{margin:4px 0}
+.body .btn{align-self:flex-start;margin-top:auto}
+.foot{margin-top:28px;color:var(--muted);font-size:14px}
 
-.titleblock {
-  position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 18px);
-  left: 20px;
-  pointer-events: none;
-  max-width: calc(100% - 40px);
-}
-.titleblock h1 {
-  margin: 0;
-  font-family: var(--display);
-  font-weight: 300;
-  font-size: var(--s3);
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  line-height: 1.1;
-  text-wrap: balance;
-}
-.titleblock .readout {
-  margin: 8px 0 0;
-  font-family: var(--mono);
-  font-size: var(--s-1);
-  color: var(--muted);
-  letter-spacing: 0.02em;
-  font-variant-numeric: tabular-nums;
-}
-
-.rail {
-  position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 16px);
-  right: 16px;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
-  width: 300px;
-  overflow-y: auto;
-  background: var(--panel);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 6px 18px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  scrollbar-width: thin;
-}
-.rail section {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding-block: 14px 12px;
-  border-bottom: 1px solid var(--line);
-}
-.rail section:last-of-type { border-bottom: 0; }
-.rail h2 {
-  margin: 0;
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: 0.68rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.seg {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  overflow: hidden;
-}
-.seg button {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font: 500 var(--s0)/1 var(--body);
-  padding: 9px 6px;
-  cursor: pointer;
-}
-.seg button + button { border-left: 1px solid var(--line); }
-.seg button[aria-pressed="true"] { background: rgba(242, 160, 74, 0.16); color: var(--ink); }
-.note { margin: 0; color: var(--muted); font-size: var(--s-1); }
-.note b { color: var(--ink); font-weight: 500; }
-.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: var(--s-1); color: var(--muted); }
-.legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-
-.ctl { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: baseline; }
-.ctl label { color: var(--ink); }
-.ctl output {
-  font-family: var(--mono);
-  font-size: var(--s-1);
-  color: var(--ember);
-  font-variant-numeric: tabular-nums;
-}
-.ctl input[type="range"] { grid-column: 1 / -1; width: 100%; margin: 2px 0 0; accent-color: var(--ember); }
-.toggles { display: flex; flex-direction: column; gap: 8px; }
-.toggles label { display: flex; align-items: center; gap: 9px; cursor: pointer; }
-.toggles input { accent-color: var(--ember); width: 16px; height: 16px; margin: 0; }
-select {
-  width: 100%;
-  background: var(--panel-solid);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 7px 8px;
-  font: var(--s0) var(--body);
-}
-dl.derived {
-  margin: 0;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 4px 12px;
-  font-size: var(--s-1);
-}
-dl.derived dt { color: var(--muted); font-family: var(--mono); }
-dl.derived dd { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
-
-.btn {
-  appearance: none;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--ink);
-  font: 500 var(--s0) var(--body);
-  border-radius: 7px;
-  padding: 10px 12px;
-  cursor: pointer;
-  text-align: center;
-}
-.btn:hover { border-color: rgba(242, 160, 74, 0.5); }
-button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
-
-.status {
-  position: fixed;
-  left: 20px;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
-  font-family: var(--mono);
-  font-size: var(--s-1);
-  color: var(--muted);
-  pointer-events: none;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-variant-numeric: tabular-nums;
-  max-width: calc(100% - 360px);
-}
-#railToggle { display: none; }
-
-dialog {
-  max-width: min(760px, calc(100% - 32px));
-  max-height: calc(100% - 48px);
-  background: var(--panel-solid);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 0;
-}
-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
-.dlg-inner { padding: 22px 26px 26px; overflow-y: auto; }
-.dlg-inner h2 {
-  font-family: var(--display);
-  font-weight: 300;
-  font-size: var(--s2);
-  letter-spacing: 0.12em;
-  margin: 0 0 6px;
-}
-.dlg-inner h3 { font-size: var(--s1); font-weight: 500; margin: 22px 0 6px; }
-.dlg-inner p { margin: 6px 0; max-width: 65ch; color: #d6d0c5; }
-.eq {
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 10px 12px;
-  overflow-x: auto;
-  white-space: pre;
-  color: var(--ink);
-  line-height: 1.6;
-}
-.dlg-inner a { color: var(--ember); }
-.dlg-close { position: sticky; top: 0; display: flex; justify-content: flex-end; padding: 10px 12px 0; background: var(--panel-solid); }
-
-.fail {
-  position: fixed;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  text-align: center;
-  color: var(--ink);
-}
-.fail p { max-width: 46ch; }
-
-@media (max-width: 760px) {
-  .titleblock h1 { font-size: var(--s2); }
-  #railToggle {
-    display: block;
-    position: fixed;
-    right: 16px;
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
-    background: var(--panel);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    z-index: 3;
-  }
-  .rail {
-    top: auto;
-    left: 16px;
-    right: 16px;
-    width: auto;
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 68px);
-    max-height: 62%;
-    z-index: 2;
-  }
-  .rail:not(.open) { display: none; }
-  .status { max-width: calc(100% - 150px); }
-  .status .hint { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .rail { backdrop-filter: none; -webkit-backdrop-filter: none; }
+/* сравнение */
+.cmp{position:fixed;inset:0;z-index:10;background:var(--void);display:flex;flex-direction:column}
+.cmp[hidden]{display:none}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px max(2vw,12px);border-bottom:1px solid var(--line)}
+.bar .ttl{font:400 14px Unbounded,sans-serif;letter-spacing:.18em;text-transform:uppercase;margin-right:auto}
+.bar .note{color:var(--muted);font-size:13px}
+.panes{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);min-height:0}
+.panes.stack{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+.pane{position:relative;display:flex;flex-direction:column;background:var(--void);min-height:0}
+.pane header{display:flex;align-items:baseline;gap:10px;padding:8px 12px;font-size:14px;border-bottom:1px solid var(--line)}
+.pane header b{font-weight:500}
+.pane header .date{font:400 13px "JetBrains Mono",monospace;color:var(--ember)}
+.pane header a{margin-left:auto;font-size:13px;white-space:nowrap}
+.pane iframe{flex:1;width:100%;border:0;display:block;background:#000}
+@media (max-width:760px){
+  .grid{grid-template-columns:1fr}
+  .panes,.panes.stack{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+  #layout{display:none}
+  .bar .note{display:none}
 }
 </style>
 </head>
 <body>
-<canvas id="view" aria-label="Трассировка лучей вокруг вращающейся чёрной дыры"></canvas>
-
-<header class="titleblock">
+<main class="wrap">
   <h1>Гаргантюа</h1>
-  <p class="readout" id="readout">Керр · a/M = 0,60</p>
-</header>
-
-<button class="btn" id="railToggle" aria-expanded="false" aria-controls="rail">Параметры</button>
-
-<aside class="rail" id="rail" aria-label="Параметры">
-  <section>
-    <h2>Изображение</h2>
-    <div class="seg" role="group" aria-label="Режим">
-      <button type="button" id="modePhys" aria-pressed="true">Физика</button>
-      <button type="button" id="modeFilm" aria-pressed="false">Как в фильме</button>
-    </div>
-    <p class="note" id="modeNote"></p>
-    <div class="legend" id="legend">
-      <span><i style="background: var(--blue)"></i>к нам: ярче, голубее</span>
-      <span><i style="background: var(--red)"></i>от нас: тусклее, краснее</span>
-    </div>
-  </section>
-
-  <section>
-    <h2>Чёрная дыра</h2>
-    <div class="ctl">
-      <label for="spin">Спин a/M</label><output id="spinOut" for="spin">0,60</output>
-      <input type="range" id="spin" min="0" max="0.998" step="0.001" value="0.6">
-    </div>
-    <dl class="derived">
-      <dt>горизонт r₊</dt><dd id="dRh">—</dd>
-      <dt>ISCO, край диска</dt><dd id="dIsco">—</dd>
-      <dt>фотонная орбита</dt><dd id="dPh">—</dd>
-      <dt>период на ISCO</dt><dd id="dPer">—</dd>
-    </dl>
-  </section>
-
-  <section>
-    <h2>Камера</h2>
-    <div class="ctl">
-      <label for="incl">Наклон к оси вращения</label><output id="inclOut" for="incl">85°</output>
-      <input type="range" id="incl" min="3" max="177" step="0.5" value="85">
-    </div>
-    <div class="ctl">
-      <label for="dist">Расстояние</label><output id="distOut" for="dist">26 M</output>
-      <input type="range" id="dist" min="5" max="90" step="0.5" value="26">
-    </div>
-    <div class="toggles">
-      <label><input type="checkbox" id="auto" checked> Медленный облёт</label>
-    </div>
-  </section>
-
-  <section>
-    <h2>Диск</h2>
-    <div class="ctl">
-      <label for="temp">Температура в максимуме</label><output id="tempOut" for="temp">4500 K</output>
-      <input type="range" id="temp" min="2000" max="20000" step="100" value="4500">
-    </div>
-    <div class="ctl">
-      <label for="speed">Ход времени</label><output id="speedOut" for="speed">4 M/с</output>
-      <input type="range" id="speed" min="0" max="20" step="0.5" value="4">
-    </div>
-    <p class="note" id="speedNote"></p>
-  </section>
-
-  <section>
-    <h2>Вывод</h2>
-    <div class="ctl">
-      <label for="expo">Экспозиция</label><output id="expoOut" for="expo">0 EV</output>
-      <input type="range" id="expo" min="-4" max="4" step="0.1" value="0">
-    </div>
-    <div class="toggles">
-      <label><input type="checkbox" id="stars" checked> Звёздное небо</label>
-      <label><input type="checkbox" id="bloom" checked> Ореол оптики</label>
-    </div>
-    <label for="quality" class="note">Качество</label>
-    <select id="quality">
-      <option value="auto" selected>Авто (по частоте кадров)</option>
-      <option value="low">Низкое</option>
-      <option value="mid">Среднее</option>
-      <option value="high">Высокое</option>
-      <option value="ultra">Максимальное</option>
-    </select>
-  </section>
-
-  <button class="btn" id="openInfo" type="button">Как это считается</button>
-</aside>
-
-<div class="status" aria-live="off">
-  <span class="hint">Тяните — облёт · колесо или щипок — расстояние</span>
-  <span id="perf">—</span>
-</div>
-
-<dialog id="info" aria-labelledby="infoTitle">
-  <div class="dlg-close"><button class="btn" id="closeInfo" type="button">Закрыть</button></div>
-  <div class="dlg-inner">
-    <h2 id="infoTitle">Как это считается</h2>
-    <p>Картинка не нарисована, а вычислена. Для каждого пикселя видеокарта выпускает луч из камеры назад во времени и шаг за шагом решает уравнения движения света в искривлённом пространстве-времени вращающейся чёрной дыры. Единицы: G = c = M = 1, расстояния в массах M (для Гаргантюа с M = 10⁸ M☉ одна M ≈ 148 млн км ≈ 1 а.е.).</p>
-
-    <h3>1. Метрика Керра (координаты Бойера — Линдквиста)</h3>
-    <div class="eq">ds² = −(1 − 2r/Σ) dt² − (4ar sin²θ/Σ) dt dφ + (Σ/Δ) dr² + Σ dθ²
-      + (r² + a² + 2a²r sin²θ/Σ) sin²θ dφ²
-
-Σ = r² + a² cos²θ,   Δ = r² − 2r + a²</div>
-
-    <h3>2. Лучи света — нулевые геодезические</h3>
-    <p>Гамильтониан H = ½ g<sup>μν</sup>p<sub>μ</sub>p<sub>ν</sub> = 0. Сохраняются энергия E = −p<sub>t</sub> и момент L = p<sub>φ</sub>; прицельный параметр b = L/E. Система интегрируется методом Рунге — Кутты 4-го порядка:</p>
-    <div class="eq">dr/dλ   = Δ p_r / Σ
-dθ/dλ   = p_θ / Σ
-dφ/dλ   = [a(P/Δ − 1) + b/sin²θ] / Σ
-dt/dλ   = [(r² + a²) P/Δ + a(b − a sin²θ)] / Σ
-dp_r/dλ = [2rP/Δ − (r − 1)(p_r² + P²/Δ²) + rN/Σ] / Σ
-dp_θ/dλ = sinθ cosθ (b²/sin⁴θ − a² − a²N/Σ) / Σ
-
-P = r² + a² − ab
-N = Δ p_r² + p_θ² + (b − a sin²θ)²/sin²θ − P²/Δ  =  2ΣH</div>
-    <p>На луче N = 0, и слагаемые с N обычно отбрасывают. Здесь они оставлены намеренно: видеокарта считает с одинарной точностью, и без них ошибка округления в p<sub>r</sub> растёт как (r<sub>камеры</sub>/r)⁴ — при взгляде издалека тень покрывалась шумом.</p>
-    <p>Шаг выбирается так, чтобы за один шаг луч проходил малую долю расстояния до горизонта и поворачивал на малый угол; вдали от дыры это просто шаг, пропорциональный r. Луч считается захваченным, когда уходит под прямую круговую фотонную орбиту: оттуда к наблюдателю не возвращается ни один луч.</p>
-    <p>Проверка: правые части совпадают с символьным выводом из гамильтониана с точностью до ошибок округления. Край тени сверен с точными формулами — для невращающейся дыры sin α = √27·√(1 − 2/r)/r, для вращающейся — с прицельными параметрами круговых фотонных орбит: расхождение меньше 0,2 пикселя при высоте кадра 1080.</p>
-
-    <h3>3. Камера</h3>
-    <p>Камера — локально невращающийся наблюдатель (ZAMO), который вращается вместе с пространством из-за увлечения инерциальных систем. Направление пикселя переводится в импульс фотона через локальную тетраду. Относительно этой системы отсчёта камера неподвижна, поэтому аберрации от собственного движения нет.</p>
-
-    <h3>4. Аккреционный диск</h3>
-    <p>Тонкий диск Новикова — Торна в экваториальной плоскости, внутренний край — последняя устойчивая круговая орбита (ISCO). Вещество движется по кеплеровским орбитам Ω = 1/(r<sup>3/2</sup> + a). Излучаемый поток — формула Пейджа — Торна, температура T ∝ F<sup>1/4</sup>. Каждая точка диска светит как абсолютно чёрное тело. Учтена оптическая толщина слоя и наклон луча к нему. Вдоль луча считается и время t, поэтому узор диска в каждой точке показан таким, каким он был в момент испускания света: дальняя сторона и вторичные изображения видны с запаздыванием.</p>
-
-    <h3>5. Сдвиг частоты</h3>
-    <div class="eq">g = ν_наблюд / ν_излуч = 1 / [ E · uᵗ · (1 − Ω b) ]
-uᵗ = (r^{3/2} + a) / [ r^{3/4} √(r^{3/2} − 3r^{1/2} + 2a) ]</div>
-    <p>Один множитель g учитывает сразу эффект Доплера, гравитационное красное смещение и замедление времени. Так как I<sub>ν</sub>/ν³ сохраняется вдоль луча, чёрное тело с температурой T выглядит чёрным телом с температурой g·T. Полная яркость (по всем частотам) меняется как g⁴, поэтому сторона, летящая к нам, ярче и голубее, а уходящая — тусклая и красная.</p>
-    <p>Здесь E — энергия фотона на бесконечности в единицах его энергии в системе камеры. Камера висит в гравитационной яме, поэтому свет звёзд приходит к ней с g = 1/E &gt; 1, и яркость неба умножается на g⁴ (в режиме «Как в фильме» — нет).</p>
-
-    <h3>6. Цвет</h3>
-    <p>Спектр Планка интегрируется с кривыми цветового восприятия CIE 1931 и переводится в sRGB. Затем — экспозиция и плёночная тональная кривая. Ореол имитирует рассеяние света в объективе.</p>
-
-    <h3>7. Чем отличается фильм</h3>
-    <p>Изображения Гаргантюа для «Интерстеллара» считала программа DNGR (Double Negative), с консультантом Кипом Торном. По сюжету дыра вращается почти предельно быстро, но в кадре использовали спин a/M = 0,6. Доплеровские сдвиги и разницу в яркости убрали, чтобы зрителю было понятнее. Режим «Как в фильме» повторяет это решение: лучи гнутся так же, но цвет и яркость каждой точки диска берутся без сдвига.</p>
-    <p>Источник: O. James, E. von Tunzelmann, P. Franklin, K. S. Thorne, <a href="https://arxiv.org/abs/1502.03808" target="_blank" rel="noopener">«Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar»</a>, Class. Quantum Grav. 32, 065001 (2015). Гамильтонова запись уравнений лучей — как в коде GRay: C. Chan, D. Psaltis, F. Özel, ApJ 777, 13 (2013).</p>
-
-    <h3>Упрощения</h3>
-    <p>Диск бесконечно тонкий, вещество внутри ISCO не светится. Текстура диска — процедурный шум, который вращается с кеплеровской скоростью на каждом радиусе; узор повторяется каждые 70 M.</p>
-    <p>Звёзды и Млечный Путь — сгенерированная карта неба. Звёзды на ней — пятнышки, поэтому линза растягивает их в дуги; настоящие точечные звёзды остались бы точками и менялись бы только по яркости. От сдвига частоты у неба меняется яркость, но не цвет. Направление, откуда пришёл свет звезды, берётся на конечном расстоянии (не ближе 60 M): дальше луч отклоняется меньше чем на 0,05°.</p>
+  <p class="lead">Трассировка лучей вокруг вращающейся чёрной дыры Керра в браузере, на WebGL 2. Каждый пиксель — вычисленный путь света в искривлённом пространстве-времени. Здесь две версии: откройте любую или запустите обе рядом и сравните.</p>
+  <div class="actions">
+    <button class="btn primary" type="button" id="openCmp">Сравнить рядом</button>
+    <a class="btn" href="v2/">Открыть новую версию</a>
   </div>
-</dialog>
 
-<script id="vsFull" type="x-shader/x-vertex">#version 300 es
-out vec2 vUv;
-void main() {
-  vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
-  vUv = p;
-  gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
-}
-</script>
+  <div class="grid">
+    <article class="card">
+      <a class="shot" href="v2/" aria-label="Открыть версию 2">
+        <img src="v2.jpg" alt="Кадр версии 2: диск вокруг тени чёрной дыры, вид почти с ребра" width="690" height="570">
+        <span class="tag new">Версия 2 · новая</span>
+      </a>
+      <div class="body">
+        <div class="sign"><h2>GPT 6.3 Astra Max</h2><span class="date">13.12.26</span></div>
+        <p class="made">Сделана на GPT 6.3 Astra Max</p>
+        <ul>
+          <li>Новый режим «Тень»: силуэт области захвата лучей на светлом фоне</li>
+          <li>Регулируемый угол обзора</li>
+          <li>Лучи считаются через постоянную Картера, методом Рунге — Кутты — Нюстрёма</li>
+          <li>Учитывается время пути света от диска до камеры</li>
+          <li>Отдельно включаются неоднородности диска и автоэкспозиция</li>
+          <li>Лучи пересчитываются только при движении камеры</li>
+        </ul>
+        <a class="btn" href="v2/">Открыть версию 2</a>
+      </div>
+    </article>
 
-<script id="fsTrace" type="x-shader/x-fragment">#version 300 es
-precision highp float;
-precision highp sampler2D;
+    <article class="card">
+      <a class="shot" href="v1/" aria-label="Открыть версию 1">
+        <img src="v1.jpg" alt="Кадр версии 1: диск вокруг тени чёрной дыры, вид почти с ребра" width="690" height="570">
+        <span class="tag">Версия 1</span>
+      </a>
+      <div class="body">
+        <div class="sign"><h2>Fable 5.2 extra</h2><span class="date">08.12.26</span></div>
+        <p class="made">Сделана на Fable 5.2 extra</p>
+        <ul>
+          <li>Режимы «Физика» и «Как в фильме»</li>
+          <li>Лучи считаются из гамильтониана методом Рунге — Кутты 4-го порядка</li>
+          <li>Медленный облёт камеры, автоматическая экспозиция</li>
+          <li>Подробное объяснение расчёта на странице</li>
+        </ul>
+        <a class="btn" href="v1/">Открыть версию 1</a>
+      </div>
+    </article>
+  </div>
 
-uniform vec2 uRes;
-uniform float uA;        // spin a/M
-uniform float uRh;       // outer horizon r+
-uniform float uRm;       // inner horizon r- = a^2 / r+
-uniform float uRcap;     // capture radius, between r+ and the prograde photon orbit
-uniform float uRin;      // ISCO
-uniform float uRout;     // outer disk edge
-uniform float uRc;       // camera radius
-uniform float uThc;      // camera polar angle
-uniform float uAz;       // camera azimuth
-uniform float uTanHalf;  // tan(vertical fov / 2)
-uniform float uTime;     // coordinate time at the camera, units of M (wrapped to the pattern period)
-uniform float uTdisk;    // max disk temperature, K
-uniform float uFilm;     // 1 = no frequency shift (movie)
-uniform float uTau;      // disk optical depth scale
-uniform float uStars;    // sky gain
-uniform float uLnYref;   // ln luminance of reference blackbody
-uniform float uEsc;      // escape radius
-uniform float uK;        // step control
-uniform int uSteps;      // step budget per ray
-uniform float uTonemap;  // 1 = tonemap here (no float FBO)
-uniform float uExpo;
-uniform float uShift;     // principal point offset (keeps the hole centred beside the panel)
-uniform vec4 uCam;       // ZAMO: alpha, omega, varpi, sqrt(Sigma/Delta)
-uniform float uSqS;      // sqrt(Sigma) at camera
-uniform sampler2D uTab;  // row 0: blackbody, row 1: disk T profile
-uniform sampler2D uSky;  // equirectangular sky
+  <p class="foot">Для расчёта нужен браузер с WebGL 2 и, желательно, дискретная видеокарта. В режиме сравнения обе версии считаются одновременно, поэтому кадров в секунду меньше, чем при открытии по одной.</p>
+</main>
 
-out vec4 fragColor;
-
-const float PI = 3.14159265358979;
-const float LTMIN = 5.703782474656201;   // ln 300 K
-const float LTMAX = 11.002099841204238;  // ln 60000 K
-const int MAXSTEPS = 900;                // hard ceiling; the budget actually used is uSteps
-const float PERIOD = 70.0;               // disk pattern period, M (same constant on the JS side)
-
-// Hamilton's equations for null geodesics in Kerr (Boyer-Lindquist), E = 1, L = b.
-// Returns d(r, theta, p_r, p_theta)/dlambda; w = d(phi, t)/dlambda.
-//
-// The momentum equations keep the terms proportional to N = 2*Sigma*H. On the ray N = 0, so the
-// usual shortcut is to drop them - but then a rounding error in p_r grows like (r_camera / r)^4 on
-// the way in, which single precision does not survive from a distant camera (speckled shadow).
-// With the full equations H is conserved by the flow itself and the error stays put.
-vec4 deriv(vec4 s, float b, out vec2 w) {
-  float r = s.x;
-  float sn = sin(s.y), cs = cos(s.y);
-  float s2 = max(sn * sn, 1e-8);
-  float a = uA, a2 = uA * uA;
-  float iS = 1.0 / (r * r + a2 * cs * cs);
-  float D = (r - uRh) * (r - uRm);                        // Delta, without cancellation near the horizon
-  float r2a2 = r * r + a2;
-  float P = r2a2 - a * b;
-  float PD = P / D;
-  float N = D * s.z * s.z + s.w * s.w + a2 * s2 + b * b / s2 - 2.0 * a * b - P * PD;
-  float NS = N * iS;
-  w = vec2(
-    (a * (PD - 1.0) + b / s2) * iS,
-    (r2a2 * PD + a * (b - a * s2)) * iS
-  );
-  return vec4(
-    D * s.z * iS,
-    s.w * iS,
-    (2.0 * r * PD - (r - 1.0) * (s.z * s.z + PD * PD) + r * NS) * iS,
-    sn * cs * (b * b / (s2 * s2) - a2 - a2 * NS) * iS
-  );
-}
-
-vec3 blackbody(float T) {
-  if (T < 300.0) return vec3(0.0);
-  float u = clamp((log(T) - LTMIN) / (LTMAX - LTMIN), 0.0, 1.0);
-  vec4 v = textureLod(uTab, vec2(u * (255.0 / 256.0) + 0.5 / 256.0, 0.25), 0.0);
-  return v.rgb * exp(v.a - uLnYref);
-}
-
-float profileT(float r) {
-  float u = clamp((log(r) - log(uRin)) / (log(uRout) - log(uRin)), 0.0, 1.0);
-  return textureLod(uTab, vec2(u * (255.0 / 256.0) + 0.5 / 256.0, 0.75), 0.0).r;
-}
-
-float hash(vec3 p) {
-  p = fract(p * 0.3183099 + 0.1);
-  p *= 17.0;
-  return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
-}
-float vnoise(vec3 x) {
-  vec3 i = floor(x);
-  vec3 f = fract(x);
-  f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(mix(hash(i), hash(i + vec3(1, 0, 0)), f.x),
-                 mix(hash(i + vec3(0, 1, 0)), hash(i + vec3(1, 1, 0)), f.x), f.y),
-             mix(mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x),
-                 mix(hash(i + vec3(0, 1, 1)), hash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
-}
-float fbm(vec3 p) {
-  float v = 0.0, amp = 0.5;
-  for (int i = 0; i < 5; i++) {
-    v += amp * vnoise(p);
-    p = p * 2.03 + vec3(1.7, 9.2, 3.1);
-    amp *= 0.5;
-  }
-  return v;
-}
-
-// Disk density pattern: material on each radius orbits at the Keplerian rate.
-// Two phases cross-fade so differential rotation never winds the texture up.
-// t is the coordinate time at which the light left the disk.
-float diskLayer(float lr, float ph, float seed) {
-  vec3 q = vec3(lr * 15.0 + seed, cos(ph) * 2.4 + seed * 0.37, sin(ph) * 2.4 - seed * 0.61);
-  float n = fbm(q);
-  float rings = vnoise(vec3(lr * 38.0 + seed * 3.0, cos(ph) * 0.8, sin(ph) * 0.8));
-  return n * (0.7 + 0.45 * rings);
-}
-float diskDensity(float r, float ph, float t) {
-  float Om = 1.0 / (r * sqrt(r) + uA);
-  float t1 = mod(t, PERIOD);
-  float t2 = mod(t + 0.5 * PERIOD, PERIOD);
-  float w1 = 1.0 - abs(2.0 * t1 / PERIOD - 1.0);
-  float lr = log(r);
-  float d = w1 * diskLayer(lr, ph - Om * t1, 0.0) + (1.0 - w1) * diskLayer(lr, ph - Om * t2, 11.3);
-  d = smoothstep(0.18, 0.78, d);
-  float inner = smoothstep(uRin, uRin * 1.12, r);
-  float outer = 1.0 - smoothstep(uRout * 0.55, uRout, r);
-  return d * inner * outer;
-}
-
-void diskShade(float r, float ph, float t, float b, float E, float pthAbs, inout vec3 col, inout float Tr) {
-  float r15 = r * sqrt(r);
-  float Om = 1.0 / (r15 + uA);
-  float ut = (r15 + uA) / (sqrt(r) * sqrt(sqrt(r)) * sqrt(max(r15 - 3.0 * sqrt(r) + 2.0 * uA, 1e-6)));
-  float g = 1.0 / (E * ut * (1.0 - Om * b));
-  float mu = clamp(pthAbs * g * E / r, 0.04, 1.0);     // cos of ray angle to disk normal, emitter frame
-  float dens = diskDensity(r, ph, t);
-  float al = 1.0 - exp(-uTau * dens / mu);
-  float Tl = uTdisk * profileT(r);
-  float gc = mix(g, 1.0, uFilm);
-  col += Tr * al * blackbody(Tl * gc);
-  Tr *= 1.0 - al;
-}
-
-vec3 aces(vec3 x) {
-  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
-}
-
-void main() {
-  vec2 p = (2.0 * gl_FragCoord.xy - uRes) / uRes.y;
-  p.x += uShift;
-  // local orthonormal frame of the camera: (r, theta, phi); forward = -r, up = -theta, right = +phi
-  vec3 n = normalize(vec3(-1.0, -p.y * uTanHalf, p.x * uTanHalf));
-  float E = uCam.x - uCam.z * uCam.y * n.z;      // conserved energy for unit local energy
-  float b = -uCam.z * n.z / E;                   // impact parameter L/E
-  if (abs(b) < 0.01) b = 0.0;                    // rays through the axis: same image, no coordinate trouble
-  vec4 s = vec4(uRc, uThc, -uCam.w * n.x / E, -uSqS * n.y / E);
-  vec2 q = vec2(0.0);                            // (phi, t) along the ray; t runs backwards from the camera
-
-  vec3 col = vec3(0.0);
-  float Tr = 1.0;
-  float escaped = 0.0;
-
-  for (int i = 0; i < MAXSTEPS; i++) {
-    if (i >= uSteps) break;
-    vec2 w1, w2, w3, w4;
-    vec4 k1 = deriv(s, b, w1);
-    // Step size. Per step the ray may cover at most a fraction uK of its distance to the horizon
-    // (using its actual radial speed k1.x, which exceeds 1 for rays plunging against the rotation)
-    // and turn by at most uK radians. In flat space the two together give exactly h = uK * r.
-    float snth = abs(sin(s.y)), csth = cos(s.y);
-    float Sg = s.x * s.x + uA * uA * csth * csth;
-    float x = max(s.x - uRh, 1e-3);
-    float om2 = (s.w * s.w + b * b / max(snth * snth, 1e-8)) / (Sg * Sg);
-    float hr = uK / sqrt(k1.x * k1.x / (x * x) + om2 + 1e-12);
-    hr = min(hr, 8.0 * uK * x);
-    // near the spin axis: resolve the turning point in theta and the swing in phi
-    float h = min(hr, 0.15 * max(snth, 0.002) * Sg / (abs(s.w) + 1e-9));
-    h = min(h, 0.25 * Sg * max(snth * snth, 1e-12) / (abs(b) + 1e-9));
-    h = -min(max(h, hr * 0.004), 4.0);
-    vec4 k2 = deriv(s + 0.5 * h * k1, b, w2);
-    vec4 k3 = deriv(s + 0.5 * h * k2, b, w3);
-    vec4 k4 = deriv(s + h * k3, b, w4);
-    vec4 sn = s + h / 6.0 * (k1 + 2.0 * k2 + 2.0 * k3 + k4);
-    vec2 qn = q + h / 6.0 * (w1 + 2.0 * w2 + 2.0 * w3 + w4);
-
-    float c0 = cos(s.y), c1 = cos(sn.y);
-    if (c0 * c1 < 0.0) {
-      float f = c0 / (c0 - c1);
-      float rx = mix(s.x, sn.x, f);
-      if (rx > uRin && rx < uRout) {
-        vec2 qx = mix(q, qn, f);
-        // a ray that went over the pole carries theta outside (0, pi): same point, azimuth + pi
-        float phx = qx.x + uAz + (sin(mix(s.y, sn.y, f)) < 0.0 ? PI : 0.0);
-        // the pattern is shown as it was when the light left it (uRc only fixes the zero of the clock)
-        diskShade(rx, phx, uTime + qx.y + uRc, b, E, abs(mix(s.w, sn.w, f)), col, Tr);
-        if (Tr < 0.004) { Tr = 0.0; break; }
-      }
-    }
-    s = sn;
-    q = qn;
-    // No ray that reaches infinity ever turns back below the prograde photon orbit, so anything
-    // inside uRcap is captured. Written as a negation so that a NaN also ends up here.
-    if (!(s.x > uRcap)) { Tr = 0.0; break; }
-    if (s.x > uEsc) { escaped = 1.0; break; }
-  }
-  // out of steps while already far out and receding: as good as escaped
-  if (escaped < 0.5 && Tr > 0.0 && s.x > 12.0 && s.z < 0.0) escaped = 1.0;
-
-  // direction the light came from (asymptotically flat region)
-  vec2 wF;
-  vec4 dF = deriv(s, b, wF);
-  float sn = sin(s.y), cs = cos(s.y), sp = sin(q.x), cp = cos(q.x);
-  vec3 v = -(dF.x * vec3(sn * cp, sn * sp, cs)
-           + s.x * dF.y * vec3(cs * cp, cs * sp, -sn)
-           + s.x * sn * wF.x * vec3(-sp, cp, 0.0));
-  v = normalize(v + vec3(0.0, 0.0, 1e-9));
-  vec2 uv = vec2(fract((atan(v.y, v.x) + uAz) / (2.0 * PI)), acos(clamp(v.z, -1.0, 1.0)) / PI);
-  vec2 dx = dFdx(uv), dy = dFdy(uv);
-  dx.x -= round(dx.x);
-  dy.x -= round(dy.x);
-  vec3 sky = textureGrad(uSky, uv, dx, dy).rgb;
-  // the camera hovers in the potential well, so starlight arrives blueshifted by 1/E: intensity x g^4
-  float gs = mix(1.0 / E, 1.0, uFilm);
-  if (escaped > 0.5) col += Tr * sky * (uStars * gs * gs * gs * gs);
-
-  // keep the HDR buffer finite: one NaN or Inf pixel would spread through the bloom chain
-  if (any(isnan(col)) || any(isinf(col))) col = vec3(0.0);
-  col = min(col, vec3(6.0e4));
-
-  if (uTonemap > 0.5) {
-    col = aces(col * uExpo);
-    col = pow(col, vec3(1.0 / 2.2));
-  }
-  fragColor = vec4(col, 1.0);
-}
-</script>
-
-<script id="fsDown" type="x-shader/x-fragment">#version 300 es
-precision highp float;
-uniform sampler2D uSrc;
-uniform vec2 uTexel;
-in vec2 vUv;
-out vec4 o;
-void main() {
-  vec2 t = uTexel;
-  vec3 a = texture(uSrc, vUv + t * vec2(-2.0, 2.0)).rgb;
-  vec3 b = texture(uSrc, vUv + t * vec2(0.0, 2.0)).rgb;
-  vec3 c = texture(uSrc, vUv + t * vec2(2.0, 2.0)).rgb;
-  vec3 d = texture(uSrc, vUv + t * vec2(-2.0, 0.0)).rgb;
-  vec3 e = texture(uSrc, vUv).rgb;
-  vec3 f = texture(uSrc, vUv + t * vec2(2.0, 0.0)).rgb;
-  vec3 g = texture(uSrc, vUv + t * vec2(-2.0, -2.0)).rgb;
-  vec3 h = texture(uSrc, vUv + t * vec2(0.0, -2.0)).rgb;
-  vec3 i = texture(uSrc, vUv + t * vec2(2.0, -2.0)).rgb;
-  vec3 j = texture(uSrc, vUv + t * vec2(-1.0, 1.0)).rgb;
-  vec3 k = texture(uSrc, vUv + t * vec2(1.0, 1.0)).rgb;
-  vec3 l = texture(uSrc, vUv + t * vec2(-1.0, -1.0)).rgb;
-  vec3 m = texture(uSrc, vUv + t * vec2(1.0, -1.0)).rgb;
-  vec3 r = e * 0.125 + (a + c + g + i) * 0.03125 + (b + d + f + h) * 0.0625 + (j + k + l + m) * 0.125;
-  o = vec4(r, 1.0);
-}
-</script>
-
-<script id="fsUp" type="x-shader/x-fragment">#version 300 es
-precision highp float;
-uniform sampler2D uSrc;
-uniform vec2 uTexel;
-in vec2 vUv;
-out vec4 o;
-void main() {
-  vec2 t = uTexel;
-  vec3 r = texture(uSrc, vUv).rgb * 4.0;
-  r += (texture(uSrc, vUv + vec2(t.x, 0.0)).rgb + texture(uSrc, vUv - vec2(t.x, 0.0)).rgb
-      + texture(uSrc, vUv + vec2(0.0, t.y)).rgb + texture(uSrc, vUv - vec2(0.0, t.y)).rgb) * 2.0;
-  r += texture(uSrc, vUv + t).rgb + texture(uSrc, vUv - t).rgb
-     + texture(uSrc, vUv + vec2(t.x, -t.y)).rgb + texture(uSrc, vUv + vec2(-t.x, t.y)).rgb;
-  o = vec4(r / 16.0, 1.0);
-}
-</script>
-
-<script id="fsComp" type="x-shader/x-fragment">#version 300 es
-precision highp float;
-uniform sampler2D uHdr;
-uniform sampler2D uBloom;
-uniform float uBloomK;
-uniform float uBloomN;
-uniform float uExpo;
-uniform float uDirect;
-in vec2 vUv;
-out vec4 o;
-vec3 aces(vec3 x) {
-  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
-}
-vec3 srgb(vec3 c) {
-  return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
-}
-void main() {
-  vec3 c = texture(uHdr, vUv).rgb;
-  if (uDirect < 0.5) {
-    if (uBloomK > 0.0) {
-      vec3 bl = texture(uBloom, vUv).rgb / uBloomN;
-      c = mix(c, bl, uBloomK);
-    }
-    c = srgb(aces(c * uExpo));
-  }
-  float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
-  o = vec4(c + (n - 0.5) / 255.0, 1.0);
-}
-</script>
+<section class="cmp" id="cmp" hidden aria-label="Сравнение версий">
+  <div class="bar">
+    <span class="ttl">Сравнение</span>
+    <span class="note">Настройки в каждой версии меняются отдельно</span>
+    <button class="btn" type="button" id="layout">Друг под другом</button>
+    <button class="btn" type="button" id="closeCmp">Закрыть</button>
+  </div>
+  <div class="panes" id="panes">
+    <div class="pane">
+      <header><b>Версия 1 · Fable 5.2 extra</b><span class="date">08.12.26</span><a href="v1/" target="_blank" rel="noopener">отдельно ↗</a></header>
+      <iframe title="Версия 1 · Fable 5.2 extra" data-src="v1/" allow="fullscreen"></iframe>
+    </div>
+    <div class="pane">
+      <header><b>Версия 2 · GPT 6.3 Astra Max</b><span class="date">13.12.26</span><a href="v2/" target="_blank" rel="noopener">отдельно ↗</a></header>
+      <iframe title="Версия 2 · GPT 6.3 Astra Max" data-src="v2/" allow="fullscreen"></iframe>
+    </div>
+  </div>
+</section>
 
 <script>
-(() => {
-  'use strict';
-  const $ = (id) => document.getElementById(id);
-  const canvas = $('view');
-  const fmt = (x, d) => x.toFixed(d).replace('.', ',').replace('-', '−');
+{
+  const cmp = document.getElementById('cmp');
+  const panes = document.getElementById('panes');
+  const frames = [...cmp.querySelectorAll('iframe')];
+  const layout = document.getElementById('layout');
 
-  // ---------- physics helpers (double precision, CPU side) ----------
-  function horizon(a) { return 1 + Math.sqrt(1 - a * a); }
-  function isco(a) {
-    const z1 = 1 + Math.cbrt(1 - a * a) * (Math.cbrt(1 + a) + Math.cbrt(1 - a));
-    const z2 = Math.sqrt(3 * a * a + z1 * z1);
-    return 3 + z2 - Math.sqrt((3 - z1) * (3 + z1 + 2 * z2));
+  function open() {
+    for (const f of frames) if (!f.getAttribute('src')) f.src = f.dataset.src;
+    cmp.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (location.hash !== '#compare') history.replaceState(null, '', '#compare');
   }
-  function photonOrbit(a, prograde) {
-    return 2 * (1 + Math.cos((2 / 3) * Math.acos(prograde ? -a : a)));
+  function close() {
+    cmp.hidden = true;
+    document.body.style.overflow = '';
+    for (const f of frames) f.removeAttribute('src'); // останавливает расчёт
+    history.replaceState(null, '', location.pathname);
   }
-  // Page–Thorne flux shape (arbitrary normalisation)
-  function pageThorne(r, aIn) {
-    const a = Math.max(aIn, 1e-4);
-    const x = Math.sqrt(r), x0 = Math.sqrt(isco(a));
-    const ac = Math.acos(a);
-    const x1 = 2 * Math.cos(ac / 3 - Math.PI / 3);
-    const x2 = 2 * Math.cos(ac / 3 + Math.PI / 3);
-    const x3 = -2 * Math.cos(ac / 3);
-    const br = x - x0 - 1.5 * a * Math.log(x / x0)
-      - 3 * (x1 - a) ** 2 / (x1 * (x1 - x2) * (x1 - x3)) * Math.log((x - x1) / (x0 - x1))
-      - 3 * (x2 - a) ** 2 / (x2 * (x2 - x1) * (x2 - x3)) * Math.log((x - x2) / (x0 - x2))
-      - 3 * (x3 - a) ** 2 / (x3 * (x3 - x1) * (x3 - x2)) * Math.log((x - x3) / (x0 - x3));
-    return Math.max(br, 0) / (x ** 4 * (x ** 3 - 3 * x + 2 * a));
-  }
-
-  // CIE 1931 colour matching (Wyman, Sloan & Shirley 2013 multi-lobe fit)
-  function g(l, mu, s1, s2) { const t = (l - mu) / (l < mu ? s1 : s2); return Math.exp(-0.5 * t * t); }
-  function cmf(l) {
-    return [
-      1.056 * g(l, 599.8, 37.9, 31.0) + 0.362 * g(l, 442.0, 16.0, 26.7) - 0.065 * g(l, 501.1, 20.4, 26.2),
-      0.821 * g(l, 568.8, 46.9, 40.5) + 0.286 * g(l, 530.9, 16.3, 31.1),
-      1.217 * g(l, 437.0, 11.8, 36.0) + 0.681 * g(l, 459.0, 26.0, 13.8),
-    ];
-  }
-  const CMF = [];
-  for (let l = 360; l <= 830; l += 2) CMF.push([l, cmf(l)]);
-  const H = 6.62607015e-34, C = 2.99792458e8, KB = 1.380649e-23;
-  function planckXYZ(T) {
-    let X = 0, Y = 0, Z = 0;
-    for (const [l, [xb, yb, zb]] of CMF) {
-      const lm = l * 1e-9;
-      const B = (2 * H * C * C) / (lm ** 5) / Math.expm1((H * C) / (lm * KB * T));
-      X += B * xb; Y += B * yb; Z += B * zb;
-    }
-    return [X, Y, Z];
-  }
-  const LTMIN = Math.log(300), LTMAX = Math.log(60000);
-  const Y6000 = planckXYZ(6000)[1];
-  function bbEntry(T) {
-    const [X, Y, Z] = planckXYZ(T);
-    let r = 3.2406 * X - 1.5372 * Y - 0.4986 * Z;
-    let gg = -0.9689 * X + 1.8758 * Y + 0.0415 * Z;
-    let bb = 0.0557 * X - 0.2040 * Y + 1.0570 * Z;
-    r = Math.max(r, 0); gg = Math.max(gg, 0); bb = Math.max(bb, 0);
-    const lum = 0.2126 * r + 0.7152 * gg + 0.0722 * bb;
-    return [r / lum, gg / lum, bb / lum, Math.log(Y / Y6000)];
-  }
-  function lnYrel(T) { return Math.log(planckXYZ(T)[1] / Y6000); }
-  const BB = new Float32Array(256 * 4);
-  for (let i = 0; i < 256; i++) {
-    const e = bbEntry(Math.exp(LTMIN + (LTMAX - LTMIN) * i / 255));
-    BB.set(e, i * 4);
-  }
-  function starColor(T) { const e = bbEntry(T); const m = Math.max(e[0], e[1], e[2]); return [0, 1, 2].map((i) => 0.45 + 0.55 * e[i] / m); }
-
-  // ---------- WebGL2 setup ----------
-  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance' });
-  if (!gl) {
-    document.body.insertAdjacentHTML('beforeend', '<div class="fail"><p>Этому браузеру не хватает WebGL 2. Откройте страницу в свежем Chrome, Edge, Firefox или Safari 15+.</p></div>');
-    return;
-  }
-  const floatFBO = !!gl.getExtension('EXT_color_buffer_float');
-  const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
-
-  function compile(type, src) {
-    const sh = gl.createShader(type);
-    gl.shaderSource(sh, src);
-    gl.compileShader(sh);
-    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
-    return sh;
-  }
-  function program(fsId) {
-    const p = gl.createProgram();
-    gl.attachShader(p, compile(gl.VERTEX_SHADER, $('vsFull').textContent));
-    gl.attachShader(p, compile(gl.FRAGMENT_SHADER, $(fsId).textContent));
-    gl.linkProgram(p);
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
-    const u = {};
-    const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
-    for (let i = 0; i < n; i++) { const info = gl.getActiveUniform(p, i); u[info.name] = gl.getUniformLocation(p, info.name); }
-    return { p, u };
-  }
-  let P;
-  try {
-    P = { trace: program('fsTrace'), down: program('fsDown'), up: program('fsUp'), comp: program('fsComp') };
-  } catch (err) {
-    console.error(err);
-    document.body.insertAdjacentHTML('beforeend', '<div class="fail"><p>Видеокарта не смогла собрать шейдер. Попробуйте другой браузер.</p></div>');
-    return;
-  }
-  const vao = gl.createVertexArray();
-  gl.bindVertexArray(vao);
-
-  // lookup table: row 0 blackbody, row 1 disk temperature profile
-  const tabTex = gl.createTexture();
-  const TAB = new Float32Array(256 * 2 * 4);
-  TAB.set(BB, 0);
-  function uploadTab() {
-    gl.bindTexture(gl.TEXTURE_2D, tabTex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, 256, 2, 0, gl.RGBA, gl.FLOAT, TAB);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  }
-  const R_OUT = 22;
-  function updateProfile(a) {
-    const rin = isco(a);
-    const vals = new Float64Array(256);
-    let mx = 0;
-    for (let i = 0; i < 256; i++) {
-      const r = Math.exp(Math.log(rin) + (Math.log(R_OUT) - Math.log(rin)) * i / 255);
-      vals[i] = Math.pow(pageThorne(r, a), 0.25);
-      mx = Math.max(mx, vals[i]);
-    }
-    for (let i = 0; i < 256; i++) TAB.set([vals[i] / mx, 0, 0, 0], (256 + i) * 4);
-    uploadTab();
-  }
-
-  // ---------- procedural sky ----------
-  function makeSky() {
-    const maxT = gl.getParameter(gl.MAX_TEXTURE_SIZE);
-    const small = Math.min(innerWidth, innerHeight) < 700;
-    const W = Math.min(maxT, small ? 2048 : 4096), Hh = W / 2;
-    const cv = document.createElement('canvas');
-    cv.width = W; cv.height = Hh;
-    const ctx = cv.getContext('2d');
-    ctx.fillStyle = '#000';
-    ctx.fillRect(0, 0, W, Hh);
-
-    let seed = 1234567;
-    const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
-    function hash3(x, y, z) {
-      let h = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(z, 1440670441)) | 0;
-      h = Math.imul(h ^ (h >>> 13), 1274126177);
-      h ^= h >>> 16;
-      return (h >>> 0) / 4294967296;
-    }
-    function noise3(x, y, z) {
-      const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
-      let fx = x - xi, fy = y - yi, fz = z - zi;
-      fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy); fz = fz * fz * (3 - 2 * fz);
-      const L = (a, b, t) => a + (b - a) * t;
-      return L(L(L(hash3(xi, yi, zi), hash3(xi + 1, yi, zi), fx), L(hash3(xi, yi + 1, zi), hash3(xi + 1, yi + 1, zi), fx), fy),
-               L(L(hash3(xi, yi, zi + 1), hash3(xi + 1, yi, zi + 1), fx), L(hash3(xi, yi + 1, zi + 1), hash3(xi + 1, yi + 1, zi + 1), fx), fy), fz);
-    }
-    function fbm3(x, y, z, oct) {
-      let v = 0, a = 0.5;
-      for (let i = 0; i < oct; i++) { v += a * noise3(x, y, z); x = x * 2.07 + 5.1; y = y * 2.07 + 1.3; z = z * 2.07 + 7.7; a *= 0.5; }
-      return v;
-    }
-    // galactic plane
-    const gn = [0.36, -0.52, 0.775];
-    const gl0 = Math.hypot(...gn); gn[0] /= gl0; gn[1] /= gl0; gn[2] /= gl0;
-    const core = [0.82, 0.55, -0.0];
-    { const c = core[0] * gn[0] + core[1] * gn[1] + core[2] * gn[2]; for (let i = 0; i < 3; i++) core[i] -= c * gn[i]; const l = Math.hypot(...core); for (let i = 0; i < 3; i++) core[i] /= l; }
-
-    // low-resolution glow map; one extra column on each side repeats the opposite edge, so that
-    // upscaling interpolates across the 0°/360° seam instead of leaving a faint vertical line
-    const mw = 768, mh = 384, mwp = mw + 2;
-    const mcv = document.createElement('canvas');
-    mcv.width = mwp; mcv.height = mh;
-    const mctx = mcv.getContext('2d');
-    const img = mctx.createImageData(mwp, mh);
-    for (let j = 0; j < mh; j++) {
-      const th = (j + 0.5) / mh * Math.PI;
-      const st = Math.sin(th), ct = Math.cos(th);
-      for (let i = 0; i < mwp; i++) {
-        const ph = (i - 0.5) / mw * 2 * Math.PI;
-        const dx = st * Math.cos(ph), dy = st * Math.sin(ph), dz = ct;
-        const lat = Math.asin(Math.max(-1, Math.min(1, dx * gn[0] + dy * gn[1] + dz * gn[2])));
-        const cdot = dx * core[0] + dy * core[1] + dz * core[2];
-        const band = Math.exp(-(lat * lat) / (2 * 0.13 * 0.13));
-        const bulge = Math.exp(-(1 - cdot) / 0.12) * Math.exp(-(lat * lat) / (2 * 0.22 * 0.22));
-        const n = fbm3(dx * 3 + 11, dy * 3, dz * 3, 5);
-        const dust = fbm3(dx * 9 + 3, dy * 9 + 8, dz * 9, 4);
-        const neb = fbm3(dx * 2.2 + 40, dy * 2.2, dz * 2.2, 4);
-        let I = (band * (0.25 + 0.9 * n * n) + bulge * 1.3) * (1 - 0.82 * Math.max(0, Math.min(1, (dust - 0.42) * 4.5)) * (band + bulge > 0.15 ? 1 : 0));
-        I = I * 0.32 + 0.025 * Math.pow(neb, 3);
-        const warm = Math.min(1, bulge * 1.4 + 0.25);
-        const k = (j * mwp + i) * 4;
-        img.data[k] = Math.min(255, 255 * I * (0.72 + 0.28 * warm));
-        img.data[k + 1] = Math.min(255, 255 * I * (0.74 + 0.12 * warm));
-        img.data[k + 2] = Math.min(255, 255 * I * (0.95 - 0.35 * warm));
-        img.data[k + 3] = 255;
-      }
-    }
-    mctx.putImageData(img, 0, 0);
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(mcv, -W / mw, 0, W * mwp / mw, Hh);
-
-    // stars: power-law brightness, blackbody colours, extra density along the galactic band
-    ctx.globalCompositeOperation = 'lighter';
-    const scale = W / 4096;
-    const N = Math.round(16000 * scale * scale + 6000);
-    for (let s = 0; s < N; s++) {
-      let dx, dy, dz;
-      if (rnd() < 0.35) {
-        // near the plane
-        for (;;) {
-          dz = rnd() * 2 - 1; const ph = rnd() * 2 * Math.PI; const q = Math.sqrt(1 - dz * dz);
-          dx = q * Math.cos(ph); dy = q * Math.sin(ph);
-          const lat = Math.asin(dx * gn[0] + dy * gn[1] + dz * gn[2]);
-          if (rnd() < Math.exp(-(lat * lat) / (2 * 0.2 * 0.2))) break;
-        }
-      } else {
-        dz = rnd() * 2 - 1; const ph = rnd() * 2 * Math.PI; const q = Math.sqrt(1 - dz * dz);
-        dx = q * Math.cos(ph); dy = q * Math.sin(ph);
-      }
-      const th = Math.acos(dz);
-      let ph = Math.atan2(dy, dx); if (ph < 0) ph += 2 * Math.PI;
-      const x = ph / (2 * Math.PI) * W, y = th / Math.PI * Hh;
-      const m = Math.pow(rnd(), 7.5);           // brightness
-      const T = 3200 + Math.pow(rnd(), 1.6) * 9000;
-      const c = starColor(T);
-      const sx = 1 / Math.max(Math.sin(th), 0.04);
-      const amp = 0.25 + 2.6 * m;
-      const rad = (0.55 + 2.4 * Math.sqrt(m)) * Math.max(scale, 0.6);
-      const col = (al) => `rgba(${Math.round(255 * c[0])},${Math.round(255 * c[1])},${Math.round(255 * c[2])},${al})`;
-      // a star that overlaps the left or right edge is drawn again on the other side: the map wraps
-      const ext = Math.max(rad, 0.6) * sx + 1;
-      const xs = x < ext ? [x, x + W] : x > W - ext ? [x, x - W] : [x];
-      for (const xx of xs) {
-        ctx.save();
-        ctx.translate(xx, y);
-        ctx.scale(sx, 1);
-        if (rad < 1.1) {
-          ctx.fillStyle = col(Math.min(1, amp * 0.9));
-          ctx.fillRect(-0.6, -0.6, 1.2, 1.2);
-        } else {
-          const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, rad);
-          gr.addColorStop(0, col(Math.min(1, amp)));
-          gr.addColorStop(0.35, col(Math.min(1, amp * 0.35)));
-          gr.addColorStop(1, col(0));
-          ctx.fillStyle = gr;
-          ctx.beginPath(); ctx.arc(0, 0, rad, 0, 2 * Math.PI); ctx.fill();
-        }
-        ctx.restore();
-      }
-    }
-    ctx.globalCompositeOperation = 'source-over';
-
-    const tex = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, cv);
-    gl.generateMipmap(gl.TEXTURE_2D);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
-    return tex;
-  }
-  // 1×1 placeholder until the sky is generated
-  let skyTex = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, skyTex);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
-
-  // ---------- render targets ----------
-  function makeTarget(w, h, hdr) {
-    const tex = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    if (hdr) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
-    else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    const fbo = gl.createFramebuffer();
-    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    return { tex, fbo, w, h };
-  }
-  function freeTarget(t) { if (!t) return; gl.deleteTexture(t.tex); gl.deleteFramebuffer(t.fbo); }
-
-  let main = null, mips = [];
-  let outW = 1, outH = 1;
-  let scale = 0.5;
-  function rebuildTargets() {
-    freeTarget(main); mips.forEach(freeTarget); mips = [];
-    const w = Math.max(16, Math.round(outW * scale)), h = Math.max(16, Math.round(outH * scale));
-    main = makeTarget(w, h, floatFBO);
-    if (floatFBO) {
-      let mw = Math.ceil(w / 2), mh = Math.ceil(h / 2);
-      while (mips.length < 6 && Math.min(mw, mh) >= 4) {
-        mips.push(makeTarget(mw, mh, true));
-        mw = Math.ceil(mw / 2); mh = Math.ceil(mh / 2);
-      }
-    }
-  }
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    outW = Math.max(1, Math.round(canvas.clientWidth * dpr));
-    outH = Math.max(1, Math.round(canvas.clientHeight * dpr));
-    canvas.width = outW; canvas.height = outH;
-    rebuildTargets();
-    updateShift();
-  }
-
-  // ---------- state & UI ----------
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const st = {
-    a: 0.6, incl: 85, dist: 26, temp: 4500, speed: reduceMotion ? 1 : 4, expo: 0,
-    film: false, stars: true, bloom: true, auto: !reduceMotion, quality: 'auto',
-    az: 0.35, time: 0,
-  };
-  // [resolution scale, step factor, step budget]; the budget grows as the step shrinks
-  const QUAL = { low: [0.35, 0.08, 340], mid: [0.6, 0.06, 480], high: [0.85, 0.05, 580], ultra: [1.0, 0.035, 840] };
-  const AUTO_K = 0.06, AUTO_STEPS = 480;
-  let stepK = AUTO_K, stepN = AUTO_STEPS;
-  const DISK_PERIOD = 70;   // period of the disk pattern in M; must match PERIOD in the trace shader
-  const fmtSpin = (v) => fmt(v, 3).replace(/0+$/, '').replace(/,$/, ',0');
-
-  function bindRange(id, key, show) {
-    const el = $(id), out = $(id + 'Out');
-    el.value = st[key];
-    const upd = () => { st[key] = parseFloat(el.value); out.textContent = show(st[key]); onParams(); };
-    el.addEventListener('input', upd);
-    out.textContent = show(st[key]);
-  }
-  bindRange('spin', 'a', fmtSpin);
-  bindRange('incl', 'incl', (v) => fmt(v, v % 1 ? 1 : 0) + '°');
-  bindRange('dist', 'dist', (v) => fmt(v, v % 1 ? 1 : 0) + ' M');
-  bindRange('temp', 'temp', (v) => Math.round(v) + ' K');
-  bindRange('speed', 'speed', (v) => fmt(v, v % 1 ? 1 : 0) + ' M/с');
-  bindRange('expo', 'expo', (v) => (v > 0 ? '+' : '') + fmt(v, 1).replace(',0', '') + ' EV');
-  $('speed').value = st.speed; $('speedOut').textContent = fmt(st.speed, 0) + ' M/с';
-  $('auto').checked = st.auto;
-
-  function setMode(film) {
-    st.film = film;
-    $('modePhys').setAttribute('aria-pressed', String(!film));
-    $('modeFilm').setAttribute('aria-pressed', String(film));
-    $('modeNote').innerHTML = film
-      ? 'Лучи гнутся так же, но цвет и яркость диска взяты <b>без доплера и красного смещения</b> — так решили создатели фильма.'
-      : 'Учтены <b>эффект Доплера, гравитационное красное смещение и релятивистское усиление яркости</b>.';
-    $('legend').hidden = film;
-  }
-  $('modePhys').addEventListener('click', () => setMode(false));
-  $('modeFilm').addEventListener('click', () => setMode(true));
-  setMode(false);
-  $('stars').addEventListener('change', (e) => { st.stars = e.target.checked; });
-  $('bloom').addEventListener('change', (e) => { st.bloom = e.target.checked; });
-  $('auto').addEventListener('change', (e) => { st.auto = e.target.checked; if (!st.auto) settleIncl(); });
-  $('quality').addEventListener('change', (e) => {
-    st.quality = e.target.value;
-    if (st.quality !== 'auto') { [scale, stepK, stepN] = QUAL[st.quality]; rebuildTargets(); }
-    else { stepK = AUTO_K; stepN = AUTO_STEPS; }
+  document.getElementById('openCmp').addEventListener('click', open);
+  document.getElementById('closeCmp').addEventListener('click', close);
+  layout.addEventListener('click', () => {
+    const stack = panes.classList.toggle('stack');
+    layout.textContent = stack ? 'Рядом' : 'Друг под другом';
   });
-  const info = $('info');
-  $('openInfo').addEventListener('click', () => { if (info.showModal) info.showModal(); else info.setAttribute('open', ''); });
-  $('closeInfo').addEventListener('click', () => { if (info.close) info.close(); else info.removeAttribute('open'); });
-  info.addEventListener('click', (e) => { if (e.target === info) info.close(); });
-  $('railToggle').addEventListener('click', () => {
-    const open = $('rail').classList.toggle('open');
-    $('railToggle').setAttribute('aria-expanded', String(open));
-    updateShift();
-  });
-
-  const M_SEC = 4.925491e-6 * 1e8; // GM/c^3 for 10^8 solar masses, seconds
-  function human(sec) {
-    if (sec < 90) return fmt(sec, 0) + ' с';
-    if (sec < 5400) return fmt(sec / 60, 0) + ' мин';
-    if (sec < 2 * 86400) return fmt(sec / 3600, 1).replace(',0', '') + ' ч';
-    return fmt(sec / 86400, 1).replace(',0', '') + ' сут';
-  }
-  let lnYref = lnYrel(st.temp), lastTemp = st.temp, lastA = -1;
-  function onParams() {
-    if (st.a !== lastA) { updateProfile(st.a); lastA = st.a; }
-    if (st.temp !== lastTemp) { lnYref = lnYrel(st.temp); lastTemp = st.temp; }
-    const rh = horizon(st.a), ri = isco(st.a);
-    $('dRh').textContent = fmt(rh, 3) + ' M';
-    $('dIsco').textContent = fmt(ri, 3) + ' M';
-    $('dPh').textContent = fmt(photonOrbit(st.a, true), 2) + ' … ' + fmt(photonOrbit(st.a, false), 2) + ' M';
-    const per = 2 * Math.PI * (Math.pow(ri, 1.5) + st.a);
-    $('dPer').textContent = fmt(per, 0) + ' M ≈ ' + human(per * M_SEC);
-    $('speedNote').textContent = st.speed > 0
-      ? '1 с на экране — это ' + human(st.speed * M_SEC) + ' у дыры массой 10⁸ M☉, как Гаргантюа.'
-      : 'Время остановлено.';
-  }
-  onParams();
-
-  // ---------- camera interaction ----------
-  const pointers = new Map();
-  let pinch0 = 0, dist0 = 0;
-  canvas.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;   // only the main button drags
-    try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
-    if (!pointers.size) settleIncl();
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    canvas.classList.add('dragging');
-    if (pointers.size === 2) {
-      const [p1, p2] = [...pointers.values()];
-      pinch0 = Math.hypot(p1.x - p2.x, p1.y - p2.y); dist0 = st.dist;
-    }
-  });
-  canvas.addEventListener('pointermove', (e) => {
-    const prev = pointers.get(e.pointerId);
-    if (!prev) return;
-    // the release can get lost (context menu, focus change): no button held means the drag is over
-    if (e.pointerType === 'mouse' && !(e.buttons & 1)) { endPtr(e); return; }
-    const cur = { x: e.clientX, y: e.clientY };
-    pointers.set(e.pointerId, cur);
-    if (pointers.size === 1) {
-      const k = 0.25;
-      st.az -= (cur.x - prev.x) * k * Math.PI / 180;
-      setIncl(st.incl - (cur.y - prev.y) * k);
-    } else if (pointers.size === 2) {
-      const [p1, p2] = [...pointers.values()];
-      const d = Math.hypot(p1.x - p2.x, p1.y - p2.y);
-      if (pinch0 > 0) setDist(dist0 * pinch0 / d);
-    }
-  });
-  const endPtr = (e) => { pointers.delete(e.pointerId); if (!pointers.size) canvas.classList.remove('dragging'); pinch0 = 0; };
-  canvas.addEventListener('pointerup', endPtr);
-  canvas.addEventListener('pointercancel', endPtr);
-  canvas.addEventListener('lostpointercapture', endPtr);
-  canvas.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    // deltaY comes in pixels, lines or pages depending on the device and browser
-    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? canvas.clientHeight : 1;
-    const d = Math.max(-240, Math.min(240, e.deltaY * unit));
-    setDist(st.dist * Math.exp(d * 0.0012));
-  }, { passive: false });
-  function setIncl(v) {
-    st.incl = Math.min(177, Math.max(3, v));
-    $('incl').value = st.incl;
-    $('inclOut').textContent = fmt(st.incl, Math.abs(st.incl - Math.round(st.incl)) < 0.05 ? 0 : 1) + '°';
-  }
-  // The slow fly-around sways the inclination a few degrees around the slider value. When the user
-  // takes over (drag, or fly-around switched off) the sway is folded into the slider, so that the
-  // number on the slider is the inclination actually rendered.
-  function settleIncl() {
-    autoT = 0;
-    if (inclAnim !== 0) { const v = st.incl + inclAnim; inclAnim = 0; setIncl(v); }
-  }
-  function setDist(v) {
-    st.dist = Math.min(90, Math.max(5, v));
-    $('dist').value = st.dist;
-    $('distOut').textContent = fmt(st.dist, st.dist < 10 ? 1 : 0) + ' M';
-  }
-
-  // ---------- frame ----------
-  function setTex(unit, tex) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); }
-  // principal-point offset that centres the hole in the part of the frame the panel leaves free;
-  // measured on resize and when the panel is toggled, not every frame (it forces a layout)
-  let shiftX = 0;
-  function updateShift() {
-    const rail = $('rail');
-    const box = rail.getBoundingClientRect();
-    if (getComputedStyle(rail).display === 'none' || box.width > canvas.clientWidth * 0.6 || !canvas.clientHeight) shiftX = 0;
-    else shiftX = (canvas.clientWidth - box.left) / canvas.clientHeight;
-  }
-  function camConsts(a, rc, thc) {
-    const s = Math.sin(thc), c = Math.cos(thc);
-    const S = rc * rc + a * a * c * c, D = rc * rc - 2 * rc + a * a;
-    const A = (rc * rc + a * a) ** 2 - a * a * D * s * s;
-    return { alpha: Math.sqrt(S * D / A), om: 2 * a * rc / A, vpi: Math.sqrt(A / S) * s, sqSD: Math.sqrt(S / D), sqS: Math.sqrt(S) };
-  }
-
-  let last = performance.now(), emaDt = 16, adaptT = 0, fpsShow = 0, frames = 0, autoT = 0;
-  // auto exposure: a camera meters the brightest region of the frame
-  let autoExpo = 1, meterBuf = null, meterReady = false, lastMeter = 0, lastMeterStart = -1e9;
-  const METER_EVERY = 100;   // ms between read-backs: plenty for a 0.7 s exposure response
-  const METER_KEY = 1.1;
-  // asynchronous read-back of the smallest bloom level (no pipeline stall)
-  const pbo = gl.createBuffer();
-  let fence = null, pboW = 0, pboH = 0;
-  function meterLevel() {
-    // the level about 16–31 texels across: each texel averages a fixed share of the frame
-    for (const m of mips) if (Math.max(m.w, m.h) < 32) return m;
-    return mips[mips.length - 1];
-  }
-  // Read the level back in its own format (half float) when the driver offers that: asking a
-  // half-float buffer for 32-bit floats makes some drivers convert on the CPU, which stalls.
-  let meterHalf = null;
-  function halfToFloat(h) {
-    const e = (h >> 10) & 31, m = h & 1023, sgn = (h & 0x8000) ? -1 : 1;
-    if (e === 0) return sgn * m * 5.960464477539063e-8;        // subnormal: m * 2^-24
-    if (e === 31) return m ? NaN : sgn * Infinity;
-    return sgn * (1 + m / 1024) * Math.pow(2, e - 15);
-  }
-  function meterStart() {
-    const m = meterLevel();
-    gl.bindFramebuffer(gl.FRAMEBUFFER, m.fbo);
-    if (meterHalf === null) {
-      meterHalf = gl.getParameter(gl.IMPLEMENTATION_COLOR_READ_FORMAT) === gl.RGBA
-        && gl.getParameter(gl.IMPLEMENTATION_COLOR_READ_TYPE) === gl.HALF_FLOAT;
-    }
-    const bytes = m.w * m.h * 4 * (meterHalf ? 2 : 4);
-    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo);
-    // a fresh store for every read-back: writing into the previous one again makes Chrome throw
-    // away the copy it prepared for getBufferSubData (and say so in the console each time)
-    gl.bufferData(gl.PIXEL_PACK_BUFFER, bytes, gl.STREAM_READ);
-    gl.readPixels(0, 0, m.w, m.h, gl.RGBA, meterHalf ? gl.HALF_FLOAT : gl.FLOAT, 0);
-    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
-    fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-    pboW = m.w; pboH = m.h;
-  }
-  function meterPoll() {
-    if (!fence) return -1;
-    const stt = gl.clientWaitSync(fence, 0, 0);
-    if (stt === gl.TIMEOUT_EXPIRED || stt === gl.WAIT_FAILED) return -1;
-    gl.deleteSync(fence); fence = null;
-    const n = pboW * pboH * 4;
-    const raw = meterHalf ? new Uint16Array(n) : new Float32Array(n);
-    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo);
-    gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, raw);
-    gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
-    if (!meterBuf || meterBuf.length !== n) meterBuf = new Float32Array(n);
-    if (meterHalf) { for (let i = 0; i < n; i++) meterBuf[i] = halfToFloat(raw[i]); } else meterBuf.set(raw);
-    // brightest cell of a grid at most 31 cells across. On large or HiDPI canvases the smallest
-    // bloom level is finer than that; binning keeps the exposure independent of resolution.
-    const bin = Math.max(1, Math.ceil(Math.max(pboW, pboH) / 31));
-    let mx = 0;
-    for (let y0 = 0; y0 < pboH; y0 += bin) {
-      for (let x0 = 0; x0 < pboW; x0 += bin) {
-        let sum = 0, cnt = 0;
-        for (let y = y0; y < Math.min(y0 + bin, pboH); y++) {
-          for (let x = x0; x < Math.min(x0 + bin, pboW); x++) {
-            const i = (y * pboW + x) * 4;
-            sum += 0.2126 * meterBuf[i] + 0.7152 * meterBuf[i + 1] + 0.0722 * meterBuf[i + 2];
-            cnt++;
-          }
-        }
-        const L = sum / cnt;
-        if (L > mx) mx = L;
-      }
-    }
-    return mx;
-  }
-  let inclAnim = 0;
-  let contextLost = false;
-  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); contextLost = true; });
-  // every GPU object is gone after a loss; starting over is the simplest correct recovery
-  canvas.addEventListener('webglcontextrestored', () => { location.reload(); });
-  function render(now) {
-    if (contextLost) return;
-    const dt = Math.max(0, Math.min(0.1, (now - last) / 1000));
-    last = now;
-    emaDt = emaDt * 0.9 + dt * 1000 * 0.1;
-    frames++;
-    // the disk pattern repeats every DISK_PERIOD, so the clock can wrap: a 32-bit float uniform
-    // would otherwise lose precision (visible jitter) after a long session
-    st.time = (st.time + dt * st.speed) % DISK_PERIOD;
-    if (st.auto && !pointers.size) {
-      autoT += dt;
-      st.az += dt * 0.025;
-      inclAnim = 4 * Math.sin(autoT * 0.07);
-    }
-    st.az %= 2 * Math.PI;
-
-    // adaptive resolution
-    if (st.quality === 'auto') {
-      adaptT += dt;
-      if (adaptT > 1.2) {
-        adaptT = 0;
-        let ns = scale;
-        if (emaDt > 34 && scale > 0.25) ns = Math.max(0.25, scale * 0.82);
-        else if (emaDt < 20 && scale < 0.85) ns = Math.min(0.85, scale * 1.12);
-        if (Math.abs(ns - scale) > 0.01) { scale = ns; rebuildTargets(); }
-      }
-    }
-
-    const a = st.a;
-    const thc = Math.min(177, Math.max(3, st.incl + inclAnim)) * Math.PI / 180;
-    const rc = st.dist;
-    const cc = camConsts(a, rc, thc);
-    const aspect = outW / outH;
-    const vfov = Math.max(46, 2 * Math.atan(Math.tan((aspect < 1 ? 21 : 37) * Math.PI / 180) / aspect) * 180 / Math.PI);
-    const tanHalf = Math.tan(vfov * Math.PI / 360);
-    const expo = Math.pow(2, st.expo) * (floatFBO ? autoExpo : 0.6);
-
-    // 1. trace
-    const T = P.trace;
-    gl.useProgram(T.p);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, main.fbo);
-    gl.viewport(0, 0, main.w, main.h);
-    gl.uniform2f(T.u.uRes, main.w, main.h);
-    gl.uniform1f(T.u.uA, a);
-    const rh = horizon(a);
-    gl.uniform1f(T.u.uRh, rh);
-    gl.uniform1f(T.u.uRm, a * a / rh);
-    // halfway between the horizon and the innermost (prograde) photon orbit: see the shader
-    gl.uniform1f(T.u.uRcap, 0.5 * (rh + photonOrbit(a, true)));
-    gl.uniform1f(T.u.uRin, isco(a));
-    gl.uniform1f(T.u.uRout, R_OUT);
-    gl.uniform1f(T.u.uRc, rc);
-    gl.uniform1f(T.u.uThc, thc);
-    gl.uniform1f(T.u.uAz, st.az);
-    gl.uniform1f(T.u.uTanHalf, tanHalf);
-    gl.uniform1f(T.u.uTime, st.time);
-    gl.uniform1f(T.u.uTdisk, st.temp);
-    gl.uniform1f(T.u.uFilm, st.film ? 1 : 0);
-    gl.uniform1f(T.u.uTau, 2.2);
-    gl.uniform1f(T.u.uStars, st.stars ? 1.0 : 0.0);
-    gl.uniform1f(T.u.uLnYref, lnYref);
-    gl.uniform1f(T.u.uEsc, Math.max(rc * 1.6, 60));
-    gl.uniform1f(T.u.uK, stepK);
-    gl.uniform1i(T.u.uSteps, stepN);
-    gl.uniform1f(T.u.uTonemap, floatFBO ? 0 : 1);
-    gl.uniform1f(T.u.uExpo, expo);
-    gl.uniform1f(T.u.uShift, shiftX);
-    gl.uniform4f(T.u.uCam, cc.alpha, cc.om, cc.vpi, cc.sqSD);
-    gl.uniform1f(T.u.uSqS, cc.sqS);
-    setTex(0, tabTex); gl.uniform1i(T.u.uTab, 0);
-    setTex(1, skyTex); gl.uniform1i(T.u.uSky, 1);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-
-    // 2. bloom (lens glare)
-    const useBloom = floatFBO && st.bloom && mips.length > 1;
-    const doMeter = floatFBO && mips.length > 1 && !fence && now - lastMeterStart >= METER_EVERY;
-    if (doMeter) lastMeterStart = now;
-    if (useBloom || doMeter) {
-      gl.useProgram(P.down.p);
-      let src = main;
-      for (const m of mips) {
-        gl.bindFramebuffer(gl.FRAMEBUFFER, m.fbo);
-        gl.viewport(0, 0, m.w, m.h);
-        setTex(0, src.tex); gl.uniform1i(P.down.u.uSrc, 0);
-        gl.uniform2f(P.down.u.uTexel, 1 / src.w, 1 / src.h);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-        src = m;
-      }
-      if (doMeter) meterStart();
-    }
-    if (floatFBO) {
-      const L = meterPoll();
-      if (L > 1e-6) {
-        const target = Math.min(60, Math.max(0.03, METER_KEY / L));
-        autoExpo = meterReady ? Math.exp(Math.log(autoExpo) + (Math.log(target) - Math.log(autoExpo)) * Math.min(1, (now - lastMeter) / 1000 * 1.5)) : target;
-        lastMeter = now;
-        meterReady = true;
-      }
-    }
-    if (useBloom) {
-      gl.useProgram(P.up.p);
-      gl.enable(gl.BLEND);
-      gl.blendFunc(gl.ONE, gl.ONE);
-      for (let i = mips.length - 1; i > 0; i--) {
-        const dst = mips[i - 1], s = mips[i];
-        gl.bindFramebuffer(gl.FRAMEBUFFER, dst.fbo);
-        gl.viewport(0, 0, dst.w, dst.h);
-        setTex(0, s.tex); gl.uniform1i(P.up.u.uSrc, 0);
-        gl.uniform2f(P.up.u.uTexel, 1 / s.w, 1 / s.h);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-      }
-      gl.disable(gl.BLEND);
-    }
-
-    // 3. composite to screen
-    const Cp = P.comp;
-    gl.useProgram(Cp.p);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    gl.viewport(0, 0, outW, outH);
-    setTex(0, main.tex); gl.uniform1i(Cp.u.uHdr, 0);
-    setTex(1, useBloom ? mips[0].tex : main.tex); gl.uniform1i(Cp.u.uBloom, 1);
-    gl.uniform1f(Cp.u.uBloomK, useBloom ? 0.07 : 0);
-    gl.uniform1f(Cp.u.uBloomN, Math.max(1, mips.length));
-    gl.uniform1f(Cp.u.uExpo, expo);
-    gl.uniform1f(Cp.u.uDirect, floatFBO ? 0 : 1);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-
-    fpsShow += dt;
-    if (fpsShow > 0.5) {
-      fpsShow = 0;
-      $('perf').textContent = Math.round(1000 / emaDt) + ' к/с · ' + main.w + '×' + main.h + ' лучей';
-      $('readout').textContent = 'Керр · a/M = ' + fmtSpin(a) + ' · наклон ' + fmt(thc * 180 / Math.PI, 0) + '° · r = ' + fmt(rc, rc < 10 ? 1 : 0) + ' M';
-    }
-    requestAnimationFrame(render);
-  }
-
-  resize();
-  window.addEventListener('resize', resize);
-  updateProfile(st.a);
-  requestAnimationFrame((t) => { last = t; requestAnimationFrame(render); });
-  // build the sky after the first frames are on screen
-  setTimeout(() => {
-    if (contextLost) return;
-    const placeholder = skyTex;
-    skyTex = makeSky();
-    gl.deleteTexture(placeholder);
-  }, 60);
-})();
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !cmp.hidden) close(); });
+  if (location.hash === '#compare') open();
+}
 </script>
 </body>
 </html>
