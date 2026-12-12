@@ -23,7 +23,7 @@ class Settings:
     max_tokens: int = 32000
 
     # Выпуск
-    timezone: str = "Europe/Moscow"
+    timezone: str = "Asia/Bangkok"
     window_hours: int = 26          # окно новостей, с небольшим запасом на сутки
     start_number: int = 1           # номер первого выпуска
     site_title: str = "AI дайджест"
