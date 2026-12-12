@@ -1,0 +1,537 @@
+{
+  "number": 12,
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T08:01:59+03:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "МВД Чехии отключило всю свою сеть после «очень серьёзной» атаки, а GitHub признала, что майский взлом затронул данные корпоративных клиентов и около 4300 внутренних репозиториев. Google и Mandiant описали шпионскую группу Plume Castle: нулевой день в SharePoint, буткит на NetScaler и перемещение по сети через WinRM — в разборе дня объясняем, как ловить такое перемещение. В России жалоб на поддельные «Госуслуги» стало в 10,5 раза больше, а Positive Technologies показала, как автор вредоносных пакетов PyPI две недели обходил блокировки.",
+  "incidents": [
+    {
+      "title": "Чехия: МВД отключило всю сеть после «очень серьёзной» атаки",
+      "body": "11 декабря Министерство внутренних дел Чехии в качестве меры предосторожности отключило свои ИТ-системы. По словам министра Любомира Метнара, атака была «очень серьёзной и мощной», и отключать пришлось всю сеть, а не отдельные системы. Не работали Портал гражданина, Портал публичной администрации и приложение eDoklady; приостановили оформление удостоверений личности, паспортов и водительских прав. Министр считает, что быстрое отключение от интернета помешало краже данных; идёт криминалистический анализ. Тип атаки и атакующих не называют, говорят лишь о необычно большом объёме операций.\n\nЭто второй случай за две недели: 29 ноября Агентство цифровой информации уже отключало те же порталы после попытки атаки. Урок для SOC: изоляция сегмента — законный шаг сдерживания (containment), если сценарий и ответственные согласованы заранее.",
+      "primary_url": "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/",
+      "sources": [
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/"
+        },
+        {
+          "name": "Expats.cz: отключение порталов 29 ноября",
+          "url": "https://www.expats.cz/czech-news/article/czechia-shuts-down-edoklady-after-cyberattack-people-must-carry-physical-id"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.bleepstatic.com/content/hl-images/2026/12/11/czech.jpg",
+      "soc": {
+        "techniques": [],
+        "logs": "Пока тип атаки не раскрыт, полезно понимать, что видит SOC в похожей ситуации:\n- WAF и балансировщики: всплеск запросов к публичным порталам, необычные пути и объёмы с небольшого числа адресов.\n- Журналы аутентификации порталов и VPN: серии неудачных и успешных входов за короткое время.\n- Межсетевой экран после изоляции: какие внутренние хосты продолжают стучаться наружу — так проверяют, что сдерживание сработало.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Plume Castle: нулевой день в SharePoint, буткит на NetScaler и вредонос, который живёт только в памяти",
+      "body": "Google Threat Intelligence Group и Mandiant описали Plume Castle (ранее UNC6851) — шпионский кластер, который исследователи предположительно связывают с Китаем; у Microsoft пересекающаяся активность отслеживается как Storm-2562. Цели — телеком, авиакосмическая отрасль и другие организации в Северной Америке и Европе.\n\nПо данным исследователей, группа эксплуатировала уязвимость SharePoint CVE-2026-56164 как нулевой день примерно за два месяца до патча (его выпустили в июле), а на шлюзах NetScaler добавляла политики, которые по особым заголовкам пропускали запросы к внутренним серверам StoreFront в обход входа и MFA. Буткит FLASHHILL переживает обновление прошивки, поэтому GTIG советует пересобирать заражённые устройства, а не лечить их. В Windows фреймворк COLDSTART работает только в памяти процессов w3wp.exe и wsmprovhost.exe; среди приёмов — перемещение через WinRM, чтение памяти LSASS, злоупотребление ADCS и правка журналов IIS.",
+      "primary_url": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html"
+        },
+        {
+          "name": "Отчёт GTIG и Mandiant",
+          "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework"
+        },
+        {
+          "name": "HOL: разбор FLASHHILL и CVE-2026-56164",
+          "url": "https://hol.org/blog/plume-castle-flashhill-netscaler-bootkit"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj5uFmVTHzM05TEsInu6bUllNof1v3bgxmZAjGxxDZYgdEhjUlMQTzEaZIwqfCj7n_P26fEdBmd6c2jP2gRCKpRVjH2IS4ARH39wjYiP3Az1Pbqh2CofY4b5Tk1Ge_0Wv0hA_1-43Ebtw2MNMkgOSh8zGagp6xxJD7smM3pUzQqrpV4eIpb9wJthnHttJur/s1600/share-citrix.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          },
+          {
+            "id": "T1542.003",
+            "name": "Pre-OS Boot: Bootkit",
+            "url": "https://attack.mitre.org/techniques/T1542/003/"
+          },
+          {
+            "id": "T1021.006",
+            "name": "Remote Services: Windows Remote Management",
+            "url": "https://attack.mitre.org/techniques/T1021/006/"
+          },
+          {
+            "id": "T1003.001",
+            "name": "OS Credential Dumping: LSASS Memory",
+            "url": "https://attack.mitre.org/techniques/T1003/001/"
+          },
+          {
+            "id": "T1070",
+            "name": "Indicator Removal",
+            "url": "https://attack.mitre.org/techniques/T1070/"
+          }
+        ],
+        "logs": "- Sysmon 1 и 3 / EDR: дочерние процессы и сетевые соединения у w3wp.exe и wsmprovhost.exe, которых раньше не было.\n- Sysmon 10: доступ к памяти lsass.exe от процессов, которые не относятся к средствам защиты.\n- Журналы IIS: пропуски по времени и расхождения с журналами балансировщика или WAF — возможный след правки; включите IIS Enhanced Logging.\n- NetScaler: новые политики, которые по заголовкам Sec-Fetch-* пропускают запросы во внутреннюю сеть, и изменения загрузчика — их проверяет IoC-сканирование в NetScaler Console.",
+        "ioc_url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework"
+      }
+    },
+    {
+      "title": "GitHub: майский взлом затронул данные корпоративных клиентов, украдено около 4300 репозиториев",
+      "body": "GitHub обновила данные о майском инциденте: атакующие скопировали около 4300 внутренних репозиториев (в мае говорили о 3800) и запустили несанкционированные workflow GitHub Actions в 11 репозиториях, чтобы вытащить секреты. Среди украденного — операционные и административные данные, которые компании передавали некоторые корпоративные клиенты: настройки учёток, обращения в поддержку, имена и деловые контакты. Пострадавших клиентов уведомили 10 декабря; данные внутри клиентских организаций и репозиториев, по словам компании, не затронуты.\n\nЦепочка началась с атаки на npm-пакеты TanStack: украденный токен позволил выпустить вредоносную версию расширения Nx Console 18.95.0. Через автообновление она попала на ноутбук сотрудника GitHub и украла OAuth-токен GitHub CLI. Ответственность заявила группа TeamPCP, GitHub атакующих не называет.",
+      "primary_url": "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/",
+      "sources": [
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html"
+        },
+        {
+          "name": "GitHub: обновление по инциденту",
+          "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.bleepstatic.com/content/hl-images/2026/12/11/GitHub.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1195.002",
+            "name": "Supply Chain Compromise: Compromise Software Supply Chain",
+            "url": "https://attack.mitre.org/techniques/T1195/002/"
+          },
+          {
+            "id": "T1528",
+            "name": "Steal Application Access Token",
+            "url": "https://attack.mitre.org/techniques/T1528/"
+          },
+          {
+            "id": "T1213.003",
+            "name": "Data from Information Repositories: Code Repositories",
+            "url": "https://attack.mitre.org/techniques/T1213/003/"
+          }
+        ],
+        "logs": "- Журнал аудита GitHub: клонирование и скачивание множества репозиториев одним токеном за короткое время, запуски workflow от необычных учёток.\n- EDR на машинах разработчиков: обновления расширений VS Code, после которых процессы редактора читают файлы с токенами (например, конфигурацию GitHub CLI) и выходят в сеть.\n- Если стояла Nx Console 18.95.0: все секреты, доступные с этой машины, считать скомпрометированными и сменить.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "WalletLink: расширение браузера подменяет получателя перевода у клиентов банков Италии и Германии",
+      "body": "Компания Cleafy описала WalletLink — набор для мошенничества по схеме man-in-the-browser. Вредоносное расширение работает в Chrome и Edge на Windows и меняет то, что жертва видит на настоящем сайте банка: подставляет другого получателя, иногда сумму, а следующие экраны переписывает так, чтобы клиент видел исходные реквизиты; скачать квитанцию или PDF он не может. Отдельные модули показывают поддельные окна для кражи одноразовых кодов или подключают живого оператора. Под ударом клиенты 14 банковских приложений в Италии и Германии, частные и корпоративные.\n\nРасширения нет в Chrome Web Store: вредоносная программа на Windows принудительно ставит его через корпоративные политики браузера. Летом итальянская D3Lab описывала доставку через письма о счетах со скриптом под видом PDF. Число жертв и сумма ущерба не раскрываются.",
+      "primary_url": "https://thehackernews.com/2026/12/hackers-use-malicious-chrome-extension.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-use-malicious-chrome-extension.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhSzhaUXamuop4VSvpjcJN-4IbI5sTB7pqOWvWzvAYfxzQRxrpc3l1_FQf2mYN12-nJjepSHYMrglo4XHbmljpw96v9qxueSeZWBSAuXpguWcrZPUi302TrlirYPuf6w8tEfdNkyVSu83Z7dHUSIu5-pLJ9prEoCsnZ_Ce-kW-J83iyahyjF0qcKWndMLE/s1600/chrome-banking.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1176.001",
+            "name": "Software Extensions: Browser Extensions",
+            "url": "https://attack.mitre.org/techniques/T1176/001/"
+          },
+          {
+            "id": "T1185",
+            "name": "Browser Session Hijacking",
+            "url": "https://attack.mitre.org/techniques/T1185/"
+          },
+          {
+            "id": "T1566.001",
+            "name": "Phishing: Spearphishing Attachment",
+            "url": "https://attack.mitre.org/techniques/T1566/001/"
+          }
+        ],
+        "logs": "- Sysmon 13 / EDR: запись в ключи политик браузера (HKLM\\SOFTWARE\\Policies\\Google\\Chrome и HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge, например ExtensionInstallForcelist) процессом, который не относится к групповым политикам или системе управления.\n- Почтовый шлюз: письма о «просроченных счетах» с вложениями, где скрипт выдаёт себя за PDF.\n- Sysmon 1: wscript.exe, cscript.exe или powershell.exe, запущенные из папки загрузок или временных файлов вскоре после открытия письма.\n- Инвентаризация расширений: незнакомое расширение с именем на «Cloud» и случайной строкой.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Онлайн-кредитор Avant: через учётку подрядчика украли данные почти 11 млн человек",
+      "body": "Американский онлайн-кредитор Avant сообщил властям Орегона и Техаса об утечке данных 10 986 148 человек. Атакующие начали заходить в системы 8 апреля с учётными данными стороннего подрядчика, а первые признаки вторжения появились только 27 октября — больше чем через полгода. В зависимости от человека утекли имя, дата рождения, номер социального страхования, контакты, данные удостоверений личности и банковских счетов, у части клиентов — данные кредитных карт Avant.\n\nКомпания атакующих не называет. Группировка N0n 2 декабря выставила Avant на своём сайте утечек, утверждает, что компания отказалась платить, и говорит, что опубликовала данные. Урок для SOC: учётки подрядчиков нужно контролировать отдельно — по времени, источнику и объёму доступа.",
+      "primary_url": "https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/",
+      "sources": [
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.securityweek.com/wp-content/uploads/2026/12/Avant.jpeg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1078",
+            "name": "Valid Accounts",
+            "url": "https://attack.mitre.org/techniques/T1078/"
+          },
+          {
+            "id": "T1199",
+            "name": "Trusted Relationship",
+            "url": "https://attack.mitre.org/techniques/T1199/"
+          }
+        ],
+        "logs": "- Журналы входа (IdP, VPN, Entra ID): учётка подрядчика заходит в необычное время, с новых IP и устройств, к системам вне своей зоны работ.\n- Базы данных и хранилища: крупные выгрузки и массовые запросы от внешних или сервисных учёток.\n- Прокси и межсетевой экран: большой исходящий трафик к облачным хранилищам и незнакомым адресам.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Жалоб на поддельные «Госуслуги» в зонах .RU и .РФ стало в 10,5 раза больше",
+      "body": "Участники проекта «Доменный патруль» за 11 месяцев 2026 года получили около 2400 обращений о доменах в зонах .RU и .РФ, которые выдают себя за портал «Госуслуги», — против 226 за тот же период 2025 года. По словам аналитика Координационного центра доменов .RU/.РФ Евгения Панкова, главные инструменты — фишинг и социальная инженерия: письма под видом рассылок портала и звонки. Цель — логин и пароль от учётки.\n\nС захваченной учёткой берут кредиты и микрозаймы, оформляют eSIM и действуют от имени жертвы. Для бизнеса опаснее всего учётки директоров и главных бухгалтеров: через них можно добраться до профиля юрлица, «Госключа» и систем ФНС. Эксперты отмечают, что фишинговые страницы часто пугают «взломом аккаунта» или «входом с нового устройства» и отправляют в поддельную техподдержку.",
+      "primary_url": "https://www.cnews.ru/news/top/2026-12-11_v_zonah_ru_i_rf_chislo_fishingovyh",
+      "sources": [
+        {
+          "name": "CNews",
+          "url": "https://www.cnews.ru/news/top/2026-12-11_v_zonah_ru_i_rf_chislo_fishingovyh"
+        },
+        {
+          "name": "«Коммерсантъ»",
+          "url": "https://www.kommersant.ru/doc/9168417"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://static.cnews.ru/img/news/2026/12/11/snimok_ekrana_2026-12-11_103534.png",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1583.001",
+            "name": "Acquire Infrastructure: Domains",
+            "url": "https://attack.mitre.org/techniques/T1583/001/"
+          },
+          {
+            "id": "T1566.002",
+            "name": "Phishing: Spearphishing Link",
+            "url": "https://attack.mitre.org/techniques/T1566/002/"
+          },
+          {
+            "id": "T1566.004",
+            "name": "Phishing: Spearphishing Voice",
+            "url": "https://attack.mitre.org/techniques/T1566/004/"
+          }
+        ],
+        "logs": "- Почтовый шлюз: письма от имени «Госуслуг» с доменов, похожих на настоящий, и ссылки на недавно зарегистрированные домены.\n- DNS и прокси: обращения к доменам со словом «gosuslugi» и похожим написанием, которых нет в списке официальных; сверяйте дату регистрации.\n- Для компаний: смена контактов и входы в кабинет юрлица с новых устройств — повод проверить вместе с руководителем или бухгалтерией.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Positive Technologies: как автор вредоносных пакетов PyPI за две недели учился обходить блокировки",
+      "body": "Эксперты Positive Technologies разобрали кампанию, замеченную в PyPI в середине ноября: четыре пакета от трёх учёток за две недели. Сначала вышел abc-library, который в описании прямо обещал выполнять системные команды и скачивать нагрузку, потом autoreply, а после блокировок — alogithms и alogrithms, похожие по написанию на «algorithms» (typosquatting). Код отправлял данные на сервер управления и передавал оболочке все переменные окружения, где часто лежат токены и пароли.\n\nОт версии к версии автор менял учётки, добавлял обфускацию строк, пробовал файлы .pth, которые Python выполняет при запуске, и делил логику на два файла. Совет исследователей: ищите общие признаки — .pth в дистрибутиве, сетевые обращения при установке, обфусцированные строки, — а не имена пакетов: после блокировки авторы возвращаются под новыми.",
+      "primary_url": "https://habr.com/ru/companies/pt/articles/1118920/",
+      "sources": [
+        {
+          "name": "Positive Technologies на Хабре",
+          "url": "https://habr.com/ru/companies/pt/articles/1118920/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1195.001",
+            "name": "Supply Chain Compromise: Compromise Software Dependencies and Development Tools",
+            "url": "https://attack.mitre.org/techniques/T1195/001/"
+          },
+          {
+            "id": "T1027",
+            "name": "Obfuscated Files or Information",
+            "url": "https://attack.mitre.org/techniques/T1027/"
+          },
+          {
+            "id": "T1041",
+            "name": "Exfiltration Over C2 Channel",
+            "url": "https://attack.mitre.org/techniques/T1041/"
+          }
+        ],
+        "logs": "- Сборочные серверы и CI: pip install, после которого python выходит в сеть на незнакомые адреса.\n- EDR на машинах разработчиков: новые файлы .pth в site-packages и процессы python, которые запускают оболочку.\n- Зависимости: сверка requirements и SBOM с утверждённым списком, проверка написания имён пакетов, закреплённые версии.",
+        "ioc_url": "https://habr.com/ru/companies/pt/articles/1118920/"
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "title": "Vite: атакующие захватывают открытые dev-серверы и ставят имплант Havoc",
+      "body": "Unit 42 (Palo Alto Networks) сообщила об атаках на CVE-2026-140097 в Vite — популярном сборщике и dev-сервере для фронтенда. Ошибка экранирования позволяет HTTP-запросом читать файлы и выполнять код на доступном из сети dev-сервере. По данным исследователей, атакующие сначала проверяли систему и исходящий доступ через curl и PowerShell, затем загружали загрузчик на Rust, который достаёт зашифрованный шелл-код из файла с «данными о химии аккумуляторов». В памяти разворачивается имплант Havoc Demon: он выходит на связь каждые 30 секунд по порту 443, маскируясь под трафик Kubernetes API, и внедряет DLL в dllhost.exe через process hollowing. Главный урок: dev-серверы не должны быть доступны из интернета.",
+      "primary_url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjHzLccaeMiFEydMi0zcLp1kFH1LYL2oJzw_RRfkejoztyiwIV68HPOBY46o3ixtGhyphenhyphenp3EUWGt8JJmFX4HZlfkBBWuIasCil4J_X7IVVSPVGx2qApUlLtgPuaVIu3wy2SMVibz_FBY_c2O_iclrSlTG7i-QHIYECES9LfpKP9mm3t2QcDnNiQEKBfYGxVzF/s1600/vite.jpg",
+      "ids": [
+        {
+          "id": "CVE-2026-140097",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097"
+        }
+      ],
+      "cvss": "9.1",
+      "exploited": true,
+      "patch": "Исправление вышло в ноябре: обновите Vite до актуальной версии и закройте dev-серверы от внешней сети.",
+      "detect": "Главный признак на хосте — процесс node (node.exe), который запускает cmd.exe, powershell.exe или curl (Sysmon 1, EDR). Дальше смотрите загрузку исполняемых файлов в пользовательские каталоги, регулярные исходящие соединения на 443 с интервалом около 30 секунд в журналах прокси и межсетевого экрана (beaconing), dllhost.exe с сетевой активностью и без обычной командной строки. Снаружи — запросы к порту dev-сервера Vite (по умолчанию 5173) из интернета в журналах межсетевого экрана и WAF."
+    },
+    {
+      "title": "Citrix закрыла шесть критических уязвимостей в NetScaler ADC, Gateway и Console",
+      "body": "Citrix выпустила исправления для шести критических уязвимостей с оценками CVSS 9.3–9.4. Среди них — обход аутентификации в интерфейсе управления NetScaler SVM, переполнения памяти в обработке трафика виртуальных серверов Gateway/AAA, балансировки и переключения контента, которые ведут к отказу в обслуживании и потенциально к выполнению кода, а также инъекции в NetScaler Console, позволяющие пользователю с низкими правами получить root. Большинство уязвимостей срабатывают только при определённой конфигурации.\n\nCitrix не известно об эксплуатации, но NetScaler — постоянная цель атак: история Plume Castle из этого выпуска показывает, что атакующие закрепляются на самих шлюзах. Всего в двух бюллетенях, по подсчёту Precursor Security, 14 CVE.",
+      "primary_url": "https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html"
+        },
+        {
+          "name": "Precursor Security",
+          "url": "https://www.precursorsecurity.com/blog/citrix-netscaler-14-critical-vulnerabilities-december-2026"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh4opYCdqfXjieQEtLjsJBpvC2K29VypU6cZeFkbUh_vJ5cqsabKXmFOYcDcCaXsr35RkjsOCGNQkgqOiV0OvymK2J3BQamoIQPD8wvcGMjLmzNrJfj1qdztMH9gV_orHfkmd8L6LmnX-qZ2gJdn6zNOGCCmICfsAXEsq2o4JVr3EW-Yi37TwoeqgUNPYYR/s1600/citrix-flaws.png",
+      "ids": [
+        {
+          "id": "CVE-2026-141110",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141110"
+        },
+        {
+          "id": "CVE-2026-141111",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141111"
+        },
+        {
+          "id": "CVE-2026-141112",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141112"
+        },
+        {
+          "id": "CVE-2026-141113",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141113"
+        },
+        {
+          "id": "CVE-2026-141122",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141122"
+        },
+        {
+          "id": "CVE-2026-141123",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141123"
+        }
+      ],
+      "cvss": "9.3–9.4",
+      "exploited": false,
+      "patch": "NetScaler ADC и Gateway 14.1-73.64 и 13.1-64.43 и новее; 14.1-FIPS 14.1-73.64; 13.1-FIPS и 13.1-NDcPP 13.1-37.296; NetScaler SVM 14.1-73.64 и 13.1-64.43; NetScaler Console 14.1-74.36 и новее.",
+      "detect": "Пересылайте в SIEM системный журнал самого NetScaler. Подозрительны аварийные перезапуски packet engine и дампы памяти — возможный след попыток эксплуатации переполнений; новые или изменённые политики и конфигурация без заявки; входы на IP управления SVM и Console с незнакомых адресов. Интерфейсы управления не должны быть доступны из интернета."
+    },
+    {
+      "title": "IIS2Bleed: на ловушках появились первые попытки эксплуатации",
+      "body": "CVE-2026-145705, она же IIS2Bleed, — чтение за границей буфера в драйвере HTTP.sys (CVSS 7.5), закрытое в декабрьском Patch Tuesday. При нескольких условиях — включён HTTP/2 или HTTP/3, у web.config есть короткое имя 8.3, в web.config явно задан machineKey — уязвимость позволяет вытащить содержимое web.config вместе с ключами ASP.NET, а с ними выполнить команды на сервере.\n\n11 декабря Previdian сообщила о первых попытках на своих ловушках: 61 попытка с семи IP-адресов, успешная эксплуатация пока не подтверждена. Параллельно растёт NemesIIS: по данным Huntress, к вечеру 10 декабря затронуто 3247 серверов. Если вы ещё не поставили декабрьские обновления на внешние IIS-серверы, сейчас самое время.",
+      "primary_url": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html"
+        },
+        {
+          "name": "Elastic Security Labs: детект NemesIIS и IIS2Bleed",
+          "url": "https://www.elastic.co/security-labs/threat-command/nemesiis-iis2bleed-detection"
+        },
+        {
+          "name": "Cloud Security Alliance",
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-nemesiis-iis2bleed-aspnet-rce-20261209-csa/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj0Cj8SE-sjfhYYrAFk7M_C2UdvXFNRAUzcHcDTB0fSjUdUiMFQqTO0Itz1ZniRESQV2xq50m-dBawmTR263eNmLyNO6XNL7nsRsofYxBHLgrTXlSMNAjUdNNZ88VgM90J1WdtamWql9JcUA6N_O9QEH_bMDOyfDL6ctlAzsswWGr2jRs9gkkhF8X9OPsDs/s1600/iis2bleed-hack.jpg",
+      "ids": [
+        {
+          "id": "CVE-2026-145705",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145705"
+        }
+      ],
+      "cvss": "7.5",
+      "exploited": false,
+      "patch": "Декабрьские обновления Windows (Patch Tuesday). Если в web.config был явно задан machineKey и есть подозрение на утечку, после установки патча смените ключи.",
+      "detect": "По подходу Elastic: в журналах IIS ищите от одного клиента ответ 404 на короткое имя файла (с «~1») и в течение 30 секунд ответ 206 (Partial Content). Ещё один признак — заголовок Range с двумя открытыми диапазонами, где первое смещение больше второго; чтобы его видеть, нужен IIS Enhanced Logging. После возможной утечки ключей следите за дочерними процессами w3wp.exe и новыми файлами .aspx."
+    },
+    {
+      "title": "nginx 1.30.9 закрывает шесть уязвимостей, «1С-Битрикс» выпустил bx-nginx",
+      "body": "Разработчики nginx раскрыли шесть уязвимостей в рабочих процессах сервера с оценками CVSS 4.0 от 4.8 до 6.9: use-after-free при подзапросах и при HTTP/3 с OCSP stapling, переполнения буфера при включённом underscores_in_headers с проксированием на FastCGI, SCGI или uwsgi и при обработке MP4, падение рабочего процесса на соединениях TLS 1.3 и раскрытие неинициализированной памяти при директивах root или alias с переменными. Все срабатывают только при определённых настройках и ведут к падению рабочих процессов или утечке памяти. Данных об эксплуатации нет.\n\n«1С-Битрикс» выпустил bx-nginx 1.30.9 для BitrixVM: его можно поставить на уже работающие виртуальные машины без нового образа.",
+      "primary_url": "https://habr.com/ru/articles/1119078/",
+      "sources": [
+        {
+          "name": "«1С-Битрикс» на Хабре",
+          "url": "https://habr.com/ru/articles/1119078/"
+        },
+        {
+          "name": "nginx: бюллетени безопасности",
+          "url": "https://nginx.org/en/security_advisories.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-137663",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137663"
+        },
+        {
+          "id": "CVE-2026-141132",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141132"
+        },
+        {
+          "id": "CVE-2026-141135",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141135"
+        },
+        {
+          "id": "CVE-2026-141138",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141138"
+        },
+        {
+          "id": "CVE-2026-141128",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141128"
+        },
+        {
+          "id": "CVE-2026-141133",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141133"
+        }
+      ],
+      "cvss": "4.8–6.9 (CVSS 4.0)",
+      "exploited": false,
+      "patch": "nginx 1.30.9 (стабильная ветка); для BitrixVM — пакет bx-nginx 1.30.9.",
+      "detect": "В error.log nginx ищите записи о падении рабочих процессов («worker process … exited on signal») — частые падения после необычных запросов стоит разобрать. Сопоставьте их с журналом доступа: запросы с подчёркиваниями в заголовках к FastCGI-бэкендам, запросы к MP4-файлам, всплески ответов 5xx с одних адресов."
+    }
+  ],
+  "tools": [
+    {
+      "title": "Elastic выпустила правила, которые ловят NemesIIS и IIS2Bleed ещё до веб-шелла",
+      "body": "Elastic Security Labs опубликовала правила, которые срабатывают на уровне запросов к IIS. Правило для IIS2Bleed связывает ответ 404 на короткое имя файла и ответ 206 тому же клиенту в течение 30 секунд, а отдельный запрос ES|QL ищет подозрительный заголовок Range. Правило для NemesIIS ищет в запросах выход из директив компилятора VB.NET и обход путей с несколькими точками. Для работы нужны журналы IIS в формате W3C, а для заголовка Range — IIS Enhanced Logging. Вместе с ними Elastic рекомендует готовые правила на подозрительные дочерние процессы w3wp.exe и создание веб-шеллов. Логику правил легко перенести в другую SIEM.",
+      "primary_url": "https://www.elastic.co/security-labs/threat-command/nemesiis-iis2bleed-detection",
+      "sources": [
+        {
+          "name": "Elastic Security Labs",
+          "url": "https://www.elastic.co/security-labs/threat-command/nemesiis-iis2bleed-detection"
+        },
+        {
+          "name": "detection.fyi: правило для CVE-2026-145705",
+          "url": "https://detection.fyi/tags/vuln-cve-2026-145705/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/blt66d32cb4d3dc2db9/6b19b568ff2b88e74e2f34ef/image3.png"
+    },
+    {
+      "title": "Готовое правило Splunk: wsmprovhost.exe запускает LOLBAS-программы",
+      "body": "В открытой библиотеке Splunk Security Content есть правило Wsmprovhost LOLBAS Execution Process Spawn (последнее обновление — 26 ноября). Оно срабатывает, когда wsmprovhost.exe — процесс, в котором выполняются удалённые команды WinRM, — запускает программы из списка LOLBAS: mshta.exe, rundll32.exe, msbuild.exe и другие. Источники данных — Sysmon 1, событие 4688 или телеметрия EDR. Правило помогает заметить горизонтальное перемещение через WinRM, которое GTIG описала у Plume Castle; подробнее о технике — в разборе дня. Перед включением добавьте исключения для своих скриптов администрирования.",
+      "primary_url": "https://research.splunk.com/endpoint/2eed004c-4c0d-11ec-93e8-3e22fbd008af/",
+      "sources": [
+        {
+          "name": "Splunk Security Content",
+          "url": "https://research.splunk.com/endpoint/2eed004c-4c0d-11ec-93e8-3e22fbd008af/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "deep_dive": {
+    "title": "Удалённая консоль без RDP: как SOC замечает горизонтальное перемещение через WinRM",
+    "body": "По данным GTIG и Mandiant, Plume Castle из сегодняшнего выпуска перемещалась по сети через WinRM, а её фреймворк COLDSTART жил в памяти процесса wsmprovhost.exe. WinRM (Windows Remote Management) — штатная служба удалённого управления: на ней работают PowerShell Remoting (Enter-PSSession, Invoke-Command) и утилита winrs. Администраторы пользуются ею каждый день, поэтому атакующему не нужно приносить свои инструменты: хватит украденной учётки и открытого порта 5985 (HTTP) или 5986 (HTTPS). В MITRE ATT&CK это T1021.006, тактика Lateral Movement.\n\n**Как это выглядит в логах**\n- На целевом хосте: событие 4624 с LogonType 3 (сетевой вход) от учётки, которая обычно сюда не заходит, а следом — запуск wsmprovhost.exe (Sysmon 1 или 4688).\n- Команды PowerShell Remoting выполняются внутри wsmprovhost.exe, поэтому их текст ищите в журнале PowerShell: событие 4104 (Script Block Logging).\n- Дочерние процессы wsmprovhost.exe или winrshost.exe: cmd.exe, whoami.exe, rundll32.exe, certutil.exe — признак удалённого выполнения команд.\n- Журнал Microsoft-Windows-WinRM/Operational: событие 91 на целевом хосте (создана оболочка WSMan) и событие 6 на исходном (клиент открыл сессию).\n- Сеть: соединения на 5985/5986 между обычными рабочими станциями. Так делают серверы управления, а не ноутбуки бухгалтерии.\n\n**Что делает L1.** Проверяет, кто открыл сессию: администратор с привычного хоста управления или учётка, которой это не нужно. Восстанавливает цепочку «вход → wsmprovhost.exe → команды». Если учётка или исходный хост необычные либо на исходном хосте недавно были подозрительные события, эскалирует как возможное горизонтальное перемещение.\n\n**Как снизить риск.** Разрешить WinRM только с выделенных хостов администрирования, включить Script Block Logging и собирать журнал WinRM в SIEM.\n\nЗапрос ниже — KQL для Microsoft Defender XDR: процессы, запущенные через WinRM, сгруппированные по хосту и учётке.",
+    "tags": [
+      "Lateral Movement",
+      "Windows",
+      "PowerShell"
+    ],
+    "query": {
+      "lang": "KQL",
+      "code": "DeviceProcessEvents\n| where Timestamp > ago(7d)\n| where InitiatingProcessFileName in~ (\"wsmprovhost.exe\", \"winrshost.exe\")\n| summarize Count = count(), Commands = make_set(ProcessCommandLine, 10) by DeviceName, AccountName, FileName\n| order by Count desc"
+    },
+    "links": [
+      {
+        "name": "MITRE ATT&CK: T1021.006 Windows Remote Management",
+        "url": "https://attack.mitre.org/techniques/T1021/006"
+      },
+      {
+        "name": "Splunk: Remote Process Instantiation via WinRM and PowerShell",
+        "url": "https://research.splunk.com/endpoint/ba24cda8-4716-11ec-8009-3e22fbd008af"
+      },
+      {
+        "name": "Splunk: Remote Process Instantiation via WinRM and Winrs",
+        "url": "https://research.splunk.com/endpoint/0dd296a2-4338-11ec-ba02-3e22fbd008af"
+      },
+      {
+        "name": "The Hacker News: Plume Castle",
+        "url": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": "Bootkit",
+      "ru": "Буткит",
+      "definition": "Вредоносная программа, которая встраивается в процесс загрузки устройства — загрузчик или прошивку — и запускается раньше операционной системы и средств защиты. Переживает перезагрузку, а иногда и обновление системы, поэтому заражённое устройство часто проще пересобрать, чем лечить.",
+      "tags": [
+        "Вредоносное ПО",
+        "Persistence"
+      ]
+    },
+    {
+      "term": "Man-in-the-Browser (MitB)",
+      "ru": "Человек в браузере",
+      "definition": "Атака, при которой вредоносный код внутри браузера жертвы (часто расширение) незаметно меняет страницы и запросы: например, подменяет реквизиты перевода, а пользователю показывает исходные. HTTPS не помогает, потому что изменения происходят уже после расшифровки.",
+      "tags": [
+        "Мошенничество",
+        "Браузер"
+      ]
+    },
+    {
+      "term": "Typosquatting",
+      "ru": "Тайпсквоттинг",
+      "definition": "Регистрация доменов или пакетов с именами, которые отличаются от популярных одной-двумя буквами, в расчёте на опечатку пользователя или разработчика. Пример из выпуска — пакеты alogithms и alogrithms вместо algorithms.",
+      "tags": [
+        "Фишинг",
+        "Supply Chain"
+      ]
+    }
+  ],
+  "career": [
+    {
+      "title": "ФСТЭК: средства мониторинга есть, а людей, чтобы разбирать оповещения, не хватает",
+      "body": "Начальник 2-го управления ФСТЭК России Дмитрий Шевцов в эфире AM Live о защите государственных информационных систем сказал, что у части организаций есть современные средства мониторинга, но не хватает сотрудников, чтобы вовремя разбирать оповещения и реагировать на инциденты. Он предложил растить команды из собственных ИТ-специалистов и программистов, которые осваивают безопасность на работе: готового специалиста, по его словам, никто не приведёт. Тема связана с приказом ФСТЭК № 117, который требует непрерывного мониторинга и реагирования на инциденты.\n\nДля будущего аналитика L1 это хороший сигнал: госсектору нужны люди на первой линии, и учить их готовы внутри. В том же эфире Шевцов рассказал, что ФСТЭК готовит требования по защите ИИ-технологий.",
+      "primary_url": "https://www.anti-malware.ru/news/2026-12-11-124824/52368",
+      "sources": [
+        {
+          "name": "Anti-Malware.ru: кадры и процессы в защите ГИС",
+          "url": "https://www.anti-malware.ru/news/2026-12-11-124824/52368"
+        },
+        {
+          "name": "Anti-Malware.ru: требования по защите ИИ",
+          "url": "https://www.anti-malware.ru/news/2026-12-11-124824/52367"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.anti-malware.ru/files/images/source/cybersecurity-team-600x450.png"
+    }
+  ],
+  "quiz": {
+    "question": "На файловом сервере в 03:10 появилось событие 4624 с LogonType 3 под учёткой сотрудницы бухгалтерии, а через несколько секунд Sysmon показал, что wsmprovhost.exe запустил whoami.exe и rundll32.exe. Что это может значить и что вы сделаете?",
+    "answer": "Это похоже на горизонтальное перемещение через WinRM: wsmprovhost.exe — процесс, в котором выполняются удалённые команды PowerShell, а бухгалтеру незачем ночью подключаться к серверу и запускать разведку (whoami) и rundll32.exe. Выясню, с какого хоста пришёл вход (IpAddress и WorkstationName в 4624), посмотрю на сервере события 4104 с текстом команд и событие 91 в журнале WinRM, а на исходном хосте — событие 6 и признаки компрометации: фишинговое письмо, новые процессы, доступ к памяти lsass.exe. Проверю, куда ещё входила эта учётка за последние часы. Эскалирую на L2 как вероятный инцидент, предложу сбросить пароль или заблокировать учётку и изолировать исходную станцию. В тикет запишу время, хосты, учётку и командные строки."
+  }
+}
