@@ -3,7 +3,7 @@
   "date": "2026-12-13",
   "generated_at": "2026-12-13T06:29:32+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Главная тема дня — подрядчики и цепочки поставок: HashiCorp признала, что взлом облачного HCP Terraform затронул часть клиентов, а через лондонского платёжного оператора APEXX утекли данные более 575 тыс. пассажиров Ryanair и Jet2. Microsoft описала бэкдор ShadowWraith из арсенала Turla, который собирает команды на C# прямо в памяти, а в Британии и Мэриленде киберинциденты остановили работу госорганизаций. Российские эксперты предупреждают, что DDoS всё чаще прикрывает взлом. В разборе дня — как заметить, что украденные облачные ключи из CI/CD уже используют.",
   "incidents": [
     {
@@ -42,6 +42,11 @@
         ],
         "logs": "- Журналы аудита облаков (AWS CloudTrail, Azure Activity Log, GCP Audit Logs): действия от учёток и ключей Terraform в то время и с тех адресов, где ваши запуски не шли.\n- Audit trail HCP Terraform: новые токены, изменения переменных и workspace, которых не делала команда.\n- GitHub audit log: пуши веток от бот-аккаунтов и изменения файлов workflow.",
         "ioc_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-11-2026/78844"
+      },
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjIWHRolW6VYP-ASE7_1pX5zTQyBV2aJUtmoYZudzBBODqG1Y9Bk53Z23jiwKmXiP9UN_Ax_Lj6Ip1268nELmrbKNtWurMzW-TDS97NdfVciOVgIMYvqeRBZM7h_WwUT-37iZr1d5Ewozw7zQqvUeGQUTKvfbZwmqPopbnog7m-RzCtJHLFVpQ2K-i-T3Y/s1600/hash-corp.jpg",
+        "image_page": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+        "video": null
       }
     },
     {
@@ -81,6 +86,11 @@
         ],
         "logs": "- Sysmon 1 / EDR: csc.exe или cvtres.exe запускает процесс, который не относится к среде разработки или сборки.\n- Sysmon 7: загрузка компиляторных сборок .NET (Microsoft.CodeAnalysis*) в процесс, которому это не нужно.\n- Прокси: регулярные POST-запросы с бинарным телом от одного хоста к редкому домену (beaconing).\n- Microsoft Defender: алерт «Secret Blizzard actor activity detected» и детекты Backdoor:Win64/ShadowWraith.A!dha, Backdoor:MSIL/ShadowWraith.B!dha.",
         "ioc_url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/"
+      },
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPT7k8yS5OMgvCluVBPZJyngig97R_Z7IQBp7TV4i8pq1LoHTn9Sst6xjhFaZ8lqbCwiy8Ah3qoGB6RgSa-x1-clzr2LQXrRvuyBncnhVIGZ0d7aS0-oGKa3IVGI2zo4astoLdbOk1Zx7yaiwvm0gNmrZ7zG_ufNNT1HyhwNvRzAKBI29Y8UBOmruDiJA/s1600/windows-csharp.jpg",
+        "image_page": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html",
+        "video": null
       }
     },
     {
@@ -104,6 +114,11 @@
         "techniques": [],
         "logs": "- Почтовый шлюз: письма «от авиакомпании» со ссылками на возврат денег или «подтверждение брони» — с настоящими контактами и номерами броней такой фишинг выглядит убедительно.\n- Журналы входа клиентского портала: всплеск неудачных входов по разным логинам с многих адресов (credential stuffing), успешные входы с новых устройств.\n- Реестр подрядчиков: какие ваши данные обрабатывает поставщик и как вы узнаете о его инциденте.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://i.kod.ru/unsafe/rs:fill:1200:630:1/q:85/plain/https%3A%2F%2Fapi.kod.ru%2Fcontent%2Fimages%2F2026%2F12%2Fcover-247.png",
+        "image_page": "https://kod.ru/ryanair-jet2-utechka-apexx",
+        "video": null
       }
     },
     {
@@ -127,6 +142,11 @@
         "techniques": [],
         "logs": "- Журналы входа Entra ID: входы администраторов с необычных адресов, новые приложения и согласия OAuth.\n- Unified Audit Log Microsoft 365: правила пересылки, экспорт почты, массовый доступ к Teams и SharePoint в нерабочее время.\n- После отключения сервисов: какие учётки и токены продолжают обращаться к Microsoft 365 — признак того, что сдерживание неполное.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://s.yimg.com/lo/mysterio/api/2732dea88dcac422f24f9aa5229e294134fffb218ff9e39b63586cfde9a88f91/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Freuters.com%2Fb697741d244bcce3c6afefb34b4d511b.jpg_up.jpg",
+        "image_page": "https://www.yahoo.com/news/articles/uk-atomic-energy-authority-hit-140221510.html",
+        "video": null
       }
     },
     {
@@ -149,6 +169,11 @@
         "techniques": [],
         "logs": "- WAF и журналы веб-портала: серии автоматизированных запросов к формам входа и подачи заявлений, скорость и шаблоны, которые не даёт живой человек.\n- Журналы аутентификации и аудита профилей: массовые входы и смены банковских реквизитов за короткое время.\n- Сервер приложений и API: запросы к редким путям и всплески ошибок — частый след автоматизированного сканирования.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://thedailyrecord.com/files/2026/04/IMG_9256-scaled.jpg",
+        "image_page": "https://thedailyrecord.com/2026/12/12/moore-declares-emergency-ai-cyberattack-maryland-unemployment/",
+        "video": null
       }
     },
     {
@@ -184,6 +209,11 @@
         ],
         "logs": "- WAF и веб-сервер во время и после DDoS: запросы, не похожие на флуд, — сканирование путей, попытки инъекций, обращения к админкам.\n- Журналы авторизации: успешные входы, создание учёток и выдача прав в окне атаки.\n- Изменения конфигураций WAF, балансировщиков и межсетевых экранов: правила, которые «временно» ослабили ради доступности, нужно найти и вернуть.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://img.vz.ru/upimg/soc/soc_1487913.png",
+        "image_page": "https://vz.ru/news/2026/12/12/1487913.html",
+        "video": null
       }
     },
     {
@@ -213,6 +243,11 @@
         ],
         "logs": "- Внешнее сканирование и инвентаризация: новый открытый порт или сервис на периметре должен давать алерт, а не ждать квартального аудита.\n- Журналы входа во внешние сервисы (VPN, почта, мессенджеры): успешные входы без MFA и с новых адресов.\n- СУБД, доступные извне: подключения с внешних адресов и массовые выборки данных.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     }
   ],
@@ -243,7 +278,12 @@
       "cvss": "7.8",
       "exploited": true,
       "patch": "Исправления есть в стабильных ветках ядра Linux; ставьте обновление ядра от своего дистрибутива и перезагружайте хосты.",
-      "detect": "Локальное повышение прав видно по последствиям: процесс веб-приложения или сервисной учётки вдруг порождает процессы с euid 0 (auditd: execve с euid=0 при непривилегированном родителе), в журнале ядра появляются oops или BUG с упоминанием BPF. На серверах с Apereo CAS проверьте новые исполняемые файлы в /tmp и /dev/shm."
+      "detect": "Локальное повышение прав видно по последствиям: процесс веб-приложения или сервисной учётки вдруг порождает процессы с euid 0 (auditd: execve с euid=0 при непривилегированном родителе), в журнале ядра появляются oops или BUG с упоминанием BPF. На серверах с Apereo CAS проверьте новые исполняемые файлы в /tmp и /dev/shm.",
+      "media": {
+        "image": "https://www.securityweek.com/wp-content/uploads/2026/05/Linux-vulnerability-malware.jpeg",
+        "image_page": "https://www.securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev/",
+        "video": null
+      }
     },
     {
       "title": "Incus 7.7.0 закрывает больше десятка уязвимостей с выходом из контейнера на хост",
@@ -286,7 +326,12 @@
       "cvss": "9.9",
       "exploited": false,
       "patch": "Исправлено в Incus 7.7.0; для ветки 6.0 следите за обновлениями пакета в своём дистрибутиве.",
-      "detect": "Журналы incusd и аудит API: операции с файлами экземпляров (file push/pull, SFTP), изменения конфигурации (raw.lxc, переменные окружения, диски-устройства) и импорт образов или бэкапов от неожиданных пользователей. На хосте — процессы с uid 0, порождённые процессами контейнера, и новые монтирования хостовых путей."
+      "detect": "Журналы incusd и аудит API: операции с файлами экземпляров (file push/pull, SFTP), изменения конфигурации (raw.lxc, переменные окружения, диски-устройства) и импорт образов или бэкапов от неожиданных пользователей. На хосте — процессы с uid 0, порождённые процессами контейнера, и новые монтирования хостовых путей.",
+      "media": {
+        "image": "https://cvebrief.com/og-image.png",
+        "image_page": "https://cvebrief.com/archive/2026/12/12/",
+        "video": null
+      }
     }
   ],
   "tools": [
@@ -305,7 +350,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://opengraph.githubassets.com/88f6f47dd2a5a84c04a7f281217ef016c17f9c46da9d8a93729bb5e128faa0bc/microsoft/MIRAGE",
+        "image_page": "https://github.com/microsoft/MIRAGE/tree/main/projects/FrostyMorph/FrostyMorphDeobfuscator",
+        "video": null
+      }
     }
   ],
   "deep_dive": {
