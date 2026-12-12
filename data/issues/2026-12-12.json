@@ -3,7 +3,7 @@
   "date": "2026-12-12",
   "generated_at": "2026-12-12T07:16:32+03:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Главное за 11 декабря: OpenAI выпустила GPT-6.3 Astra с нативным пониманием звука и видео и режимом работы до суток, хотя в тот же день WSJ сообщил, что выручка компании отстаёт от плана, а показ её первого устройства перенесли на 2027 год. Власти США всё плотнее берутся за AI: Axios пишет о «мягкой национализации» лабораторий, Калифорния готовит аварийное отключение моделей, а после AI-атак на госсистемы Мэриленд ввёл режим ЧС и Трамп подписал меморандум о киберзащите. Акции AI-компаний закончили худшую неделю с 20 ноября.",
   "opinions": [
     {
@@ -58,7 +58,16 @@
         "https://www.youtube.com/watch?v=DqJv5m-Tr6s"
       ],
       "about_person": false,
-      "image_url": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/d04bac52-f7d9-4cdb-8046-d4de651ee1ea.318c52cd.jpg"
+      "image_url": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/d04bac52-f7d9-4cdb-8046-d4de651ee1ea.318c52cd.jpg",
+      "media": {
+        "image": "https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/d04bac52-f7d9-4cdb-8046-d4de651ee1ea.318c52cd.jpg",
+        "image_page": "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "video": {
+          "kind": "youtube",
+          "id": "DqJv5m-Tr6s",
+          "url": "https://www.youtube.com/watch?v=DqJv5m-Tr6s"
+        }
+      }
     },
     {
       "title": "WSJ: корпоративная выручка OpenAI в ноябре отстала от внутреннего плана на 42%",
@@ -75,7 +84,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "OpenAI не покажет своё устройство в 2026 году, а в Шанхае нашли её первую компанию в материковом Китае",
@@ -96,7 +110,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Axios: в Вашингтоне обсуждают «мягкую национализацию» фронтирных AI-лабораторий",
@@ -117,7 +136,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Ньюсом поручил ведомствам Калифорнии подготовить аварийное отключение AI и метрики самоулучшения моделей",
@@ -142,7 +166,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.gov.ca.gov/wp-content/uploads/2026/12/Governor-Newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-RSI-and-stronger-encryption-to-inform-pending-legislation-SEO-GFX-v2.png",
+        "image_page": "https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/",
+        "video": null
+      }
     },
     {
       "title": "AI-атаки на госсистемы США: Мэриленд ввёл режим ЧС, Трамп обязал ведомства защищаться с помощью AI",
@@ -167,7 +196,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://governor.maryland.gov/s3/files/styles/16_9_512x288_focal_point_webp/public/images/2026-12/Untitled-Design-1.png.webp?itok=uBaEMtq1",
+        "image_page": "https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc",
+        "video": null
+      }
     },
     {
       "title": "GitLab смягчила скрытые инструкции для AI-агентов, которые с июля встраивала в страницы задач",
@@ -188,7 +222,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Акции AI-компаний закончили худшую с 20 ноября неделю, Nvidia опускалась до минимума с мая 2025 года",
@@ -201,7 +240,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://s.yimg.com/lo/mysterio/api/1f9bb7d19073beca58d7d2935a1d7249ab5b4aa5e4153f6124017ad07316a125/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fd29szjachogqwa.cloudfront.net%2Fimages%2F2026-12%2F74999720-2d99-4799-bb50-790aaeb8c96a",
+        "image_page": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-11-dow-sp-500-nasdaq-091820304.html",
+        "video": null
+      }
     },
     {
       "title": "Karman Industries привлекла $320 млн на охлаждение дата-центров без воды",
@@ -215,7 +259,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/karman-industries-hpu.jpg"
+      "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/karman-industries-hpu.jpg",
+      "media": {
+        "image": "https://techcrunch.com/wp-content/uploads/2026/12/karman-industries-hpu.jpg",
+        "image_page": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",
+        "video": null
+      }
     },
     {
       "title": "Goldman Sachs обсуждает сокращение найма младших банкиров минимум на 10% из-за AI",
@@ -232,7 +281,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -251,7 +305,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://developers.openai.com/og/api/docs/guides/latest-model.png?model=gpt-6.3-astra",
+        "image_page": "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra",
+        "video": null
+      }
     },
     {
       "title": "Add to Slack для собственных агентов: как развернуть их в Slack без ручной регистрации",
@@ -270,7 +329,16 @@
       "video_urls": [
         "https://d34u8crftukxnk.cloudfront.net/slackpress/prod/sites/6/One-Click-Agent-SDK-Vercel%401x1-2x-1.mp4"
       ],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": {
+          "kind": "file",
+          "url": "https://d34u8crftukxnk.cloudfront.net/slackpress/prod/sites/6/One-Click-Agent-SDK-Vercel%401x1-2x-1.mp4",
+          "mime": "video/mp4"
+        }
+      }
     }
   ]
 }
