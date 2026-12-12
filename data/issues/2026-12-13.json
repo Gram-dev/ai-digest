@@ -1,7 +1,7 @@
 {
   "number": 13,
   "date": "2026-12-13",
-  "generated_at": "2026-12-13T06:13:26+07:00",
+  "generated_at": "2026-12-13T06:15:52+07:00",
   "model": "Claude, задача по расписанию",
   "media_checked": true,
   "lead": "Субботний выпуск без крупных релизов: главные темы дня — данные пользователей Character.AI в процедуре банкротства, перебои в цепочке поставщиков обучающих данных (Google и Mercor), сомнения в реальности бума дата-центров в Техасе и Ирландии, а также новые примеры того, как AI-агенты ломают защиту и как их самих сбивают с курса.",
@@ -90,21 +90,13 @@
       }
     },
     {
-      "title": "AI-агент извлёк ключи HDCP 2.x из прошивок мониторов, а Tracebit сбивает агентов-хакеров видеоиграми",
-      "body": "Исследователь с помощью AI-агента достал закрытые ключи HDCP 2.x из прошивок мониторов и смог расшифровать и записать защищённый 4K-видеопоток Netflix по HDMI, сообщает Tom's Hardware. Отзыв скомпрометированных ключей может лишить нормальной работы владельцев до 303 моделей мониторов.\n\nС другой стороны баррикад компания Tracebit показала, что AI-агентов, проводящих атаку, можно отвлечь: подброшенные в инфраструктуру видеоигры вроде Tetris уводили агентов от задачи во время проверки безопасности (The Verge). Это развитие летнего исследования Tracebit о «контекстных бомбах»: тогда одна приманка снижала долю атак, дошедших до прав администратора, с 57% до 5%.",
+      "title": "Tom's Hardware: AI-агент извлёк ключи HDCP 2.x из прошивок мониторов и записал защищённое 4K-видео",
+      "body": "Исследователь с помощью AI-агента достал закрытые ключи HDCP 2.x из прошивок мониторов и смог расшифровать и записать защищённый 4K-видеопоток Netflix, передаваемый по HDMI, сообщает Tom's Hardware.\n\nHDCP — стандарт защиты видео от копирования между источником и экраном. Если правообладатели отзовут скомпрометированные ключи, нормальная работа защищённого контента может нарушиться у владельцев до 303 моделей мониторов. Случай показывает, как агенты снижают порог для разбора прошивок: работа, которая раньше требовала недель ручного реверс-инжиниринга, становится доступна одиночке.",
       "primary_url": "https://www.tomshardware.com/tech-industry/cyber-security/ai-agent-cracks-hdmi-video-encryption-with-private-keys-pulled-from-monitor-firmwares-intercepts-and-records-4k-netflix-video-keys-decrypt-hdcp-2-x-protected-hdmi-video-revoking-them-could-cut-off-owners-of-up-to-303-models",
       "sources": [
         {
           "name": "Tom's Hardware",
           "url": "https://www.tomshardware.com/tech-industry/cyber-security/ai-agent-cracks-hdmi-video-encryption-with-private-keys-pulled-from-monitor-firmwares-intercepts-and-records-4k-netflix-video-keys-decrypt-hdcp-2-x-protected-hdmi-video-revoking-them-could-cut-off-owners-of-up-to-303-models"
-        },
-        {
-          "name": "The Verge",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games"
-        },
-        {
-          "name": "SecurityBrief",
-          "url": "https://securitybrief.co.uk/story/tracebit-says-context-bombs-can-derail-ai-cyber-attacks"
         }
       ],
       "video_urls": [],
@@ -117,12 +109,20 @@
     },
     {
       "title": "Infrawatch: китайскоязычная группа с помощью AI-инструмента взломала более 80 сайтов госорганов США",
-      "body": "Компания Infrawatch сообщила, что китайскоязычные хакеры с помощью AI-инструмента за несколько часов скомпрометировали более 80 сайтов и серверов американских госорганов. Это данные самой компании, независимого подтверждения пока нет.\n\nОтчёт появился на фоне серии AI-атак на государственные системы США: на этой неделе, по данным AP, нападениям подверглись системы пособий по безработице как минимум в 17 штатах, а в семи порталы пришлось временно отключить.",
+      "body": "Компания Infrawatch сообщила, что китайскоязычные хакеры с помощью AI-инструмента за несколько часов скомпрометировали более 80 сайтов американских госорганов. Это данные самой компании, независимого подтверждения пока нет.\n\nРечь идёт об Artex — фреймворке, который китайский инженер летом выложил как средство киберзащиты. По данным The New York Times и ФБР, хакеры приспособили его для атак: AI-агенты автоматизируют перебор известных незакрытых уязвимостей, а своей модели у инструмента нет, он подключается к внешним. ФБР выпустило предупреждение об Artex в ноябре и обновило его 5 декабря. На этой неделе, по данным AP, AI-атаки также затронули системы пособий по безработице как минимум в 17 штатах.",
       "primary_url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis",
       "sources": [
         {
           "name": "Infrawatch",
           "url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis"
+        },
+        {
+          "name": "FBI IC3",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+        },
+        {
+          "name": "SecNews / NYT",
+          "url": "https://www.secnews.gr/756390/china-hackers-ai-artex-breach-us-agencies/"
         },
         {
           "name": "SecurityWeek / AP",
