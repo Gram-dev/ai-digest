@@ -3,7 +3,7 @@
   "date": "2026-12-12",
   "generated_at": "2026-12-12T08:01:59+03:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "МВД Чехии отключило всю свою сеть после «очень серьёзной» атаки, а GitHub признала, что майский взлом затронул данные корпоративных клиентов и около 4300 внутренних репозиториев. Google и Mandiant описали шпионскую группу Plume Castle: нулевой день в SharePoint, буткит на NetScaler и перемещение по сети через WinRM — в разборе дня объясняем, как ловить такое перемещение. В России жалоб на поддельные «Госуслуги» стало в 10,5 раза больше, а Positive Technologies показала, как автор вредоносных пакетов PyPI две недели обходил блокировки.",
   "incidents": [
     {
@@ -27,6 +27,15 @@
         "techniques": [],
         "logs": "Пока тип атаки не раскрыт, полезно понимать, что видит SOC в похожей ситуации:\n- WAF и балансировщики: всплеск запросов к публичным порталам, необычные пути и объёмы с небольшого числа адресов.\n- Журналы аутентификации порталов и VPN: серии неудачных и успешных входов за короткое время.\n- Межсетевой экран после изоляции: какие внутренние хосты продолжают стучаться наружу — так проверяют, что сдерживание сработало.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://www.bleepstatic.com/content/hl-images/2026/12/11/czech.jpg",
+        "image_page": "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/",
+        "video": {
+          "kind": "youtube",
+          "id": "Df3QDurmJew",
+          "url": "https://www.youtube.com/watch?v=Df3QDurmJew"
+        }
       }
     },
     {
@@ -80,6 +89,11 @@
         ],
         "logs": "- Sysmon 1 и 3 / EDR: дочерние процессы и сетевые соединения у w3wp.exe и wsmprovhost.exe, которых раньше не было.\n- Sysmon 10: доступ к памяти lsass.exe от процессов, которые не относятся к средствам защиты.\n- Журналы IIS: пропуски по времени и расхождения с журналами балансировщика или WAF — возможный след правки; включите IIS Enhanced Logging.\n- NetScaler: новые политики, которые по заголовкам Sec-Fetch-* пропускают запросы во внутреннюю сеть, и изменения загрузчика — их проверяет IoC-сканирование в NetScaler Console.",
         "ioc_url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework"
+      },
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj5uFmVTHzM05TEsInu6bUllNof1v3bgxmZAjGxxDZYgdEhjUlMQTzEaZIwqfCj7n_P26fEdBmd6c2jP2gRCKpRVjH2IS4ARH39wjYiP3Az1Pbqh2CofY4b5Tk1Ge_0Wv0hA_1-43Ebtw2MNMkgOSh8zGagp6xxJD7smM3pUzQqrpV4eIpb9wJthnHttJur/s1600/share-citrix.jpg",
+        "image_page": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
+        "video": null
       }
     },
     {
@@ -123,6 +137,11 @@
         ],
         "logs": "- Журнал аудита GitHub: клонирование и скачивание множества репозиториев одним токеном за короткое время, запуски workflow от необычных учёток.\n- EDR на машинах разработчиков: обновления расширений VS Code, после которых процессы редактора читают файлы с токенами (например, конфигурацию GitHub CLI) и выходят в сеть.\n- Если стояла Nx Console 18.95.0: все секреты, доступные с этой машины, считать скомпрометированными и сменить.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://www.bleepstatic.com/content/hl-images/2026/12/11/GitHub.jpg",
+        "image_page": "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/",
+        "video": null
       }
     },
     {
@@ -158,6 +177,11 @@
         ],
         "logs": "- Sysmon 13 / EDR: запись в ключи политик браузера (HKLM\\SOFTWARE\\Policies\\Google\\Chrome и HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge, например ExtensionInstallForcelist) процессом, который не относится к групповым политикам или системе управления.\n- Почтовый шлюз: письма о «просроченных счетах» с вложениями, где скрипт выдаёт себя за PDF.\n- Sysmon 1: wscript.exe, cscript.exe или powershell.exe, запущенные из папки загрузок или временных файлов вскоре после открытия письма.\n- Инвентаризация расширений: незнакомое расширение с именем на «Cloud» и случайной строкой.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhSzhaUXamuop4VSvpjcJN-4IbI5sTB7pqOWvWzvAYfxzQRxrpc3l1_FQf2mYN12-nJjepSHYMrglo4XHbmljpw96v9qxueSeZWBSAuXpguWcrZPUi302TrlirYPuf6w8tEfdNkyVSu83Z7dHUSIu5-pLJ9prEoCsnZ_Ce-kW-J83iyahyjF0qcKWndMLE/s1600/chrome-banking.jpg",
+        "image_page": "https://thehackernews.com/2026/12/hackers-use-malicious-chrome-extension.html",
+        "video": null
       }
     },
     {
@@ -188,6 +212,11 @@
         ],
         "logs": "- Журналы входа (IdP, VPN, Entra ID): учётка подрядчика заходит в необычное время, с новых IP и устройств, к системам вне своей зоны работ.\n- Базы данных и хранилища: крупные выгрузки и массовые запросы от внешних или сервисных учёток.\n- Прокси и межсетевой экран: большой исходящий трафик к облачным хранилищам и незнакомым адресам.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://www.securityweek.com/wp-content/uploads/2026/12/Avant.jpeg",
+        "image_page": "https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/",
+        "video": null
       }
     },
     {
@@ -227,6 +256,11 @@
         ],
         "logs": "- Почтовый шлюз: письма от имени «Госуслуг» с доменов, похожих на настоящий, и ссылки на недавно зарегистрированные домены.\n- DNS и прокси: обращения к доменам со словом «gosuslugi» и похожим написанием, которых нет в списке официальных; сверяйте дату регистрации.\n- Для компаний: смена контактов и входы в кабинет юрлица с новых устройств — повод проверить вместе с руководителем или бухгалтерией.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://static.cnews.ru/img/news/2026/12/11/snimok_ekrana_2026-12-11_103534.png",
+        "image_page": "https://www.cnews.ru/news/top/2026-12-11_v_zonah_ru_i_rf_chislo_fishingovyh",
+        "video": null
       }
     },
     {
@@ -261,6 +295,11 @@
         ],
         "logs": "- Сборочные серверы и CI: pip install, после которого python выходит в сеть на незнакомые адреса.\n- EDR на машинах разработчиков: новые файлы .pth в site-packages и процессы python, которые запускают оболочку.\n- Зависимости: сверка requirements и SBOM с утверждённым списком, проверка написания имён пакетов, закреплённые версии.",
         "ioc_url": "https://habr.com/ru/companies/pt/articles/1118920/"
+      },
+      "media": {
+        "image": "https://habrastorage.org/extt/80/98/1f/80981f2f161b817ac0011492ba89b956.jpg",
+        "image_page": "https://habr.com/ru/companies/pt/articles/1118920/",
+        "video": null
       }
     }
   ],
@@ -287,7 +326,12 @@
       "cvss": "9.1",
       "exploited": true,
       "patch": "Исправление вышло в ноябре: обновите Vite до актуальной версии и закройте dev-серверы от внешней сети.",
-      "detect": "Главный признак на хосте — процесс node (node.exe), который запускает cmd.exe, powershell.exe или curl (Sysmon 1, EDR). Дальше смотрите загрузку исполняемых файлов в пользовательские каталоги, регулярные исходящие соединения на 443 с интервалом около 30 секунд в журналах прокси и межсетевого экрана (beaconing), dllhost.exe с сетевой активностью и без обычной командной строки. Снаружи — запросы к порту dev-сервера Vite (по умолчанию 5173) из интернета в журналах межсетевого экрана и WAF."
+      "detect": "Главный признак на хосте — процесс node (node.exe), который запускает cmd.exe, powershell.exe или curl (Sysmon 1, EDR). Дальше смотрите загрузку исполняемых файлов в пользовательские каталоги, регулярные исходящие соединения на 443 с интервалом около 30 секунд в журналах прокси и межсетевого экрана (beaconing), dllhost.exe с сетевой активностью и без обычной командной строки. Снаружи — запросы к порту dev-сервера Vite (по умолчанию 5173) из интернета в журналах межсетевого экрана и WAF.",
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjHzLccaeMiFEydMi0zcLp1kFH1LYL2oJzw_RRfkejoztyiwIV68HPOBY46o3ixtGhyphenhyphenp3EUWGt8JJmFX4HZlfkBBWuIasCil4J_X7IVVSPVGx2qApUlLtgPuaVIu3wy2SMVibz_FBY_c2O_iclrSlTG7i-QHIYECES9LfpKP9mm3t2QcDnNiQEKBfYGxVzF/s1600/vite.jpg",
+        "image_page": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
+        "video": null
+      }
     },
     {
       "title": "Citrix закрыла шесть критических уязвимостей в NetScaler ADC, Gateway и Console",
@@ -335,7 +379,12 @@
       "cvss": "9.3–9.4",
       "exploited": false,
       "patch": "NetScaler ADC и Gateway 14.1-73.64 и 13.1-64.43 и новее; 14.1-FIPS 14.1-73.64; 13.1-FIPS и 13.1-NDcPP 13.1-37.296; NetScaler SVM 14.1-73.64 и 13.1-64.43; NetScaler Console 14.1-74.36 и новее.",
-      "detect": "Пересылайте в SIEM системный журнал самого NetScaler. Подозрительны аварийные перезапуски packet engine и дампы памяти — возможный след попыток эксплуатации переполнений; новые или изменённые политики и конфигурация без заявки; входы на IP управления SVM и Console с незнакомых адресов. Интерфейсы управления не должны быть доступны из интернета."
+      "detect": "Пересылайте в SIEM системный журнал самого NetScaler. Подозрительны аварийные перезапуски packet engine и дампы памяти — возможный след попыток эксплуатации переполнений; новые или изменённые политики и конфигурация без заявки; входы на IP управления SVM и Console с незнакомых адресов. Интерфейсы управления не должны быть доступны из интернета.",
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh4opYCdqfXjieQEtLjsJBpvC2K29VypU6cZeFkbUh_vJ5cqsabKXmFOYcDcCaXsr35RkjsOCGNQkgqOiV0OvymK2J3BQamoIQPD8wvcGMjLmzNrJfj1qdztMH9gV_orHfkmd8L6LmnX-qZ2gJdn6zNOGCCmICfsAXEsq2o4JVr3EW-Yi37TwoeqgUNPYYR/s1600/citrix-flaws.png",
+        "image_page": "https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html",
+        "video": null
+      }
     },
     {
       "title": "IIS2Bleed: на ловушках появились первые попытки эксплуатации",
@@ -367,7 +416,12 @@
       "cvss": "7.5",
       "exploited": false,
       "patch": "Декабрьские обновления Windows (Patch Tuesday). Если в web.config был явно задан machineKey и есть подозрение на утечку, после установки патча смените ключи.",
-      "detect": "По подходу Elastic: в журналах IIS ищите от одного клиента ответ 404 на короткое имя файла (с «~1») и в течение 30 секунд ответ 206 (Partial Content). Ещё один признак — заголовок Range с двумя открытыми диапазонами, где первое смещение больше второго; чтобы его видеть, нужен IIS Enhanced Logging. После возможной утечки ключей следите за дочерними процессами w3wp.exe и новыми файлами .aspx."
+      "detect": "По подходу Elastic: в журналах IIS ищите от одного клиента ответ 404 на короткое имя файла (с «~1») и в течение 30 секунд ответ 206 (Partial Content). Ещё один признак — заголовок Range с двумя открытыми диапазонами, где первое смещение больше второго; чтобы его видеть, нужен IIS Enhanced Logging. После возможной утечки ключей следите за дочерними процессами w3wp.exe и новыми файлами .aspx.",
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj0Cj8SE-sjfhYYrAFk7M_C2UdvXFNRAUzcHcDTB0fSjUdUiMFQqTO0Itz1ZniRESQV2xq50m-dBawmTR263eNmLyNO6XNL7nsRsofYxBHLgrTXlSMNAjUdNNZ88VgM90J1WdtamWql9JcUA6N_O9QEH_bMDOyfDL6ctlAzsswWGr2jRs9gkkhF8X9OPsDs/s1600/iis2bleed-hack.jpg",
+        "image_page": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html",
+        "video": null
+      }
     },
     {
       "title": "nginx 1.30.9 закрывает шесть уязвимостей, «1С-Битрикс» выпустил bx-nginx",
@@ -414,7 +468,12 @@
       "cvss": "4.8–6.9 (CVSS 4.0)",
       "exploited": false,
       "patch": "nginx 1.30.9 (стабильная ветка); для BitrixVM — пакет bx-nginx 1.30.9.",
-      "detect": "В error.log nginx ищите записи о падении рабочих процессов («worker process … exited on signal») — частые падения после необычных запросов стоит разобрать. Сопоставьте их с журналом доступа: запросы с подчёркиваниями в заголовках к FastCGI-бэкендам, запросы к MP4-файлам, всплески ответов 5xx с одних адресов."
+      "detect": "В error.log nginx ищите записи о падении рабочих процессов («worker process … exited on signal») — частые падения после необычных запросов стоит разобрать. Сопоставьте их с журналом доступа: запросы с подчёркиваниями в заголовках к FastCGI-бэкендам, запросы к MP4-файлам, всплески ответов 5xx с одних адресов.",
+      "media": {
+        "image": "https://habr.com/share/publication/1119078/7e01989e6f18d72de813d36551b53500/",
+        "image_page": "https://habr.com/ru/articles/1119078/",
+        "video": null
+      }
     }
   ],
   "tools": [
@@ -434,7 +493,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/blt66d32cb4d3dc2db9/6b19b568ff2b88e74e2f34ef/image3.png"
+      "image_url": "https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/blt66d32cb4d3dc2db9/6b19b568ff2b88e74e2f34ef/image3.png",
+      "media": {
+        "image": "https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/blt66d32cb4d3dc2db9/6b19b568ff2b88e74e2f34ef/image3.png",
+        "image_page": "https://www.elastic.co/security-labs/threat-command/nemesiis-iis2bleed-detection",
+        "video": null
+      }
     },
     {
       "title": "Готовое правило Splunk: wsmprovhost.exe запускает LOLBAS-программы",
@@ -447,7 +511,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     }
   ],
   "deep_dive": {
@@ -527,7 +596,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://www.anti-malware.ru/files/images/source/cybersecurity-team-600x450.png"
+      "image_url": "https://www.anti-malware.ru/files/images/source/cybersecurity-team-600x450.png",
+      "media": {
+        "image": "https://www.anti-malware.ru/files/images/source/cybersecurity-team-600x450.png",
+        "image_page": "https://www.anti-malware.ru/news/2026-12-11-124824/52368",
+        "video": null
+      }
     }
   ],
   "quiz": {
