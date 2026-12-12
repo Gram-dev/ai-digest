@@ -3,7 +3,7 @@
   "date": "2026-12-13",
   "generated_at": "2026-12-13T06:13:26+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Субботний выпуск без крупных релизов: главные темы дня — данные пользователей Character.AI в процедуре банкротства, перебои в цепочке поставщиков обучающих данных (Google и Mercor), сомнения в реальности бума дата-центров в Техасе и Ирландии, а также новые примеры того, как AI-агенты ломают защиту и как их самих сбивают с курса.",
   "opinions": [],
   "news": [
@@ -30,7 +30,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "TechCrunch: Google могла приостановить работу с Mercor, а исследование показало зависимость лабораторий от узкого круга поставщиков данных",
@@ -51,7 +56,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://techcrunch.com/wp-content/uploads/2025/10/54888410931_c37fed4674_k.jpg?resize=1200,800",
+        "image_page": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor",
+        "video": null
+      }
     },
     {
       "title": "Аудит ERCOT: у двух третей заявленных в Техасе дата-центров нет клиентов, в Дублине ЦОДы берут половину электричества",
@@ -72,7 +82,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://cdn.mos.cms.futurecdn.net/rqn39aj9hMqYUZdPPwgxYd-2000-80.jpg",
+        "image_page": "https://www.tomshardware.com/tech-industry/data-centers/two-thirds-of-planned-texas-data-centers-dont-have-customers-yet-as-phantom-ai-projects-increase-power-requests-risk-driving-homeowners-utility-prices-much-higher",
+        "video": null
+      }
     },
     {
       "title": "AI-агент извлёк ключи HDCP 2.x из прошивок мониторов, а Tracebit сбивает агентов-хакеров видеоиграми",
@@ -93,7 +108,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://cdn.mos.cms.futurecdn.net/zaere5swET9V7ULpttPGr6-1920-80.jpg",
+        "image_page": "https://www.tomshardware.com/tech-industry/cyber-security/ai-agent-cracks-hdmi-video-encryption-with-private-keys-pulled-from-monitor-firmwares-intercepts-and-records-4k-netflix-video-keys-decrypt-hdcp-2-x-protected-hdmi-video-revoking-them-could-cut-off-owners-of-up-to-303-models",
+        "video": null
+      }
     },
     {
       "title": "Infrawatch: китайскоязычная группа с помощью AI-инструмента взломала более 80 сайтов госорганов США",
@@ -110,7 +130,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://framerusercontent.com/images/8UBeqbazm8TeqiomJ1w8iSxzEaw.png?width=1200&height=630",
+        "image_page": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis",
+        "video": null
+      }
     },
     {
       "title": "Бывшие сотрудники отделов безопасности OpenAI и Anthropic просят законодателей взять под контроль их прежних работодателей",
@@ -123,7 +148,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://techcrunch.com/wp-content/uploads/2024/08/GettyImages-950173010.jpg?resize=1200,861",
+        "image_page": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers",
+        "video": null
+      }
     },
     {
       "title": "Zoomlogi привлекла $28 млн на AI-агентов для логистики биофармы",
@@ -136,7 +166,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -151,7 +186,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://the-decoder.de/wp-content/uploads/2026/12/persistent-mode.avif",
+        "image_page": "https://the-decoder.com/openai-details-codexs-persistent-mode-for-keeping-gpt-6-3-astra-working-without-repeated-prompts",
+        "video": null
+      }
     },
     {
       "title": "OpenHands 1.54: проекты, поддержка merge request в GitLab и бюджеты на разговоры",
@@ -164,7 +204,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://opengraph.githubassets.com/cecbbbf05569255d01dd1cf9b6a9fd7a326b7b1f685bbcba2fe2a9ed6d690f9a/OpenHands/OpenHands/releases/tag/v1.54.0",
+        "image_page": "https://github.com/OpenHands/OpenHands/releases/tag/v1.54.0",
+        "video": null
+      }
     }
   ]
 }
