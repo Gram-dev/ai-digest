@@ -1,0 +1,375 @@
+{
+  "number": 13,
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T06:29:32+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Главная тема дня — подрядчики и цепочки поставок: HashiCorp признала, что взлом облачного HCP Terraform затронул часть клиентов, а через лондонского платёжного оператора APEXX утекли данные более 575 тыс. пассажиров Ryanair и Jet2. Microsoft описала бэкдор ShadowWraith из арсенала Turla, который собирает команды на C# прямо в памяти, а в Британии и Мэриленде киберинциденты остановили работу госорганизаций. Российские эксперты предупреждают, что DDoS всё чаще прикрывает взлом. В разборе дня — как заметить, что украденные облачные ключи из CI/CD уже используют.",
+  "incidents": [
+    {
+      "title": "HashiCorp: взлом HCP Terraform затронул часть клиентов, сервис пока выключен",
+      "body": "HashiCorp подтвердила несанкционированный доступ к облачному сервису HCP Terraform (бывший Terraform Cloud). О доступе компания сообщила в среду и сразу остановила сервис, а 11 декабря дополнила бюллетень: затронута «небольшая часть» клиентов, их уведомляют напрямую. Как атакующие попали внутрь и что именно унесли, не раскрывается. Опасность в том, что в HCP Terraform хранятся state-файлы, переменные и токены облачных провайдеров — по сути, ключи к инфраструктуре клиентов.\n\nНезадолго до этого две автоматизированные учётки залили в 12 репозиториев HashiCorp на GitHub код для кражи секретов CI; связаны ли эпизоды, компания не говорит. Self-managed версии Terraform, Vault и других продуктов, по её данным, не затронуты, следов несанкционированной подписи релизов не нашли. HCP Terraform и HCP Waypoint остаются офлайн, срок возвращения не назван.",
+      "primary_url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html"
+        },
+        {
+          "name": "Бюллетень HashiCorp HCSEC-2026-64",
+          "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-11-2026/78844"
+        },
+        {
+          "name": "Aikido: что сделать клиентам HCP Terraform",
+          "url": "https://aikido.dev/blog/hcp-terraform-unauthorized-access"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjIWHRolW6VYP-ASE7_1pX5zTQyBV2aJUtmoYZudzBBODqG1Y9Bk53Z23jiwKmXiP9UN_Ax_Lj6Ip1268nELmrbKNtWurMzW-TDS97NdfVciOVgIMYvqeRBZM7h_WwUT-37iZr1d5Ewozw7zQqvUeGQUTKvfbZwmqPopbnog7m-RzCtJHLFVpQ2K-i-T3Y/s1600/hash-corp.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1195.002",
+            "name": "Compromise Software Supply Chain",
+            "url": "https://attack.mitre.org/techniques/T1195/002/"
+          },
+          {
+            "id": "T1078",
+            "name": "Valid Accounts",
+            "url": "https://attack.mitre.org/techniques/T1078/"
+          }
+        ],
+        "logs": "- Журналы аудита облаков (AWS CloudTrail, Azure Activity Log, GCP Audit Logs): действия от учёток и ключей Terraform в то время и с тех адресов, где ваши запуски не шли.\n- Audit trail HCP Terraform: новые токены, изменения переменных и workspace, которых не делала команда.\n- GitHub audit log: пуши веток от бот-аккаунтов и изменения файлов workflow.",
+        "ioc_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-11-2026/78844"
+      }
+    },
+    {
+      "title": "Microsoft: бэкдор ShadowWraith из арсенала Turla компилирует команды на C# прямо в памяти",
+      "body": "Microsoft Threat Intelligence описала ShadowWraith — бэкдор для Windows на .NET. Его связывают с кластером Storm-2453, который Microsoft со средней уверенностью считает подгруппой Secret Blizzard; другие исследователи называют эту группу Turla. Цели — министерства иностранных дел, посольства, госорганы и оборонные организации, в основном в Азии и на Ближнем Востоке; обе подгруппы Secret Blizzard атакуют и Украину.\n\nГлавная особенность: оператор присылает исходный код на C#, а бэкдор компилирует и выполняет его в памяти — разово или как модуль, который остаётся в памяти для повторного использования. Каждое сообщение к серверу управления шифруется AES со свежим ключом, обёрнутым RSA, поверх добавляется слой XOR, а отправляется всё POST-запросом. Как бэкдор попадает на машину, Microsoft не раскрывает. Для SOC это значит: новые возможности не появляются на диске файлами, ловить приходится поведение процесса и сетевой трафик.",
+      "primary_url": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html"
+        },
+        {
+          "name": "Отчёт Microsoft Threat Intelligence",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPT7k8yS5OMgvCluVBPZJyngig97R_Z7IQBp7TV4i8pq1LoHTn9Sst6xjhFaZ8lqbCwiy8Ah3qoGB6RgSa-x1-clzr2LQXrRvuyBncnhVIGZ0d7aS0-oGKa3IVGI2zo4astoLdbOk1Zx7yaiwvm0gNmrZ7zG_ufNNT1HyhwNvRzAKBI29Y8UBOmruDiJA/s1600/windows-csharp.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1027.004",
+            "name": "Compile After Delivery",
+            "url": "https://attack.mitre.org/techniques/T1027/004/"
+          },
+          {
+            "id": "T1573.002",
+            "name": "Asymmetric Cryptography",
+            "url": "https://attack.mitre.org/techniques/T1573/002/"
+          },
+          {
+            "id": "T1071.001",
+            "name": "Web Protocols",
+            "url": "https://attack.mitre.org/techniques/T1071/001/"
+          }
+        ],
+        "logs": "- Sysmon 1 / EDR: csc.exe или cvtres.exe запускает процесс, который не относится к среде разработки или сборки.\n- Sysmon 7: загрузка компиляторных сборок .NET (Microsoft.CodeAnalysis*) в процесс, которому это не нужно.\n- Прокси: регулярные POST-запросы с бинарным телом от одного хоста к редкому домену (beaconing).\n- Microsoft Defender: алерт «Secret Blizzard actor activity detected» и детекты Backdoor:Win64/ShadowWraith.A!dha, Backdoor:MSIL/ShadowWraith.B!dha.",
+        "ioc_url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/shadowwraith-frostymorph-reverse-engineering-secret-blizzards-net-arsenal/"
+      }
+    },
+    {
+      "title": "Взлом платёжного подрядчика APEXX: утекли данные более 575 тыс. пассажиров Ryanair и Jet2",
+      "body": "Атакующие взломали лондонского платёжного оператора APEXX, через которого авиакомпании принимают оплату. Ryanair сообщила примерно о 500 тыс. пострадавших пассажиров: утекли имена, контакты и номера бронирований; по словам авиакомпании, платёжных данных среди них нет, а её собственные системы не затронуты. На время расследования APEXX перестала обрабатывать платежи Ryanair. У Jet2 пострадали около 75 тыс. клиентов, у 23 из них атакующие получили доступ и к платёжной информации. По данным BBC, о связанных инцидентах в тот же день сообщили Premier Inn и Gumtree.\n\nОтдельно Wizz Air рассказала, что 10 декабря неизвестные взломали часть клиентских аккаунтов и получили e-mail и хэши паролей; клиентам советуют сменить пароль. Кто стоит за атакой на APEXX, неизвестно. Для SOC урок такой: утечка у подрядчика — тоже ваш инцидент, а после неё стоит ждать фишинга «от авиакомпании» с настоящими номерами броней.",
+      "primary_url": "https://kod.ru/ryanair-jet2-utechka-apexx",
+      "sources": [
+        {
+          "name": "Код Дурова",
+          "url": "https://kod.ru/ryanair-jet2-utechka-apexx"
+        },
+        {
+          "name": "Business FM",
+          "url": "https://www.bfm.ru/news/626734"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://i.kod.ru/unsafe/rs:fill:1200:630:1/q:85/plain/https%3A%2F%2Fapi.kod.ru%2Fcontent%2Fimages%2F2026%2F12%2Fcover-247.png",
+      "soc": {
+        "techniques": [],
+        "logs": "- Почтовый шлюз: письма «от авиакомпании» со ссылками на возврат денег или «подтверждение брони» — с настоящими контактами и номерами броней такой фишинг выглядит убедительно.\n- Журналы входа клиентского портала: всплеск неудачных входов по разным логинам с многих адресов (credential stuffing), успешные входы с новых устройств.\n- Реестр подрядчиков: какие ваши данные обрабатывает поставщик и как вы узнаете о его инциденте.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Управление по атомной энергии Великобритании: после киберинцидента сотрудники несколько дней без почты и Teams",
+      "body": "UK Atomic Energy Authority (UKAEA) — государственная организация, которая ведёт исследования термоядерного синтеза, — сообщила о киберинциденте и в качестве меры предосторожности отключила часть сервисов Microsoft. Инцидент начался в среду; по данным Financial Times, на которые ссылается Reuters, в субботу сотрудники всё ещё не могли пользоваться почтой и Teams. В UKAEA заявили, что все площадки и работы «остаются в безопасности», а возвращение к нормальной работе идёт поэтапно.\n\nКто атаковал и как, не сообщается. На этой неделе британский NCSC отдельно призывал срочно закрыть критическую уязвимость в .NET Framework, но связь с инцидентом никто не подтверждал.",
+      "primary_url": "https://www.yahoo.com/news/articles/uk-atomic-energy-authority-hit-140221510.html",
+      "sources": [
+        {
+          "name": "Reuters (Yahoo News)",
+          "url": "https://www.yahoo.com/news/articles/uk-atomic-energy-authority-hit-140221510.html"
+        },
+        {
+          "name": "Business Recorder",
+          "url": "https://www.brecorder.com/news/40453309/uk-atomic-energy-authority-hit-by-cyber-incident"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://s.yimg.com/lo/mysterio/api/2732dea88dcac422f24f9aa5229e294134fffb218ff9e39b63586cfde9a88f91/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Freuters.com%2Fb697741d244bcce3c6afefb34b4d511b.jpg_up.jpg",
+      "soc": {
+        "techniques": [],
+        "logs": "- Журналы входа Entra ID: входы администраторов с необычных адресов, новые приложения и согласия OAuth.\n- Unified Audit Log Microsoft 365: правила пересылки, экспорт почты, массовый доступ к Teams и SharePoint в нерабочее время.\n- После отключения сервисов: какие учётки и токены продолжают обращаться к Microsoft 365 — признак того, что сдерживание неполное.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Мэриленд впервые ввёл режим ЧС из-за кибератаки: портал пособий выключен",
+      "body": "Губернатор Мэриленда объявил чрезвычайное положение из-за атаки на систему страхования по безработице — впервые в штате из-за киберинцидента. Режим позволяет быстро менять правила, привлекать ресурсы штата и задействовать киберподразделение Национальной гвардии. Портал для заявлений и подтверждений отключён со вторника, срок восстановления не назван; на прошлой неделе выплаты получили около 16 тыс. человек.\n\nГубернатор назвал атаку «скоординированным инцидентом с применением ИИ», но атакующих и метод не раскрыли. Сначала говорили о 17 пострадавших штатах, к пятнице New York Times насчитала больше двух десятков; атаки выглядят по-разному, потому что у штатов разные подрядчики. Какие данные утекли, неизвестно — среди них могут быть банковские реквизиты.",
+      "primary_url": "https://thedailyrecord.com/2026/12/12/moore-declares-emergency-ai-cyberattack-maryland-unemployment/",
+      "sources": [
+        {
+          "name": "The Daily Record / Maryland Matters",
+          "url": "https://thedailyrecord.com/2026/12/12/moore-declares-emergency-ai-cyberattack-maryland-unemployment/"
+        },
+        {
+          "name": "Fox Baltimore: 17 штатов",
+          "url": "https://foxbaltimore.com/news/local/maryland-among-at-least-17-states-hit-by-ai-attacks-on-unemployment-systems-ap-says"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [],
+        "logs": "- WAF и журналы веб-портала: серии автоматизированных запросов к формам входа и подачи заявлений, скорость и шаблоны, которые не даёт живой человек.\n- Журналы аутентификации и аудита профилей: массовые входы и смены банковских реквизитов за короткое время.\n- Сервер приложений и API: запросы к редким путям и всплески ошибок — частый след автоматизированного сканирования.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Эксперты: DDoS всё чаще прикрывает взлом, а атак за год стало на 57% больше",
+      "body": "Специалисты Positive Technologies и «Лаборатории Касперского» в комментариях ТАСС, которые приводит «Взгляд», предупредили: DDoS-атака может быть «дымовой завесой». Пока ИТ и ИБ заняты восстановлением доступности, атакующие пробуют уязвимости веб-приложений, проникают во внутреннюю сеть, захватывают учётные записи и выносят данные. Особенно рискуют хостинг-провайдеры: взлом их инфраструктуры управления бьёт сразу по многим клиентам.\n\nПо данным CURATOR, в 2026 году DDoS-атак стало на 57% больше, чем в 2025-м, а доля финансового сектора выросла с 21,7% до 38,8%. Сам по себе DDoS не доказывает проникновение, но эксперты советуют после него проверять журналы веб-приложений, события авторизации и изменения конфигураций, а также работу WAF. Восстановленная доступность ещё не значит, что атака закончилась.",
+      "primary_url": "https://vz.ru/news/2026/12/12/1487913.html",
+      "sources": [
+        {
+          "name": "«Взгляд»",
+          "url": "https://vz.ru/news/2026/12/12/1487913.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://img.vz.ru/upimg/soc/soc_1487913.png",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1498",
+            "name": "Network Denial of Service",
+            "url": "https://attack.mitre.org/techniques/T1498/"
+          },
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          },
+          {
+            "id": "T1078",
+            "name": "Valid Accounts",
+            "url": "https://attack.mitre.org/techniques/T1078/"
+          }
+        ],
+        "logs": "- WAF и веб-сервер во время и после DDoS: запросы, не похожие на флуд, — сканирование путей, попытки инъекций, обращения к админкам.\n- Журналы авторизации: успешные входы, создание учёток и выдача прав в окне атаки.\n- Изменения конфигураций WAF, балансировщиков и межсетевых экранов: правила, которые «временно» ослабили ради доступности, нужно найти и вернуть.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Positive Technologies: у 88% проверенных компаний на периметре есть опасные уязвимости",
+      "body": "По данным сервиса PT X, за год на внешних периметрах клиентов нашли 6783 уязвимости — в среднем около 15 опасных на компанию; хотя бы одна такая есть у 88% проверенных. Типичные находки — базы данных, доступные из интернета, рабочие мессенджеры без двухфакторной аутентификации, действующие учётные данные сотрудников в открытом доступе, выставленные наружу трекеры задач и репозитории кода, а также порталы для клиентов, напрямую связанные с внутренними системами.\n\nЧисло успешных атак на российские организации за 12 месяцев (октябрь 2025 — сентябрь 2026) выросло на 40%. В одном расследованном случае путь от внешнего сервиса до утечки из критичных систем занял три часа; эксперты считают, что атаку вели ИИ-агенты. В компании советуют автоматизировать контроль изменений периметра и ранжировать уязвимости по тому, насколько легко их эксплуатировать.",
+      "primary_url": "https://safe.cnews.ru/news/line/2026-12-11_u_88_proverennyh_kompanij",
+      "sources": [
+        {
+          "name": "CNews",
+          "url": "https://safe.cnews.ru/news/line/2026-12-11_u_88_proverennyh_kompanij"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          },
+          {
+            "id": "T1078",
+            "name": "Valid Accounts",
+            "url": "https://attack.mitre.org/techniques/T1078/"
+          }
+        ],
+        "logs": "- Внешнее сканирование и инвентаризация: новый открытый порт или сервис на периметре должен давать алерт, а не ждать квартального аудита.\n- Журналы входа во внешние сервисы (VPN, почта, мессенджеры): успешные входы без MFA и с новых адресов.\n- СУБД, доступные извне: подключения с внешних адресов и массовые выборки данных.",
+        "ioc_url": ""
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "title": "Ядро Linux: уязвимость в BPF попала в KEV после попыток эксплуатации в атаке с LLM",
+      "body": "CISA добавила в каталог KEV уязвимость CVE-2026-52910 — гонку (race condition) в механизме reuseport подсистемы BPF ядра Linux, которая ведёт к use-after-free. Локальный атакующий может вызвать отказ в обслуживании или поднять права до root. Подробностей эксплуатации CISA не дала; в записи NVD есть ссылка на отчёт CrowdStrike от 7 декабря: в октябре были попытки эксплуатации на Ubuntu 24.04 в кампании против Apereo CAS, где атакующие использовали LLM. По оценке CrowdStrike, попытки, скорее всего, не удались. Федеральным ведомствам США дали три дня на исправление и потребовали проверить системы на следы компрометации.",
+      "primary_url": "https://www.securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev/",
+      "sources": [
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev/"
+        },
+        {
+          "name": "CVE Brief: KEV на 12 декабря",
+          "url": "https://cvebrief.com/archive/2026/12/12/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.securityweek.com/wp-content/uploads/2026/05/Linux-vulnerability-malware.jpeg",
+      "ids": [
+        {
+          "id": "CVE-2026-52910",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52910"
+        }
+      ],
+      "cvss": "7.8",
+      "exploited": true,
+      "patch": "Исправления есть в стабильных ветках ядра Linux; ставьте обновление ядра от своего дистрибутива и перезагружайте хосты.",
+      "detect": "Локальное повышение прав видно по последствиям: процесс веб-приложения или сервисной учётки вдруг порождает процессы с euid 0 (auditd: execve с euid=0 при непривилегированном родителе), в журнале ядра появляются oops или BUG с упоминанием BPF. На серверах с Apereo CAS проверьте новые исполняемые файлы в /tmp и /dev/shm."
+    },
+    {
+      "title": "Incus 7.7.0 закрывает больше десятка уязвимостей с выходом из контейнера на хост",
+      "body": "Для менеджера контейнеров и виртуальных машин Incus (форк LXD) опубликована пачка уязвимостей с оценкой до 9.9, исправленных в версии 7.7.0. Среди них — выход из контейнера с правами root на хосте через файловый API и SFTP (CVE-2026-150336), опасные монтирования файловых систем (CVE-2026-150319), внедрение переменных окружения (CVE-2026-150314), ошибки доверия сертификатам (CVE-2026-150342) и обход ограничений через файлы в образах и бэкапах (CVE-2026-150338). Ветка 6.0.0–6.0.7 затронута внедрением конфигурации liblxc (CVE-2026-150315).\n\nСведений об эксплуатации нет. Чем шире круг тех, кто может работать с API Incus (разные проекты, клиенты хостинга, CI), тем выше риск: успешная атака даёт root на всём хосте.",
+      "primary_url": "https://cvebrief.com/archive/2026/12/12/",
+      "sources": [
+        {
+          "name": "CVE Brief, 12 декабря",
+          "url": "https://cvebrief.com/archive/2026/12/12/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-150336",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150336"
+        },
+        {
+          "id": "CVE-2026-150319",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150319"
+        },
+        {
+          "id": "CVE-2026-150314",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150314"
+        },
+        {
+          "id": "CVE-2026-150342",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150342"
+        },
+        {
+          "id": "CVE-2026-150338",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150338"
+        },
+        {
+          "id": "CVE-2026-150315",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150315"
+        }
+      ],
+      "cvss": "9.9",
+      "exploited": false,
+      "patch": "Исправлено в Incus 7.7.0; для ветки 6.0 следите за обновлениями пакета в своём дистрибутиве.",
+      "detect": "Журналы incusd и аудит API: операции с файлами экземпляров (file push/pull, SFTP), изменения конфигурации (raw.lxc, переменные окружения, диски-устройства) и импорт образов или бэкапов от неожиданных пользователей. На хосте — процессы с uid 0, порождённые процессами контейнера, и новые монтирования хостовых путей."
+    }
+  ],
+  "tools": [
+    {
+      "title": "Microsoft выложила деобфускатор FrostyMorph для .NET-инструментов Secret Blizzard",
+      "body": "Вместе с отчётом о ShadowWraith Microsoft опубликовала в своём репозитории MIRAGE на GitHub инструмент, который снимает обфускацию FrostyMorph (K1MORPHER) — библиотеки, которой группа запутывает свои .NET-программы. Он пригодится тем, кто разбирает подозрительные сборки при расследовании. Для запуска нужен .NET 10 SDK, а README прямо требует работать только в песочнице: разбирать придётся вредоносные образцы. Аналитику первой линии обычно хватает детектов Defender, но знать, что такой инструмент есть, полезно при эскалации на L2 и L3.",
+      "primary_url": "https://github.com/microsoft/MIRAGE/tree/main/projects/FrostyMorph/FrostyMorphDeobfuscator",
+      "sources": [
+        {
+          "name": "GitHub: microsoft/MIRAGE",
+          "url": "https://github.com/microsoft/MIRAGE/tree/main/projects/FrostyMorph/FrostyMorphDeobfuscator"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "deep_dive": {
+    "title": "Ключи от облака в чужих руках: как SOC замечает, что украденные токены CI/CD уже используют",
+    "body": "Terraform и CI-пайплайны хранят самые ценные секреты компании: ключи доступа к облаку, токены провайдеров, пароли в переменных и state-файлах. Если такие секреты утекают — через взлом поставщика, как в истории с HCP Terraform, или через вредоносный код в CI, — атакующему ничего не нужно взламывать: он просто входит как ваша автоматизация. В MITRE ATT&CK это Valid Accounts: Cloud Accounts (T1078.004), а поиск секретов в файлах и переменных — Unsecured Credentials (T1552).\n\nКак это выглядит в логах. Сервисные учётки ведут себя предсказуемо: одни и те же адреса CI-раннеров, один user-agent (у Terraform в нём есть слово Terraform и версия провайдера), запуски по расписанию или после слияния веток. Украденный ключ выдаёт себя отклонениями: вызовы с адреса VPS или домашнего провайдера, другой user-agent (AWS CLI, Python boto3), разведка вроде GetCallerIdentity, ListBuckets или ListUsers, которой пайплайн никогда не делает, создание новых ключей доступа (CreateAccessKey) или пользователей — так атакующий закрепляется.\n\nКак ловят. Первое — базовая линия для каждой сервисной учётки: с каких адресов и с каким user-agent она работает. Второе — алерт на любое отклонение и отдельный алерт на опасные вызовы от таких учёток: создание ключей, изменение политик, остановку журналирования (StopLogging). Третье — после новости о взломе поставщика не ждать подтверждения: составить список секретов, которые у него лежали, и подготовить их ротацию. Только ротация делает украденный ключ бесполезным.\n\nЗапрос ниже для Microsoft Sentinel ищет вызовы AWS от учёток Terraform не с адресов ваших раннеров или с чужим user-agent.",
+    "tags": [
+      "Initial Access",
+      "Облака",
+      "Цепочка поставок"
+    ],
+    "query": {
+      "lang": "KQL",
+      "code": "let ci_ips = dynamic([\"203.0.113.10\", \"203.0.113.11\"]); // адреса ваших CI-раннеров\nAWSCloudTrail\n| where TimeGenerated > ago(1d)\n| where UserIdentityUserName startswith \"terraform\"\n| where SourceIpAddress !in (ci_ips) or UserAgent !contains \"Terraform\"\n| summarize Calls = count(), Events = make_set(EventName, 20)\n    by UserIdentityUserName, SourceIpAddress, UserAgent\n| order by Calls desc"
+    },
+    "links": [
+      {
+        "name": "MITRE ATT&CK: Valid Accounts: Cloud Accounts (T1078.004)",
+        "url": "https://attack.mitre.org/techniques/T1078/004/"
+      },
+      {
+        "name": "MITRE ATT&CK: Unsecured Credentials (T1552)",
+        "url": "https://attack.mitre.org/techniques/T1552/"
+      },
+      {
+        "name": "Aikido: что проверить клиентам HCP Terraform",
+        "url": "https://aikido.dev/blog/hcp-terraform-unauthorized-access"
+      },
+      {
+        "name": "Бюллетень HashiCorp HCSEC-2026-64",
+        "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-11-2026/78844"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": "Credential Stuffing",
+      "ru": "Подстановка учётных данных",
+      "definition": "Атакующий берёт пары логин–пароль из старых утечек и автоматически пробует их на других сайтах, рассчитывая, что люди повторяют пароли. В логах — много входов по разным логинам с множества адресов и заметная доля успешных.",
+      "tags": [
+        "Атаки на учётные записи"
+      ]
+    },
+    {
+      "term": "Third-Party Risk",
+      "ru": "Риск третьих сторон",
+      "definition": "Риск, который приходит от подрядчиков и поставщиков с доступом к вашим данным или системам. Утечка у платёжного оператора или облачного сервиса становится и вашей утечкой, поэтому SOC держит список таких поставщиков и следит за их инцидентами.",
+      "tags": [
+        "Управление рисками",
+        "Цепочка поставок"
+      ]
+    },
+    {
+      "term": "Infrastructure as Code (IaC)",
+      "ru": "Инфраструктура как код",
+      "definition": "Описание серверов, сетей и прав доступа в виде файлов (Terraform, Ansible), которые применяются автоматически. Это удобно и воспроизводимо, но инструменты IaC держат ключи ко всей инфраструктуре, поэтому их взлом особенно опасен.",
+      "tags": [
+        "Облака",
+        "DevOps"
+      ]
+    }
+  ],
+  "career": [],
+  "quiz": {
+    "question": "Сайт компании лежит под DDoS, и руководитель просит SOC «пока не отвлекаться ни на что, кроме доступности». Что вы ответите и на что продолжите смотреть?",
+    "answer": "DDoS может быть отвлекающим манёвром: пока все заняты доступностью, атакующие пробуют уязвимости веб-приложений и учётные записи. Доступностью занимаются сетевая команда и провайдер защиты от DDoS, а SOC продолжает мониторинг остального. Смотрю WAF на запросы, не похожие на флуд (сканирование путей, инъекции, обращения к админкам), успешные входы, создание учёток и выдачу прав в окне атаки, а также изменения конфигураций. Правила WAF и межсетевого экрана, которые временно ослабили ради доступности, фиксирую, чтобы потом вернуть. После атаки — ретроспективная проверка журналов за весь её период: восстановленная доступность не значит, что инцидент закончен."
+  }
+}
