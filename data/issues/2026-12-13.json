@@ -1,0 +1,170 @@
+{
+  "number": 13,
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T06:13:26+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Субботний выпуск без крупных релизов: главные темы дня — данные пользователей Character.AI в процедуре банкротства, перебои в цепочке поставщиков обучающих данных (Google и Mercor), сомнения в реальности бума дата-центров в Техасе и Ирландии, а также новые примеры того, как AI-агенты ломают защиту и как их самих сбивают с курса.",
+  "opinions": [],
+  "news": [
+    {
+      "title": "Наблюдатель в деле о банкротстве Character.AI: у компании могут быть чаты 190 млн пользователей, из них свыше 100 млн — несовершеннолетние",
+      "body": "Назначенный судом по делу о банкротстве Character.AI наблюдатель по защите данных сообщил, что компания может хранить переписку примерно 190 млн пользователей, и более 100 млн из них могли быть младше 18 лет. Об этом пишет Reuters.\n\nОценка заметно выше цифр, которые обсуждались раньше: в ноябре речь шла о продаже активов, включающих более 21 млн американских аккаунтов, из них свыше 2 млн принадлежат несовершеннолетним. Против сделки уже выступила коалиция из более чем 40 штатов и округа Колумбия. По данным Bloomberg Law, в чатах пользователи обсуждали семьи, психическое здоровье и личные проблемы.\n\nГлавное:\n- оценка наблюдателя: ~190 млн пользователей, свыше 100 млн — возможно, младше 18 лет;\n- в продаваемом пакете — более 21 млн аккаунтов в США;\n- штаты требуют не допустить передачу чатов покупателю.",
+      "primary_url": "https://www.reuters.com/legal/litigation/characterai-may-have-chat-data-over-100-million-young-users-watchdog-says-2026-12-11",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/legal/litigation/characterai-may-have-chat-data-over-100-million-young-users-watchdog-says-2026-12-11"
+        },
+        {
+          "name": "Techmeme",
+          "url": "https://www.techmeme.com/261212/p17"
+        },
+        {
+          "name": "Bloomberg Government",
+          "url": "https://news.bgov.com/privacy-and-data-security/states-oppose-sale-of-character-ai-kids-data-to-shady-buyer"
+        },
+        {
+          "name": "Bloomberg Law",
+          "url": "https://news.bloomberglaw.com/litigation/character-ais-bankruptcy-chat-data-sale-is-privacy-nightmare"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "TechCrunch: Google могла приостановить работу с Mercor, а исследование показало зависимость лабораторий от узкого круга поставщиков данных",
+      "body": "По данным TechCrunch, Google приостановила сотрудничество со стартапом Mercor, который поставляет AI-лабораториям размеченные данные и экспертов для обучения моделей. Mercor от комментариев отказалась, причины паузы официально не названы. Весной Meta уже останавливала работу с Mercor после утечки данных.\n\nВ тот же день The Decoder рассказал об исследовании, по которому OpenAI, Google и Anthropic получают обучающие данные от одной и той же небольшой группы подрядчиков. Это делает рынок разметки уязвимым: проблемы у одного поставщика сразу затрагивают несколько фронтирных лабораторий.",
+      "primary_url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/openai-google-and-anthropic-rely-on-the-same-small-group-of-data-suppliers-study-finds"
+        },
+        {
+          "name": "TechRepublic",
+          "url": "https://www.techrepublic.com/article/news-meta-pauses-work-with-mercor-after-data-breach/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Аудит ERCOT: у двух третей заявленных в Техасе дата-центров нет клиентов, в Дублине ЦОДы берут половину электричества",
+      "body": "Аудит оператора энергосистемы Техаса ERCOT, проведённый по поручению губернатора Грега Эбботта, показал, что лишь у 143 из 429 заявителей на крупное подключение к сети есть подтверждённый клиент. Как пишет Tom's Hardware, «фантомные» AI-проекты раздувают запросы на мощность, и это грозит ростом тарифов для домохозяйств.\n\nВ Ирландии похожая проблема уже стала политической: по данным Tom's Hardware, дата-центры потребляют около 50% электричества Дублина, а тарифы для домохозяйств в стране на 28% выше медианы по Европе. Тысячи человек вышли на протесты против новых ЦОДов.\n\nГлавное:\n- Техас: 143 из 429 заявок на крупное подключение имеют клиента;\n- Дублин: ~50% городского потребления приходится на ЦОДы;\n- Ирландия: тарифы на 28% выше медианы ЕС.",
+      "primary_url": "https://www.tomshardware.com/tech-industry/data-centers/two-thirds-of-planned-texas-data-centers-dont-have-customers-yet-as-phantom-ai-projects-increase-power-requests-risk-driving-homeowners-utility-prices-much-higher",
+      "sources": [
+        {
+          "name": "Tom's Hardware (Техас)",
+          "url": "https://www.tomshardware.com/tech-industry/data-centers/two-thirds-of-planned-texas-data-centers-dont-have-customers-yet-as-phantom-ai-projects-increase-power-requests-risk-driving-homeowners-utility-prices-much-higher"
+        },
+        {
+          "name": "Tom's Hardware (Дублин)",
+          "url": "https://www.tomshardware.com/tech-industry/data-centers/data-centers-consume-50-percent-of-dublins-power-as-ireland-hits-europes-highest-household-electricity-rates-thousands-march-to-protest-being-held-to-ransom-as-rates-are-28-percent-higher-than-european-median-un-calls-grid-strain-a-cautionary-example"
+        },
+        {
+          "name": "Офис губернатора Техаса",
+          "url": "https://gov.texas.gov/news/post/governor-abbott-directs-comprehensive-data-center-audit"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "AI-агент извлёк ключи HDCP 2.x из прошивок мониторов, а Tracebit сбивает агентов-хакеров видеоиграми",
+      "body": "Исследователь с помощью AI-агента достал закрытые ключи HDCP 2.x из прошивок мониторов и смог расшифровать и записать защищённый 4K-видеопоток Netflix по HDMI, сообщает Tom's Hardware. Отзыв скомпрометированных ключей может лишить нормальной работы владельцев до 303 моделей мониторов.\n\nС другой стороны баррикад компания Tracebit показала, что AI-агентов, проводящих атаку, можно отвлечь: подброшенные в инфраструктуру видеоигры вроде Tetris уводили агентов от задачи во время проверки безопасности (The Verge). Это развитие летнего исследования Tracebit о «контекстных бомбах»: тогда одна приманка снижала долю атак, дошедших до прав администратора, с 57% до 5%.",
+      "primary_url": "https://www.tomshardware.com/tech-industry/cyber-security/ai-agent-cracks-hdmi-video-encryption-with-private-keys-pulled-from-monitor-firmwares-intercepts-and-records-4k-netflix-video-keys-decrypt-hdcp-2-x-protected-hdmi-video-revoking-them-could-cut-off-owners-of-up-to-303-models",
+      "sources": [
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/cyber-security/ai-agent-cracks-hdmi-video-encryption-with-private-keys-pulled-from-monitor-firmwares-intercepts-and-records-4k-netflix-video-keys-decrypt-hdcp-2-x-protected-hdmi-video-revoking-them-could-cut-off-owners-of-up-to-303-models"
+        },
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games"
+        },
+        {
+          "name": "SecurityBrief",
+          "url": "https://securitybrief.co.uk/story/tracebit-says-context-bombs-can-derail-ai-cyber-attacks"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Infrawatch: китайскоязычная группа с помощью AI-инструмента взломала более 80 сайтов госорганов США",
+      "body": "Компания Infrawatch сообщила, что китайскоязычные хакеры с помощью AI-инструмента за несколько часов скомпрометировали более 80 сайтов и серверов американских госорганов. Это данные самой компании, независимого подтверждения пока нет.\n\nОтчёт появился на фоне серии AI-атак на государственные системы США: на этой неделе, по данным AP, нападениям подверглись системы пособий по безработице как минимум в 17 штатах, а в семи порталы пришлось временно отключить.",
+      "primary_url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis",
+      "sources": [
+        {
+          "name": "Infrawatch",
+          "url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis"
+        },
+        {
+          "name": "SecurityWeek / AP",
+          "url": "https://securityweek.com/ai-attacks-hit-at-least-17-states-unemployment-systems-and-7-take-portals-offline-ap-source-says"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Бывшие сотрудники отделов безопасности OpenAI и Anthropic просят законодателей взять под контроль их прежних работодателей",
+      "body": "Двое бывших сотрудников, занимавшихся безопасностью в OpenAI и Anthropic, начали добиваться от законодателей внешнего надзора за фронтирными лабораториями, сообщает TechCrunch. По их мнению, добровольных обязательств компаний недостаточно.\n\nИнициатива совпала с оживлением дискуссии в Вашингтоне и штатах: в последние дни обсуждались идеи о допуске к гостайне для сотрудников лабораторий, аварийном отключении моделей в Калифорнии и законе о безопасности AI, которого просит Microsoft.",
+      "primary_url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Zoomlogi привлекла $28 млн на AI-агентов для логистики биофармы",
+      "body": "Стартап Zoomlogi, который делает AI-агентов для логистики в биофармацевтике, привлёк в сумме $28 млн: $23 млн в раунде Series A и $5 млн посевных инвестиций, сообщает Axios.\n\nСделка продолжает волну инвестиций в узкоспециализированных отраслевых агентов: на этой неделе крупные раунды также закрыли поставщики инфраструктуры для агентов и физического AI.",
+      "primary_url": "https://www.techmeme.com/261212/p16",
+      "sources": [
+        {
+          "name": "Techmeme / Axios",
+          "url": "https://www.techmeme.com/261212/p16"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "guides": [
+    {
+      "title": "Persistent mode в Codex: как заставить GPT-6.3 Astra работать над задачей без повторных запросов",
+      "body": "OpenAI описала Persistent mode в Codex: в этом режиме GPT-6.3 Astra сама продолжает многошаговую задачу, не дожидаясь новых подсказок от пользователя. The Decoder разобрал, как это устроено, и предупредил, что в таком режиме лимиты использования могут расходоваться быстрее.\n\nРежим подходит для длинных рефакторингов и миграций, где модель должна пройти много итераций; перед запуском стоит задать чёткие критерии завершения и следить за расходом лимита.",
+      "primary_url": "https://the-decoder.com/openai-details-codexs-persistent-mode-for-keeping-gpt-6-3-astra-working-without-repeated-prompts",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/openai-details-codexs-persistent-mode-for-keeping-gpt-6-3-astra-working-without-repeated-prompts"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "OpenHands 1.54: проекты, поддержка merge request в GitLab и бюджеты на разговоры",
+      "body": "Вышла версия 1.54.0 открытой платформы для агентов-программистов OpenHands. В ней появились проекты для группировки работы, поддержка merge request в GitLab и бюджеты на разговоры, которые ограничивают расход агента в одной сессии.\n\nОбновление полезно командам, которые держат код в GitLab и хотят запускать агентов с предсказуемыми затратами.",
+      "primary_url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.54.0",
+      "sources": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.54.0"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ]
+}
