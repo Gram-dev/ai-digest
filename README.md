@@ -26,6 +26,7 @@
 - **Гаргантюа** — трассировка лучей вокруг вращающейся чёрной дыры на WebGL 2: https://gram-dev.github.io/ai-digest/gargantua/ — выбор версии и сравнение рядом (`#compare`).
   - Версия 1 — Fable 5.2 extra, 08.12.26: https://gram-dev.github.io/ai-digest/gargantua/v1/
   - Версия 2 — GPT 6.3 Astra Max, 13.12.26: https://gram-dev.github.io/ai-digest/gargantua/v2/
+    - Ответвление: двойная чёрная дыра, 13.12.26: https://gram-dev.github.io/ai-digest/gargantua/v2/binary/
 
 ## Что можно менять
 

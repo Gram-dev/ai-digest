@@ -48,6 +48,11 @@ li{margin:4px 0}
 .body .btn{align-self:flex-start;margin-top:auto}
 .sub{margin:0;font-weight:500;font-size:15px}
 .ref{margin:0;color:var(--muted);font-size:14.5px}
+.branch-link{margin:0;font-size:14.5px;color:var(--muted)}
+.fork{margin:26px 0 10px;font:400 13px "JetBrains Mono",monospace;color:var(--ember);letter-spacing:.02em}
+.branch{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.branch .shot{aspect-ratio:auto;min-height:100%}
+.branch .shot img{position:absolute;inset:0}
 .foot{margin-top:28px;color:var(--muted);font-size:14px}
 
 /* сравнение */
@@ -66,6 +71,9 @@ li{margin:4px 0}
 .pane iframe{flex:1;width:100%;border:0;display:block;background:#000}
 @media (max-width:760px){
   .grid{grid-template-columns:1fr}
+  .branch{grid-template-columns:1fr}
+  .branch .shot{aspect-ratio:1024/360}
+  .branch .shot img{position:static}
   .panes,.panes.stack{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
   #layout{display:none}
   .bar .note{display:none}
@@ -79,6 +87,7 @@ li{margin:4px 0}
   <div class="actions">
     <button class="btn primary" type="button" id="openCmp">Сравнить рядом</button>
     <a class="btn" href="v2/">Открыть новую версию</a>
+    <a class="btn" href="v2/binary/">Двойная чёрная дыра</a>
   </div>
 
   <div class="grid">
@@ -99,6 +108,7 @@ li{margin:4px 0}
           <li>Добавлен режим «Тень» для проверки геометрии чёрной дыры.</li>
         </ul>
         <p class="ref">Уравнения сверены с научными публикациями: <a href="https://arxiv.org/pdf/1910.12881" target="_blank" rel="noopener">arXiv:1910.12881</a></p>
+        <p class="branch-link">Ответвление: <a href="#binary">двойная чёрная дыра ↓</a></p>
         <a class="btn" href="v2/">Открыть версию 2</a>
       </div>
     </article>
@@ -121,6 +131,26 @@ li{margin:4px 0}
       </div>
     </article>
   </div>
+
+  <p class="fork" aria-hidden="true">↳ Ответвление от версии 2</p>
+  <article class="card branch" id="binary">
+    <a class="shot" href="v2/binary/" aria-label="Открыть двойную чёрную дыру">
+      <img src="binary.jpg" alt="Две чёрные дыры с оранжевым и голубым аккреционными дисками" width="1024" height="360">
+      <span class="tag new">Ответвление версии 2</span>
+    </a>
+    <div class="body">
+      <div class="sign"><h2>Двойная чёрная дыра</h2><span class="date">13.12.26</span></div>
+      <p class="made">Ответвление от версии 2 — одиночной дыры на GPT 6.3 Astra Max</p>
+      <ul>
+        <li>Две чёрные дыры A и B: их можно перетаскивать, менять массы, расстояние и глубину</li>
+        <li>Сближение по постньютоновскому приближению TaylorT4, слияние и затухание остатка</li>
+        <li>График гравитационной волны, масса и спин итоговой дыры</li>
+        <li>Режимы «Цвета A/B», «Доплер» и «Тени», траектории орбит</li>
+        <li>Изнутри можно открыть одиночную модель для сравнения</li>
+      </ul>
+      <a class="btn primary" href="v2/binary/">Открыть двойную систему</a>
+    </div>
+  </article>
 
   <p class="foot">Для расчёта нужен браузер с WebGL 2 и, желательно, дискретная видеокарта. В режиме сравнения обе версии считаются одновременно, поэтому кадров в секунду меньше, чем при открытии по одной.</p>
 </main>
