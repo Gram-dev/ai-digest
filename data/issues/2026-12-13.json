@@ -56,10 +56,10 @@
         }
       ],
       "video_urls": [],
-      "about_person": false,
+      "about_person": true,
       "media": {
-        "image": "https://techcrunch.com/wp-content/uploads/2025/10/54888410931_c37fed4674_k.jpg?resize=1200,800",
-        "image_page": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor",
+        "image": null,
+        "image_page": null,
         "video": null
       }
     },
@@ -148,10 +148,10 @@
         }
       ],
       "video_urls": [],
-      "about_person": false,
+      "about_person": true,
       "media": {
-        "image": "https://techcrunch.com/wp-content/uploads/2024/08/GettyImages-950173010.jpg?resize=1200,861",
-        "image_page": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers",
+        "image": null,
+        "image_page": null,
         "video": null
       }
     },
