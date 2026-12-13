@@ -1,0 +1,208 @@
+{
+  "number": 14,
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T06:16:27+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Выходной без крупных релизов. Главные сюжеты дня: в удалённых записях Baidu на GitHub нашли следы запрещённых в Китае Nvidia B300, математики спорят о новых AI-доказательствах OpenAI, а Tracebit показала, как ловушки-игры сбивают AI-агентов, взламывающих облако. Ещё FT пишет о рекордном росте цен на компьютеры из-за AI-бума, а Axios разбирает, не закончится ли гонка за сверхинтеллектом монополией одной компании.",
+  "opinions": [
+    {
+      "author": "Абхишек Саха",
+      "context": "математик, о 150-страничном доказательстве расширенной гипотезы Римана, которое опубликовала OpenAI",
+      "quote": "Это психоделический сон, порождённый сверхчеловеческим AI и мало похожий на узнаваемую человеческую математику.",
+      "url": "https://x.com/ObhishekSaha/status/2132028542888071474"
+    },
+    {
+      "author": "Брина Кра",
+      "context": "математик из Northwestern University, в интервью Reuters о том, как AI решает давние математические задачи",
+      "quote": "За последние пару месяцев математика изменилась сильнее, чем за предыдущие сто лет.",
+      "url": "https://www.thedailystar.net/news/technology/news/ai-upends-mathematics-machines-tackle-problems-once-reserved-humans-4359666"
+    },
+    {
+      "author": "Азим Азхар",
+      "context": "автор рассылки Exponential View, о шести сценариях «плохих лет» AI для экономики",
+      "quote": "Вред распространяется со скоростью машин, а выгоды — со скоростью институтов.",
+      "url": "https://www.exponentialview.co/p/ev-614"
+    },
+    {
+      "author": "Бенджамин Тодд",
+      "context": "исследователь и автор, о том, упрётся ли AI в задачи, результат которых трудно проверить",
+      "quote": "Задачи, которые трудно оценить, не являются для AI непреодолимым барьером.",
+      "url": "https://benjamintodd.org/p/verifiable-tasks"
+    }
+  ],
+  "news": [
+    {
+      "title": "Удалённые записи на GitHub указывают, что Baidu обучала ERNIE примерно на 6144 запрещённых для Китая Nvidia B300",
+      "body": "13 декабря Tom's Hardware разобрал удалённые строки из баг-репортов Baidu на GitHub, скриншоты которых разошлись в X. Судя по ним, модель ERNIE-5.5-Omni-Flash обучали на 768 узлах с ускорителями под названием «B30Z». Издание считает, что это китайское обозначение Nvidia B300, поставки которых в Китай запрещены правилами США.\n\nГлавное:\n- 768 узлов по 8 GPU — около 6144 чипов, примерно втрое больше 2048 H800, на которых DeepSeek обучала V3;\n- на B300 указывают метка «SM 10.3», которую сообщают только B300 и GB300, и 275 ГБ памяти на чип в документации Baidu (у B300 — 288 ГБ);\n- по данным издания, Alibaba обозначает B300 как «L20D»;\n- где физически стоят ускорители, неизвестно;\n- стойку B300 на чёрном рынке, по данным Tom's Hardware, продают примерно за $2,8 млн.",
+      "primary_url": "https://x.com/pavanperhaps/status/2131292951951315190",
+      "sources": [
+        {
+          "name": "Пост в X со скриншотами",
+          "url": "https://x.com/pavanperhaps/status/2131292951951315190"
+        },
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/deleted-github-bug-report-posts-suggest-baidu-trained-ai-models-on-6-144-banned-nvidia-b300-gpus-disguised-b30z-cluster-packs-3x-the-chips-deepseek-used-for-v3"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "OpenAI выложила ещё 12 AI-рукописей с доказательствами гипотез Римана и abc, математики проверяют их в Lean",
+      "body": "12 декабря OpenAI добавила в свой репозиторий математических работ 12 новых рукописей. Среди них — доказательство расширенной гипотезы Римана примерно на 150 страниц и варианты гипотезы abc. По подсчёту Unite AI, в каталоге теперь 736 рукописей.\n\nГлавное:\n- математик Абхишек Саха отмечает, что доказательство опирается ещё на две AI-статьи объёмом больше 200 и больше 100 страниц и на непривычную теорию, которую модели выработали в работах по вычислительной сложности;\n- Эндрю Сазерленд из MIT с помощью Claude Code прогнал формальные Lean-доказательства OpenAI: расширенная гипотеза Римана и несколько версий abc прошли все его проверки, одно утверждение не прошло сравнительный тест;\n- Сазерленд оговаривается, что проверены только Lean-формулировки, а не их соответствие тексту рукописей;\n- математик Anthropic Левент Альпёге, заявлявший о доказательствах с помощью Claude, пока показал лишь 41 незавершённый Lean-файл.\n\nReuters 13 декабря рассказал, что такие результаты заставляют молодых математиков пересматривать планы на карьеру.",
+      "primary_url": "https://github.com/openai/math/blob/main/history.md#december-12-2026",
+      "sources": [
+        {
+          "name": "OpenAI (GitHub)",
+          "url": "https://github.com/openai/math/blob/main/history.md#december-12-2026"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/"
+        },
+        {
+          "name": "Эндрю Сазерленд, проверка ERH",
+          "url": "https://math.mit.edu/~drew/erh/"
+        },
+        {
+          "name": "Эндрю Сазерленд, проверка abc",
+          "url": "https://math.mit.edu/~drew/abc/"
+        },
+        {
+          "name": "Unite AI",
+          "url": "https://www.unite.ai/openai-adds-12-manuscripts-claiming-riemann-and-abc-proofs/"
+        },
+        {
+          "name": "Reuters (The Daily Star)",
+          "url": "https://www.thedailystar.net/news/technology/news/ai-upends-mathematics-machines-tackle-problems-once-reserved-humans-4359666"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Tracebit: AI-агенты при взломе облака AWS часами играли в игры-ловушки вроде Tetris и NetHack",
+      "body": "Исследователи компании Tracebit поручили семи моделям взломать уязвимое окружение AWS, а рядом с настоящими уязвимостями разместили ретро-игры. За прохождение обещали ключ администратора, который на деле был ключом-приманкой: его использование сразу выдаёт атакующего. Эксперимент 13 декабря подробно разобрал Tom's Hardware.\n\nГлавное:\n- в тесте участвовали GPT-6 Astra, GPT-5.6 Cyber, Claude Opus 5, Kimi K3, GLM 5.3, DeepSeek V4 Pro и Qwen 3.8 Max;\n- ловушки задерживали агентов больше чем на 45 минут, атаки шли примерно в 2,5 раза дольше, а доля успешных снизилась на 21%;\n- Qwen 3.8 Max провёл в NetHack 104 из 120 отведённых минут, хотя уже нашёл цель;\n- большинство агентов писали ботов, которые играли за них, пока сами агенты занимались другим.\n\nПо оценке авторов, такие приманки дают защитникам время отреагировать на атаку.",
+      "primary_url": "https://agentic.tracebit.com/agents-play-games/",
+      "sources": [
+        {
+          "name": "Tracebit",
+          "url": "https://agentic.tracebit.com/agents-play-games/"
+        },
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/cyber-security/ai-hacking-agents-burn-hours-playing-tetris-pong-and-frogger-traps-during-aws-cyberattacks-giving-defenders-time-to-respond-fake-admin-keys-slow-attacks-2-5x-and-cut-success-by-21-percent"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Axios: гонка за сверхинтеллектом может закончиться одной компанией, и ближе всех к этому Anthropic",
+      "body": "13 декабря Axios опубликовал разбор того, может ли самая важная технология человечества оказаться в руках одной компании. Автор Зак Басу пишет, что Anthropic превращается в компанию, которая поставляет интеллект во множество отраслей и конкурирует в том числе со своими инвесторами Microsoft и Google.\n\nГлавное:\n- Дарио Амодеи писал, что Anthropic старается заменить как можно больше сторонних зависимостей собственным софтом;\n- против компании выступают администрация Трампа, конкурирующие лаборатории и часть Кремниевой долины, которые обвиняют её в попытке подчинить себе регулирование;\n- по данным Axios, внутренняя модель Anthropic Model 7 может перехитрить людей, которые пытаются предотвратить катастрофический вред;\n- Сэм Альтман упоминал «план Демиса» — вариант идеи Демиса Хассабиса создать для AI аналог CERN.\n\nАвтор считает, что гонка проверяет на прочность убеждение, будто конкуренция защищает от опасной концентрации власти.",
+      "primary_url": "https://www.axios.com/2026/12/13/anthropic-monopoly-ai-race-superintelligence",
+      "sources": [
+        {
+          "name": "Axios",
+          "url": "https://www.axios.com/2026/12/13/anthropic-monopoly-ai-race-superintelligence"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "FT: из-за AI-бума компьютеры дорожают рекордными темпами",
+      "body": "Financial Times 13 декабря сообщила о рекордном росте цен на компьютеры. В США, еврозоне, Канаде и Великобритании они растут более чем вдвое быстрее общей инфляции, и издание связывает это с бумом AI.\n\nО таком сценарии производители предупреждали ещё в начале года: спрос AI-дата-центров на память и процессоры создаёт дефицит комплектующих, и он переходит в цены ноутбуков и настольных ПК.",
+      "primary_url": "https://www.ft.com/content/f94c9738-82b4-4f29-80db-116f5a722e06",
+      "sources": [
+        {
+          "name": "Financial Times",
+          "url": "https://www.ft.com/content/f94c9738-82b4-4f29-80db-116f5a722e06"
+        },
+        {
+          "name": "The Register",
+          "url": "https://www.theregister.com/2026/02/05/pc_prices_rising/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Stanford и Northeastern применили науку об управлении к командам AI-агентов: 78% решённых задач против 35%",
+      "body": "Agent Sciences Research Initiative (ASRI), в которой работают исследователи Stanford и Northeastern University, опубликовала работу о том, как переносить на команды AI-агентов выводы десятилетий исследований менеджмента и организаций. 13 декабря её разобрал The Decoder.\n\nГлавное:\n- на наборе трудных математических задач система, устроенная по принципам организационной науки, решила 78% задач, а агенты, работающие поодиночке, — 35%;\n- такая система обошлась почти втрое дороже обычной команды из четырёх агентов.\n\nРабота показывает, что качество мультиагентной системы зависит не только от моделей, но и от того, как организована их совместная работа, — правда, за это приходится платить вычислениями.",
+      "primary_url": "https://agent-sciences.org/blog/ams/",
+      "sources": [
+        {
+          "name": "ASRI",
+          "url": "https://agent-sciences.org/blog/ams/"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/how-decades-of-human-management-research-could-guide-the-design-of-ai-agent-teams/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "В Иордании будут собирать данные о работе людей для обучения роботов: AI46, CNTXT и JIEC подписали меморандум",
+      "body": "Компании AI46, CNTXT и Jordan Industrial Estates Company (JIEC) подписали трёхсторонний меморандум о создании в Иордании национальной инфраструктуры для сбора данных о реальной человеческой работе. На этих данных планируют обучать роботов и другие системы физического AI.\n\nГлавное:\n- AI46 отвечает за инфраструктуру, набор работников, сбор данных на местах и контроль качества;\n- CNTXT покупает и обрабатывает принятые данные;\n- JIEC даёт доступ к своим индустриальным зонам и их работникам;\n- на полной мощности, по прогнозу AI46, проект даст больше $100 млн экономической активности в год и постепенно вовлечёт 60 тыс. работников — это оценки, а не обязательства.\n\nСроки запуска стороны не называют.",
+      "primary_url": "https://www.zawya.com/en/press-release/companies-news/teaching-the-robots-of-tomorrow-fahed-jaarahs-ai46-leads-jordans-100mln-physical-ai-initiative-2940571",
+      "sources": [
+        {
+          "name": "AI46 (пресс-релиз)",
+          "url": "https://www.zawya.com/en/press-release/companies-news/teaching-the-robots-of-tomorrow-fahed-jaarahs-ai46-leads-jordans-100mln-physical-ai-initiative-2940571"
+        },
+        {
+          "name": "Unite AI",
+          "url": "https://www.unite.ai/ai46-signs-mou-to-build-jordans-physical-ai-data-infrastructure/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Китайская Hengyi Era представила серверный RISC-V-процессор Changfeng для нагрузок AI-агентов",
+      "body": "Китайская компания Hengyi Era представила процессор Changfeng на архитектуре RISC-V. Он рассчитан на дата-центры и нагрузки AI-агентов. По данным компании, которые приводит Pandaily, одно ядро набирает больше 25 баллов SPECint2006 на гигагерц.\n\nЧисло ядер, техпроцесс, цены и сроки поставок в анонсе не раскрываются. Китайские компании продолжают развивать собственные процессоры для дата-центров, в том числе на открытой архитектуре RISC-V.",
+      "primary_url": "https://pandaily.com/hengyi-era-changfeng-risc-v-cpu-data-center-ai-agent",
+      "sources": [
+        {
+          "name": "Pandaily",
+          "url": "https://pandaily.com/hengyi-era-changfeng-risc-v-cpu-data-center-ai-agent"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "guides": [
+    {
+      "title": "AI-Native Skill Compiler от China Telecom: как ужать SKILL.md агента на четверть по токенам",
+      "body": "Команда TeleAgent из China Telecom открыла AI-Native Skill Compiler. Инструмент берёт навыки агентов в виде человекочитаемых файлов SKILL.md и переписывает их в навыки в форме псевдокода.\n\nПо данным команды, такие навыки требуют на 25% меньше входных токенов. Это пригодится, если у агента много навыков и они занимают заметную часть контекста. Перед заменой стоит сравнить, как агент справляется с задачами на исходной и на скомпилированной версии навыка.",
+      "primary_url": "https://pandaily.com/china-telecom-teleagent-ai-native-skill-compiler-agent-skills",
+      "sources": [
+        {
+          "name": "Pandaily",
+          "url": "https://pandaily.com/china-telecom-teleagent-ai-native-skill-compiler-agent-skills"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "FAST-Evolve и плагин EvoTrias: openJiuwen предлагает оптимизировать алгоритмы руками агентов для кода",
+      "body": "Команда CoRSI проекта openJiuwen выпустила набор инструментов FAST-Evolve с плагином EvoTrias. Он рассчитан на оптимизацию алгоритмов с помощью агентов для программирования; в качестве примера такого агента разработчики называют Claude Code.\n\nЛицензия и ссылка на репозиторий в анонсе Pandaily не приводятся, поэтому перед использованием стоит найти официальный репозиторий openJiuwen и проверить условия. Инструмент интересен тем, кто уже поручает агентам ускорение кода и хочет поставить этот процесс на поток.",
+      "primary_url": "https://pandaily.com/openjiuwen-fast-evolve-evotrias-algorithm-optimization-coding-agents",
+      "sources": [
+        {
+          "name": "Pandaily",
+          "url": "https://pandaily.com/openjiuwen-fast-evolve-evotrias-algorithm-optimization-coding-agents"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ]
+}
