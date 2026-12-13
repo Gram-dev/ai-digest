@@ -3,7 +3,7 @@
   "date": "2026-12-14",
   "generated_at": "2026-12-14T06:17:04+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Атаки на системы пособий в США дошли до федерального уровня: Управление социального обеспечения (SSA) отключило соединения со штатами, чтобы заражение не перекинулось на его данные. В Европе выходные прошли под знаком подрядчиков: LOT, JYSK, KFC и Pizza Hut сообщили об утечках через сторонние сервисы, а дублинский Trinity College отключал системы в разгар сессии. В России F6 описала многомесячную кампанию против финансовых организаций с письмами «RE: Документы». Разбор дня — AS-REP Roasting: как атакующий получает материал для подбора пароля, ни разу не войдя в домен, и как это видно в журналах контроллера.",
   "incidents": [
     {
@@ -26,6 +26,11 @@
         "techniques": [],
         "logs": "Межсетевой экран и VPN-шлюзы: все сессии и туннели с партнёрскими сетями, объём и направление трафика до и после отключения\n- Журналы интеграций и API: учётные записи сервисов, через которые партнёр обращается к вашим данным, — необычные часы, объёмы, новые IP\n- Журнал аутентификации порталов: всплеск смен реквизитов и входов с новых устройств",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://cdn.abcotvs.com/dip/images/20157955_b449e28f-280c-4901-b3eb-add8684e68c6.jpg?w=1600",
+        "image_page": "https://abc7news.com/post/ai-cyberattack-news-today-social-security-administration-cuts-off-computer-connections-states-amid-cyberattacks/20157989/",
+        "video": null
       }
     },
     {
@@ -52,6 +57,11 @@
         "techniques": [],
         "logs": "Журналы входа в Entra ID / AD: вход сервисных и админских учёток в нерабочее время, с новых стран и ASN\n- EDR: массовые остановки служб и запуск инструментов администрирования на многих хостах сразу\n- Сетевые журналы: соединения из сегментов студенческого Wi‑Fi к серверам администрирования",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     },
     {
@@ -80,6 +90,11 @@
         ],
         "logs": "Журналы API и интеграций: выгрузки данных учётными записями подрядчиков, объём ответов и число запросов на учётку\n- DLP и прокси: крупные исходящие передачи из систем, к которым подключены внешние сервисы\n- Аудит прав: у каких поставщиков есть доступ к персональным данным и когда этот доступ последний раз пересматривали",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://vitrina.pl/media/yootheme/cache/74/vitrina-main-haker-01-74b873be.jpg",
+        "image_page": "https://vitrina.pl/news/5163-vzlom-lot-ryanair-wizz-air-kfc-i-drugikh-brendov-iz-polshi",
+        "video": null
       }
     },
     {
@@ -104,6 +119,11 @@
         ],
         "logs": "Почтовый шлюз: письма с внешних доменов, похожих на партнёров, вложения-архивы и ссылки на свежезарегистрированные домены\n- Прокси и DNS: обращения к новым доменам сразу после открытия письма\n- EDR: дочерние процессы почтового клиента и офисных программ",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://www.dsnews.ua/static/content/thumbs/1200x630/1/ef/1ac3cb8a-c651be695fad097744331b6ca808fef1.jpg?v=5161_1",
+        "image_page": "https://www.dsnews.ua/politics/hakery-atakovali-zavod-ukrainskogo-vpk-v-germanii-v-pervuyu-nedelyu-raboty-13122026-473884",
+        "video": null
       }
     },
     {
@@ -133,6 +153,11 @@
         ],
         "logs": "Журналы API сервиса аутентификации: аномальный рост запросов от одной сервисной учётки или ключа, перебор идентификаторов подряд\n- WAF и веб-сервер: запросы к конфигурационным файлам и служебным путям сайтов, где могут лежать ключи\n- Секреты в коде и на сайтах: сканирование публичных ресурсов на ключи и токены",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://images.ctfassets.net/7lhcm73ukv5p/11wzKCdrMPMdtLTQunBFrV/60ee13d756c361731bc60ff926933bd8/ExploitNotification.jpg?fm=jpg&w=1200&h=630&fit=fill",
+        "image_page": "https://www.eveonline.com/news/view/important-eve-online-security-update-11-december-2026",
+        "video": null
       }
     },
     {
@@ -187,6 +212,11 @@
         ],
         "logs": "Почтовый шлюз: запароленные архивы во вложениях, особенно с .scr внутри, и ответы «RE:» в давно закрытых цепочках\n- Sysmon 1 / EDR: запуск .scr из временной папки архиватора, неожиданные дочерние процессы у RuntimeBroker.exe и dllhost.exe\n- Sysmon 8 и 10: внедрение в системные процессы; Sysmon 3: сетевые соединения dllhost.exe наружу\n- Журналы Print Spooler (PrintService/Operational): загрузка нестандартных DLL",
         "ioc_url": "https://www.f6.ru/blog/secret-guest/"
+      },
+      "media": {
+        "image": "https://www.f6.ru/images/blog/secret-guest-og.jpg",
+        "image_page": "https://www.f6.ru/blog/secret-guest/",
+        "video": null
       }
     }
   ],
@@ -229,7 +259,12 @@
       "cvss": "",
       "exploited": false,
       "patch": "Исправления нет, 3.13.0 уязвима. Замена: json из стандартной библиотеки, pydantic_core или форк meteorjson",
-      "detect": "Найдите orjson в инвентаризации ПО и SBOM (pip freeze, requirements.txt, образы контейнеров). В журналах приложений ищите аварийные завершения Python-процессов (segfault, core dump) сразу после обработки внешнего JSON — это может быть признаком попыток эксплуатации."
+      "detect": "Найдите orjson в инвентаризации ПО и SBOM (pip freeze, requirements.txt, образы контейнеров). В журналах приложений ищите аварийные завершения Python-процессов (segfault, core dump) сразу после обработки внешнего JSON — это может быть признаком попыток эксплуатации.",
+      "media": {
+        "image": "https://www.bleepstatic.com/content/hl-images/2026/12/11/Python_Package_Pipeline.jpg",
+        "image_page": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/",
+        "video": null
+      }
     },
     {
       "title": "suricata-update: архив правил может записать файлы за пределами каталога правил",
@@ -260,7 +295,12 @@
       "cvss": "8.1",
       "exploited": false,
       "patch": "Исправлено в suricata-update 1.3.8",
-      "detect": "Контроль целостности файлов (auditd, Sysmon for Linux, FIM в Wazuh) на сенсорах: создание или изменение файлов вне /var/lib/suricata/rules процессом suricata-update. Сверяйте список источников правил (suricata-update list-enabled-sources) с утверждённым и запускайте обновление не от root."
+      "detect": "Контроль целостности файлов (auditd, Sysmon for Linux, FIM в Wazuh) на сенсорах: создание или изменение файлов вне /var/lib/suricata/rules процессом suricata-update. Сверяйте список источников правил (suricata-update list-enabled-sources) с утверждённым и запускайте обновление не от root.",
+      "media": {
+        "image": "https://opengraph.githubassets.com/db9c751f6959eff23768b9ddd8c29e7d5f14d24eef8a60518106d085e8e1c8d5/OISF/suricata-update/security/advisories/GHSA-6v4p-4w5x-9fp2",
+        "image_page": "https://github.com/OISF/suricata-update/security/advisories/GHSA-6v4p-4w5x-9fp2",
+        "video": null
+      }
     }
   ],
   "tools": [
@@ -279,7 +319,17 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.misp-project.org/img/blog/misp-3.0/event-overview.png",
+        "image_page": "https://www.misp-project.org/2026/12/10/misp.3.0.0.released.html/",
+        "video": {
+          "kind": "file",
+          "url": "https://www.misp-project.org/img/video/misp-v3-release-trailer-web.webm",
+          "mime": "video/mp4",
+          "poster": "https://www.misp-project.org/img/blog/misp-3.0/event-overview.png"
+        }
+      }
     },
     {
       "title": "Hayabusa 4.5.2: быстрее по правилам Sigma и исправление опасной ссылки в HTML-отчётах",
@@ -292,7 +342,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://opengraph.githubassets.com/421e992fdc8ff9c6cb1d642f605db79b37ce4559776fdcf5ff7ee1bf37b92004/Yamato-Security/hayabusa/releases/tag/v4.5.2",
+        "image_page": "https://github.com/Yamato-Security/hayabusa/releases/tag/v4.5.2",
+        "video": null
+      }
     }
   ],
   "deep_dive": {
