@@ -3,7 +3,7 @@
   "date": "2026-12-14",
   "generated_at": "2026-12-14T06:20:04+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Выходной без крупных релизов. В удалённых записях Baidu на GitHub нашли следы запрещённых для Китая Nvidia B300, математики спорят о новых AI-доказательствах OpenAI, а лидеры G20 съезжаются в Майами на саммит, посвящённый AI: Албаниз уже обсудил с Альтманом, Амодеи и Пичаи доступ Австралии к фронтирным моделям. Ещё FT пишет о рекордном росте цен на компьютеры из-за AI-бума, а Axios разбирает, не закончится ли гонка за сверхинтеллектом монополией одной компании.",
   "opinions": [
     {
@@ -53,7 +53,15 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": {
+          "kind": "x",
+          "url": "https://x.com/pavanperhaps/status/2131292951951315190"
+        }
+      }
     },
     {
       "title": "OpenAI выложила ещё 12 AI-рукописей с доказательствами гипотез Римана и abc, математики проверяют их в Lean",
@@ -86,7 +94,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://opengraph.githubassets.com/24b253871ba3d4be432aee76202a8bfd822ee7ce488cb3e626fb9915eb7ec4ec/openai/math",
+        "image_page": "https://github.com/openai/math/blob/main/history.md#december-12-2026",
+        "video": null
+      }
     },
     {
       "title": "Албаниз встретился с Альтманом, Амодеи и Пичаи в Майами и обсудил доступ Австралии к фронтирным моделям",
@@ -99,7 +112,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Саммит G20 в Майами посвятят AI: Великобритания и Канада везут предложения по глобальным правилам",
@@ -116,7 +134,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://nglobenews.com/story-media/canada-carney-miami-g20-ai-governance-tech-stability-council-2026-12-13.jpg",
+        "image_page": "https://nglobenews.com/en/article/canada-carney-miami-g20-ai-governance-tech-stability-council-2026-12-13",
+        "video": null
+      }
     },
     {
       "title": "Axios: гонка за сверхинтеллектом может закончиться одной компанией, и ближе всех к этому Anthropic",
@@ -129,7 +152,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "FT: из-за AI-бума компьютеры дорожают рекордными темпами",
@@ -146,7 +174,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "В Иордании будут собирать данные о работе людей для обучения роботов: AI46, CNTXT и JIEC подписали меморандум",
@@ -163,7 +196,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Китайская Hengyi Era представила серверный RISC-V-процессор Changfeng для нагрузок AI-агентов",
@@ -176,7 +214,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://cms-image.pandaily.com/1/changfeng_9a3ed29365.png",
+        "image_page": "https://pandaily.com/hengyi-era-changfeng-risc-v-cpu-data-center-ai-agent",
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -191,7 +234,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://cms-image.pandaily.com/1/asc_9e6ef32700.png",
+        "image_page": "https://pandaily.com/china-telecom-teleagent-ai-native-skill-compiler-agent-skills",
+        "video": null
+      }
     },
     {
       "title": "FAST-Evolve и плагин EvoTrias: openJiuwen предлагает оптимизировать алгоритмы руками агентов для кода",
@@ -204,7 +252,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://cms-image.pandaily.com/1/fast_ce96cb373e.png",
+        "image_page": "https://pandaily.com/openjiuwen-fast-evolve-evotrias-algorithm-optimization-coding-agents",
+        "video": null
+      }
     }
   ]
 }
