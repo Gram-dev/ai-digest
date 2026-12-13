@@ -1,0 +1,356 @@
+{
+  "number": 14,
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T06:17:04+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Атаки на системы пособий в США дошли до федерального уровня: Управление социального обеспечения (SSA) отключило соединения со штатами, чтобы заражение не перекинулось на его данные. В Европе выходные прошли под знаком подрядчиков: LOT, JYSK, KFC и Pizza Hut сообщили об утечках через сторонние сервисы, а дублинский Trinity College отключал системы в разгар сессии. В России F6 описала многомесячную кампанию против финансовых организаций с письмами «RE: Документы». Разбор дня — AS-REP Roasting: как атакующий получает материал для подбора пароля, ни разу не войдя в домен, и как это видно в журналах контроллера.",
+  "incidents": [
+    {
+      "title": "Атаки на системы пособий в США: SSA временно отключила соединения со штатами",
+      "body": "Управление социального обеспечения США (SSA) 13 декабря сообщило, что временно приостанавливает соединения с системами страхования по безработице штатов, чтобы атаки не распространились на его данные. Доступ, по словам ведомства, будут возвращать штатам, которые не пострадали или подтвердили, что их системы чисты.\n\nПо данным ABC7 и AP, на вечер субботы порталы пособий оставались выключены в Канзасе, Мэриленде, Миссури и Техасе; Нью-Джерси и Висконсин вернулись в работу. Атаки на госсистемы штатов идут с 4 декабря, о затронутых порталах AP сообщили больше десятка штатов. Кто стоит за атаками, не называется; эксперты считают, что атакующие ускоряются с помощью AI-инструментов. Федеральные власти начали уголовное расследование.\n\nДля SOC это пример containment на уровне связей между организациями: когда партнёр скомпрометирован, канал обмена с ним отключают первым.",
+      "primary_url": "https://abc7news.com/post/ai-cyberattack-news-today-social-security-administration-cuts-off-computer-connections-states-amid-cyberattacks/20157989/",
+      "sources": [
+        {
+          "name": "ABC7 / AP",
+          "url": "https://abc7news.com/post/ai-cyberattack-news-today-social-security-administration-cuts-off-computer-connections-states-amid-cyberattacks/20157989/"
+        },
+        {
+          "name": "The Record: Минтруда координирует действия со штатами",
+          "url": "https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [],
+        "logs": "Межсетевой экран и VPN-шлюзы: все сессии и туннели с партнёрскими сетями, объём и направление трафика до и после отключения\n- Журналы интеграций и API: учётные записи сервисов, через которые партнёр обращается к вашим данным, — необычные часы, объёмы, новые IP\n- Журнал аутентификации порталов: всплеск смен реквизитов и входов с новых устройств",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Trinity College Dublin отключил часть систем после кибератаки в разгар сессии",
+      "body": "Дублинский Trinity College сообщил о внешнем инциденте кибербезопасности в выходные 12–13 декабря. Чтобы сдержать атаку, университет вывел часть систем из сети: по данным BreachNews и Irish Examiner, не работали библиотека, сайт tcd.ie, приложение MyTCD, Wi‑Fi в кампусе и общежитиях, почта сотрудников и Zoom.\n\nК вечеру 13 декабря, по официальной странице университета, Wi‑Fi, почта, Blackboard, Teams, SharePoint, OneDrive и Zoom вернулись; часть сайта и проводная сеть для сотрудников ещё недоступны. Экзамены идут по расписанию, небольшую часть компьютерных перевели на бумагу. Университет заявляет, что признаков компрометации данных нет, а атакующего и способ проникновения не называет; на сайтах вымогателей Trinity, по данным BreachNews, не появлялся.",
+      "primary_url": "https://www.tcd.ie/news_events/articles/2026/update-service/",
+      "sources": [
+        {
+          "name": "Trinity College Dublin",
+          "url": "https://www.tcd.ie/news_events/articles/2026/update-service/"
+        },
+        {
+          "name": "BreachNews",
+          "url": "https://breachnews.com/cyber-attacks/trinity-college-dublin-cyberattack-systems-offline/"
+        },
+        {
+          "name": "RTÉ",
+          "url": "https://www.rte.ie/news/regional/2026/1213/1602763-trinity-dublin-cyberattack/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [],
+        "logs": "Журналы входа в Entra ID / AD: вход сервисных и админских учёток в нерабочее время, с новых стран и ASN\n- EDR: массовые остановки служб и запуск инструментов администрирования на многих хостах сразу\n- Сетевые журналы: соединения из сегментов студенческого Wi‑Fi к серверам администрирования",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "LOT, JYSK, KFC и Pizza Hut: волна утечек через подрядчиков в Европе",
+      "body": "Польское издание Vitrina.pl 13 декабря свело вместе серию утечек у брендов, работающих в Польше. Авиакомпания LOT 12 декабря сообщила об атаке на стороннюю компанию, которая обслуживает систему жалоб пассажиров: доступ перекрыли, но часть данных успели скачать, расследование идёт с польскими госструктурами. JYSK раскрыла утечку из B2B-раздела сайта — около 30 тыс. бизнес-клиентов. У KFC и Pizza Hut (оператор AmRest) данные клиентов доставки утекли через сервис Stuart; он подтвердил и утечку части данных курьеров.\n\nСвязаны ли инциденты между собой, неизвестно. Общий знаменатель — сторонний поставщик, у которого есть доступ к данным клиентов: тот же сценарий, что с платёжным подрядчиком APEXX у Ryanair и Jet2.",
+      "primary_url": "https://vitrina.pl/news/5163-vzlom-lot-ryanair-wizz-air-kfc-i-drugikh-brendov-iz-polshi",
+      "sources": [
+        {
+          "name": "Vitrina.pl",
+          "url": "https://vitrina.pl/news/5163-vzlom-lot-ryanair-wizz-air-kfc-i-drugikh-brendov-iz-polshi"
+        },
+        {
+          "name": "Заявление Stuart",
+          "url": "https://stuart.com/pl/oswiadczenie/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1199",
+            "name": "Trusted Relationship",
+            "url": "https://attack.mitre.org/techniques/T1199/"
+          }
+        ],
+        "logs": "Журналы API и интеграций: выгрузки данных учётными записями подрядчиков, объём ответов и число запросов на учётку\n- DLP и прокси: крупные исходящие передачи из систем, к которым подключены внешние сервисы\n- Аудит прав: у каких поставщиков есть доступ к персональным данным и когда этот доступ последний раз пересматривали",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Завод ракет-дронов «Барс» в Германии атаковали фишингом в первую же неделю работы",
+      "body": "Украинский производитель ракет-дронов «Барс», открывший производство в Германии вместе с немецким партнёром, сообщил о кибератаке на сервер в первую неделю работы завода. По словам компании, атакующие использовали в том числе фишинговые письма. Позже у одного из объектов заметили человека, который фотографировал территорию и машины на парковке; полиция его задержала. Связан ли он с кибератакой, не сообщается.\n\nО серьёзном ущербе компания не говорит и называет только меры против утечек. Название предприятия не раскрывается из соображений безопасности. История показывает, что новый объект оборонной отрасли становится целью сразу, а фишинг и физическая разведка часто идут параллельно.",
+      "primary_url": "https://www.dsnews.ua/politics/hakery-atakovali-zavod-ukrainskogo-vpk-v-germanii-v-pervuyu-nedelyu-raboty-13122026-473884",
+      "sources": [
+        {
+          "name": "DSnews.ua со ссылкой на Укринформ",
+          "url": "https://www.dsnews.ua/politics/hakery-atakovali-zavod-ukrainskogo-vpk-v-germanii-v-pervuyu-nedelyu-raboty-13122026-473884"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1566",
+            "name": "Phishing",
+            "url": "https://attack.mitre.org/techniques/T1566/"
+          }
+        ],
+        "logs": "Почтовый шлюз: письма с внешних доменов, похожих на партнёров, вложения-архивы и ссылки на свежезарегистрированные домены\n- Прокси и DNS: обращения к новым доменам сразу после открытия письма\n- EDR: дочерние процессы почтового клиента и офисных программ",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "EVE Online: внутренний ключ сервиса входа утёк с сайта, данные игроков собрали массово",
+      "body": "Fenris Creations (бывшая CCP Games) раскрыла утечку данных игроков EVE Online. По данным компании, 5 декабря посторонний получил с одного из её сайтов внутренний credential сервиса входа и с его помощью массово собрал информацию об аккаунтах. Инцидент обнаружили 9 декабря, ключ заменили, уязвимость закрыли.\n\nУтекли адреса почты, логины и имена персонажей большинства аккаунтов, а у части старых (в основном созданных до июня 2019 года) — полное имя и дата рождения. Пароли и платёжные данные, по словам компании, не затронуты, захватов аккаунтов не выявлено. Главный риск — деанонимизация: компания советует игрокам считать, что связь персонажа с реальной личностью теперь известна, и ждать фишинга с именами персонажей.",
+      "primary_url": "https://www.eveonline.com/news/view/important-eve-online-security-update-11-december-2026",
+      "sources": [
+        {
+          "name": "EVE Online",
+          "url": "https://www.eveonline.com/news/view/important-eve-online-security-update-11-december-2026"
+        },
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://images.ctfassets.net/7lhcm73ukv5p/11wzKCdrMPMdtLTQunBFrV/60ee13d756c361731bc60ff926933bd8/ExploitNotification.jpg?fm=jpg&w=1200&h=630&fit=fill",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1078",
+            "name": "Valid Accounts",
+            "url": "https://attack.mitre.org/techniques/T1078/"
+          }
+        ],
+        "logs": "Журналы API сервиса аутентификации: аномальный рост запросов от одной сервисной учётки или ключа, перебор идентификаторов подряд\n- WAF и веб-сервер: запросы к конфигурационным файлам и служебным путям сайтов, где могут лежать ключи\n- Секреты в коде и на сайтах: сканирование публичных ресурсов на ключи и токены",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "F6: «Тайный гость» с февраля атакует финансовые организации России письмами «RE: Документы»",
+      "body": "F6 Threat Intelligence описала кампанию против российских финансовых организаций: первая атака замечена в феврале 2026 года, затем активность шла с июня по октябрь. Отнести её к известной группировке не удалось. Письма с темой «RE: Документы», вероятно, приходили со взломанных ящиков; во вложении — RAR-архив с паролем и тремя файлами .scr.\n\nПри запуске жертва видит поддельную ошибку «файл повреждён», а загрузчик, который исследователи с умеренной уверенностью относят к SquidLoader, проверяет окружение против песочниц и внедряет код в системные процессы вроде RuntimeBroker.exe и dllhost.exe. Дальше подгружаются RAT, кейлоггер с захватом экрана, камеры и микрофона, Meterpreter и модуль, который через службу Print Spooler запускает DLL с правами SYSTEM. Письма, по данным F6, перехватила её система защиты почты.",
+      "primary_url": "https://www.f6.ru/blog/secret-guest/",
+      "sources": [
+        {
+          "name": "F6",
+          "url": "https://www.f6.ru/blog/secret-guest/"
+        },
+        {
+          "name": "Anti-Malware.ru",
+          "url": "https://www.anti-malware.ru/news/2026-12-08-111332/52319"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.f6.ru/images/blog/secret-guest-og.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1566.001",
+            "name": "Spearphishing Attachment",
+            "url": "https://attack.mitre.org/techniques/T1566/001/"
+          },
+          {
+            "id": "T1027",
+            "name": "Obfuscated Files or Information",
+            "url": "https://attack.mitre.org/techniques/T1027/"
+          },
+          {
+            "id": "T1497",
+            "name": "Virtualization/Sandbox Evasion",
+            "url": "https://attack.mitre.org/techniques/T1497/"
+          },
+          {
+            "id": "T1055",
+            "name": "Process Injection",
+            "url": "https://attack.mitre.org/techniques/T1055/"
+          },
+          {
+            "id": "T1056.001",
+            "name": "Keylogging",
+            "url": "https://attack.mitre.org/techniques/T1056/001/"
+          },
+          {
+            "id": "T1113",
+            "name": "Screen Capture",
+            "url": "https://attack.mitre.org/techniques/T1113/"
+          }
+        ],
+        "logs": "Почтовый шлюз: запароленные архивы во вложениях, особенно с .scr внутри, и ответы «RE:» в давно закрытых цепочках\n- Sysmon 1 / EDR: запуск .scr из временной папки архиватора, неожиданные дочерние процессы у RuntimeBroker.exe и dllhost.exe\n- Sysmon 8 и 10: внедрение в системные процессы; Sysmon 3: сетевые соединения dllhost.exe наружу\n- Журналы Print Spooler (PrintService/Operational): загрузка нестандартных DLL",
+        "ioc_url": "https://www.f6.ru/blog/secret-guest/"
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "title": "orjson: пять неисправленных уязвимостей в популярной Python-библиотеке, мейнтейнер молчит",
+      "body": "Trail of Bits раскрыла пять уязвимостей в orjson — быстрой библиотеке для работы с JSON в Python. Среди них подмена ключей через коллизию хешей при разборе JSON, обращение к уже освобождённому буферу и переполнения кучи при сериализации массивов. Возможные последствия — от сбоев и утечки данных до выполнения кода. Исследователи нашли ошибки ещё 25 июля с помощью AI-моделей; OpenAI обнаружила их независимо. Мейнтейнер, по данным BleepingComputer, ошибки не подтвердил и на запросы PSF и CERT/CC не ответил.\n\nПоследняя версия 3.13.0 уязвима. Trail of Bits советует перейти на стандартный модуль json, pydantic_core или свой форк meteorjson с исправлениями. О реальных атаках не сообщается.",
+      "primary_url": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/",
+      "sources": [
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.bleepstatic.com/content/hl-images/2026/12/11/Python_Package_Pipeline.jpg",
+      "ids": [
+        {
+          "id": "CVE-2026-111182",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111182"
+        },
+        {
+          "id": "CVE-2026-111186",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111186"
+        },
+        {
+          "id": "CVE-2026-111189",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111189"
+        },
+        {
+          "id": "CVE-2026-120505",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120505"
+        },
+        {
+          "id": "CVE-2026-120506",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120506"
+        }
+      ],
+      "cvss": "",
+      "exploited": false,
+      "patch": "Исправления нет, 3.13.0 уязвима. Замена: json из стандартной библиотеки, pydantic_core или форк meteorjson",
+      "detect": "Найдите orjson в инвентаризации ПО и SBOM (pip freeze, requirements.txt, образы контейнеров). В журналах приложений ищите аварийные завершения Python-процессов (segfault, core dump) сразу после обработки внешнего JSON — это может быть признаком попыток эксплуатации."
+    },
+    {
+      "title": "suricata-update: архив правил может записать файлы за пределами каталога правил",
+      "body": "В suricata-update — утилите, которая скачивает и обновляет наборы правил для IDS Suricata, — закрыта уязвимость обхода каталога (directory traversal). Пути из некоторых ключевых слов правил в tar- и zip-архивах не проверялись, поэтому вредоносный набор правил мог записать файлы вне каталога правил. Запись опубликована 13 декабря, исправление вышло в версии 1.3.8.\n\nДля SOC это напоминание, что инструменты защиты сами входят в поверхность атаки: источник правил — тоже цепочка поставок. Утилита обновления правил часто работает от root по расписанию, и подменённый архив превращает её в способ записать файл на сенсор. Сведений об эксплуатации нет.",
+      "primary_url": "https://github.com/OISF/suricata-update/security/advisories/GHSA-6v4p-4w5x-9fp2",
+      "sources": [
+        {
+          "name": "GitHub Advisory",
+          "url": "https://github.com/OISF/suricata-update/security/advisories/GHSA-6v4p-4w5x-9fp2"
+        },
+        {
+          "name": "CVE Brief",
+          "url": "https://cvebrief.com/cve/cve-2026-63347/"
+        },
+        {
+          "name": "Релиз 1.3.8",
+          "url": "https://github.com/OISF/suricata-update/releases/tag/1.3.8"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-63347",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63347"
+        }
+      ],
+      "cvss": "8.1",
+      "exploited": false,
+      "patch": "Исправлено в suricata-update 1.3.8",
+      "detect": "Контроль целостности файлов (auditd, Sysmon for Linux, FIM в Wazuh) на сенсорах: создание или изменение файлов вне /var/lib/suricata/rules процессом suricata-update. Сверяйте список источников правил (suricata-update list-enabled-sources) с утверждённым и запускайте обновление не от root."
+    }
+  ],
+  "tools": [
+    {
+      "title": "MISP 3.0: страница на каждый индикатор, профили аналитика и язык запросов MispQL",
+      "body": "Вышла MISP 3.0 — крупное обновление открытой платформы обмена threat intelligence. У каждого значения (IP, домена, хеша) теперь своя страница с появлениями, sightings и результатами обогащения. Есть готовые профили аналитика, в том числе для SOC triage и incident response, граф Pivot Explorer для перехода между событиями и тегами и MispQL — SQL-подобный язык запросов поверх restSearch.\n\nПереход с 2.5 односторонний: после конвертации база не откроется в старой версии, поэтому разработчики требуют резервную копию и советуют тренироваться на копии. Нужны PHP 8.3+ и свежая MariaDB, MySQL или PostgreSQL; Docker-тег latest переведёт установку на 3.0 автоматически.",
+      "primary_url": "https://www.misp-project.org/2026/12/10/misp.3.0.0.released.html/",
+      "sources": [
+        {
+          "name": "MISP Project",
+          "url": "https://www.misp-project.org/2026/12/10/misp.3.0.0.released.html/"
+        },
+        {
+          "name": "This Week in 4n6",
+          "url": "https://thisweekin4n6.com/2026/12/13/week-50-2026/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Hayabusa 4.5.2: быстрее по правилам Sigma и исправление опасной ссылки в HTML-отчётах",
+      "body": "Yamato Security выпустила Hayabusa 4.5.2 — open-source-инструмент, который строит таймлайн по журналам Windows (EVTX) и прогоняет по ним правила Sigma. В релизе закрыта проблема безопасности: специально составленный путь к правилу мог вставить в HTML-отчёт ссылку, запускающую JavaScript при клике аналитика. Отчёты, собранные со сторонними наборами правил, авторы советуют пересоздать.\n\nКроме того, ускорено сопоставление длинных списков в условиях contains и примерно на треть снижена нагрузка на CPU при подготовке событий. Для экспортов EVTX со смешанными каналами разработчики рекомендуют ключ -A, чтобы не пропустить детекты. Hayabusa — хороший тренажёр для L1: на нём удобно смотреть, как выглядят события 4768 и 4769 из разбора дня.",
+      "primary_url": "https://github.com/Yamato-Security/hayabusa/releases/tag/v4.5.2",
+      "sources": [
+        {
+          "name": "GitHub: Hayabusa v4.5.2",
+          "url": "https://github.com/Yamato-Security/hayabusa/releases/tag/v4.5.2"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "deep_dive": {
+    "title": "Билет без пароля: как SOC замечает AS-REP Roasting",
+    "body": "В Kerberos пользователь сначала просит у контроллера домена TGT — «пропуск», по которому потом получает доступ к сервисам. Обычно перед этим он доказывает, что знает пароль: шифрует метку времени своим ключом. Это называется pre-authentication. Но у учётной записи можно включить флаг «Do not require Kerberos preauthentication» — так иногда делают ради старых систем и потом забывают.\n\nДля такой учётки контроллер выдаёт ответ AS-REP любому, кто попросит. Часть ответа зашифрована ключом из пароля пользователя, поэтому атакующий забирает его и подбирает пароль офлайн, на своём железе, не оставляя в домене ни одной неудачной попытки входа. Это техника T1558.004 (AS-REP Roasting). Сначала атакующий ищет такие учётки LDAP-запросом по биту 4194304 в userAccountControl — Trellix, например, ловит именно этот запрос в сетевом трафике.\n\nЧто видно в журналах контроллера домена:\n- событие 4768 (запрошен TGT) с Pre-Authentication Type = 0 — запрос без предварительной аутентификации;\n- особенно подозрительно, если тип шифрования билета 0x17 (RC4): его проще подбирать, и инструменты атаки часто просят именно его;\n- несколько таких 4768 для разных учёток с одного IP за короткое время — почти наверняка перебор;\n- событие 4738 с изменённым флагом «Don't Require Preauth» — кто-то включил флаг, возможно, чтобы потом «пожарить» учётку.\n\nЛучшая защита — профилактика: регулярно ищите учётки с отключённой pre-authentication, убирайте флаг, а там, где он нужен, ставьте длинные пароли. Для L1 правило простое: 4768 с типом 0 от рабочей станции пользователя — повод для эскалации.",
+    "tags": [
+      "Credential Access",
+      "Active Directory",
+      "Windows"
+    ],
+    "query": {
+      "lang": "SPL",
+      "code": "index=wineventlog EventCode=4768 Pre_Authentication_Type=0\n| stats count dc(Account_Name) as accounts values(Account_Name) as users values(Ticket_Encryption_Type) as enc by Client_Address\n| where accounts > 1 OR isnotnull(mvfind(enc, \"0x17\"))\n| sort - accounts"
+    },
+    "links": [
+      {
+        "name": "MITRE ATT&CK: T1558.004 AS-REP Roasting",
+        "url": "https://attack.mitre.org/techniques/T1558/004/"
+      },
+      {
+        "name": "Trellix: ловим AS-REP Roasting до первого запроса билета",
+        "url": "https://www.trellix.com/blogs/research/catching-as-rep-roasting-before-the-first-ticket-is-requested/"
+      },
+      {
+        "name": "Microsoft: событие 4768",
+        "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4768"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": "Kerberos Pre-Authentication",
+      "ru": "предварительная аутентификация Kerberos",
+      "definition": "Шаг, на котором пользователь доказывает контроллеру домена знание пароля ещё до выдачи билета. Если его отключить, ответ контроллера можно получить без пароля и подобрать пароль офлайн.",
+      "tags": [
+        "Active Directory"
+      ]
+    },
+    {
+      "term": "TGT (Ticket Granting Ticket)",
+      "ru": "билет на получение билетов",
+      "definition": "Билет Kerberos, который контроллер домена выдаёт после входа. С ним пользователь запрашивает билеты к конкретным сервисам, не вводя пароль снова; его выдачу фиксирует событие 4768.",
+      "tags": [
+        "Active Directory"
+      ]
+    },
+    {
+      "term": "Blast Radius",
+      "ru": "радиус поражения",
+      "definition": "Сколько систем и данных затронет компрометация одной учётки, сервера или партнёра. SSA отключила связи со штатами именно для того, чтобы уменьшить радиус поражения.",
+      "tags": [
+        "Реагирование"
+      ]
+    }
+  ],
+  "career": [],
+  "quiz": {
+    "question": "Чем отличаются события 4768, 4769 и 4771 на контроллере домена и что в каждом из них искать аналитику первой линии?",
+    "answer": "4768 — запрос TGT, то есть вход пользователя в Kerberos; в нём смотрят тип предварительной аутентификации (0 — признак AS-REP Roasting), тип шифрования и адрес клиента. 4769 — запрос билета к конкретному сервису; всплеск таких запросов к разным SPN с шифрованием RC4 (0x17) от одной учётки — классический признак Kerberoasting. 4771 — неудачная предварительная аутентификация; код 0x18 означает неверный пароль, и много таких событий для разных учёток с одного IP указывают на password spraying. Во всех трёх важно поле Client Address: оно показывает, с какой машины шла активность, и с него начинается расследование."
+  }
+}
