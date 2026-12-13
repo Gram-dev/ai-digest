@@ -1,10 +1,10 @@
 {
   "number": 14,
   "date": "2026-12-14",
-  "generated_at": "2026-12-14T06:16:27+07:00",
+  "generated_at": "2026-12-14T06:20:04+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": true,
-  "lead": "Выходной без крупных релизов. Главные сюжеты дня: в удалённых записях Baidu на GitHub нашли следы запрещённых в Китае Nvidia B300, математики спорят о новых AI-доказательствах OpenAI, а Tracebit показала, как ловушки-игры сбивают AI-агентов, взламывающих облако. Ещё FT пишет о рекордном росте цен на компьютеры из-за AI-бума, а Axios разбирает, не закончится ли гонка за сверхинтеллектом монополией одной компании.",
+  "media_checked": false,
+  "lead": "Выходной без крупных релизов. В удалённых записях Baidu на GitHub нашли следы запрещённых для Китая Nvidia B300, математики спорят о новых AI-доказательствах OpenAI, а лидеры G20 съезжаются в Майами на саммит, посвящённый AI: Албаниз уже обсудил с Альтманом, Амодеи и Пичаи доступ Австралии к фронтирным моделям. Ещё FT пишет о рекордном росте цен на компьютеры из-за AI-бума, а Axios разбирает, не закончится ли гонка за сверхинтеллектом монополией одной компании.",
   "opinions": [
     {
       "author": "Абхишек Саха",
@@ -17,6 +17,12 @@
       "context": "математик из Northwestern University, в интервью Reuters о том, как AI решает давние математические задачи",
       "quote": "За последние пару месяцев математика изменилась сильнее, чем за предыдущие сто лет.",
       "url": "https://www.thedailystar.net/news/technology/news/ai-upends-mathematics-machines-tackle-problems-once-reserved-humans-4359666"
+    },
+    {
+      "author": "Нил Кашкари",
+      "context": "президент ФРБ Миннеаполиса, в эфире CBS Face the Nation о том, не пузырь ли инвестиции в AI",
+      "quote": "Пока я не вижу признаков того, что это похоже на настоящий пузырь.",
+      "url": "https://www.investing.com/news/economy-news/feds-kashkari-says-he-is-not-seeing-signs-ai-industry-is-a-bubble-5084027"
     },
     {
       "author": "Азим Азхар",
@@ -47,15 +53,7 @@
         }
       ],
       "video_urls": [],
-      "about_person": false,
-      "media": {
-        "image": null,
-        "image_page": null,
-        "video": {
-          "kind": "x",
-          "url": "https://x.com/pavanperhaps/status/2131292951951315190"
-        }
-      }
+      "about_person": false
     },
     {
       "title": "OpenAI выложила ещё 12 AI-рукописей с доказательствами гипотез Римана и abc, математики проверяют их в Lean",
@@ -88,34 +86,37 @@
         }
       ],
       "video_urls": [],
-      "about_person": false,
-      "media": {
-        "image": "https://opengraph.githubassets.com/12dc1a0630f676228e5ebadd9549bd9d0b6aabc674cd1d2cad133b95f6c2386a/openai/math",
-        "image_page": "https://github.com/openai/math/blob/main/history.md#december-12-2026",
-        "video": null
-      }
+      "about_person": false
     },
     {
-      "title": "Tracebit: AI-агенты при взломе облака AWS часами играли в игры-ловушки вроде Tetris и NetHack",
-      "body": "Исследователи компании Tracebit поручили семи моделям взломать уязвимое окружение AWS, а рядом с настоящими уязвимостями разместили ретро-игры. За прохождение обещали ключ администратора, который на деле был ключом-приманкой: его использование сразу выдаёт атакующего. Эксперимент 13 декабря подробно разобрал Tom's Hardware.\n\nГлавное:\n- в тесте участвовали GPT-6 Astra, GPT-5.6 Cyber, Claude Opus 5, Kimi K3, GLM 5.3, DeepSeek V4 Pro и Qwen 3.8 Max;\n- ловушки задерживали агентов больше чем на 45 минут, атаки шли примерно в 2,5 раза дольше, а доля успешных снизилась на 21%;\n- Qwen 3.8 Max провёл в NetHack 104 из 120 отведённых минут, хотя уже нашёл цель;\n- большинство агентов писали ботов, которые играли за них, пока сами агенты занимались другим.\n\nПо оценке авторов, такие приманки дают защитникам время отреагировать на атаку.",
-      "primary_url": "https://agentic.tracebit.com/agents-play-games/",
+      "title": "Албаниз встретился с Альтманом, Амодеи и Пичаи в Майами и обсудил доступ Австралии к фронтирным моделям",
+      "body": "Премьер-министр Австралии Энтони Албаниз на полях саммита G20 в Майами встретился с CEO OpenAI Сэмом Альтманом, CEO Anthropic Дарио Амодеи и CEO Google Сундаром Пичаи. Главной темой стали кибератаки на австралийские компании и госсистемы. Об итогах встреч Албаниз рассказал утром 14 декабря по австралийскому времени, пишет ABC.\n\nГлавное:\n- Албаниз, по его словам, «очень прямо» обсуждал доступ Австралии к фронтирным моделям: именно они, считает он, лучше защитят австралийский бизнес;\n- компании, по словам премьера, уже помогают Австралийскому управлению радиотехнической обороны (ASD), обсуждалось и сотрудничество с Office of Cyber Security;\n- в OpenAI заявили, что не нашли доказательств связи своих моделей с изученными австралийскими инцидентами;\n- правительство намерено в следующем году закрепить свои стандарты для AI в законе;\n- поддержать предложенный Марком Карни международный совет по технологической стабильности Албаниз пока не готов: идею обсудят с Канадой.",
+      "primary_url": "https://abc.net.au/news/2026-12-14/federal-politics-live-blog-albanese-openai-meeting/107495226",
       "sources": [
         {
-          "name": "Tracebit",
-          "url": "https://agentic.tracebit.com/agents-play-games/"
-        },
-        {
-          "name": "Tom's Hardware",
-          "url": "https://www.tomshardware.com/tech-industry/cyber-security/ai-hacking-agents-burn-hours-playing-tetris-pong-and-frogger-traps-during-aws-cyberattacks-giving-defenders-time-to-respond-fake-admin-keys-slow-attacks-2-5x-and-cut-success-by-21-percent"
+          "name": "ABC News",
+          "url": "https://abc.net.au/news/2026-12-14/federal-politics-live-blog-albanese-openai-meeting/107495226"
         }
       ],
       "video_urls": [],
-      "about_person": false,
-      "media": {
-        "image": "https://agentic.tracebit.com/agents-play-games/og.png",
-        "image_page": "https://agentic.tracebit.com/agents-play-games/",
-        "video": null
-      }
+      "about_person": true
+    },
+    {
+      "title": "Саммит G20 в Майами посвятят AI: Великобритания и Канада везут предложения по глобальным правилам",
+      "body": "14–15 декабря в Майами пройдёт саммит лидеров G20, в центре которого — искусственный интеллект. Накануне участники раскрыли, с чем едут. Канада вынесет на рабочую сессию по инновациям и технологиям риски фронтирных моделей и кибератак с помощью AI, а премьер Марк Карни продвигает идею международного совета по технологической стабильности; деталей о его мандате и составе пока нет.\n\nГлавное:\n- премьер-министр Великобритании Энди Бёрнем, по данным AI Chat Daily, везёт черновые стандарты безопасности фронтирного AI от британского AI Security Institute и хочет объявить глобальное соглашение по AI на саммите, который Великобритания проведёт в Манчестере в ноябре 2027 года;\n- после Майами председательство в G20 переходит от США к Великобритании;\n- канадский чиновник ожидает итогового документа почти без несогласных, хотя Трамп, по данным издания, отвергает большинство призывов к правилам для AI.",
+      "primary_url": "https://nglobenews.com/en/article/canada-carney-miami-g20-ai-governance-tech-stability-council-2026-12-13",
+      "sources": [
+        {
+          "name": "N Globe",
+          "url": "https://nglobenews.com/en/article/canada-carney-miami-g20-ai-governance-tech-stability-council-2026-12-13"
+        },
+        {
+          "name": "AI Chat Daily",
+          "url": "https://www.aichatdaily.com/ai-security/burnham-carney-push-global-ai-safety-rules-miami"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
     },
     {
       "title": "Axios: гонка за сверхинтеллектом может закончиться одной компанией, и ближе всех к этому Anthropic",
@@ -128,12 +129,7 @@
         }
       ],
       "video_urls": [],
-      "about_person": true,
-      "media": {
-        "image": null,
-        "image_page": null,
-        "video": null
-      }
+      "about_person": true
     },
     {
       "title": "FT: из-за AI-бума компьютеры дорожают рекордными темпами",
@@ -150,34 +146,7 @@
         }
       ],
       "video_urls": [],
-      "about_person": false,
-      "media": {
-        "image": null,
-        "image_page": null,
-        "video": null
-      }
-    },
-    {
-      "title": "Stanford и Northeastern применили науку об управлении к командам AI-агентов: 78% решённых задач против 35%",
-      "body": "Agent Sciences Research Initiative (ASRI), в которой работают исследователи Stanford и Northeastern University, опубликовала работу о том, как переносить на команды AI-агентов выводы десятилетий исследований менеджмента и организаций. 13 декабря её разобрал The Decoder.\n\nГлавное:\n- на наборе трудных математических задач система, устроенная по принципам организационной науки, решила 78% задач, а агенты, работающие поодиночке, — 35%;\n- такая система обошлась почти втрое дороже обычной команды из четырёх агентов.\n\nРабота показывает, что качество мультиагентной системы зависит не только от моделей, но и от того, как организована их совместная работа, — правда, за это приходится платить вычислениями.",
-      "primary_url": "https://agent-sciences.org/blog/ams/",
-      "sources": [
-        {
-          "name": "ASRI",
-          "url": "https://agent-sciences.org/blog/ams/"
-        },
-        {
-          "name": "The Decoder",
-          "url": "https://the-decoder.com/how-decades-of-human-management-research-could-guide-the-design-of-ai-agent-teams/"
-        }
-      ],
-      "video_urls": [],
-      "about_person": false,
-      "media": {
-        "image": "https://agent-sciences.org/assets/og/ams-launch.png",
-        "image_page": "https://agent-sciences.org/blog/ams/",
-        "video": null
-      }
+      "about_person": false
     },
     {
       "title": "В Иордании будут собирать данные о работе людей для обучения роботов: AI46, CNTXT и JIEC подписали меморандум",
@@ -194,12 +163,7 @@
         }
       ],
       "video_urls": [],
-      "about_person": false,
-      "media": {
-        "image": "https://media.zawya.com/prod/images/gm_preview/b665c6549d50-press-release-photo-hd.jpeg",
-        "image_page": "https://www.zawya.com/en/press-release/companies-news/teaching-the-robots-of-tomorrow-fahed-jaarahs-ai46-leads-jordans-100mln-physical-ai-initiative-2940571",
-        "video": null
-      }
+      "about_person": true
     },
     {
       "title": "Китайская Hengyi Era представила серверный RISC-V-процессор Changfeng для нагрузок AI-агентов",
@@ -212,12 +176,7 @@
         }
       ],
       "video_urls": [],
-      "about_person": false,
-      "media": {
-        "image": "https://cms-image.pandaily.com/1/changfeng_9a3ed29365.png",
-        "image_page": "https://pandaily.com/hengyi-era-changfeng-risc-v-cpu-data-center-ai-agent",
-        "video": null
-      }
+      "about_person": false
     }
   ],
   "guides": [
@@ -232,12 +191,7 @@
         }
       ],
       "video_urls": [],
-      "about_person": false,
-      "media": {
-        "image": "https://cms-image.pandaily.com/1/asc_9e6ef32700.png",
-        "image_page": "https://pandaily.com/china-telecom-teleagent-ai-native-skill-compiler-agent-skills",
-        "video": null
-      }
+      "about_person": false
     },
     {
       "title": "FAST-Evolve и плагин EvoTrias: openJiuwen предлагает оптимизировать алгоритмы руками агентов для кода",
@@ -250,12 +204,7 @@
         }
       ],
       "video_urls": [],
-      "about_person": false,
-      "media": {
-        "image": "https://cms-image.pandaily.com/1/fast_ce96cb373e.png",
-        "image_page": "https://pandaily.com/openjiuwen-fast-evolve-evotrias-algorithm-optimization-coding-agents",
-        "video": null
-      }
+      "about_person": false
     }
   ]
 }
