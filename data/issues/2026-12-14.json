@@ -134,10 +134,10 @@
         }
       ],
       "video_urls": [],
-      "about_person": false,
+      "about_person": true,
       "media": {
-        "image": "https://nglobenews.com/story-media/canada-carney-miami-g20-ai-governance-tech-stability-council-2026-12-13.jpg",
-        "image_page": "https://nglobenews.com/en/article/canada-carney-miami-g20-ai-governance-tech-stability-council-2026-12-13",
+        "image": null,
+        "image_page": null,
         "video": null
       }
     },
