@@ -3,7 +3,7 @@
   "date": "2026-12-14",
   "generated_at": "2026-12-14T06:16:27+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Выходной без крупных релизов. Главные сюжеты дня: в удалённых записях Baidu на GitHub нашли следы запрещённых в Китае Nvidia B300, математики спорят о новых AI-доказательствах OpenAI, а Tracebit показала, как ловушки-игры сбивают AI-агентов, взламывающих облако. Ещё FT пишет о рекордном росте цен на компьютеры из-за AI-бума, а Axios разбирает, не закончится ли гонка за сверхинтеллектом монополией одной компании.",
   "opinions": [
     {
@@ -47,7 +47,15 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": {
+          "kind": "x",
+          "url": "https://x.com/pavanperhaps/status/2131292951951315190"
+        }
+      }
     },
     {
       "title": "OpenAI выложила ещё 12 AI-рукописей с доказательствами гипотез Римана и abc, математики проверяют их в Lean",
@@ -80,7 +88,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://opengraph.githubassets.com/12dc1a0630f676228e5ebadd9549bd9d0b6aabc674cd1d2cad133b95f6c2386a/openai/math",
+        "image_page": "https://github.com/openai/math/blob/main/history.md#december-12-2026",
+        "video": null
+      }
     },
     {
       "title": "Tracebit: AI-агенты при взломе облака AWS часами играли в игры-ловушки вроде Tetris и NetHack",
@@ -97,7 +110,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://agentic.tracebit.com/agents-play-games/og.png",
+        "image_page": "https://agentic.tracebit.com/agents-play-games/",
+        "video": null
+      }
     },
     {
       "title": "Axios: гонка за сверхинтеллектом может закончиться одной компанией, и ближе всех к этому Anthropic",
@@ -110,7 +128,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "FT: из-за AI-бума компьютеры дорожают рекордными темпами",
@@ -127,7 +150,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Stanford и Northeastern применили науку об управлении к командам AI-агентов: 78% решённых задач против 35%",
@@ -144,7 +172,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://agent-sciences.org/assets/og/ams-launch.png",
+        "image_page": "https://agent-sciences.org/blog/ams/",
+        "video": null
+      }
     },
     {
       "title": "В Иордании будут собирать данные о работе людей для обучения роботов: AI46, CNTXT и JIEC подписали меморандум",
@@ -161,7 +194,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://media.zawya.com/prod/images/gm_preview/b665c6549d50-press-release-photo-hd.jpeg",
+        "image_page": "https://www.zawya.com/en/press-release/companies-news/teaching-the-robots-of-tomorrow-fahed-jaarahs-ai46-leads-jordans-100mln-physical-ai-initiative-2940571",
+        "video": null
+      }
     },
     {
       "title": "Китайская Hengyi Era представила серверный RISC-V-процессор Changfeng для нагрузок AI-агентов",
@@ -174,7 +212,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://cms-image.pandaily.com/1/changfeng_9a3ed29365.png",
+        "image_page": "https://pandaily.com/hengyi-era-changfeng-risc-v-cpu-data-center-ai-agent",
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -189,7 +232,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://cms-image.pandaily.com/1/asc_9e6ef32700.png",
+        "image_page": "https://pandaily.com/china-telecom-teleagent-ai-native-skill-compiler-agent-skills",
+        "video": null
+      }
     },
     {
       "title": "FAST-Evolve и плагин EvoTrias: openJiuwen предлагает оптимизировать алгоритмы руками агентов для кода",
@@ -202,7 +250,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://cms-image.pandaily.com/1/fast_ce96cb373e.png",
+        "image_page": "https://pandaily.com/openjiuwen-fast-evolve-evotrias-algorithm-optimization-coding-agents",
+        "video": null
+      }
     }
   ]
 }
