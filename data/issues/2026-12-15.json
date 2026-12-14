@@ -1,0 +1,194 @@
+{
+  "number": 15,
+  "date": "2026-12-15",
+  "generated_at": "2026-12-15T06:17:31+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Главное за сутки — саммит G20 в Майами: лидеры сошлись в том, что AI нужны ограничения, но обязательных договорённостей нет. Reuters назвал новых жертв волны AI-взломов — NASA, Минэнерго и патентное ведомство США. DeepSeek обновила Flash для агентов, Google запустила бесплатного Gemini-агента, акции AI-компаний снова упали, а деньги идут в энергию для дата-центров и контроль над агентами.",
+  "opinions": [
+    {
+      "author": "Александр Стубб",
+      "context": "президент Финляндии, на саммите G20 в Майами",
+      "quote": "В ближайшие полгода нас ждёт AI-катастрофа в той или иной форме — из-за вышедших из-под контроля агентов и фронтирных моделей.",
+      "url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/14/the-need-for-ai-guardrails-brings-some-early-consensus-among-world-leaders-at-the-g20-summit/"
+    },
+    {
+      "author": "Энди Бёрнем",
+      "context": "премьер-министр Великобритании, о планах на британское председательство в G20 в 2027 году",
+      "quote": "Мы хотим стать первопроходцами в концепции доверенного AI.",
+      "url": "https://wtop.com/national/2026/12/the-need-for-ai-guardrails-brings-some-early-consensus-among-world-leaders-at-the-g20-summit"
+    },
+    {
+      "author": "Хюзейфе Онал",
+      "context": "CEO компании SocRadar, о новой волне взломов госсистем США с помощью AI",
+      "quote": "AI позволяет атакующим действовать до 100 раз быстрее.",
+      "url": "https://www.business-standard.com/world-news/nasa-us-energy-and-patent-agencies-hit-by-new-ai-powered-hacking-wave-126121401581_1.html"
+    }
+  ],
+  "news": [
+    {
+      "title": "Лидеры G20 в Майами согласились, что AI нужны ограничения, но общего соглашения нет",
+      "body": "14 декабря на саммите G20 в Trump National Doral под Майами AI стал одной из трёх главных тем. По данным AP, лидеры сходятся в том, что технологии нужны «ограждения», но обязывающих решений саммит пока не принял.\n\nГлавное:\n- президент Финляндии Александр Стубб предупредил об AI-катастрофе «в той или иной форме» в ближайшие шесть месяцев, не объяснив, откуда такой срок;\n- премьер Великобритании Энди Бёрнем сказал, что AI будет главной темой британского председательства в G20, и хочет, чтобы лидеры подписали глобальный пакт об AI на саммите в Манчестере в 2027 году;\n- премьер Сингапура Лоуренс Вонг заявил, что AI изменил картину киберугроз;\n- Владимир Путин в видеообращении призвал к «строгому контролю» над AI, особенно в военной сфере, Си Цзиньпин — к снижению рисков новых технологий;\n- Дональд Трамп сделал упор на том, чтобы США были первыми в гонке AI.",
+      "primary_url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/14/the-need-for-ai-guardrails-brings-some-early-consensus-among-world-leaders-at-the-g20-summit/",
+      "sources": [
+        {
+          "name": "AP (BNN Bloomberg)",
+          "url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/14/the-need-for-ai-guardrails-brings-some-early-consensus-among-world-leaders-at-the-g20-summit/"
+        },
+        {
+          "name": "AP (WTOP)",
+          "url": "https://wtop.com/national/2026/12/the-need-for-ai-guardrails-brings-some-early-consensus-among-world-leaders-at-the-g20-summit"
+        },
+        {
+          "name": "Kazinform / Jiji",
+          "url": "https://jen.jiji.com/partners/kazinform/20261215KAZ-13e5cebf-b511-4768-a/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Reuters: новая волна AI-взломов задела NASA, Минэнерго и патентное ведомство США",
+      "body": "14 декабря Reuters изучил данные двух хакеров, которые по ошибке оказались в открытом доступе. В них около 80 жертв, а по оценкам Hudson Rock и SocRadar потенциальных жертв больше 300. Взломщики использовали AI-инструменты и недавно раскрытую уязвимость в веб-сервере Microsoft IIS.\n\nГлавное:\n- среди пострадавших — NASA, Министерство энергетики, Патентное ведомство (USPTO), Служба национальных парков, Окриджская национальная лаборатория, полигон в Неваде, федеральные суды и ведомства Миссисипи, Нью-Мексико и Кентукки;\n- по данным хакеров, у NASA украдены учётные данные и файлы почтовых ящиков;\n- USPTO подтвердило «намеренное вторжение», но назвало ущерб «очень ограниченным»;\n- Кентукки изолировал взломанный сервер.\n\nРанее британская Infrawatch сообщала о взломе более 80 сайтов госорганов США той же группой.",
+      "primary_url": "https://www.business-standard.com/world-news/nasa-us-energy-and-patent-agencies-hit-by-new-ai-powered-hacking-wave-126121401581_1.html",
+      "sources": [
+        {
+          "name": "Reuters (Business Standard)",
+          "url": "https://www.business-standard.com/world-news/nasa-us-energy-and-patent-agencies-hit-by-new-ai-powered-hacking-wave-126121401581_1.html"
+        },
+        {
+          "name": "The Express Tribune",
+          "url": "https://tribune.com.pk/story/2645572/us-space-energy-and-patent-agencies-hit-by-new-ai-hacking-wave-data-shows"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "DeepSeek выпустила V4.1-Flash-1214 с параллельными вызовами инструментов и управлением компьютером",
+      "body": "14 декабря DeepSeek обновила модель Flash до версии V4.1-Flash-1214. Клиенты API, которые обращаются к модели deepseek-flash, переведены на неё автоматически, цены и способ вызова не изменились.\n\nГлавное:\n- модель вызывает инструменты параллельно, поэтому агентские задачи выполняются быстрее при той же длине ответа;\n- улучшено автономное управление компьютером в длинных задачах, оно работает в DeepSeek Harness, Codex, Claude Code и OpenCode;\n- Terminal Bench 4.1 — 61,1% (у октябрьской версии, по данным Particle, было 39,2%), OSWorld V2.1 — 83,3%, Terminal Bench Science 0.1 — 46,5%;\n- на закрытом наборе из 65 исследовательских задач по математике THU-ResearchMath от Университета Цинхуа — 65,7%;\n- оценки для агентов программирования получены в среде Claude Code.",
+      "primary_url": "https://api-docs.deepseek.com/updates",
+      "sources": [
+        {
+          "name": "DeepSeek",
+          "url": "https://api-docs.deepseek.com/updates"
+        },
+        {
+          "name": "Particle",
+          "url": "https://particle.news/story/deepseek-rolls-out-v41flash1214-to-speed-longhorizon-ai-agents"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Google запустила бесплатного Gemini-агента, который сам разбирает почту и календарь",
+      "body": "14 декабря Google открыла в приложении Gemini вкладку Agent — постоянно работающего помощника, который подключается к Gmail и Google Calendar. Агент бесплатный и пока доступен в США, Канаде, Австралии и Южной Корее.\n\nГлавное:\n- агент собирает утренние сводки из почты и календаря и пишет сам, только если есть важный повод, например неоплаченный счёт;\n- доступ к SMS появится позже в бета-версии для Android;\n- пользователь выбирает, к каким приложениям подключать агента, а перед покупками и отправкой сообщений тот спрашивает подтверждение;\n- Google советует присматривать за агентом и вмешиваться при необходимости.\n\nКонкуренты — Duet от Anthropic, Dots от OpenAI и Muse от Meta. Бизнес-версию агента Google начала выпускать по всему миру 9 декабря.",
+      "primary_url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+      "sources": [
+        {
+          "name": "Google",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+        },
+        {
+          "name": "Gizmodo",
+          "url": "https://gizmodo.com/googles-new-gemini-agent-turns-its-suite-of-apps-into-one-continuous-conversation-2000852562"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Nvidia подешевела ещё на 1,8%: рынок насторожили риски финансирования AI",
+      "body": "14 декабря акции Nvidia упали примерно на 1,8%. С начала октября компания потеряла почти половину капитализации. Технологический сектор S&P 500 опустился на 0,9%, индекс полупроводников SOX — на 1,1%, Intel — на 3,7%, Qualcomm — на 3,9%.\n\nГлавное:\n- Nvidia в отложенном отчёте впервые официально указала на риски, связанные с финансированием AI-проектов;\n- Nscale, в которую инвестировала Nvidia, приостановила строительство дата-центра в Западной Вирджинии из-за проблем с деньгами;\n- инвесторы сомневаются в экспортных лицензиях Nvidia;\n- 17 декабря министр торговли Говард Латник выступит перед сенаторами.",
+      "primary_url": "https://cryptobriefing.com/nvidia-shares-fall-ai-concerns-wall-street",
+      "sources": [
+        {
+          "name": "Crypto Briefing",
+          "url": "https://cryptobriefing.com/nvidia-shares-fall-ai-concerns-wall-street"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Antares Nuclear привлекла $465 млн на малые реакторы для дата-центров",
+      "body": "14 декабря стартап Antares Nuclear объявил о раунде серии D на $465 млн при оценке $4 млрд после инвестиций. Раунд возглавил Paradigm, в нём сочетаются акции и долг. Всего меньше чем за пять месяцев компания привлекла более $935 млн.\n\nAntares строит малые модульные реакторы мощностью от 100 кВт до 1 МВт и продвигает их как источник энергии для AI-дата-центров. Первое электричество реактор должен дать в Национальной лаборатории Айдахо в 2027 году, первый коммерческий реактор на военной базе запланирован на 2028 год. По данным TechCrunch, стартапы в ядерной энергетике за год привлекли больше $4,6 млрд.",
+      "primary_url": "https://techcrunch.com/2026/12/14/antares-nuclear-has-raised-935m-in-less-than-5-months-as-ai-power-demand-continues-to-rise",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/14/antares-nuclear-has-raised-935m-in-less-than-5-months-as-ai-power-demand-continues-to-rise"
+        },
+        {
+          "name": "AI Weekly",
+          "url": "https://aiweekly.co/alerts/antares-nuclear-raises-465m-series-d-at-4b-post-money"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "White Circle привлекла $60 млн на слой контроля для AI-агентов",
+      "body": "14 декабря White Circle объявила о раунде серии A на $60 млн при оценке $500 млн. Раунд возглавил DST Global Partners, участвовали BOND и QuantumLight, вернулись SV Angel и BoxGroup. В мае компания привлекла посевные $11 млн.\n\nWhite Circle делает независимый слой, который следит за поведением моделей и агентов: проверяет запросы, ответы, файлы и целые цепочки действий, применяет правила компании и останавливает небезопасные или неразрешённые действия. Среди клиентов — Lovable. Компания также выложила в открытый доступ Halo — фреймворк для дообучения моделей.",
+      "primary_url": "https://theaiinsider.tech/2026/12/14/white-circle-raises-60m-series-a-to-build-a-control-layer-for-ai-agents/",
+      "sources": [
+        {
+          "name": "The AI Insider",
+          "url": "https://theaiinsider.tech/2026/12/14/white-circle-raises-60m-series-a-to-build-a-control-layer-for-ai-agents/"
+        },
+        {
+          "name": "White Circle",
+          "url": "https://whitecircle.com/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "guides": [
+    {
+      "title": "Computer use в DeepSeek: как подключить управление компьютером к новой Flash",
+      "body": "Вместе с V4.1-Flash-1214 DeepSeek выложила руководство по computer use: как дать модели управлять рабочим столом в долгих автономных задачах. По данным компании, режим работает в DeepSeek Harness, Codex, Claude Code и OpenCode. Модель доступна по прежнему имени deepseek-flash, менять код вызова не нужно.",
+      "primary_url": "https://api-docs.deepseek.com/guides/computer_use/",
+      "sources": [
+        {
+          "name": "DeepSeek",
+          "url": "https://api-docs.deepseek.com/guides/computer_use/"
+        },
+        {
+          "name": "DeepSeek Updates",
+          "url": "https://api-docs.deepseek.com/updates"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "context-mode: как не засорять контекст агента выводом инструментов",
+      "body": "Локальный бесплатный плагин context-mode оставляет вывод инструментов в песочнице и индексирует его в SQLite FTS5, а агент получает только нужные фрагменты через поиск. Автор обещает до 99% меньше байт в контексте. Плагин работает с Claude Code, Codex и Gemini CLI и 14 декабря был среди самых быстрорастущих репозиториев GitHub: больше 1000 звёзд за день.",
+      "primary_url": "https://github.com/mksglu/context-mode",
+      "sources": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/mksglu/context-mode"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "security-audit-skill от Cloudflare: аудит безопасности кода силами агента",
+      "body": "Cloudflare выложила скилл для агентов программирования, который проводит многоэтапный аудит безопасности репозитория. Каждая находка проверяется независимо, а результат выдаётся в машиночитаемом виде, чтобы его можно было подключить к CI или трекеру. 14 декабря репозиторий набрал больше 800 звёзд за день.",
+      "primary_url": "https://github.com/cloudflare/security-audit-skill",
+      "sources": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/cloudflare/security-audit-skill"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ]
+}
