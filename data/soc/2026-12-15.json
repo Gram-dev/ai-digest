@@ -1,0 +1,343 @@
+{
+  "number": 15,
+  "date": "2026-12-15",
+  "generated_at": "2026-12-15T06:19:43+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Полиция 13 стран при координации Европола ударила по инфраструктуре Akira: изъято или отключено более 300 серверов и доменов, но сайт утечек группировки пока работает. День богат атаками на цепочку поставок: бэкдор пришёл на сайты WordPress через ленту уведомлений плагина Popup Maker, а официальный установщик почтового клиента Mailbird раздавал вредонос. В России F6 предупреждает о письмах «от ФССП и Почты России» с настоящими ФИО сотрудников, а Guardio показала, как ошибка в Microsoft 365 пропускала поддельные письма брендов через SPF и DMARC.",
+  "incidents": [
+    {
+      "title": "Operation Dystopia: полиция 13 стран вывела из строя более 300 серверов и доменов Akira",
+      "body": "Европол и Евроюст координировали операцию Operation Dystopia против группировки-вымогателя Akira: 9 декабря в ней участвовали правоохранители 13 стран. По данным Европола, изъято или отключено более 300 серверов и доменов, снято более 750 образов серверов, конфисковано больше 3 млн евро в криптовалюте и наличных. В Румынии задержан 25-летний гражданин Украины — по версии Европола, провайдер bulletproof-хостинга для Akira; румынская прокуратура DIICOT считает, что с августа 2025 года он строил инфраструктуру группировки и регистрировал серверы на вымышленные личности.\n\nВласти насчитали более 12 тыс. пострадавших организаций, немецкая полиция разослала более 1650 уведомлений жертвам. При этом, по данным BleepingComputer, группировка продолжает работать, а её сайт утечек доступен. Для SOC важно помнить её почерк: вход через корпоративные VPN (Cisco, SonicWall), атаки на ESXi и Veeam, двойное вымогательство.",
+      "primary_url": "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/",
+      "sources": [
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/"
+        },
+        {
+          "name": "Европол",
+          "url": "https://www.europol.europa.eu/media-press/newsroom/news/ransomware-group-akira-targeted-in-global-operation"
+        },
+        {
+          "name": "DIICOT",
+          "url": "https://diicot.ro/mass-media/6861-comunicat-de-presa-14-12-2026"
+        }
+      ],
+      "video_urls": [
+        "https://player.vimeo.com/video/1255191615"
+      ],
+      "about_person": false,
+      "image_url": "https://www.bleepstatic.com/images/news/ransomware/a/akira/operation-dystopia/akira-seized-money.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1133",
+            "name": "External Remote Services",
+            "url": "https://attack.mitre.org/techniques/T1133/"
+          },
+          {
+            "id": "T1078",
+            "name": "Valid Accounts",
+            "url": "https://attack.mitre.org/techniques/T1078/"
+          },
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          },
+          {
+            "id": "T1486",
+            "name": "Data Encrypted for Impact",
+            "url": "https://attack.mitre.org/techniques/T1486/"
+          }
+        ],
+        "logs": "- VPN (Cisco ASA/FTD, SonicWall SSLVPN): успешный вход после серии неудачных, входы из новых стран и ASN, сессии в нерабочее время.\n- Windows 4624 (Logon Type 3 и 10): подключения с адресов VPN-пула к серверам, которые этим пользователям не нужны.\n- vCenter/ESXi: включение SSH, массовое выключение виртуальных машин, новые локальные администраторы.\n- Veeam: вход в консоль и удаление точек восстановления.",
+        "ioc_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-109a"
+      }
+    },
+    {
+      "title": "Popup Maker: через ленту уведомлений плагина на сайты WordPress поставили бэкдор",
+      "body": "Исследователи Wordfence обнаружили атаку на цепочку поставок плагина Popup Maker. Злоумышленники разместили вредоносное «глобальное уведомление» в ленте, которую контролирует разработчик. Когда администратор открывал в панели WordPress страницу с этим уведомлением, в его браузере выполнялся JavaScript: он через сессию администратора ставил и включал поддельный плагин WP Uploads Manager. Этот бэкдор создаёт скрытые учётки администраторов, позволяет выполнять PHP-код, управлять файлами, красть учётные данные и делать ссылки для входа без пароля.\n\nУязвимы версии 1.17.1–1.24.0; первая вредоносная загрузка, по данным Wordfence, — 13 декабря в 23:02 UTC. У плагина около 600 тыс. установок, BleepingComputer оценивает число уязвимых сайтов примерно в 300 тыс. Версия 1.25.0 убирает механизм удалённых уведомлений, но обновление не удаляет уже установленный бэкдор.",
+      "primary_url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
+      "sources": [
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/"
+        },
+        {
+          "name": "Wordfence",
+          "url": "https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.bleepstatic.com/content/hl-images/2026/06/18/WordPress.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1195.002",
+            "name": "Compromise Software Supply Chain",
+            "url": "https://attack.mitre.org/techniques/T1195/002/"
+          },
+          {
+            "id": "T1136",
+            "name": "Create Account",
+            "url": "https://attack.mitre.org/techniques/T1136/"
+          },
+          {
+            "id": "T1505.003",
+            "name": "Web Shell",
+            "url": "https://attack.mitre.org/techniques/T1505/003/"
+          }
+        ],
+        "logs": "- Журнал веб-сервера: запросы к plugin-install.php, plugins.php и admin-ajax.php сразу после открытия админки, особенно без участия администратора.\n- WordPress: новые администраторы и плагины (в том числе WP Uploads Manager) — сравнить с эталонным списком.\n- Прокси и DNS: обращения браузеров администраторов к доменам, похожим на домен разработчика плагина.\n- Мониторинг файлов: новые PHP-файлы в wp-content/plugins.",
+        "ioc_url": "https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/"
+      }
+    },
+    {
+      "title": "Официальный установщик почтового клиента Mailbird для Windows раздавал вредонос",
+      "body": "Разработчик Mailbird сообщил, что установочные пакеты и обновления Mailbird Next 4.38.2 для Windows x64 были изменены и содержали вредоносную программу. Под удар попали и прямые загрузки, и обновления внутри приложения. Номер версии в подменённых пакетах остался прежним, поэтому заражена не каждая установка 4.38.2. По словам компании, пострадало ограниченное число пользователей; сколько именно, она не раскрывает, а всего у Mailbird 3,3 млн зарегистрированных пользователей.\n\nВредонос, по описанию вендора, даёт атакующему доступ к компьютеру и не нацелен именно на почту; использовали ли этот доступ, компания подтвердить не может. Как атакующие попали в процесс сборки или раздачи, не раскрывается. Вендор удалил пакеты, рекомендует обновиться до 4.39.1 со встроенным сканером, проверить компьютер антивирусом, сменить пароли с доверенного устройства и сбросить активные сессии.",
+      "primary_url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
+      "sources": [
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/"
+        },
+        {
+          "name": "Уведомление Mailbird",
+          "url": "https://nextsupport.getmailbird.com/hc/en-us/articles/45749954894359-Security-notice-Mailbird-Next-for-Windows-4-38-2"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.bleepstatic.com/content/hl-images/2026/12/14/mailbird.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1195.002",
+            "name": "Compromise Software Supply Chain",
+            "url": "https://attack.mitre.org/techniques/T1195/002/"
+          },
+          {
+            "id": "T1204.002",
+            "name": "Malicious File",
+            "url": "https://attack.mitre.org/techniques/T1204/002/"
+          }
+        ],
+        "logs": "- Инвентаризация ПО и EDR: найти хосты с Mailbird Next 4.38.2 и сверить хэш установщика с опубликованным вендором.\n- Sysmon 1 и 3 / EDR: дочерние процессы и сетевые соединения установщика и модуля обновления Mailbird к доменам, не принадлежащим вендору.\n- Прокси и DNS: обращения к доменам из уведомления Mailbird.\n- После очистки: входы в почту и облачные сервисы пострадавших пользователей с новых устройств.",
+        "ioc_url": "https://nextsupport.getmailbird.com/hc/en-us/articles/45749954894359-Security-notice-Mailbird-Next-for-Windows-4-38-2"
+      }
+    },
+    {
+      "title": "F6: письма «от ФССП и Почты России» с настоящими ФИО запугивают сотрудников и директоров российских компаний",
+      "body": "Команды Threat Intelligence и MXDR компании F6 описали кампанию, которая идёт с середины ноября. Письма приходят с бесплатных почтовых адресов, а имя отправителя имитирует «Почту России», ФССП и другие ведомства; часть букв в имени и теме заменена похожими символами другого алфавита. Во вложении — PDF с настоящими ФИО и датой рождения получателя и «постановлением» о долге в 145 тыс. рублей; вся страница файла — скрытая ссылка.\n\nДальше жертва видит проверку «подтвердите, что вы не робот» с вводом шестизначного кода (по данным F6, она мешает почтовым сканерам), ложное сообщение о взломе аккаунта «Госуслуг», SMS о кредите и доверенности и «горячую линию МФЦ». Там жертву запугивают обвинениями в финансировании терроризма и уговаривают «задекларировать» или перевести сбережения. К 10 декабря F6 насчитала около 300 писем с 262 адресов; базы целей, по версии компании, собраны из утечек и агрегатора ЕГРЮЛ.",
+      "primary_url": "https://habr.com/ru/companies/F6/articles/1119750/",
+      "sources": [
+        {
+          "name": "F6 на Хабре",
+          "url": "https://habr.com/ru/companies/F6/articles/1119750/"
+        },
+        {
+          "name": "CNews",
+          "url": "https://safe.cnews.ru/news/line/2026-12-14_vam_shtraf_ot_gosservisa"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://habrastorage.org/extt/57/37/9a/57379a9e983c5a07bc6c7980a91955b3.png",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1566.001",
+            "name": "Spearphishing Attachment",
+            "url": "https://attack.mitre.org/techniques/T1566/001/"
+          },
+          {
+            "id": "T1656",
+            "name": "Impersonation",
+            "url": "https://attack.mitre.org/techniques/T1656/"
+          },
+          {
+            "id": "T1566.004",
+            "name": "Spearphishing Voice",
+            "url": "https://attack.mitre.org/techniques/T1566/004/"
+          }
+        ],
+        "logs": "- Почтовый шлюз: письма с бесплатных почтовых доменов, где в имени отправителя «Почта России», «ФССП», «ГосПочта»; смесь кириллицы и латиницы в имени и теме.\n- Вложения: PDF, где вся страница — одна ссылка; ссылки на IP-адреса без домена.\n- Прокси: переходы пользователей на «голые» IP-адреса сразу после открытия вложения.\n- Обращения сотрудников о «долге» или «повестке» — повод найти и удалить такие же письма у остальных.",
+        "ioc_url": "https://habr.com/ru/companies/F6/articles/1119750/"
+      }
+    },
+    {
+      "title": "Etherscan нашёл следы взлома своих серверов через уязвимости NemesIIS и IIS2Bleed",
+      "body": "Обозреватель блокчейна Ethereum Etherscan 14 декабря подтвердил инцидент. После публикации уязвимостей команда проверила инфраструктуру и нашла признаки эксплуатации на части серверов. Обновления установлены, сейчас компания выясняет, как именно произошло проникновение и что затронуто; сколько серверов пострадало и к каким данным был доступ, не раскрывается. Взлом обозревателя не означает взлома самой сети Ethereum.\n\nРечь о двух уязвимостях Microsoft, раскрытых 8 декабря: CVE-2026-142748 (NemesIIS, выполнение кода в ASP.NET без аутентификации) и CVE-2026-145705 (IIS2Bleed, утечка памяти через драйвер HTTP.sys). Etherscan предупреждает о фишинговых письмах и поддельных сайтах от своего имени. Урок для SOC: после патча нужно искать следы более ранней эксплуатации — по данным исследователей, атакующие охотятся за ключами ASP.NET, чтобы сохранить доступ и после обновления.",
+      "primary_url": "https://www.securitylab.ru/news/585579.php",
+      "sources": [
+        {
+          "name": "SecurityLab",
+          "url": "https://www.securitylab.ru/news/585579.php"
+        },
+        {
+          "name": "The Hacker News о ключах ASP.NET",
+          "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          }
+        ],
+        "logs": "- Журналы IIS (W3C) и HTTPERR: необычные запросы к ASP.NET-приложениям и всплески ошибок начиная с 9 декабря.\n- Sysmon 1 / EDR: w3wp.exe запускает cmd.exe, powershell.exe или csc.exe.\n- Sysmon 11: новые файлы .aspx и .ashx в каталогах сайта.\n- После патча: смена machineKey и проверка, не используют ли старые ключи.",
+        "ioc_url": ""
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "title": "SoftSeal: ошибка в Microsoft 365 позволяла рассылать письма от имени 100+ брендов, которые проходили SPF и DMARC",
+      "body": "Исследователь Guardio Шакед Бинер описал кампанию SoftSeal, которая шла с октября 2026 года. Атакующие с собственным вредоносным тенантом Microsoft 365 использовали особенность Enhanced Filtering в Exchange Online Protection: письма через коннектор, настроенный как входящий из локальной инфраструктуры, Exchange считал внутренними, а инфраструктура Microsoft подписывала и пересылала их дальше. В итоге поддельные письма от имени GitHub, Cisco, Accenture, Hilton, American Airlines, UBS и других брендов проходили SPF, DMARC и ARC, хотя у самих брендов аутентификация была настроена правильно.\n\nGuardio оценивает объём в десятки миллионов писем. Компания сообщила Microsoft о проблеме 9 ноября; 6 декабря Microsoft выпустила внеплановое исправление для Defender for Office 365, заблокировала тенанты атакующих и включила глобальное правило, из-за которого такие письма не проходят проверку. По данным Microsoft, признаков доступа к тенантам и почте клиентов нет.",
+      "primary_url": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html"
+        },
+        {
+          "name": "Guardio Labs",
+          "url": "https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands"
+        },
+        {
+          "name": "Microsoft ADV260002",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260002"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [],
+      "cvss": "",
+      "exploited": true,
+      "patch": "Исправлено на стороне Microsoft 6 декабря 2026 года (внеплановое обновление Defender for Office 365 и глобальное правило блокировки).",
+      "detect": "Не считать DMARC=pass доказательством подлинности. Для писем от известных брендов сверять путь: заголовки Received, Authentication-Results и ARC, IP-адрес отправителя и его принадлежность бренду. Письма «от GitHub» или «от банка» с IP вне известных диапазонов отправителя при пройденной аутентификации — повод для разбора и поиска таких же писем у других пользователей."
+    },
+    {
+      "title": "fastcore: опасная распаковка TAR в популярной Python-библиотеке не исправлена пять месяцев",
+      "body": "В утилите распаковки архивов модуля fastcore.xtras найдена уязвимость path traversal CVE-2026-65320: специально подготовленный TAR-архив может записать файлы за пределами каталога распаковки, что, по данным BleepingComputer, способно привести к выполнению кода или отказу в обслуживании. Исследователь Рахул Карне сообщил о ней через VulnCheck 20 июля, а 26 сентября опубликовал PoC.\n\nУ fastcore более 19 млн загрузок с PyPI в месяц, библиотека тянется как зависимость в экосистеме fast.ai, Google Colab и Kaggle. В NVD уязвимыми указаны версии до 2.2.44, но, по словам исследователя, тот же код есть и в 2.3.20 от 13 декабря. Реакции мейнтейнеров нет, подтверждённых атак тоже пока нет.",
+      "primary_url": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/",
+      "sources": [
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/"
+        },
+        {
+          "name": "NVD",
+          "url": "https://nvd.nist.gov/vuln/detail/cve-2026-65320"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-65320",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-65320"
+        }
+      ],
+      "cvss": "",
+      "exploited": false,
+      "patch": "Исправления нет. Временная мера — Python 3.14 и новее, где распаковка TAR по умолчанию строже, и отказ от распаковки недоверенных архивов через fastcore.",
+      "detect": "Найти fastcore в зависимостях (SBOM, pip freeze); учесть, что сканеры могут не отмечать версии новее 2.2.44. В EDR и аудите файловой системы смотреть, не пишет ли процесс Python файлы вне рабочего каталога — в автозагрузку, ~/.ssh, site-packages или cron."
+    }
+  ],
+  "tools": [
+    {
+      "title": "Фильтры распаковки tarfile в Python: защита от path traversal, которая в 3.14 включена по умолчанию",
+      "body": "С PEP 706 у функций распаковки модуля tarfile появился параметр filter. Фильтр data отклоняет абсолютные пути, пути с выходом за каталог распаковки, ссылки наружу и специальные файлы, а также убирает опасные права доступа. В Python 3.14 этот фильтр стал поведением по умолчанию — поэтому исследователь, нашедший уязвимость в fastcore, советует обновить Python как временную меру. Аналитику полезно знать, на каких версиях Python работают сервисы и конвейеры, которые распаковывают архивы из внешних источников: от этого зависит, сработает ли такая атака.",
+      "primary_url": "https://docs.python.org/3/library/tarfile.html#extraction-filters",
+      "sources": [
+        {
+          "name": "Документация Python",
+          "url": "https://docs.python.org/3/library/tarfile.html#extraction-filters"
+        },
+        {
+          "name": "PEP 706",
+          "url": "https://peps.python.org/pep-0706/"
+        },
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "deep_dive": {
+    "title": "DMARC прошёл, а письмо поддельное: как SOC читает аутентификацию почты",
+    "body": "Почта защищается от подделки тремя механизмами. SPF — список серверов, которым домен разрешает отправлять письма; получатель сверяет с ним IP отправителя. DKIM — цифровая подпись письма ключом домена. DMARC связывает их с адресом в поле From, который видит человек: проверка проходит, если SPF или DKIM успешны и их домен совпадает с доменом в From. Результаты записываются в заголовок Authentication-Results, а при пересылке — в цепочку ARC.\n\nНовичку кажется, что DMARC=pass закрывает вопрос. История SoftSeal показывает, что нет: письма шли через инфраструктуру Microsoft, и система сама считала их доверенными. А в кампании, которую описала F6, мошенники вообще не подделывают домен — они пишут с бесплатных ящиков и прячут обман в имени отправителя, которое DMARC не проверяет.\n\nПоэтому аналитик L1 при разборе письма смотрит шире: совпадает ли отображаемое имя с реальным адресом, нет ли гомоглифов, из какой сети пришло письмо (цепочка Received снизу вверх, IP отправителя), куда ведут ссылки и совпадает ли Reply-To с From. Затем — кто ещё получил такое же письмо, кто кликнул (журналы прокси) и не было ли после клика входа с новых устройств.\n\nВ Microsoft Defender XDR удобно начать с таблицы EmailEvents: взять домены часто подделываемых брендов и посмотреть, с каких IP и envelope-доменов они реально приходили. Если у бренда вдруг появился новый отправитель при пройденной проверке — это повод разобраться.",
+    "tags": [
+      "Фишинг",
+      "Initial Access",
+      "Почта"
+    ],
+    "query": {
+      "lang": "KQL",
+      "code": "let brands = dynamic([\"github.com\", \"cisco.com\", \"ubs.com\"]);\nEmailEvents\n| where Timestamp > ago(7d) and EmailDirection == \"Inbound\"\n| where SenderFromDomain in~ (brands)\n| extend Auth = parse_json(AuthenticationDetails)\n| summarize Msgs = count(), Users = dcount(RecipientEmailAddress), DMARC = make_set(tostring(Auth.DMARC)) by SenderFromDomain, SenderMailFromDomain, SenderIPv4\n| order by Msgs desc"
+    },
+    "links": [
+      {
+        "name": "MITRE ATT&CK: Phishing (T1566)",
+        "url": "https://attack.mitre.org/techniques/T1566/"
+      },
+      {
+        "name": "Microsoft: аутентификация почты в Microsoft 365",
+        "url": "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-about"
+      },
+      {
+        "name": "RFC 7489: DMARC",
+        "url": "https://datatracker.ietf.org/doc/html/rfc7489"
+      },
+      {
+        "name": "Guardio: разбор SoftSeal",
+        "url": "https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": "DMARC (Domain-based Message Authentication, Reporting and Conformance)",
+      "ru": "Политика аутентификации почтового домена",
+      "definition": "Запись в DNS, которая говорит получателю, как проверять письма от домена (через SPF и DKIM с совпадением домена в поле From) и что делать с теми, что проверку не прошли. Пройденный DMARC подтверждает, что письмо отправлено разрешённым путём, но не гарантирует, что оно безопасно.",
+      "tags": [
+        "Почта",
+        "Фишинг"
+      ]
+    },
+    {
+      "term": "Bulletproof Hosting",
+      "ru": "«Пуленепробиваемый» хостинг",
+      "definition": "Хостинг, который сознательно игнорирует жалобы и запросы полиции и сдаёт серверы преступникам — для C2, фишинга и сайтов утечек. Такие провайдеры часто регистрируют серверы на вымышленные личности, а их сети — частый источник вредоносного трафика.",
+      "tags": [
+        "Инфраструктура",
+        "Киберпреступность"
+      ]
+    },
+    {
+      "term": "Path Traversal",
+      "ru": "Обход каталога",
+      "definition": "Уязвимость, при которой путь вроде ../../ позволяет прочитать или записать файл за пределами разрешённого каталога. При распаковке архивов это может перезаписать конфигурацию или подложить файл в автозагрузку.",
+      "tags": [
+        "Уязвимости",
+        "Веб"
+      ]
+    }
+  ],
+  "career": [],
+  "quiz": {
+    "question": "Пользователь переслал письмо «от GitHub» с просьбой срочно подтвердить вход. В заголовках SPF=pass и DMARC=pass. Можно ли закрыть обращение как ложное срабатывание?",
+    "answer": "Нет. Пройденные SPF и DMARC показывают, что письмо прошло разрешённым для домена путём, но не доказывают его безопасность — случай SoftSeal показал, что поддельные письма брендов могли проходить проверки. Нужно посмотреть цепочку Received и IP отправителя, совпадает ли Reply-To с From и куда на самом деле ведёт ссылка (домен, его возраст и репутация). Затем найти такие же письма у других пользователей, по журналам прокси проверить, кто перешёл по ссылке, и по журналам входа — не было ли после этого входов с новых устройств. Если письмо фишинговое, его удаляют из всех ящиков, блокируют ссылку, а пострадавшим сбрасывают пароль и сессии."
+  }
+}
