@@ -69,8 +69,8 @@
       "video_urls": [],
       "about_person": false,
       "media": {
-        "image": "https://bsmedia.business-standard.com/_media/bs/img/article/2024-05/07/thumb/fitandfill/1200X628/1715073234-9842.jpg",
-        "image_page": "https://www.business-standard.com/world-news/nasa-us-energy-and-patent-agencies-hit-by-new-ai-powered-hacking-wave-126121401581_1.html",
+        "image": null,
+        "image_page": null,
         "video": null
       }
     },
@@ -113,8 +113,8 @@
       "video_urls": [],
       "about_person": false,
       "media": {
-        "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/thumbnail_2784x1566_gemini-4-accelerating-sci.width-1300.png",
-        "image_page": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+        "image": null,
+        "image_page": null,
         "video": null
       }
     },
@@ -135,7 +135,7 @@
       "video_urls": [],
       "about_person": false,
       "media": {
-        "image": "https://storagenewsletter.org/spx.php?n=307317",
+        "image": "https://www.storagenewsletter.com/wp-content/uploads/2026/11/logo_PaloAlto-AppliedCompute-e1797241310836.png",
         "image_page": "https://www.storagenewsletter.com/2026/12/14/palo-alto-networks-to-acquire-applied-compute-bringing-secure-open-weight-ai-to-the-enterprise/",
         "video": null
       }
@@ -193,8 +193,8 @@
       "video_urls": [],
       "about_person": false,
       "media": {
-        "image": "https://static.cryptobriefing.com/wp-content/uploads/2026/12/14160450/library-nvidia-shares-slide-as-wall-street-closes-lower-on-ai-wo.jpg",
-        "image_page": "https://cryptobriefing.com/nvidia-shares-fall-ai-concerns-wall-street",
+        "image": null,
+        "image_page": null,
         "video": null
       }
     },
@@ -215,8 +215,8 @@
       "video_urls": [],
       "about_person": false,
       "media": {
-        "image": "https://techcrunch.com/wp-content/uploads/2026/07/Antares_Factory-Floor_1.jpg?resize=1200,502",
-        "image_page": "https://techcrunch.com/2026/12/14/antares-nuclear-has-raised-935m-in-less-than-5-months-as-ai-power-demand-continues-to-rise",
+        "image": null,
+        "image_page": null,
         "video": null
       }
     },
