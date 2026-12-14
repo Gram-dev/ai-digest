@@ -3,7 +3,7 @@
   "date": "2026-12-15",
   "generated_at": "2026-12-15T06:17:31+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Главное за сутки — саммит G20 в Майами: лидеры сошлись в том, что AI нужны ограничения, но обязательных договорённостей нет. Reuters назвал новых жертв волны AI-взломов — NASA, Минэнерго и патентное ведомство США. DeepSeek обновила Flash для агентов, Google запустила бесплатного Gemini-агента, акции AI-компаний снова упали, а деньги идут в энергию для дата-центров и контроль над агентами.",
   "opinions": [
     {
@@ -45,7 +45,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Reuters: новая волна AI-взломов задела NASA, Минэнерго и патентное ведомство США",
@@ -62,7 +67,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://bsmedia.business-standard.com/_media/bs/img/article/2024-05/07/thumb/fitandfill/1200X628/1715073234-9842.jpg",
+        "image_page": "https://www.business-standard.com/world-news/nasa-us-energy-and-patent-agencies-hit-by-new-ai-powered-hacking-wave-126121401581_1.html",
+        "video": null
+      }
     },
     {
       "title": "DeepSeek выпустила V4.1-Flash-1214 с параллельными вызовами инструментов и управлением компьютером",
@@ -79,7 +89,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://api-docs.deepseek.com/img/deepseek-social-card.jpeg",
+        "image_page": "https://api-docs.deepseek.com/updates",
+        "video": null
+      }
     },
     {
       "title": "Google запустила бесплатного Gemini-агента, который сам разбирает почту и календарь",
@@ -96,7 +111,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/thumbnail_2784x1566_gemini-4-accelerating-sci.width-1300.png",
+        "image_page": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+        "video": null
+      }
     },
     {
       "title": "Nvidia подешевела ещё на 1,8%: рынок насторожили риски финансирования AI",
@@ -109,7 +129,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://static.cryptobriefing.com/wp-content/uploads/2026/12/14160450/library-nvidia-shares-slide-as-wall-street-closes-lower-on-ai-wo.jpg",
+        "image_page": "https://cryptobriefing.com/nvidia-shares-fall-ai-concerns-wall-street",
+        "video": null
+      }
     },
     {
       "title": "Antares Nuclear привлекла $465 млн на малые реакторы для дата-центров",
@@ -126,7 +151,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://techcrunch.com/wp-content/uploads/2026/07/Antares_Factory-Floor_1.jpg?resize=1200,502",
+        "image_page": "https://techcrunch.com/2026/12/14/antares-nuclear-has-raised-935m-in-less-than-5-months-as-ai-power-demand-continues-to-rise",
+        "video": null
+      }
     },
     {
       "title": "White Circle привлекла $60 млн на слой контроля для AI-агентов",
@@ -143,7 +173,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://theaiinsider.tech/wp-content/uploads/2026/12/Screenshot-2026-12-14-at-10.19.43.png",
+        "image_page": "https://theaiinsider.tech/2026/12/14/white-circle-raises-60m-series-a-to-build-a-control-layer-for-ai-agents/",
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -162,7 +197,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://api-docs.deepseek.com/img/deepseek-social-card.jpeg",
+        "image_page": "https://api-docs.deepseek.com/guides/computer_use/",
+        "video": null
+      }
     },
     {
       "title": "context-mode: как не засорять контекст агента выводом инструментов",
@@ -175,7 +215,16 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://opengraph.githubassets.com/b22681b7b463d3949837bf01c6aa1fa3f6b6ef14f85b1597034709dd1358af68/mksglu/context-mode",
+        "image_page": "https://github.com/mksglu/context-mode",
+        "video": {
+          "kind": "youtube",
+          "id": "QUHrntlfPo4",
+          "url": "https://www.youtube.com/watch?v=QUHrntlfPo4"
+        }
+      }
     },
     {
       "title": "security-audit-skill от Cloudflare: аудит безопасности кода силами агента",
@@ -188,7 +237,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://opengraph.githubassets.com/98e475fbbfdc84432f1c1c1b1dc90b92b3bf13bce5c39f74708cc75030794da0/cloudflare/security-audit-skill",
+        "image_page": "https://github.com/cloudflare/security-audit-skill",
+        "video": null
+      }
     }
   ]
 }
