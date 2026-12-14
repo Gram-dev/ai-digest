@@ -3,7 +3,7 @@
   "date": "2026-12-15",
   "generated_at": "2026-12-15T06:19:43+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Полиция 13 стран при координации Европола ударила по инфраструктуре Akira: изъято или отключено более 300 серверов и доменов, но сайт утечек группировки пока работает. День богат атаками на цепочку поставок: бэкдор пришёл на сайты WordPress через ленту уведомлений плагина Popup Maker, а официальный установщик почтового клиента Mailbird раздавал вредонос. В России F6 предупреждает о письмах «от ФССП и Почты России» с настоящими ФИО сотрудников, а Guardio показала, как ошибка в Microsoft 365 пропускала поддельные письма брендов через SPF и DMARC.",
   "incidents": [
     {
@@ -54,6 +54,15 @@
         ],
         "logs": "- VPN (Cisco ASA/FTD, SonicWall SSLVPN): успешный вход после серии неудачных, входы из новых стран и ASN, сессии в нерабочее время.\n- Windows 4624 (Logon Type 3 и 10): подключения с адресов VPN-пула к серверам, которые этим пользователям не нужны.\n- vCenter/ESXi: включение SSH, массовое выключение виртуальных машин, новые локальные администраторы.\n- Veeam: вход в консоль и удаление точек восстановления.",
         "ioc_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-109a"
+      },
+      "media": {
+        "image": "https://www.bleepstatic.com/images/news/ransomware/a/akira/operation-dystopia/akira-seized-money.jpg",
+        "image_page": "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/",
+        "video": {
+          "kind": "vimeo",
+          "id": "1255191615",
+          "url": "https://vimeo.com/1255191615"
+        }
       }
     },
     {
@@ -93,6 +102,11 @@
         ],
         "logs": "- Журнал веб-сервера: запросы к plugin-install.php, plugins.php и admin-ajax.php сразу после открытия админки, особенно без участия администратора.\n- WordPress: новые администраторы и плагины (в том числе WP Uploads Manager) — сравнить с эталонным списком.\n- Прокси и DNS: обращения браузеров администраторов к доменам, похожим на домен разработчика плагина.\n- Мониторинг файлов: новые PHP-файлы в wp-content/plugins.",
         "ioc_url": "https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/"
+      },
+      "media": {
+        "image": "https://www.bleepstatic.com/content/hl-images/2026/06/18/WordPress.jpg",
+        "image_page": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
+        "video": null
       }
     },
     {
@@ -127,6 +141,11 @@
         ],
         "logs": "- Инвентаризация ПО и EDR: найти хосты с Mailbird Next 4.38.2 и сверить хэш установщика с опубликованным вендором.\n- Sysmon 1 и 3 / EDR: дочерние процессы и сетевые соединения установщика и модуля обновления Mailbird к доменам, не принадлежащим вендору.\n- Прокси и DNS: обращения к доменам из уведомления Mailbird.\n- После очистки: входы в почту и облачные сервисы пострадавших пользователей с новых устройств.",
         "ioc_url": "https://nextsupport.getmailbird.com/hc/en-us/articles/45749954894359-Security-notice-Mailbird-Next-for-Windows-4-38-2"
+      },
+      "media": {
+        "image": "https://www.bleepstatic.com/content/hl-images/2026/12/14/mailbird.jpg",
+        "image_page": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
+        "video": null
       }
     },
     {
@@ -166,6 +185,11 @@
         ],
         "logs": "- Почтовый шлюз: письма с бесплатных почтовых доменов, где в имени отправителя «Почта России», «ФССП», «ГосПочта»; смесь кириллицы и латиницы в имени и теме.\n- Вложения: PDF, где вся страница — одна ссылка; ссылки на IP-адреса без домена.\n- Прокси: переходы пользователей на «голые» IP-адреса сразу после открытия вложения.\n- Обращения сотрудников о «долге» или «повестке» — повод найти и удалить такие же письма у остальных.",
         "ioc_url": "https://habr.com/ru/companies/F6/articles/1119750/"
+      },
+      "media": {
+        "image": "https://habrastorage.org/extt/57/37/9a/57379a9e983c5a07bc6c7980a91955b3.png",
+        "image_page": "https://habr.com/ru/companies/F6/articles/1119750/",
+        "video": null
       }
     },
     {
@@ -194,6 +218,11 @@
         ],
         "logs": "- Журналы IIS (W3C) и HTTPERR: необычные запросы к ASP.NET-приложениям и всплески ошибок начиная с 9 декабря.\n- Sysmon 1 / EDR: w3wp.exe запускает cmd.exe, powershell.exe или csc.exe.\n- Sysmon 11: новые файлы .aspx и .ashx в каталогах сайта.\n- После патча: смена machineKey и проверка, не используют ли старые ключи.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://www.securitylab.ru/upload/iblock/a1e/apq3487rl828e5u7xyfo55g2us1s1a30.jpg",
+        "image_page": "https://www.securitylab.ru/news/585579.php",
+        "video": null
       }
     }
   ],
@@ -222,7 +251,12 @@
       "cvss": "",
       "exploited": true,
       "patch": "Исправлено на стороне Microsoft 6 декабря 2026 года (внеплановое обновление Defender for Office 365 и глобальное правило блокировки).",
-      "detect": "Не считать DMARC=pass доказательством подлинности. Для писем от известных брендов сверять путь: заголовки Received, Authentication-Results и ARC, IP-адрес отправителя и его принадлежность бренду. Письма «от GitHub» или «от банка» с IP вне известных диапазонов отправителя при пройденной аутентификации — повод для разбора и поиска таких же писем у других пользователей."
+      "detect": "Не считать DMARC=pass доказательством подлинности. Для писем от известных брендов сверять путь: заголовки Received, Authentication-Results и ARC, IP-адрес отправителя и его принадлежность бренду. Письма «от GitHub» или «от банка» с IP вне известных диапазонов отправителя при пройденной аутентификации — повод для разбора и поиска таких же писем у других пользователей.",
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPHNN-yaPi2Su1tbICIkeq-ommC1Gx_Uz1PVNmZYOGfx9Nrj4T1_rsxZM-klq1WFgSifWSkhSWvwGQnq3GOBGLW1bO-_yVQDothWn8QtiTdeCjqLgFEXpxBryv6jnizQ6KpWSwJNq8joN4ycnfDDTCSfPKdd5AdDaV6Dd3HyENN30xX_1xWnnz-gThMu04/s1700-nu-rw-lo-l85-e365/gmail-spoof.jpg",
+        "image_page": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html",
+        "video": null
+      }
     },
     {
       "title": "fastcore: опасная распаковка TAR в популярной Python-библиотеке не исправлена пять месяцев",
@@ -249,7 +283,16 @@
       "cvss": "",
       "exploited": false,
       "patch": "Исправления нет. Временная мера — Python 3.14 и новее, где распаковка TAR по умолчанию строже, и отказ от распаковки недоверенных архивов через fastcore.",
-      "detect": "Найти fastcore в зависимостях (SBOM, pip freeze); учесть, что сканеры могут не отмечать версии новее 2.2.44. В EDR и аудите файловой системы смотреть, не пишет ли процесс Python файлы вне рабочего каталога — в автозагрузку, ~/.ssh, site-packages или cron."
+      "detect": "Найти fastcore в зависимостях (SBOM, pip freeze); учесть, что сканеры могут не отмечать версии новее 2.2.44. В EDR и аудите файловой системы смотреть, не пишет ли процесс Python файлы вне рабочего каталога — в автозагрузку, ~/.ssh, site-packages или cron.",
+      "media": {
+        "image": "https://www.bleepstatic.com/content/hl-images/2026/12/14/Python.jpg",
+        "image_page": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/",
+        "video": {
+          "kind": "youtube",
+          "id": "sa67mYRIlE8",
+          "url": "https://www.youtube.com/watch?v=sa67mYRIlE8"
+        }
+      }
     }
   ],
   "tools": [
@@ -272,7 +315,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://docs.python.org/3.15/_images/social_previews/summary_library_tarfile_00581196.png",
+        "image_page": "https://docs.python.org/3/library/tarfile.html#extraction-filters",
+        "video": null
+      }
     }
   ],
   "deep_dive": {
