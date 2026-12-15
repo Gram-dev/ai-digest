@@ -1,0 +1,353 @@
+{
+  "number": 16,
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T06:22:01+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Саммит G20 закончился декларацией, по которой каждая страна регулирует AI сама, а OpenAI предложила создать в США федеральное агентство по AI. Nvidia, по данным Reuters, остановила поставки в Китай даже разрешённых чипов, Anthropic, OpenAI и Meta закрыли сеть обманной вербовки на войну, Google выпустила Lyria 4 и договорилась с The New York Times, а Южная Корея запустила бесплатный AI-сервис для всех жителей.",
+  "opinions": [
+    {
+      "author": "Дональд Трамп",
+      "context": "президент США, в выступлении на саммите G20 в Дорале",
+      "quote": "США полностью отвергают любые попытки построить глобалистский режим, который ограничивал бы или чрезмерно регулировал сверхинтеллект.",
+      "url": "https://finance.yahoo.com/news/trump-tells-world-leaders-us-163358191.html"
+    },
+    {
+      "author": "Дэвид Сакс",
+      "context": "сопредседатель совета при президенте США по науке и технологиям, об интервью Дарио Амодеи программе 60 Minutes",
+      "quote": "Дарио представил рекурсивное самоулучшение как цивилизационный риск, оправдывающий регулирование всей отрасли. Но на роуд-шоу перед IPO Anthropic подавала его иначе.",
+      "url": "https://x.com/DavidSacks/status/2132598054641705316"
+    },
+    {
+      "author": "Кай Чэнь",
+      "context": "руководитель направления alignment в OpenAI, в тексте о том, почему люди должны понимать работу AI",
+      "quote": "Человеческое понимание необходимо для осмысленного надзора и одновременно является самостоятельной целью.",
+      "url": "https://openai.com/index/preserving-human-understanding/"
+    },
+    {
+      "author": "Крис Лехейн",
+      "context": "директор OpenAI по глобальным вопросам, о предложении создать в США агентство по AI",
+      "quote": "AI должен развиваться не быстрее, чем люди способны его контролировать.",
+      "url": "https://www.axios.com/2026/12/15/exclusive-openai-pitches-new-federal-global-ai-agencies"
+    },
+    {
+      "author": "Дан Лахав",
+      "context": "сооснователь и CEO Irregular, которая испытывает безопасность фронтирных моделей, о новом раунде компании",
+      "quote": "Наша способность защищаться и сохранять контроль должна расти быстрее, чем способность AI причинять вред.",
+      "url": "https://www.accessnewswire.com/newsroom/en/computers-technology-and-internet/irregular-raises-200m-more-than-tripling-its-valuation-to-1.5b-as-1552597"
+    },
+    {
+      "author": "Грант Квалхейм",
+      "context": "CEO пенсионной компании Athene, о краже персональных данных из систем компании",
+      "quote": "Агентный AI меняет картину киберугроз для каждой финансовой организации.",
+      "url": "https://foxnews.com/live-news/ai-news-models-safety-openai-anthropic-12-15-26"
+    }
+  ],
+  "news": [
+    {
+      "title": "G20 приняла Доральскую декларацию: AI каждая страна регулирует сама, а в тексте он назван «сверхинтеллектом»",
+      "body": "15 декабря лидеры G20 завершили саммит в Дорале под Майами декларацией, текст которой опубликовал Белый дом. Обязательных общих правил для AI в ней нет: страны сами определяют политику и сохраняют суверенитет в управлении новыми технологиями.\n\nГлавное:\n- вместо Artificial Intelligence в документе стоит Super Intelligence (SI); сноска объясняет, что термин выбран из уважения к президентству США, а некоторые страны называют ту же технологию AI;\n- новые правила предложено вводить только там, где не справляются действующие, с отраслевым и риск-ориентированным подходом;\n- отдельно упомянуты киберриски, безопасное внедрение и переобучение работников;\n- среди подписавших — США, Китай, Россия, ЕС, Индия и Великобритания; Бразилии и ЮАР в списке нет.\n\nВ тот же день Дональд Трамп заявил, что США отвергают глобальный режим ограничений, но обсудят с Си Цзиньпином, нужны ли «ограждения». По данным Reuters, три предыдущие встречи лидеров в 2026 году почти не сблизили позиции по AI.",
+      "primary_url": "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/",
+      "sources": [
+        {
+          "name": "Белый дом",
+          "url": "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/"
+        },
+        {
+          "name": "Reuters (Yahoo Finance)",
+          "url": "https://finance.yahoo.com/news/trump-tells-world-leaders-us-163358191.html"
+        },
+        {
+          "name": "MLQ",
+          "url": "https://mlq.ai/news/g20-adopts-doral-declaration-calling-ai-super-intelligence-at-us-request/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "OpenAI предлагает создать в США федеральное агентство по AI и парный международный орган",
+      "body": "Сэм Альтман и президент OpenAI Грег Брокман 15 декабря собирались представить Конгрессу и администрации Трампа план нового федерального агентства по AI, сообщил Axios. Накануне Альтман рассказал об идее лидерам G20.\n\nКак это описывает директор компании по глобальным вопросам Крис Лехейн:\n- агентство задаёт пределы для самых мощных систем;\n- проверяет разработку само или через независимых экспертов;\n- если компания не укладывается в стандарты, она сначала устраняет риски и только потом продолжает работу;\n- параллельно действует международная организация с той же миссией.\n\nОдновременно OpenAI опубликовала текст о сохранении человеческого понимания. В нём компания заявила, что не стремится к полному рекурсивному самоулучшению, то есть к циклу разработки без участия людей, и готова мириться с более медленным прогрессом. Команду RSI переименовали в Research Intelligence.",
+      "primary_url": "https://www.axios.com/2026/12/15/exclusive-openai-pitches-new-federal-global-ai-agencies",
+      "sources": [
+        {
+          "name": "Axios",
+          "url": "https://www.axios.com/2026/12/15/exclusive-openai-pitches-new-federal-global-ai-agencies"
+        },
+        {
+          "name": "OpenAI",
+          "url": "https://openai.com/index/preserving-human-understanding/"
+        },
+        {
+          "name": "KSAT",
+          "url": "https://www.ksat.com/business/2026/12/15/openais-leaders-are-pushing-for-a-new-federal-agency-to-regulate-ai-tech/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Reuters: Nvidia остановила поставки в Китай чипов, разрешённых экспортными правилами США",
+      "body": "Nvidia приостановила отгрузку китайским клиентам нескольких AI-чипов, которые не нарушают экспортные ограничения США, сообщил 15 декабря Reuters со ссылкой на источники. Публичного объявления компания не делала, срок паузы неизвестен.\n\nГлавное:\n- остановлены L20, RTX Pro 5000 и RTX Pro 6000D, отменены и запланированные на декабрь первые поставки RTX Pro 5500;\n- ByteDance, Alibaba и Tencent заказали больше 3 млн RTX Pro 5500 как минимум на $35 млрд;\n- выручка от клиентов из Китая и Гонконга в третьем квартале Nvidia составила $11,05 млрд, на 372% больше, чем годом ранее;\n- накануне сенатор Джош Хоули внёс законопроект о запрете экспорта американских AI-чипов в Китай.\n\nАкции Nvidia 15 декабря упали примерно на 3,6%, до $119,2, и обновили годовой минимум. AMD в тот же день выросла на 1,8%.",
+      "primary_url": "https://www.tomshardware.com/tech-industry/policy/nvidia-suspends-china-shipments-of-ai-chips-permitted-under-us-export-rules-cancels-planned-rtx-pro-5500-servers-move-comes-amid-heightened-scrutiny-on-firms-china-business",
+      "sources": [
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/policy/nvidia-suspends-china-shipments-of-ai-chips-permitted-under-us-export-rules-cancels-planned-rtx-pro-5500-servers-move-comes-amid-heightened-scrutiny-on-firms-china-business"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/china/nvidia-halts-china-shipments-ai-chips-that-comply-with-us-export-rules-sources-2026-12-15/"
+        },
+        {
+          "name": "AI Weekly",
+          "url": "https://aiweekly.co/alerts/nvidia-halts-china-shipments-of-four-export-compliant-ai-chips"
+        },
+        {
+          "name": "The Motley Fool",
+          "url": "https://www.fool.com/coverage/stock-market-today/2026/12/15/stock-market-today-dec-15-why-nvidia-stock-plunged-today-as-amd-and-broadcom-bucked-the-semiconductor-sell-off/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://cdn.mos.cms.futurecdn.net/gR4k9gDGmcAoBw3dKzrfVB-1920-80.png"
+    },
+    {
+      "title": "Anthropic, OpenAI и Meta закрыли сеть, которая с помощью AI обманом вербовала иностранцев на войну России против Украины",
+      "body": "15 декабря Anthropic рассказала об операции, организаторы которой предлагали уязвимым соискателям небоевую работу в России, а на деле, судя по их записям, готовили их к отправке на фронт. По оценке компании, за операцией стояла команда минимум из 52 человек, а московская Skala Technologies служила прикрытием.\n\nГлавное:\n- кандидатам обещали около $15 000 разово и примерно $2500 в месяц; выплачивать разовую сумму полностью не собирались;\n- главной целью были страны юга Африки, например Зимбабве и Ботсвана;\n- Claude использовали как «бэк-офис»: CRM, бот для набора, скрипты рекрутёров, отчёты и маршруты; часть запросов, включая подделку банковской выписки, модель отклонила;\n- в сентябре в воронку попали около 190 человек, минимум 61 оформляли визу, минимум 15 числятся прибывшими в Россию, один — зачисленным на службу.\n\nAnthropic заблокировала аккаунты, Meta удалила сеть в Facebook, Instagram, WhatsApp и Threads, OpenAI пресекла активность у себя и выпустила отдельный отчёт.",
+      "primary_url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+      "sources": [
+        {
+          "name": "Anthropic",
+          "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+        },
+        {
+          "name": "Dawn",
+          "url": "https://www.dawn.com/news/2051453/ai-labs-take-down-russian-military-recruiting-scam"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "В Anthropic одновременно работают около 43 тысяч агентов на 5300 сотрудников",
+      "body": "The Anthropic Institute опубликовал 15 декабря данные о том, как компания использовала собственных агентов с марта по октябрь 2026 года. В октябре на главной внутренней платформе одновременно работали около 43 000 агентов, в августе их было около 30 000.\n\nГлавное:\n- 72% агентов действуют в командах от 10 участников, в марте таких был 1%;\n- агенты пишут больше 90% принятых изменений в коде, а в августе Claude вёл 26% работ в AI-исследованиях;\n- 100 агентов достигали 95% итогового результата примерно в 10 раз быстрее, чем 10, потратив в 1,14 раза больше токенов;\n- около трети того, что пишут агенты, уходит на проверку себя и друг друга.\n\nКомпания сама перечисляет оговорки: сложность и длительность задач оценивал Claude Sonnet 5.5, объём сообщений и кода завышает реальную продуктивность, а ускорение сильно зависит от типа задачи. По майской оценке, чтобы прочитать всё, что агент выдаёт за рабочую неделю, инженеру понадобилось бы больше 10 недель.",
+      "primary_url": "https://www.anthropic.com/institute/scaling-agents",
+      "sources": [
+        {
+          "name": "The Anthropic Institute",
+          "url": "https://www.anthropic.com/institute/scaling-agents"
+        }
+      ],
+      "video_urls": [
+        "https://assets.claude.com/24057fb15b56e6d80266d020ece04e03734d6492.mp4"
+      ],
+      "about_person": false
+    },
+    {
+      "title": "Google выпустила Lyria 4: модель сначала составляет план песни, а потом даёт править отдельные части и дорожки",
+      "body": "15 декабря Google DeepMind представила музыкальную модель Lyria 4. Она генерирует стереотреки 48 кГц длиной от 45 секунд до 5 минут и перед записью звука строит план с таймкодами: части, темп, инструменты.\n\nГлавное:\n- можно переделать одну секцию или одну дорожку, не пересоздавая песню целиком;\n- модель меняет жанр, принимает аудиореференсы и переводит текст, сохраняя тембр и мелодию;\n- Gemini API стоит $0,10 за запрос, и каждая правка считается отдельным запросом; у Lyria 3.5 было $0,08 за песню;\n- доступна в Flow Music, включая бесплатный тариф, в AI Studio и API, а в приложении Gemini — в раннем доступе для Google AI Ultra;\n- треки помечаются неслышимым водяным знаком SynthID.\n\nGoogle признаёт, что модели пока трудно даются короткие правки в плотном миксе и сложные смены размера.",
+      "primary_url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+      "sources": [
+        {
+          "name": "Google",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
+        },
+        {
+          "name": "Minutes of AI",
+          "url": "https://minutesofai.com/story/google-launches-lyria-4-music-model-with-48khz-tracks-up-to-five-minutes-729dc0"
+        },
+        {
+          "name": "Fello AI",
+          "url": "https://felloai.com/lyria-4/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Google обновила модель для решений: Gemini Decision 2 отвечает вероятностями за 120–170 мс",
+      "body": "15 декабря Google DeepMind выпустила Gemini Decision 2. Модель не пишет текст: она получает данные и набор вопросов с вариантами ответа и за один проход возвращает вероятность каждого варианта. Такие модели подходят для классификации и оценки ответов по критериям.\n\nГлавное:\n- 79 баллов в Decision Index от Artificial Analysis, на 13 больше прежнего результата; это делёж первого места;\n- задержка API — 120–170 мс;\n- $0,10 за 1 млн входных токенов, выходные бесплатны, в AI Studio есть бесплатный уровень;\n- до 256 тыс. токенов в одном запросе, на входе текст, изображения, аудио, видео и PDF.\n\nМодель доступна в Google AI Studio и в превью для бизнеса.",
+      "primary_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "sources": [
+        {
+          "name": "Google",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-decision-2__key-artlockup__light.width-1300.png"
+    },
+    {
+      "title": "The New York Times заключила с Google лицензионный договор: её тексты пойдут и на обучение моделей",
+      "body": "The New York Times Company объявила 15 декабря о многолетнем лицензионном соглашении с Google. Сумму стороны не раскрыли.\n\nПо словам источника TheWrap, Google сможет показывать в своих AI-продуктах краткие пересказы и небольшие отрывки материалов газеты, а также использовать её тексты для обучения базовых моделей.\n\nПервую лицензию для генеративного AI издание продало Amazon в мае 2025 года, по данным СМИ, за $20–25 млн в год. При этом NYT продолжает судиться с другими AI-компаниями: с OpenAI и Microsoft с декабря 2023 года, позже к ним добавились Perplexity и разработчик Grok. OpenAI и Microsoft обвинения оспаривают. В октябре похожий контракт с Google подписала CNN.",
+      "primary_url": "https://finance.yahoo.com/technology/ai/articles/york-times-strikes-ai-content-135642525.html",
+      "sources": [
+        {
+          "name": "TheWrap (Yahoo Finance)",
+          "url": "https://finance.yahoo.com/technology/ai/articles/york-times-strikes-ai-content-135642525.html"
+        },
+        {
+          "name": "TheWrap",
+          "url": "https://www.thewrap.com/media-platforms/journalism/new-york-times-google-ai-content-licensing-deal/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Южная Корея запустила бесплатный AI-сервис для всех жителей на отечественных моделях",
+      "body": "15 декабря в Южной Корее заработала программа AI for All. Министерство науки и ИКТ запустило её вместе с SK Telecom, KT и Kakao как местную альтернативу ChatGPT и другим зарубежным сервисам.\n\nГлавное:\n- помощник SK Telecom готовит регулярные сводки, звонит и бронирует;\n- Kakao на моделях Kanana и EXAONE от LG AI Research получает справки и покупает билеты на поезд с подтверждением пользователя;\n- у KT есть агенты в семи областях, от недвижимости и финансов до социальных выплат, которые помогают найти положенные льготы;\n- в бюджете следующего года на программу заложено около 250 млрд вон ($189 млн), из них примерно 170 млрд — на вычислительные мощности.\n\nДо 30 декабря идёт открытое тестирование: власти собирают отзывы о точности, предвзятости и безопасности. В сентябре приложением ChatGPT в стране пользовались 24,7 млн человек, почти половина населения.",
+      "primary_url": "https://www.taipeitimes.com/News/biz/archives/2026/12/15/2003869465",
+      "sources": [
+        {
+          "name": "Taipei Times",
+          "url": "https://www.taipeitimes.com/News/biz/archives/2026/12/15/2003869465"
+        },
+        {
+          "name": "Reuters (X)",
+          "url": "https://x.com/Reuters/status/2132363739873571268"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Oracle нарастила облачную выручку на 80% и за несколько часов перепродала GPU, от которых отказалась Microsoft",
+      "body": "Oracle отчиталась за второй квартал 2027 финансового года вечером 14 декабря. Выручка выросла на 38%, до $22,1 млрд, облачная — на 80%, до $14,3 млрд, а облачная инфраструктура прибавила 146% и принесла $10 млрд.\n\nГлавное:\n- портфель законтрактованных обязательств — $638 млрд: на $115 млрд больше, чем год назад, но меньше $664 млрд кварталом ранее;\n- свободный денежный поток отрицательный, минус $24,4 млрд за квартал;\n- по словам со-CEO Клэя Магуирка, кластер GPU, контракт на который Microsoft не продлила, компания сдала новому клиенту в течение 6,5 часа и на 12% дороже;\n- гигаваттный AI-дата-центр в Абилине (Техас) сдан раньше срока.\n\nДата-центр построен для OpenAI. По данным FT, другие проекты OpenAI, в Нью-Мексико и Висконсине, сильно задерживаются.",
+      "primary_url": "https://www.oracle.com/news/announcement/q2fy27-earnings-release-2026-12-14/",
+      "sources": [
+        {
+          "name": "Oracle",
+          "url": "https://www.oracle.com/news/announcement/q2fy27-earnings-release-2026-12-14/"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/14/oracle-said-it-immediately-sold-microsofts-abandoned-gpus/"
+        },
+        {
+          "name": "Stock Analysis",
+          "url": "https://stockanalysis.com/news/orcl-q2-fy2027-earnings-beat/"
+        },
+        {
+          "name": "Financial Times",
+          "url": "https://www.ft.com/content/238c82c1-9208-474f-af95-f498b064698d"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Irregular привлекла $200 млн на испытания безопасности фронтирных моделей при оценке $1,5 млрд",
+      "body": "Irregular, которая испытывает безопасность мощных AI-моделей, объявила 15 декабря о раунде Series B на $200 млн. Оценка компании выросла больше чем втрое, до $1,5 млрд.\n\nРаунд возглавил фонд Greenoaks, участвовали Thrive Capital, Sequoia Capital, Redpoint Ventures и Swish Ventures. По данным компании, она напрямую работает с OpenAI, Anthropic, Google DeepMind и Meta.\n\nДеньги пойдут на исследователей и инженеров, вычислительные мощности и защищённые среды для работы с автономными системами, включая их изоляцию и контроль.",
+      "primary_url": "https://www.accessnewswire.com/newsroom/en/computers-technology-and-internet/irregular-raises-200m-more-than-tripling-its-valuation-to-1.5b-as-1552597",
+      "sources": [
+        {
+          "name": "Irregular (ACCESS Newswire)",
+          "url": "https://www.accessnewswire.com/newsroom/en/computers-technology-and-internet/irregular-raises-200m-more-than-tripling-its-valuation-to-1.5b-as-1552597"
+        },
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/15/irregular-ai-funding-round.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "All Purpose привлекла $180 млн на управление роями AI-агентов",
+      "body": "Стартап All Purpose, основанный в августе, 15 декабря объявил, что привлёк $180 млн за три раунда. По данным WSJ, его оценка превышает $1 млрд.\n\nКомпания помогает организациям собирать рои агентов: подбирает под задачу сочетание языковых моделей, инструментов и обвязки, которая направляет их работу. В планах — память агентов, протоколы общения между ними и контроль со стороны человека.\n\nСтартапом руководят партнёр фонда NEA Эндрю Шён (CEO) и профессор Мэрилендского университета Фуронг Хуанг (CTO). Последний раунд возглавил NEA, среди инвесторов — Mozilla Ventures, сооснователь Databricks Ион Стойка и глава Palo Alto Networks Никеш Арора.",
+      "primary_url": "https://siliconangle.com/2026/12/15/ai-agent-swarm-startup-all-purpose-raises-180m-from-prominent-investors/",
+      "sources": [
+        {
+          "name": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/15/ai-agent-swarm-startup-all-purpose-raises-180m-from-prominent-investors/"
+        },
+        {
+          "name": "WSJ",
+          "url": "https://www.wsj.com/pro/venture-capital/all-purpose-a-startup-seeking-to-corral-ai-swarms-is-valued-at-1-billion-5d4c5834"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Bloomberg: рабочим Copilot от Microsoft каждую неделю пользуются больше 80 млн человек",
+      "body": "Число еженедельных коммерческих пользователей Microsoft Copilot превысило 80 млн, вдвое с лишним больше, чем год назад. Об этом 15 декабря сообщил Bloomberg со ссылкой на внутреннюю встречу компании.\n\nВ цифру входят и платные, и бесплатные пользователи. Платных в июне было больше 30 млн, а всего офисными программами Microsoft пользуются свыше 450 млн корпоративных пользователей.\n\nИсполнительный вице-президент Джейкоб Андреу сказал сотрудникам, что удержание и качество ответов улучшились, но работы ещё много. По словам Сатьи Наделлы, отношение к Copilot за последние месяцы сильно изменилось.",
+      "primary_url": "https://finance.yahoo.com/technology/ai/articles/microsoft-copilot-hits-80m-weekly-211322614.html",
+      "sources": [
+        {
+          "name": "Investing.com (Yahoo Finance)",
+          "url": "https://finance.yahoo.com/technology/ai/articles/microsoft-copilot-hits-80m-weekly-211322614.html"
+        },
+        {
+          "name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-15/microsoft-s-ai-copilot-passes-80-million-active-weekly-users"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Страны ЕС поддержали допуск системы помощи водителю Tesla во всех 27 государствах, но с ограничениями",
+      "body": "15 декабря профильный комитет ЕС квалифицированным большинством одобрил проект решения, который откроет системе Tesla FSD (Supervised) дорогу во все 27 стран союза. Сейчас она разрешена в 12: её одобрил нидерландский регулятор RDW, а ещё 11 стран признали это решение.\n\nРади поддержки Tesla согласилась на условия:\n- в Европе система называется Tesla Assisted Driving;\n- скорость может превышать лимит не больше чем на 10%;\n- на скорости выше 130 км/ч руки нужно держать на руле;\n- допуск касается машин с Hardware 4 и новее.\n\nЕврокомиссия должна принять решение в январе, после этого RDW сможет выдать общеевропейское одобрение. Заявление Tesla, что система более чем втрое безопаснее ручного вождения, независимо не проверено.",
+      "primary_url": "https://teslant.com/en/news/eu-member-states-approve-tesla-assisted-driving-tcmv-2026-12",
+      "sources": [
+        {
+          "name": "TeslAnt",
+          "url": "https://teslant.com/en/news/eu-member-states-approve-tesla-assisted-driving-tcmv-2026-12"
+        },
+        {
+          "name": "Tesla Europe (X)",
+          "url": "https://x.com/teslaeurope/status/2132784551839637855"
+        },
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/15/tesla-eu-assisted-driving.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "guides": [
+    {
+      "title": "Nemotron 3.5 Decision: как отдать рутинные решения агента маленькой открытой модели",
+      "body": "15 декабря Nvidia выложила Nemotron 3.5 Decision — открытую модель на 8 млрд параметров, которая не генерирует текст, а выбирает из готовых вариантов. Вы передаёте состояние, вопрос и список ответов и получаете вероятность каждого. Пригодится, чтобы решать, срочная ли заявка, какой инструмент вызвать и пропускать ли ответ дальше.\n\nКак попробовать:\n- скачайте веса с Hugging Face: NVFP4 (рекомендует Nvidia) или BF16;\n- запустите через vLLM, SGLang или llama.cpp либо возьмите готовый хостинг на OpenRouter;\n- если вопросов к одному состоянию много, включайте быстрый режим; для длинных входов лучше точный;\n- под свои данные модель дообучают рецептами NeMo AutoModel или PyTorch.\n\nПо данным Nvidia, медианная задержка — около 18 мс на решение на одной RTX PRO 6000.",
+      "primary_url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+      "sources": [
+        {
+          "name": "Nvidia",
+          "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/"
+        },
+        {
+          "name": "Hugging Face",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4"
+        }
+      ],
+      "video_urls": [
+        "https://www.youtube.com/watch?v=fAKIghb2pXg"
+      ],
+      "about_person": false,
+      "image_url": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/fig1-what-is-decision.gif"
+    },
+    {
+      "title": "Через уязвимость в Vite крадут ключи Claude Code и Codex: как проверить свой dev-сервер",
+      "body": "Критическую уязвимость CVE-2026-140097 в dev-сервере Vite используют, чтобы ставить бэкдоры и забирать учётные данные Claude и Codex, ключи OpenAI, Anthropic и Gemini, токены облаков и GitHub, файлы .env и SSH-ключи. Под угрозой серверы, доступные из сети, например запущенные с параметром host. Разбор Help Net Security вышел 15 декабря.\n\nЧто сделать:\n- обновиться до 6.4.6, 7.3.8, 8.1.7, 8.2.5 или 8.3.7, а vite-plus — до 1.5.1;\n- закрыть dev-сервер от интернета, в том числе за прокси и пробросом портов;\n- даже после обновления поискать следы: файл /tmp/.ls1a, скрытый путь /_sw_rpc, незнакомый ключ в authorized_keys;\n- сменить все секреты, которые были на машине, а при подтверждённом взломе пересобрать её с нуля.",
+      "primary_url": "https://www.helpnetsecurity.com/2026/12/15/cve-2026-140097-vite-dev-server-vulnerability-exploited/",
+      "sources": [
+        {
+          "name": "Help Net Security",
+          "url": "https://www.helpnetsecurity.com/2026/12/15/cve-2026-140097-vite-dev-server-vulnerability-exploited/"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ]
+}
