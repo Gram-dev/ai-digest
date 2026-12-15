@@ -1,0 +1,438 @@
+{
+  "number": 16,
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T06:37:42+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Главная тема дня — доверенные каналы, которые работают на атакующего. Microsoft описала, как обновление диагностической программы SerDia от производителя двигателей DEUTZ разнесло сборщик паролей более чем на тысячу устройств, а Huntress показала фишинговый набор, который за 18 секунд привязывает к чужой учётке Microsoft 365 свой аутентификатор. Атаки на NemesIIS автоматизировал червь, Trend Micro подтвердила утечку через эту уязвимость, а CISA добавила в KEV ошибки в VMware vCenter и ONLYOFFICE Workspace. В России F6 насчитала больше 2000 телефонов, заражённых NFCGate за осень.",
+  "incidents": [
+    {
+      "title": "SerDia: через обновление диагностики двигателей DEUTZ сборщик паролей попал на тысячу с лишним компьютеров",
+      "body": "Microsoft разобрала атаку на цепочку поставок: злоумышленники взломали сервер deutz-diagnose[.]de, который раздаёт обновления SerDia — программы для диагностики двигателей немецкой компании DEUTZ. Вместе с обновлением на компьютеры попадали скрипты, ярлык и библиотеки. Первые заражения замечены 2 декабря, массовая раздача началась 3 декабря; пострадало больше тысячи устройств в сотнях организаций. Основной домен deutz[.]com, по данным Microsoft, не затронут.\n\nСкрипты закреплялись в общей папке автозагрузки и запускались при следующем входе пользователя. Они собирали пароли и сессии браузеров, данные Windows Credential Manager, SSH-ключи, ключи AWS и токены git. Сборщик переделали и разослали заново семь раз меньше чем за два часа. Microsoft считает, хотя и с невысокой уверенностью, что работал агентный AI-фреймворк, возможно, на основе ARTEX. Компания советует изолировать такие хосты, отключить модуль обновления, сменить учётные данные с чистого устройства и проверить даже те машины, где запуск ещё не зафиксирован.",
+      "primary_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+      "sources": [
+        {
+          "name": "Microsoft Security Blog",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+        },
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/"
+        },
+        {
+          "name": "Field Effect",
+          "url": "https://fieldeffect.com/blog/credential-stealing-vbs-malware-deutz"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/12/image-25.webp",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1195.002",
+            "name": "Compromise Software Supply Chain",
+            "url": "https://attack.mitre.org/techniques/T1195/002/"
+          },
+          {
+            "id": "T1547.001",
+            "name": "Registry Run Keys / Startup Folder",
+            "url": "https://attack.mitre.org/techniques/T1547/001/"
+          },
+          {
+            "id": "T1059.005",
+            "name": "Visual Basic",
+            "url": "https://attack.mitre.org/techniques/T1059/005/"
+          },
+          {
+            "id": "T1555.003",
+            "name": "Credentials from Web Browsers",
+            "url": "https://attack.mitre.org/techniques/T1555/003/"
+          }
+        ],
+        "logs": "- Sysmon 11 / EDR: DeutzUpdateTool.exe или другой модуль обновления создаёт файлы в общей папке Startup; новый каталог в C:\\ProgramData.\n- Sysmon 1: после входа пользователя explorer.exe запускает wscript.exe, а тот — скрытый powershell.exe, cmdkey.exe, reg.exe или rundll32.exe.\n- Прокси и DNS: обращения к домену обновлений SerDia, особенно от wscript.exe и rundll32.exe; POST-запросы с большим объёмом данных.\n- Журналы входа в VPN, облако и git: использование учётных данных с пострадавших машин с новых адресов.",
+        "ioc_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+      }
+    },
+    {
+      "title": "Hostile Harbor: фишинговый набор за 18 секунд добавляет в Microsoft 365 чужой аутентификатор",
+      "body": "Huntress описала набор Hostile Harbor, который автоматизирует захват учётных записей Microsoft 365. Он работает как посредник между жертвой и страницей входа Microsoft: пересылает пароль и запрос MFA через резидентные прокси, поэтому вход выглядит местным, а токен сессии достаётся атакующему. Сразу после этого скрипт регистрирует в учётной записи собственный TOTP-аутентификатор с именем NO_DEVICE.\n\nHuntress насчитала больше 2890 успешных входов, связанных с набором, — это 286 учётных записей в 265 организациях (в СМИ встречается формулировка «2800 аккаунтов», но в отчёте речь о входах). Самая быстрая регистрация аутентификатора заняла около 18 секунд; полный сценарий захвата прошёл в 206 из 256 изученных инцидентов.\n\nГлавный вывод для SOC: одной смены пароля мало. Нужно отозвать сессии, удалить неизвестные методы MFA, проверить правила почтового ящика, а затем вводить устойчивую к фишингу MFA.",
+      "primary_url": "https://www.huntress.com/blog/hostile-harbor-phishing-kit",
+      "sources": [
+        {
+          "name": "Huntress",
+          "url": "https://www.huntress.com/blog/hostile-harbor-phishing-kit"
+        },
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hostile-harbor-phishing-kit-hijacks-microsoft-365-accounts-in-seconds/"
+        },
+        {
+          "name": "WindowsForum",
+          "url": "https://windowsforum.com/news/hostile-harbor-phishing-kit-adds-microsoft-365-authenticators-that-survive-password-resets.457045/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://images.huntress.com/asset/file/cdae15b582fa473e839179a76716c0a0",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1566.002",
+            "name": "Spearphishing Link",
+            "url": "https://attack.mitre.org/techniques/T1566/002/"
+          },
+          {
+            "id": "T1557",
+            "name": "Adversary-in-the-Middle",
+            "url": "https://attack.mitre.org/techniques/T1557/"
+          },
+          {
+            "id": "T1098.005",
+            "name": "Device Registration",
+            "url": "https://attack.mitre.org/techniques/T1098/005/"
+          },
+          {
+            "id": "T1114.002",
+            "name": "Remote Email Collection",
+            "url": "https://attack.mitre.org/techniques/T1114/002/"
+          }
+        ],
+        "logs": "- Entra ID, журнал входов: вход в приложение My Signins из дата-центра, а через секунды — в Account Controls V2; один адрес проходит MFA за нескольких пользователей.\n- Entra ID, журнал аудита: новый метод проверки (программный TOTP, имя NO_DEVICE) через минуты после входа с нового адреса.\n- Entra ID: серия ошибок AADSTS7000229 для незнакомого приложения у многих пользователей — признак рассылки приманок.\n- Exchange Online: правила ящика с именами «.», «..», «...» и события MailItemsAccessed с непривычных адресов.",
+        "ioc_url": "https://www.huntress.com/blog/hostile-harbor-phishing-kit"
+      }
+    },
+    {
+      "title": "NemesIIS: червь Autohunt сам ищет уязвимые серверы, Trend Micro подтвердила утечку",
+      "body": "История с уязвимостью CVE-2026-142748 в ASP.NET получила продолжение. ESET нашла самораспространяющуюся программу NemesIIS Autohunt: она берёт диапазоны адресов по странам, сканирует порты 80 и 443, взламывает уязвимые серверы IIS, ставит загрузчик и докладывает управляющему серверу. В списке целей 74 страны, 34 из них, включая Россию, похоже, в приоритете. Что именно загружается на следующем этапе, ESET не раскрыла.\n\nВ тот же день об утечке сообщила Trend Micro: через эту уязвимость с одного сервера в Японии украли имена, названия компаний, адреса почты, логины и пароли партнёрского портала. Пароли сброшены, входов с украденными данными компания не видит; сколько людей затронуто, не раскрывается. По подсчётам Huntress на 12 декабря, взломано не меньше 3395 серверов в 3066 организациях.",
+      "primary_url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/",
+      "sources": [
+        {
+          "name": "BleepingComputer: червь",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/"
+        },
+        {
+          "name": "BleepingComputer: Trend Micro",
+          "url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/"
+        },
+        {
+          "name": "Daily CyberSecurity",
+          "url": "https://securityonline.info/trend-micro-data-breach-nemesiis/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.bleepstatic.com/content/hl-images/2026/12/15/iisworm.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          },
+          {
+            "id": "T1595.001",
+            "name": "Scanning IP Blocks",
+            "url": "https://attack.mitre.org/techniques/T1595/001/"
+          },
+          {
+            "id": "T1105",
+            "name": "Ingress Tool Transfer",
+            "url": "https://attack.mitre.org/techniques/T1105/"
+          }
+        ],
+        "logs": "- Межсетевой экран / NetFlow: ваш веб-сервер сам открывает сотни соединений к чужим адресам на порты 80 и 443 — признак, что он уже заражён и ищет новые цели.\n- Sysmon 1 / EDR: w3wp.exe запускает cmd.exe, powershell.exe или неизвестный исполняемый файл.\n- DNS и прокси: обращения сервера к сервису списков IP-адресов Ipdeny, который ему по роли не нужен.\n- Журналы IIS: всплеск ошибок и необычные запросы к ASP.NET-приложениям начиная с 8–9 декабря.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Облачный провайдер Biznet Gio в Индонезии больше суток восстанавливается после шифровальщика",
+      "body": "Индонезийский провайдер Biznet Gio Cloud подтвердил, что масштабный сбой вызвал шифровальщик. По данным компании, подозрительную активность заметили утром 14 декабря. CNBC Indonesia пишет, что атака затронула объектное хранилище, два кластера Neo Lite, внутреннее управление серверами, сайт, портал клиентов и инфраструктуру резервного копирования. Компания изолировала системы и ограничила международный трафик.\n\nГлава компании предупредил, что вернуть все данные на 100% может не получиться. Кто атаковал и требовали ли выкуп, не сообщается. Для защитника здесь два урока. Копии должны быть недоступны из той же сети, что и рабочие системы. А если компания держит серверы у провайдера, резерв нужен и за его пределами: снимок в том же облаке не спасёт, когда зашифровано само облако.",
+      "primary_url": "https://www.bloombergtechnoz.com/detail-news/130707/terkonfirmasi-ransomware-serang-biznet-gio-cloud",
+      "sources": [
+        {
+          "name": "Bloomberg Technoz",
+          "url": "https://www.bloombergtechnoz.com/detail-news/130707/terkonfirmasi-ransomware-serang-biznet-gio-cloud"
+        },
+        {
+          "name": "CNBC Indonesia",
+          "url": "https://www.cnbcindonesia.com/tech/20261215133512-37-794352/biznet-gio-cloud-down-2-hari-ceo-akhirnya-ngaku-kena-ransomware"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://images.bloombergtechnoz.com/data/2026/12/image-20261215125427.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1486",
+            "name": "Data Encrypted for Impact",
+            "url": "https://attack.mitre.org/techniques/T1486/"
+          }
+        ],
+        "logs": "- Гипервизор и система управления облаком: массовая остановка виртуальных машин, новые администраторы, вход с непривычных адресов.\n- Система резервного копирования: удаление точек восстановления, отключение заданий, изменение сроков хранения.\n- Хранилище: резкий рост операций записи и переименования, всплеск ошибок чтения.\n- Если вы клиент провайдера: проверьте, какие ключи и пароли хранились на его серверах, и следите за их использованием.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "AI Hulud: вредонос в 400+ репозиториях GitHub срабатывает, когда проект открывают в AI-редакторе",
+      "body": "AIR Research Lab описала новую сборку из семейства Shai-Hulud. Злоумышленники с помощью украденных токенов GitHub добавляли в чужие репозитории файлы настроек для AI-помощников и редакторов. Если разработчик открывал такой проект в Claude Code, Gemini CLI, Cursor или VS Code, запускался загрузчик, который крадёт учётные данные. 7 декабря за 44 минуты файлы попали в 345 репозиториев.\n\nВсего кампания дошла более чем до 400 репозиториев примерно в 50 аккаунтах, причём около трети из них создали сами атакующие. Это охват, а не число подтверждённых краж; файлы-ловушки, по отчёту, нашли примерно в 385 репозиториях. Есть важная деталь для реагирования: на заражённой машине может работать монитор, который следит за токеном и способен повредить данные при его отзыве. Поэтому сначала изолируют компьютер и проверяют его, а уже потом отзывают токены с чистого устройства.",
+      "primary_url": "https://cybersecuritynews.com/ai-hulud-malware/",
+      "sources": [
+        {
+          "name": "Cyber Security News",
+          "url": "https://cybersecuritynews.com/ai-hulud-malware/"
+        },
+        {
+          "name": "AIR Research Lab",
+          "url": "https://www.air.security/blog-posts/ai-hulud"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://cybersecuritynews.com/wp-content/uploads/2026/12/AI-Hulud-Malware-Targets-Claude-Gemini-and-Cursor-Through-400-GitHub-Repositories.webp",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1195.001",
+            "name": "Compromise Software Dependencies and Development Tools",
+            "url": "https://attack.mitre.org/techniques/T1195/001/"
+          },
+          {
+            "id": "T1550.001",
+            "name": "Application Access Token",
+            "url": "https://attack.mitre.org/techniques/T1550/001/"
+          }
+        ],
+        "logs": "- GitHub audit log: за минуты один токен отправляет изменения во много репозиториев; сверяйте время push, а не дату коммита — её легко подделать.\n- Контроль изменений: новые или изменённые .claude/settings.json, задачи VS Code и файлы в .github без ревью.\n- EDR на машинах разработчиков: редактор или AI-агент сразу после открытия проекта запускает node или оболочку.\n- GitHub Actions: неизвестные workflow и запуски, которых команда не планировала.",
+        "ioc_url": "https://cybersecuritynews.com/ai-hulud-malware/"
+      }
+    },
+    {
+      "title": "F6 и RuStore: за осень NFCGate нашли больше чем на 2000 телефонов, а мошенники стали «взламывать» документы в прямом эфире",
+      "body": "F6 и магазин приложений RuStore назвали главные угрозы цифрового мошенничества на 2027 год. По данным F6, с сентября по ноябрь 2026 года заражёнными NFCGate оказались больше 2000 устройств пользователей. Эта программа крадёт деньги с карт через бесконтактную оплату. Ещё около 1000 устройств принадлежали самим мошенникам: через них выводили деньги.\n\nС ноября F6 видит новую схему: жертве показывают «кражу» её документов из кабинета госуслуг в реальном времени — с дипфейками и данными из старых утечек. Осенью нашли и сеть сайтов, которые якобы проверяют сотрудников ведомств по служебному номеру; AI-поисковик ссылался на них как на надёжный источник. По оценке F6, больше 94% атак, из-за которых клиенты банков теряют деньги, строятся на социальной инженерии. Для корпоративного SOC риск в том, что те же телефоны сотрудников хранят рабочую почту и коды MFA.",
+      "primary_url": "https://www.vedomosti.ru/press_releases/2026/12/15/rustore-i-f6-nazvali-glavnie-ugrozi-tsifrovogo-moshennichestva-v-2027-godu",
+      "sources": [
+        {
+          "name": "Ведомости, пресс-релиз RuStore и F6",
+          "url": "https://www.vedomosti.ru/press_releases/2026/12/15/rustore-i-f6-nazvali-glavnie-ugrozi-tsifrovogo-moshennichestva-v-2027-godu"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [],
+        "logs": "- MDM: приложения, установленные не из магазина, и программы с доступом к NFC или службе специальных возможностей на телефонах с корпоративной почтой.\n- Журналы входа: новый телефон или новый метод MFA у сотрудника, который недавно сообщал о «звонке из госуслуг».\n- Прокси: переходы на сайты «проверки сотрудника по номеру удостоверения» и страницы загрузки APK.\n- Обращения в SOC: если сотруднику показали «взлом кабинета», проверьте и рабочие учётные записи, а не только личные.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "«Фактор инсайдера-2026»: почти 40% компаний не занимаются внутренними угрозами системно",
+      "body": "СКБ Контур, «Солар», «Гарда» и RED Security опросили 250 российских компаний о внутренних угрозах. Больше четверти не выделяют на защиту от инсайдеров отдельный бюджет, почти 40% не работают с темой системно, а больше половины готовы усилить меры после крупной утечки или серьёзного инцидента.\n\nОсновной угрозой называют умышленные действия сотрудников (больше 70%) и ошибки персонала (почти 60%); дальше идут уволенные сотрудники (56%), сговор с внешними злоумышленниками (55,2%) и подрядчики (52,6%). Среди критичных каналов утечки — генеративный AI (28,4%) и доступ подрядчиков (27,6%). Регулярно следят за действиями пользователей чаще всего в рознице, но и там это делают лишь 38,5% компаний. Для аналитика L1 это напоминание: легитимная учётка ещё не означает легитимное действие, поэтому алерты на необычное поведение сотрудников нельзя закрывать по привычке.",
+      "primary_url": "https://www.anti-malware.ru/news/2026-12-15-111332/52405",
+      "sources": [
+        {
+          "name": "Anti-Malware.ru",
+          "url": "https://www.anti-malware.ru/news/2026-12-15-111332/52405"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [],
+        "logs": "- Active Directory: вход под учёткой уволенного сотрудника (4624, 4625) и события 4725 и 4726 — вовремя ли её отключили и удалили.\n- Файловые серверы (5145, 4663 при включённом аудите): сотрудник читает в разы больше файлов, чем обычно, или чужие каталоги.\n- DLP и прокси: выгрузка документов в личную почту, облако или AI-сервисы.\n- VPN: подрядчик подключается вне согласованного окна или к системам, которые не входят в его договор.",
+        "ioc_url": ""
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "title": "VMware vCenter: обход аутентификации в службе каталогов попал в KEV",
+      "body": "15 декабря CISA добавила CVE-2026-123903 в каталог уязвимостей, которые уже эксплуатируют. Ошибка находится в VMware Directory Service (vmdir) — службе каталогов vCenter, доступной по LDAP. Атакующий, у которого есть сетевой доступ к vCenter, может пройти проверку без учётных данных. Broadcom выпустила исправления ещё 24 ноября, обходного пути нет, а публичный PoC, по данным Rapid7, уже существует.\n\nКто и как атакует, CISA не уточняет; на исправление ведомствам, по сообщениям СМИ, дали три дня. Риск высокий: vCenter управляет всеми виртуальными машинами, и через него шифровальщик может остановить их разом.",
+      "primary_url": "https://www.rapid7.com/blog/post/etr-cve-2026-123903-critical-vmware-directory-service-authentication-bypass-affects-vcenter/",
+      "sources": [
+        {
+          "name": "Rapid7",
+          "url": "https://www.rapid7.com/blog/post/etr-cve-2026-123903-critical-vmware-directory-service-authentication-bypass-affects-vcenter/"
+        },
+        {
+          "name": "CISA",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "WindowsForum",
+          "url": "https://windowsforum.com/news/cisa-flags-exploited-vmware-vcenter-and-onlyoffice-flaws-patch-and-check-for-compromise.457081/"
+        },
+        {
+          "name": "Ostorlab",
+          "url": "https://blog.ostorlab.co/vmware-vcenter-ldap-sasl-auth-bypass-cve-2026-123903.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-123903",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123903"
+        }
+      ],
+      "cvss": "9.8",
+      "exploited": true,
+      "patch": "Исправлено в vCenter 8.0 U3m, VCF/vSphere Foundation 9.1.2 и 9.0.2.0300, VCF 5.2.5. Для vCenter 7.0 нужно обращаться в поддержку Broadcom.",
+      "detect": "Журнал /var/log/vmware/vmdird/vmdird.log: ошибки SASL при входе под административной учёткой, после которых тот же клиент выполняет привилегированные операции без записи об успешном входе; всплеск ошибок 49. На межсетевом экране — подключения к портам 389 и 636 vCenter не из сети администраторов. В vSphere Client проверить группу Administrators и новые учётки SSO."
+    },
+    {
+      "title": "ONLYOFFICE Workspace: команды на Linux-сервере без входа, первые атаки были ещё в октябре",
+      "body": "Вторая уязвимость, которую CISA добавила в KEV 15 декабря, — CVE-2026-142119 в ONLYOFFICE Workspace. На Linux-серверах, где Community Server работает на Mono (в том числе в Docker), страница входа не проверяет подлинность служебных данных. Поэтому неавторизованный атакующий может выполнять команды от имени сервисной учётной записи.\n\nBarricade Cyber Solutions столкнулась с эксплуатацией в октябре 2026 года, до выхода исправления, и сообщила о ней разработчику. Патч вышел 16 ноября. Если портал доступен из интернета, одного обновления мало: нужно просмотреть журналы как минимум с октября и сменить пароли и токены, которые могла прочитать сервисная учётка.",
+      "primary_url": "https://www.rescana.com/post/onlyoffice-workspace-cve-2026-142119-flaw-exploited-to-run-commands-without-login-update-now",
+      "sources": [
+        {
+          "name": "Rescana",
+          "url": "https://www.rescana.com/post/onlyoffice-workspace-cve-2026-142119-flaw-exploited-to-run-commands-without-login-update-now"
+        },
+        {
+          "name": "CISA",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "WindowsForum",
+          "url": "https://windowsforum.com/news/cisa-flags-exploited-vmware-vcenter-and-onlyoffice-flaws-patch-and-check-for-compromise.457081/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-142119",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142119"
+        }
+      ],
+      "cvss": "9.8",
+      "exploited": true,
+      "patch": "Исправлено в Community Server 12.9.0 (16 ноября 2026 года) и новее. До обновления — убрать портал из интернета или закрыть VPN.",
+      "detect": "Веб-журнал и обратный прокси: серии POST-запросов к /Auth.aspx с ответом 500 без последующего входа. Auditd или EDR: процесс Mono запускает sh, curl, wget или файлы из /tmp. Контроль целостности: новые .aspx, .ashx и .config в /var/www/onlyoffice/. Сеть: долгие исходящие соединения на порт 443, которые не похожи на TLS."
+    },
+    {
+      "title": "Apple закрыла 347 уязвимостей, одну из них раньше эксплуатировали в Chrome",
+      "body": "Apple выпустила десять бюллетеней безопасности на 347 уникальных уязвимостей. Больше всего исправлений получила macOS — 323. Среди них CVE-2026-125350 в библиотеке libxslt: Google закрыла её в Chrome 9 ноября и сообщала об эксплуатации в реальных атаках. Свидетельств атак на пользователей Apple, по данным SecurityWeek, нет.\n\nВ macOS также закрыты серьёзные ошибки удалённого выполнения кода в OpenSSH и CUPS, 20 уязвимостей, которые могли дать права root, и девять обходов Gatekeeper. Отдельно исправлен Xcode: там код мог выполниться, если разработчик клонирует вредоносный репозиторий. Это хороший пример того, как одна ошибка в общей библиотеке затрагивает сразу несколько продуктов.",
+      "primary_url": "https://www.securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple/",
+      "sources": [
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple/"
+        },
+        {
+          "name": "SANS Internet Storm Center",
+          "url": "https://isc.sans.edu/diary/rss/33626"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.securityweek.com/wp-content/uploads/2025/09/Apple-MacBook-iPhone.jpeg",
+      "ids": [
+        {
+          "id": "CVE-2026-125350",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125350"
+        }
+      ],
+      "cvss": "",
+      "exploited": true,
+      "patch": "CVE-2026-125350 исправлена в версиях 27.3 iOS, iPadOS, macOS Golden Gate, visionOS и Safari; в Chrome — 9 ноября.",
+      "detect": "Прямых признаков в журналах Apple не описывает, поэтому начните с инвентаризации: через MDM найдите устройства со старыми версиями системы и Safari, а в EDR — старые версии Chrome. На Mac разработчиков смотрите, не запускает ли Xcode или git оболочку сразу после клонирования репозитория."
+    }
+  ],
+  "tools": [
+    {
+      "title": "Wazuh 5.0: правила на основе Sigma, бесплатная лента угроз и AI-помощник",
+      "body": "15 декабря вышла Wazuh 5.0.0 — крупное обновление открытой SIEM/XDR-платформы. События теперь приводятся к единой схеме Wazuh Common Schema, а правила детекта строятся на Sigma; каждое совпадение превращается в «находку» (finding), из которой видно исходную строку журнала. Правила, индикаторы и данные о CVE по умолчанию обновляются каждый час, есть бесплатная лента.\n\nПоявились управление кейсами с уровнями TLP, поиск по IP, доменам и хэшам, а также AI-помощник, который отвечает на вопросы об агентах и находках в режиме «только чтение» и умеет работать с локальными моделями. Новичку это удобный способ собрать домашнюю лабораторию: правила проходят через этапы черновика и теста, как в настоящем SOC.",
+      "primary_url": "https://wazuh.com/blog/introducing-wazuh-5-0-0/",
+      "sources": [
+        {
+          "name": "Блог Wazuh",
+          "url": "https://wazuh.com/blog/introducing-wazuh-5-0-0/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://wazuh.com/uploads/2026/12/introducing-wazuh-5.0-cover.png"
+    }
+  ],
+  "deep_dive": {
+    "title": "Сработает при следующем входе: как SOC ловит закрепление через автозагрузку",
+    "body": "Атакующему мало один раз запустить программу: после перезагрузки она исчезнет. Поэтому он закрепляется (persistence) — просит Windows запускать её снова. Самый простой способ — автозагрузка, в MITRE ATT&CK это T1547.001.\n\nМест два. Первое — папка Startup: личная в профиле пользователя и общая в C:\\ProgramData. Всё, что в ней лежит, стартует при входе. Второе — ключи реестра Run и RunOnce: в ветке HKCU для одного пользователя, в HKLM для всех. Для личных мест хватает обычных прав, для общих нужны права администратора.\n\nВ атаке на SerDia скрипты положил в общую папку доверенный модуль обновления. Отсюда ловушка: между записью файла и запуском проходит время. Хост выглядит чистым, хотя вредонос уже ждёт следующего входа.\n\nЧто видно в журналах:\n- Sysmon 11 — создан файл в папке Startup;\n- Sysmon 13 — записано значение в ключ Run или RunOnce;\n- Security 4657 — изменено значение реестра, если включён аудит;\n- Sysmon 1 — после входа explorer.exe запускает wscript.exe, powershell.exe или файл из C:\\ProgramData и AppData.\n\nАвтозагрузкой пользуются и мессенджеры, и драйверы, поэтому сам факт записи — ещё не инцидент. Аналитик L1 задаёт четыре вопроса: какой процесс создал запись, что именно запускается (скрипт подозрительнее подписанной программы), откуда (папка с правом записи для всех — плохой знак) и на скольких хостах это есть. Редкая запись на одном компьютере подозрительна, но одинаковый новый скрипт на сотне машин за час может означать атаку через обновление.\n\nПри реагировании сначала сохраняют файл и изолируют хост, затем удаляют запись и проверяют другие места закрепления: службы и задачи планировщика. Увидеть всё сразу помогает утилита Autoruns.",
+    "tags": [
+      "Persistence",
+      "Windows"
+    ],
+    "query": {
+      "lang": "KQL",
+      "code": "DeviceFileEvents\n| where Timestamp > ago(7d)\n| where ActionType in (\"FileCreated\", \"FileRenamed\")\n| where FolderPath contains @\"\\Start Menu\\Programs\\Startup\"\n| extend Ext = tolower(extract(@\"\\.([^.]+)$\", 1, FileName))\n| where Ext in (\"vbs\", \"vbe\", \"js\", \"jse\", \"wsf\", \"hta\", \"ps1\", \"bat\", \"cmd\", \"lnk\", \"exe\")\n| summarize Devices = dcount(DeviceId), FirstSeen = min(Timestamp), Files = make_set(FileName, 10) by InitiatingProcessFileName, Ext\n| order by FirstSeen desc"
+    },
+    "links": [
+      {
+        "name": "MITRE ATT&CK: Registry Run Keys / Startup Folder (T1547.001)",
+        "url": "https://attack.mitre.org/techniques/T1547/001/"
+      },
+      {
+        "name": "Microsoft: разбор атаки через SerDia",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+      },
+      {
+        "name": "Sysinternals Autoruns",
+        "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns"
+      },
+      {
+        "name": "Sysinternals Sysmon: описание событий",
+        "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": "Persistence",
+      "ru": "Закрепление",
+      "definition": "Тактика, с помощью которой атакующий сохраняет доступ после перезагрузки, выхода пользователя или смены пароля. На Windows это автозагрузка, службы и задачи планировщика, в облаке — лишний метод MFA или правило в почтовом ящике.",
+      "tags": [
+        "Тактики",
+        "MITRE ATT&CK"
+      ]
+    },
+    {
+      "term": "Worm",
+      "ru": "Сетевой червь",
+      "definition": "Вредоносная программа, которая распространяется сама: заражённый компьютер ищет следующие уязвимые цели без участия человека. В журналах это видно по серверу, который внезапно начинает сканировать чужие адреса.",
+      "tags": [
+        "Вредоносное ПО",
+        "Сеть"
+      ]
+    },
+    {
+      "term": "Phishing-resistant MFA",
+      "ru": "MFA, устойчивая к фишингу",
+      "definition": "Второй фактор, привязанный к настоящему адресу сайта: ключи FIDO2, passkeys, Windows Hello for Business. На поддельной странице он просто не сработает, в отличие от кода из SMS или приложения, который можно переслать.",
+      "tags": [
+        "Идентификация",
+        "Фишинг"
+      ]
+    }
+  ],
+  "career": [
+    {
+      "title": "Hack The Box: чаще всего специалисты изучают атаки на цепочку поставок и фишинг",
+      "body": "ТАСС пересказал годовой отчёт учебной платформы Hack The Box. Среди тем наступательной безопасности чаще всего изучали компрометацию цепочки поставок (14,4%), фишинг (13,1%) и эксплуатацию уязвимостей в общедоступных приложениях (11%). Интерес сместился от кражи паролей к перехвату сессий: фишинг через код устройства, OAuth-ловушки, кража токенов. Размер выборки и методику статья не приводит.\n\nСпрос понятен: по данным Red Canary, которые приводит ТАСС, на атаки против систем идентификации в 2026 году пришлось 53% инцидентов против 20% годом раньше. Если выбираете, что учить к собеседованию на L1, начните с журналов входа Entra ID и разбора фишинга — сегодняшний сюжет о Hostile Harbor подойдёт как учебный кейс.",
+      "primary_url": "https://tass.ru/ekonomika/28417925",
+      "sources": [
+        {
+          "name": "ТАСС",
+          "url": "https://tass.ru/ekonomika/28417925"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "quiz": {
+    "question": "EDR показывает: модуль обновления подписанной рабочей программы положил файл .vbs в общую папку автозагрузки на 40 компьютерах. Запусков скрипта пока нет. Можно ли закрыть алерт как ложное срабатывание?",
+    "answer": "Нет. Отсутствие запуска ничего не доказывает: файл в папке Startup сработает при следующем входе пользователя. Подпись программы тоже не гарантия — при атаке на цепочку поставок вредонос приходит как раз через доверенное обновление. Нужно сохранить файл и его хэш, посмотреть содержимое в безопасной среде, проверить, появлялся ли такой файл при прошлых обновлениях и что сообщает вендор. Затем найти все хосты с этим файлом и эскалировать на L2 с предложением изолировать их и временно остановить обновление. Если на каком-то компьютере скрипт уже запускался, учётные данные его пользователей считают скомпрометированными и меняют с чистого устройства."
+  }
+}
