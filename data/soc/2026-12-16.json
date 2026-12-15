@@ -3,7 +3,7 @@
   "date": "2026-12-16",
   "generated_at": "2026-12-16T06:37:42+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Главная тема дня — доверенные каналы, которые работают на атакующего. Microsoft описала, как обновление диагностической программы SerDia от производителя двигателей DEUTZ разнесло сборщик паролей более чем на тысячу устройств, а Huntress показала фишинговый набор, который за 18 секунд привязывает к чужой учётке Microsoft 365 свой аутентификатор. Атаки на NemesIIS автоматизировал червь, Trend Micro подтвердила утечку через эту уязвимость, а CISA добавила в KEV ошибки в VMware vCenter и ONLYOFFICE Workspace. В России F6 насчитала больше 2000 телефонов, заражённых NFCGate за осень.",
   "incidents": [
     {
@@ -52,6 +52,11 @@
         ],
         "logs": "- Sysmon 11 / EDR: DeutzUpdateTool.exe или другой модуль обновления создаёт файлы в общей папке Startup; новый каталог в C:\\ProgramData.\n- Sysmon 1: после входа пользователя explorer.exe запускает wscript.exe, а тот — скрытый powershell.exe, cmdkey.exe, reg.exe или rundll32.exe.\n- Прокси и DNS: обращения к домену обновлений SerDia, особенно от wscript.exe и rundll32.exe; POST-запросы с большим объёмом данных.\n- Журналы входа в VPN, облако и git: использование учётных данных с пострадавших машин с новых адресов.",
         "ioc_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+      },
+      "media": {
+        "image": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/12/image-25.webp",
+        "image_page": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+        "video": null
       }
     },
     {
@@ -100,6 +105,11 @@
         ],
         "logs": "- Entra ID, журнал входов: вход в приложение My Signins из дата-центра, а через секунды — в Account Controls V2; один адрес проходит MFA за нескольких пользователей.\n- Entra ID, журнал аудита: новый метод проверки (программный TOTP, имя NO_DEVICE) через минуты после входа с нового адреса.\n- Entra ID: серия ошибок AADSTS7000229 для незнакомого приложения у многих пользователей — признак рассылки приманок.\n- Exchange Online: правила ящика с именами «.», «..», «...» и события MailItemsAccessed с непривычных адресов.",
         "ioc_url": "https://www.huntress.com/blog/hostile-harbor-phishing-kit"
+      },
+      "media": {
+        "image": "https://images.huntress.com/asset/file/cdae15b582fa473e839179a76716c0a0",
+        "image_page": "https://www.huntress.com/blog/hostile-harbor-phishing-kit",
+        "video": null
       }
     },
     {
@@ -143,6 +153,11 @@
         ],
         "logs": "- Межсетевой экран / NetFlow: ваш веб-сервер сам открывает сотни соединений к чужим адресам на порты 80 и 443 — признак, что он уже заражён и ищет новые цели.\n- Sysmon 1 / EDR: w3wp.exe запускает cmd.exe, powershell.exe или неизвестный исполняемый файл.\n- DNS и прокси: обращения сервера к сервису списков IP-адресов Ipdeny, который ему по роли не нужен.\n- Журналы IIS: всплеск ошибок и необычные запросы к ASP.NET-приложениям начиная с 8–9 декабря.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://www.bleepstatic.com/content/hl-images/2026/12/15/iisworm.jpg",
+        "image_page": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/",
+        "video": null
       }
     },
     {
@@ -172,6 +187,11 @@
         ],
         "logs": "- Гипервизор и система управления облаком: массовая остановка виртуальных машин, новые администраторы, вход с непривычных адресов.\n- Система резервного копирования: удаление точек восстановления, отключение заданий, изменение сроков хранения.\n- Хранилище: резкий рост операций записи и переименования, всплеск ошибок чтения.\n- Если вы клиент провайдера: проверьте, какие ключи и пароли хранились на его серверах, и следите за их использованием.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://images.bloombergtechnoz.com/data/2026/12/image-20261215125427.jpg",
+        "image_page": "https://www.bloombergtechnoz.com/detail-news/130707/terkonfirmasi-ransomware-serang-biznet-gio-cloud",
+        "video": null
       }
     },
     {
@@ -206,6 +226,11 @@
         ],
         "logs": "- GitHub audit log: за минуты один токен отправляет изменения во много репозиториев; сверяйте время push, а не дату коммита — её легко подделать.\n- Контроль изменений: новые или изменённые .claude/settings.json, задачи VS Code и файлы в .github без ревью.\n- EDR на машинах разработчиков: редактор или AI-агент сразу после открытия проекта запускает node или оболочку.\n- GitHub Actions: неизвестные workflow и запуски, которых команда не планировала.",
         "ioc_url": "https://cybersecuritynews.com/ai-hulud-malware/"
+      },
+      "media": {
+        "image": "https://cybersecuritynews.com/wp-content/uploads/2026/12/AI-Hulud-Malware-Targets-Claude-Gemini-and-Cursor-Through-400-GitHub-Repositories.webp",
+        "image_page": "https://cybersecuritynews.com/ai-hulud-malware/",
+        "video": null
       }
     },
     {
@@ -224,6 +249,11 @@
         "techniques": [],
         "logs": "- MDM: приложения, установленные не из магазина, и программы с доступом к NFC или службе специальных возможностей на телефонах с корпоративной почтой.\n- Журналы входа: новый телефон или новый метод MFA у сотрудника, который недавно сообщал о «звонке из госуслуг».\n- Прокси: переходы на сайты «проверки сотрудника по номеру удостоверения» и страницы загрузки APK.\n- Обращения в SOC: если сотруднику показали «взлом кабинета», проверьте и рабочие учётные записи, а не только личные.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://sharing.vedomosti.ru/1797325573/vedomosti.ru/press_releases/2026/12/15/rustore-i-f6-nazvali-glavnie-ugrozi-tsifrovogo-moshennichestva-v-2027-godu.jpg",
+        "image_page": "https://www.vedomosti.ru/press_releases/2026/12/15/rustore-i-f6-nazvali-glavnie-ugrozi-tsifrovogo-moshennichestva-v-2027-godu",
+        "video": null
       }
     },
     {
@@ -242,6 +272,11 @@
         "techniques": [],
         "logs": "- Active Directory: вход под учёткой уволенного сотрудника (4624, 4625) и события 4725 и 4726 — вовремя ли её отключили и удалили.\n- Файловые серверы (5145, 4663 при включённом аудите): сотрудник читает в разы больше файлов, чем обычно, или чужие каталоги.\n- DLP и прокси: выгрузка документов в личную почту, облако или AI-сервисы.\n- VPN: подрядчик подключается вне согласованного окна или к системам, которые не входят в его договор.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://www.anti-malware.ru/files/images/source/insider-threat-600x450.png",
+        "image_page": "https://www.anti-malware.ru/news/2026-12-15-111332/52405",
+        "video": null
       }
     }
   ],
@@ -279,7 +314,12 @@
       "cvss": "9.8",
       "exploited": true,
       "patch": "Исправлено в vCenter 8.0 U3m, VCF/vSphere Foundation 9.1.2 и 9.0.2.0300, VCF 5.2.5. Для vCenter 7.0 нужно обращаться в поддержку Broadcom.",
-      "detect": "Журнал /var/log/vmware/vmdird/vmdird.log: ошибки SASL при входе под административной учёткой, после которых тот же клиент выполняет привилегированные операции без записи об успешном входе; всплеск ошибок 49. На межсетевом экране — подключения к портам 389 и 636 vCenter не из сети администраторов. В vSphere Client проверить группу Administrators и новые учётки SSO."
+      "detect": "Журнал /var/log/vmware/vmdird/vmdird.log: ошибки SASL при входе под административной учёткой, после которых тот же клиент выполняет привилегированные операции без записи об успешном входе; всплеск ошибок 49. На межсетевом экране — подключения к портам 389 и 636 vCenter не из сети администраторов. В vSphere Client проверить группу Administrators и новые учётки SSO.",
+      "media": {
+        "image": "https://www.rapid7.com/cdn/images/blt65a432ba319f4043/6846abddaf18306debe6cf4d/ETR.webp",
+        "image_page": "https://www.rapid7.com/blog/post/etr-cve-2026-123903-critical-vmware-directory-service-authentication-bypass-affects-vcenter/",
+        "video": null
+      }
     },
     {
       "title": "ONLYOFFICE Workspace: команды на Linux-сервере без входа, первые атаки были ещё в октябре",
@@ -310,7 +350,12 @@
       "cvss": "9.8",
       "exploited": true,
       "patch": "Исправлено в Community Server 12.9.0 (16 ноября 2026 года) и новее. До обновления — убрать портал из интернета или закрыть VPN.",
-      "detect": "Веб-журнал и обратный прокси: серии POST-запросов к /Auth.aspx с ответом 500 без последующего входа. Auditd или EDR: процесс Mono запускает sh, curl, wget или файлы из /tmp. Контроль целостности: новые .aspx, .ashx и .config в /var/www/onlyoffice/. Сеть: долгие исходящие соединения на порт 443, которые не похожи на TLS."
+      "detect": "Веб-журнал и обратный прокси: серии POST-запросов к /Auth.aspx с ответом 500 без последующего входа. Auditd или EDR: процесс Mono запускает sh, curl, wget или файлы из /tmp. Контроль целостности: новые .aspx, .ashx и .config в /var/www/onlyoffice/. Сеть: долгие исходящие соединения на порт 443, которые не похожи на TLS.",
+      "media": {
+        "image": "https://www.rescana.com/post/img/onlyoffice-workspace-cve-2026-142119-flaw-exploited-to-run-commands-without-login-update-now-cover-v1.png",
+        "image_page": "https://www.rescana.com/post/onlyoffice-workspace-cve-2026-142119-flaw-exploited-to-run-commands-without-login-update-now",
+        "video": null
+      }
     },
     {
       "title": "Apple закрыла 347 уязвимостей, одну из них раньше эксплуатировали в Chrome",
@@ -338,7 +383,12 @@
       "cvss": "",
       "exploited": true,
       "patch": "CVE-2026-125350 исправлена в версиях 27.3 iOS, iPadOS, macOS Golden Gate, visionOS и Safari; в Chrome — 9 ноября.",
-      "detect": "Прямых признаков в журналах Apple не описывает, поэтому начните с инвентаризации: через MDM найдите устройства со старыми версиями системы и Safari, а в EDR — старые версии Chrome. На Mac разработчиков смотрите, не запускает ли Xcode или git оболочку сразу после клонирования репозитория."
+      "detect": "Прямых признаков в журналах Apple не описывает, поэтому начните с инвентаризации: через MDM найдите устройства со старыми версиями системы и Safari, а в EDR — старые версии Chrome. На Mac разработчиков смотрите, не запускает ли Xcode или git оболочку сразу после клонирования репозитория.",
+      "media": {
+        "image": "https://www.securityweek.com/wp-content/uploads/2025/09/Apple-MacBook-iPhone.jpeg",
+        "image_page": "https://www.securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple/",
+        "video": null
+      }
     }
   ],
   "tools": [
@@ -354,7 +404,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://wazuh.com/uploads/2026/12/introducing-wazuh-5.0-cover.png"
+      "image_url": "https://wazuh.com/uploads/2026/12/introducing-wazuh-5.0-cover.png",
+      "media": {
+        "image": "https://wazuh.com/uploads/2026/12/introducing-wazuh-5.0-cover.png",
+        "image_page": "https://wazuh.com/blog/introducing-wazuh-5-0-0/",
+        "video": null
+      }
     }
   ],
   "deep_dive": {
@@ -428,7 +483,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     }
   ],
   "quiz": {
