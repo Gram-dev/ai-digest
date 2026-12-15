@@ -3,7 +3,7 @@
   "date": "2026-12-16",
   "generated_at": "2026-12-16T06:22:01+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Саммит G20 закончился декларацией, по которой каждая страна регулирует AI сама, а OpenAI предложила создать в США федеральное агентство по AI. Nvidia, по данным Reuters, остановила поставки в Китай даже разрешённых чипов, Anthropic, OpenAI и Meta закрыли сеть обманной вербовки на войну, Google выпустила Lyria 4 и договорилась с The New York Times, а Южная Корея запустила бесплатный AI-сервис для всех жителей.",
   "opinions": [
     {
@@ -63,7 +63,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "OpenAI предлагает создать в США федеральное агентство по AI и парный международный орган",
@@ -84,7 +89,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Reuters: Nvidia остановила поставки в Китай чипов, разрешённых экспортными правилами США",
@@ -110,7 +120,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://cdn.mos.cms.futurecdn.net/gR4k9gDGmcAoBw3dKzrfVB-1920-80.png"
+      "image_url": "https://cdn.mos.cms.futurecdn.net/gR4k9gDGmcAoBw3dKzrfVB-1920-80.png",
+      "media": {
+        "image": "https://cdn.mos.cms.futurecdn.net/gR4k9gDGmcAoBw3dKzrfVB-1920-80.png",
+        "image_page": "https://www.tomshardware.com/tech-industry/policy/nvidia-suspends-china-shipments-of-ai-chips-permitted-under-us-export-rules-cancels-planned-rtx-pro-5500-servers-move-comes-amid-heightened-scrutiny-on-firms-china-business",
+        "video": null
+      }
     },
     {
       "title": "Anthropic, OpenAI и Meta закрыли сеть, которая с помощью AI обманом вербовала иностранцев на войну России против Украины",
@@ -127,7 +142,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://assets.claude.com/0e4f1f705b3d2e48f42be98bdf6e572af63647a0.webp",
+        "image_page": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+        "video": null
+      }
     },
     {
       "title": "В Anthropic одновременно работают около 43 тысяч агентов на 5300 сотрудников",
@@ -142,7 +162,17 @@
       "video_urls": [
         "https://assets.claude.com/24057fb15b56e6d80266d020ece04e03734d6492.mp4"
       ],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://assets.claude.com/9341cab71ae66992d47c072afcb355570a4ad140.jpg",
+        "image_page": "https://www.anthropic.com/institute/scaling-agents",
+        "video": {
+          "kind": "file",
+          "url": "https://assets.claude.com/24057fb15b56e6d80266d020ece04e03734d6492.mp4",
+          "mime": "video/mp4",
+          "poster": "https://assets.claude.com/9341cab71ae66992d47c072afcb355570a4ad140.jpg"
+        }
+      }
     },
     {
       "title": "Google выпустила Lyria 4: модель сначала составляет план песни, а потом даёт править отдельные части и дорожки",
@@ -163,7 +193,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/lyria_blog_social-share_16-9.width-1300.png",
+        "image_page": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+        "video": null
+      }
     },
     {
       "title": "Google обновила модель для решений: Gemini Decision 2 отвечает вероятностями за 120–170 мс",
@@ -177,7 +212,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-decision-2__key-artlockup__light.width-1300.png"
+      "image_url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-decision-2__key-artlockup__light.width-1300.png",
+      "media": {
+        "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-decision-2__key-artlockup__light.width-1300.png",
+        "image_page": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+        "video": null
+      }
     },
     {
       "title": "The New York Times заключила с Google лицензионный договор: её тексты пойдут и на обучение моделей",
@@ -194,7 +234,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://s.yimg.com/lo/mysterio/api/087653a5e6bfe774565be483dc643e60e2477b600d87863ddc19c977ce6ba1c7/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fthewrap.com%2F78a753622a557d30fbe767b2ad09ca5b.jpg",
+        "image_page": "https://finance.yahoo.com/technology/ai/articles/york-times-strikes-ai-content-135642525.html",
+        "video": null
+      }
     },
     {
       "title": "Южная Корея запустила бесплатный AI-сервис для всех жителей на отечественных моделях",
@@ -211,7 +256,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://img.taipeitimes.com/images/2026/12/15/P09-261215-313.jpg",
+        "image_page": "https://www.taipeitimes.com/News/biz/archives/2026/12/15/2003869465",
+        "video": null
+      }
     },
     {
       "title": "Oracle нарастила облачную выручку на 80% и за несколько часов перепродала GPU, от которых отказалась Microsoft",
@@ -236,7 +286,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.oracle.com/a/pr/img/q2fy27-1.gif",
+        "image_page": "https://www.oracle.com/news/announcement/q2fy27-earnings-release-2026-12-14/",
+        "video": null
+      }
     },
     {
       "title": "Irregular привлекла $200 млн на испытания безопасности фронтирных моделей при оценке $1,5 млрд",
@@ -253,7 +308,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://storage.googleapis.com/accesswire/featureimages/1552597.jpeg?v=45960e43-74a6-4309-9020-919a16be097f",
+        "image_page": "https://www.accessnewswire.com/newsroom/en/computers-technology-and-internet/irregular-raises-200m-more-than-tripling-its-valuation-to-1.5b-as-1552597",
+        "video": null
+      }
     },
     {
       "title": "All Purpose привлекла $180 млн на управление роями AI-агентов",
@@ -270,7 +330,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://images.siliconangle.com/blogs.dir/1/files/2026/12/All-Purpose.png",
+        "image_page": "https://siliconangle.com/2026/12/15/ai-agent-swarm-startup-all-purpose-raises-180m-from-prominent-investors/",
+        "video": null
+      }
     },
     {
       "title": "Bloomberg: рабочим Copilot от Microsoft каждую неделю пользуются больше 80 млн человек",
@@ -287,7 +352,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Страны ЕС поддержали допуск системы помощи водителю Tesla во всех 27 государствах, но с ограничениями",
@@ -308,7 +378,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://images.teslant.com/article/1790371119298827824.jpg",
+        "image_page": "https://teslant.com/en/news/eu-member-states-approve-tesla-assisted-driving-tcmv-2026-12",
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -330,7 +405,16 @@
         "https://www.youtube.com/watch?v=fAKIghb2pXg"
       ],
       "about_person": false,
-      "image_url": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/fig1-what-is-decision.gif"
+      "image_url": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/fig1-what-is-decision.gif",
+      "media": {
+        "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/12/fig1-what-is-decision.gif",
+        "image_page": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+        "video": {
+          "kind": "youtube",
+          "id": "fAKIghb2pXg",
+          "url": "https://www.youtube.com/watch?v=fAKIghb2pXg"
+        }
+      }
     },
     {
       "title": "Через уязвимость в Vite крадут ключи Claude Code и Codex: как проверить свой dev-сервер",
@@ -347,7 +431,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://img.helpnetsecurity.com/wp-content/uploads/2026/12/15140958/vite-1500.webp",
+        "image_page": "https://www.helpnetsecurity.com/2026/12/15/cve-2026-140097-vite-dev-server-vulnerability-exploited/",
+        "video": null
+      }
     }
   ]
 }
