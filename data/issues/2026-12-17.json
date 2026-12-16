@@ -256,8 +256,8 @@
       "video_urls": [],
       "about_person": false,
       "media": {
-        "image": "https://media.grafa.com/cms/media-149585-638349912736605787-4-1200x675.webp",
-        "image_page": "https://grafa.com/en/news/australia/westpac-plans-12-000-offshore-contractor-cuts-with-ai",
+        "image": null,
+        "image_page": null,
         "video": null
       }
     }
