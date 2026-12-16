@@ -1,0 +1,501 @@
+{
+  "number": 17,
+  "date": "2026-12-17",
+  "generated_at": "2026-12-17T06:30:38+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Главная новость дня — критичная уязвимость в VPN межсетевых экранов Cisco ASA и FTD: её эксплуатируют как минимум с ноября, а CISA за один день внесла в каталог KEV сразу 22 записи, включая эту и обход входа по SAML в SAP NetWeaver. ESET описала вайпер RandReaper, который стирает диски ещё до загрузки Windows, а у двух инженеров Redis угнали учётки GitHub ради секретов сборки. В России F6 и BI.ZONE подвели итоги года: атак шифровальщиков стало на 20% меньше, но крупный бизнес атакуют чаще, а промышленность впервые вышла на первое место по числу расследований.",
+  "incidents": [
+    {
+      "title": "Redis: с двух угнанных учёток GitHub за 15 минут выгружали секреты сборки, под угрозой ключ подписи пакетов",
+      "body": "14 декабря атакующий от имени двух инженеров Redis отправил 27 коммитов в девять репозиториев. Один был пробным, остальные 26 добавляли workflow GitHub Actions, который собирал все доступные секреты и печатал их в журнал в hex-виде: так маскировка GitHub их не узнаёт. Часть workflow вдобавок сохраняла секреты в сам репозиторий. Ветки жили секунды и сразу удалялись.\n\nПо данным StepSecurity, под угрозой оказались ключ AWS, токены Docker Hub и PyPI, приватные ключи GitHub App. У окружения Build в memtier_benchmark не было ни ограничений по веткам, ни обязательной проверки, поэтому из него, вероятно, был доступен ключ подписи пакетов packages.redis.io. Получил ли его атакующий, неизвестно; подменённых пакетов исследователи не нашли. На момент публикаций 16 декабря Redis инцидент не комментировала. Пользователям советуют зафиксировать версии и контрольные суммы пакетов, пока статус ключа не прояснится.",
+      "primary_url": "https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline",
+      "sources": [
+        {
+          "name": "StepSecurity",
+          "url": "https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://cdn.prod.website-files.com/673b71f0790aabf30bd30bf8/6b226fc33241558bce146e3a_6b226dfad3302c956804a132_redis-ci-compromise-cover.png",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1078",
+            "name": "Valid Accounts",
+            "url": "https://attack.mitre.org/techniques/T1078/"
+          },
+          {
+            "id": "T1552",
+            "name": "Unsecured Credentials",
+            "url": "https://attack.mitre.org/techniques/T1552/"
+          },
+          {
+            "id": "T1070",
+            "name": "Indicator Removal",
+            "url": "https://attack.mitre.org/techniques/T1070/"
+          }
+        ],
+        "logs": "- Журнал аудита GitHub: push с новым файлом в .github/workflows, а через несколько секунд удаление ветки; одна учётка меняет много репозиториев за минуты.\n- Журналы запусков Actions: длинные hex- или Base64-строки в выводе, удалённые запуски, обращение к окружениям с секретами из незнакомой ветки.\n- Облако и реестры пакетов: использование ключей CI с адресов, которые не принадлежат раннерам.\n- Выгружайте аудит в SIEM заранее: git-события в GitHub Enterprise Cloud могут храниться всего около семи дней.",
+        "ioc_url": "https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline"
+      }
+    },
+    {
+      "title": "RandReaper: вайпер стирает диски до загрузки Windows и показывает поддельный CHKDSK",
+      "body": "ESET описала вайпер (программу для уничтожения данных), который работает на уровне UEFI, то есть до запуска операционной системы. В марте 2026 года его применили против израильского производителя, связанного с оборонной отраслью. Группу назвали Rusty Boots; ESET лишь предполагает её связь с Ираном и не относит к известным APT.\n\nВайпер перезаписывает случайными данными все диски, включая съёмные, а на экране в это время идёт «проверка CHKDSK». Установщик под видом Outlook должен был подменить загрузчик в системном разделе EFI, но из-за ошибки не нашёл этот раздел. ESET считает, что файлы разложили вручную. Вайпер не подписан, поэтому включённый Secure Boot его остановил бы: обхода этой защиты исследователи не видели. Как атакующие попали в сеть, неизвестно.",
+      "primary_url": "https://www.eset.com/blog/en/research/randreaper-uefi-wiper-targets-israeli-company/",
+      "sources": [
+        {
+          "name": "ESET Research",
+          "url": "https://www.eset.com/blog/en/research/randreaper-uefi-wiper-targets-israeli-company/"
+        },
+        {
+          "name": "Пресс-релиз ESET",
+          "url": "https://www.globenewswire.com/news-release/2026/12/16/3422753/0/en/eset-research-iran-aligned-threat-group-targets-an-israeli-company-with-military-ties.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://web-assets.esetstatic.com/blog/2026/12-26/randreaper/figure-2.png",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1542.003",
+            "name": "Pre-OS Boot: Bootkit",
+            "url": "https://attack.mitre.org/techniques/T1542/003/"
+          },
+          {
+            "id": "T1561.001",
+            "name": "Disk Wipe: Disk Content Wipe",
+            "url": "https://attack.mitre.org/techniques/T1561/001/"
+          },
+          {
+            "id": "T1491.001",
+            "name": "Defacement: Internal Defacement",
+            "url": "https://attack.mitre.org/techniques/T1491/001/"
+          },
+          {
+            "id": "T1082",
+            "name": "System Information Discovery",
+            "url": "https://attack.mitre.org/techniques/T1082/"
+          }
+        ],
+        "logs": "После перезагрузки журналов на хосте уже не будет, поэтому ловить нужно подготовку.\n- Sysmon 11 / EDR: файлы .efi на рабочем столе, в Документах или в корне диска C:; запись в системный раздел EFI не от установщика Windows и не от обновления прошивки.\n- Sysmon 1: «установщик Outlook», запущенный с рабочего стола, без подписи Microsoft; монтирование раздела EFI через mountvol.\n- Sysmon 9 / EDR: прямой доступ неизвестного процесса к физическому диску.\n- Инвентаризация: список машин, где Secure Boot выключен.",
+        "ioc_url": "https://github.com/eset/malware-ioc/tree/master/randreaper"
+      }
+    },
+    {
+      "title": "F6: атак шифровальщиков на российские компании стало на 20% меньше, но крупный бизнес атакуют чаще",
+      "body": "По данным F6, которые приводит «Коммерсантъ», в 2026 году число атак программ-вымогателей и вайперов на российские компании снизилось на 20% — впервые за несколько лет. Падение дал малый и средний бизнес (−30%), а на крупный атак стало на 12% больше. Доля атак ради уничтожения инфраструктуры выросла с 15 до 20%.\n\nГлавное:\n- на выкуп согласились 8% атакованных компаний, части из них удалось снизить сумму на 30–50%;\n- первые требования к крупному бизнесу — от $50 тыс. до $500 тыс., к малому и среднему — от $3 тыс. до $50 тыс.;\n- рекорд года в России — 50 BTC, их группировка Bearlyfy запросила у финансовой компании;\n- чаще всего страдают производство и инжиниринг (20,2%) и ИТ (11,2%).\n\nГруппировки отходят от LockBit 3 Black и Babuk к собственным шифровальщикам, написанным с помощью AI. Значит, детект только по известным образцам будет пропускать всё больше.",
+      "primary_url": "https://www.kommersant.ru/doc/9186811",
+      "sources": [
+        {
+          "name": "Коммерсантъ",
+          "url": "https://www.kommersant.ru/doc/9186811"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1486",
+            "name": "Data Encrypted for Impact",
+            "url": "https://attack.mitre.org/techniques/T1486/"
+          },
+          {
+            "id": "T1485",
+            "name": "Data Destruction",
+            "url": "https://attack.mitre.org/techniques/T1485/"
+          }
+        ],
+        "logs": "Новый шифровальщик сигнатура может не узнать, но поведение перед запуском одно и то же.\n- Sysmon 1 / Security 4688: удаление теневых копий (vssadmin, wmic), отключение восстановления через bcdedit, массовая остановка служб.\n- System 7045 и Security 4698: новые службы и задачи планировщика сразу на многих хостах.\n- Журналы резервного копирования: удаление заданий и копий, вход в консоль с необычной учётки.\n- Файловые серверы: всплеск переименований и записи файлов от одного пользователя.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "BI.ZONE: промышленность впервые стала лидером по числу расследованных инцидентов",
+      "body": "BI.ZONE подвела итоги расследований за 2026 год. На промышленность пришлось 24% случаев, на ИТ-услуги и госсектор — по 13%, на авиацию — 11%, на нефтегаз — 5%.\n\nСамый частый вход — уязвимые сервисы, доступные из интернета: 32% случаев. Компания называет Confluence, SharePoint, GLPI, MikroTik и Redis. Ещё 11% начались с ошибок настройки отечественных ERP-систем. Подбор паролей встречался реже, но показателен: в одном случае атакующие подобрали пароль к BI-платформе и за трое суток выгрузили большой объём данных. Входили и через подрядчиков.\n\nВ 16% расследований участвовала группировка Feral Wolf, которая атакует российские организации шифровальщиками. Эксперты объясняют интерес к заводам высокой ценой простоя и старым оборудованием, которое годами работает с известными уязвимостями.",
+      "primary_url": "https://safe.cnews.ru/news/line/2026-12-16_promyshlennost_vpervye_stala",
+      "sources": [
+        {
+          "name": "CNews",
+          "url": "https://safe.cnews.ru/news/line/2026-12-16_promyshlennost_vpervye_stala"
+        },
+        {
+          "name": "ТАСС",
+          "url": "https://tass.ru/ekonomika/28421611"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          },
+          {
+            "id": "T1110.001",
+            "name": "Password Guessing",
+            "url": "https://attack.mitre.org/techniques/T1110/001/"
+          },
+          {
+            "id": "T1199",
+            "name": "Trusted Relationship",
+            "url": "https://attack.mitre.org/techniques/T1199/"
+          }
+        ],
+        "logs": "- Веб-серверы и WAF перед Confluence, SharePoint и GLPI: необычные POST-запросы, обращения к новым файлам, ошибки 5xx перед успешным ответом.\n- EDR на этих серверах: процесс веб-приложения (java, w3wp.exe, php) запускает cmd.exe, PowerShell или sh.\n- Журналы BI и ERP: серия неудачных входов, затем успех, и после него выгрузка отчётов в нетипичном объёме.\n- VPN подрядчиков: вход в нерабочее время, с нового адреса или к системам вне договора.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Silver Fox впервые заметили в Беларуси: ярлык из Telegram приводит к бэкдору ValleyRAT",
+      "body": "«Лаборатория Касперского» описала кампанию группы Silver Fox, которая раньше работала в основном в Азии и России. Жертве в Telegram присылают архив под видом срочного заказа на закупку. Внутри — ярлык LNK. Он скрыто запускает PowerShell, тот скачивает первый компонент, и после нескольких стадий на компьютер попадает ValleyRAT — троян с полным удалённым доступом.\n\nЧасть модулей загружается через DLL side-loading: рядом с подписанной программой, например компонентом VMware Tools, кладут вредоносную библиотеку. Один модуль прописывается в автозагрузку через реестр, другой внедряет код в rundll32.exe.\n\nБэкдор не стали переделывать под Беларусь: модули для азиатских мессенджеров остались на месте. Аналитики делают вывод, что группа использует готовый набор и меняет только способ доставки.",
+      "primary_url": "https://safe.cnews.ru/news/line/2026-12-16_silver_fox_rasshirila_geografiyu",
+      "sources": [
+        {
+          "name": "CNews",
+          "url": "https://safe.cnews.ru/news/line/2026-12-16_silver_fox_rasshirila_geografiyu"
+        },
+        {
+          "name": "Блог Kaspersky на CISOCLUB",
+          "url": "https://cisoclub.ru/silver-fox-rasshirila-geografiju-kiberatak-do-belarusi"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1566.003",
+            "name": "Spearphishing via Service",
+            "url": "https://attack.mitre.org/techniques/T1566/003/"
+          },
+          {
+            "id": "T1204.002",
+            "name": "Malicious File",
+            "url": "https://attack.mitre.org/techniques/T1204/002/"
+          },
+          {
+            "id": "T1059.001",
+            "name": "PowerShell",
+            "url": "https://attack.mitre.org/techniques/T1059/001/"
+          },
+          {
+            "id": "T1574.001",
+            "name": "DLL",
+            "url": "https://attack.mitre.org/techniques/T1574/001/"
+          },
+          {
+            "id": "T1547.001",
+            "name": "Registry Run Keys / Startup Folder",
+            "url": "https://attack.mitre.org/techniques/T1547/001/"
+          },
+          {
+            "id": "T1055",
+            "name": "Process Injection",
+            "url": "https://attack.mitre.org/techniques/T1055/"
+          }
+        ],
+        "logs": "- Sysmon 1: explorer.exe запускает powershell.exe со скрытым окном сразу после открытия архива из папки загрузок Telegram Desktop.\n- Sysmon 7: vmtoolsd.exe или другая подписанная программа работает не из своего обычного каталога и загружает неподписанную DLL.\n- Sysmon 13: новое значение в ключе Run.\n- Sysmon 3: rundll32.exe без понятных параметров устанавливает исходящие соединения.\n- Почтовый шлюз здесь не поможет: файл приходит через мессенджер, поэтому важен EDR на рабочем месте.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "«Лаборатория Касперского» нашла на Hugging Face AI-модели, которые при загрузке открывают атакующему доступ к компьютеру",
+      "body": "Файлы моделей часто хранят в формате pickle. Это способ сохранить объекты Python, и у него есть опасное свойство: при загрузке файла может выполниться встроенный в него код. Этим и воспользовались. В архиве одной из моделей на Hugging Face нашли скрипт, который подключается к удалённому серверу и передаёт полученные команды в sh на Unix или в PowerShell на Windows. Сама модель, похоже, была пустышкой: меньше 10 тыс. параметров, вероятно случайных.\n\nЕщё pickle прячут в программах, собранных PyInstaller, и используют как загрузчик: одна из цепочек для Linux заканчивалась майнером. С января по ноябрь 2026 года продукты компании сработали на такие файлы больше 7,5 тыс. раз. Совет разработчикам: брать модели в формате safetensors, где хранятся только данные, и проверять любой сторонний pickle.",
+      "primary_url": "https://securelist.com/python-pickle-exploitation/122317/",
+      "sources": [
+        {
+          "name": "Securelist",
+          "url": "https://securelist.com/python-pickle-exploitation/122317/"
+        },
+        {
+          "name": "Anti-Malware.ru",
+          "url": "https://www.anti-malware.ru/news/2026-12-16-111332/52416"
+        },
+        {
+          "name": "CNews",
+          "url": "https://safe.cnews.ru/news/line/2026-12-16_laboratoriya_kasperskogo"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/15205720/pickles1_securelist-featured_1200x600.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1204.002",
+            "name": "Malicious File",
+            "url": "https://attack.mitre.org/techniques/T1204/002/"
+          },
+          {
+            "id": "T1059.006",
+            "name": "Python",
+            "url": "https://attack.mitre.org/techniques/T1059/006/"
+          },
+          {
+            "id": "T1059.004",
+            "name": "Unix Shell",
+            "url": "https://attack.mitre.org/techniques/T1059/004/"
+          },
+          {
+            "id": "T1105",
+            "name": "Ingress Tool Transfer",
+            "url": "https://attack.mitre.org/techniques/T1105/"
+          }
+        ],
+        "logs": "- EDR / Sysmon 1: python.exe порождает powershell.exe или cmd.exe; на Linux в auditd процесс python запускает sh или curl.\n- Sysmon 3 и файрвол: процесс Python держит долгое соединение с внешним адресом на высоком нестандартном порту.\n- Прокси: загрузка архивов моделей с малоизвестных аккаунтов Hugging Face, следом — обращение к незнакомому серверу.\n- Особое внимание рабочим станциям разработчиков и ML-серверам: там лежат ключи от облака и репозиториев.",
+        "ioc_url": "https://securelist.com/python-pickle-exploitation/122317/"
+      }
+    },
+    {
+      "title": "Германия предупреждает владельцев заражённых Android-устройств через сам бэкдор Keenadu",
+      "body": "16 декабря немецкое ведомство по кибербезопасности BSI начало показывать предупреждения прямо на устройствах с бэкдором Keenadu. Трафик между заражёнными устройствами и серверами управления в Германии уже перенаправлен на sinkhole — подконтрольный защитникам сервер. Теперь через этот канал вредоносу отправляют команду вывести баннер. Закрыть его нельзя 15 секунд, повторяется он не чаще раза в 8 часов. Настоящее уведомление не просит ни паролей, ни банковских данных.\n\nKeenadu «Лаборатория Касперского» раскрыла в феврале: его, предположительно, встроили в прошивку дешёвых устройств ещё на этапе сборки. За десять месяцев 2026 года компания насчитала больше 220 тыс. срабатываний. Предупреждение ничего не лечит: нужна чистая прошивка или замена устройства. Операцию одобрил федеральный уполномоченный по защите данных.",
+      "primary_url": "https://thehackernews.com/2026/12/germany-sends-security-alerts-to.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/germany-sends-security-alerts-to.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1474.003",
+            "name": "Compromise Software Supply Chain (Mobile)",
+            "url": "https://attack.mitre.org/techniques/T1474/003/"
+          }
+        ],
+        "logs": "Сброс до заводских настроек не помогает, если вредонос в прошивке, поэтому смотрите на сеть и учёт устройств.\n- DNS и прокси в гостевой и корпоративной Wi-Fi: регулярные обращения Android-устройств к доменам управления из списков BSI и Kaspersky.\n- MDM: дешёвые планшеты и ТВ-приставки без сертификации Google, которых нет в реестре.\n- Письмо от провайдера о заражённом устройстве — это тоже алерт: найдите устройство по времени и внутреннему адресу в журналах NAT.",
+        "ioc_url": "https://securelist.com/keenadu-android-backdoor/118913/"
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "title": "Cisco ASA и FTD: захват межсетевого экрана через VPN без пароля, об атаках известно с ноября",
+      "body": "Переполнение буфера в веб-сервере VPN позволяет удалённо и без входа выполнить код с правами root или перезагрузить устройство. Уязвимы ASA и FTD, где включён SSL VPN или IKEv2 с client services. Cisco узнала об атаках в ноябре. Исправление вышло ещё в сентябре в общем пакете, но отдельный CVE и бюллетень появились только 15 декабря, поэтому многие могли не понять, насколько обновление срочное.\n\n16 декабря CISA добавила уязвимость в KEV вместе с ещё 21 записью; среди них знакомые по прошлым выпускам FortiWeb, Veeam Service Provider Console и IIS2Bleed. Ведомствам США дали на обновление Cisco срок до 19 декабря и потребовали проверить устройства на следы взлома: патч закрывает дыру, но не выгоняет того, кто уже внутри.",
+      "primary_url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html"
+        },
+        {
+          "name": "Бюллетень Cisco",
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV"
+        },
+        {
+          "name": "CISA: 22 новые записи в KEV",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "name": "Cisco: руководство по обнаружению атак на ASA/FTD",
+          "url": "https://sec.cloudapps.cisco.com/security/center/resources/detection_guide_for_continued_attacks"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-131524",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131524"
+        }
+      ],
+      "cvss": "10.0",
+      "exploited": true,
+      "patch": "Обходного пути нет, нужно обновление. Для ASA это 9.20.4.54, 9.22.3.50 или 9.24.10.3: они закрывают и четыре соседние ошибки SSL VPN. Ветки 9.18 и старше, а также 9.23 нужно переводить на более новые. Для FTD часть исправлений вышла как hot fix; точную версию проверьте в Cisco Software Checker.",
+      "detect": "Индикаторов для этой уязвимости Cisco не опубликовала, поэтому ищите косвенные признаки: внезапные перезагрузки, новые локальные учётки, изменения конфигурации и правил AAA без заявки, копирование файлов с устройства. В прошлых атаках на ASA, в кампании ArcaneDoor, атакующие глушили часть syslog-сообщений (302013, 302014, 609002, 710005), так что резкое падение потока логов с файрвола — уже повод для алерта."
+    },
+    {
+      "title": "SAP NetWeaver AS ABAP: система принимает неподписанный SAML-ответ, атакующие входят как DDIC и SAP*",
+      "body": "В проверке входа через SAML 2.0 система при определённых настройках не сверяет подпись в ответе. Достаточно знать имя существующего пользователя, чтобы войти под ним без пароля. SAP закрыла ошибку 10 ноября, а во вторую неделю декабря Onapsis увидела первые атаки.\n\nПо данным Onapsis, запросы автоматизированы: сначала атакующий читает открытые метаданные SAML, затем открывает страницу Fiori и быстро отправляет серию поддельных ответов от имени привилегированных учёток. Публичного эксплойта нет, инструмент атакующие написали сами. 16 декабря CISA добавила уязвимость в KEV. Системы, которые были доступны извне без обновления после 10 ноября, советуют проверить на компрометацию. Как искать такие входы — в разборе дня.",
+      "primary_url": "https://onapsis.com/blog/cve-2026-120017-sap-netweaver-saml-auth-bypass/",
+      "sources": [
+        {
+          "name": "Onapsis",
+          "url": "https://onapsis.com/blog/cve-2026-120017-sap-netweaver-saml-auth-bypass/"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-120017",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120017"
+        }
+      ],
+      "cvss": "10.0",
+      "exploited": true,
+      "patch": "SAP Security Note 3849308 от 10 ноября. Обходного пути нет; если SAML не используется, закройте адреса /sap/saml2/ от интернета.",
+      "detect": "Журналы ICM, Web Dispatcher или обратного прокси: запрос метаданных SAML и сразу за ним серия POST-запросов к адресу приёма SAML-ответов с того же источника. Security Audit Log: вход DDIC, SAP* и других привилегированных учёток через SAML, затем новые пользователи, изменения ролей, необычные вызовы RFC."
+    },
+    {
+      "title": "Citrix NetScaler SVM: первая замеченная атака, возможно, её вёл AI-агент",
+      "body": "О бюллетене Citrix с этой уязвимостью мы писали 12 декабря, теперь появились данные об атаках. SVM — управляющая виртуальная машина на устройствах NetScaler SDX; ошибка позволяет обратиться к ней без входа. 13 декабря на GitHub выложили пример эксплуатации, а 15 декабря Defused Cyber сообщила об атаке на свою приманку (honeypot).\n\nАтакующий провёл в системе около шести часов: разведка, кража конфигурации, проверка исходящих соединений, попытки закрепить удалённый доступ. Компания предполагает, что действовал автономный AI-агент, но доказательств не опубликовала, и независимо это никто не подтвердил. В KEV уязвимости пока нет. Важно: обновление самого ADC или Gateway не исправляет SVM, её обновляют отдельно.",
+      "primary_url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-netscaler-svm-cve-2026-141110-agentic-expl/",
+      "sources": [
+        {
+          "name": "Cloud Security Alliance",
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-netscaler-svm-cve-2026-141110-agentic-expl/"
+        },
+        {
+          "name": "SecurityLab",
+          "url": "https://www.securitylab.ru/news/585639.php"
+        },
+        {
+          "name": "Бюллетень Citrix CTX697390",
+          "url": "https://support.citrix.com/external/article/CTX697390"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-141110",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141110"
+        }
+      ],
+      "cvss": "9.4 (CVSS 4.0)",
+      "exploited": true,
+      "patch": "SVM 14.1-73.64 и 13.1-64.43 или новее. Для 13.0 и старше исправления нет. Доступ к адресу управления SVM оставьте только из выделенной админской сети.",
+      "detect": "Журналы SVM: сеансы администратора без обычного входа и выгрузка конфигурации. Сетевые журналы: обращения к управляющему адресу SVM из пользовательских сетей, VPN или интернета и любые исходящие соединения от него. Если SVM была доступна извне, считайте раскрытыми пароли LDAP и RADIUS, строки SNMP и ключи сертификатов."
+    },
+    {
+      "title": "Oracle24Shell: ошибка 2002 года в Oracle Database даёт выполнить команды без учётной записи",
+      "body": "Исследователь компании Xint нашёл ошибку в компоненте Oracle XML DB, который обрабатывает запросы HTTP и WebDAV. Неправильный заголовок авторизации приводит к записи за границу памяти, и атакующий может выполнять команды от имени системной учётки oracle. Нужно знать имя службы XDB, но в Oracle Database Free оно предсказуемо.\n\nОшибка появилась в версии 9.2.0.1 и дожила до Oracle Database Free 23.26.3.0. На последней версии Free для Linux исследователь показал рабочую атаку, публичного рабочего эксплойта пока нет. Об эксплуатации не сообщалось, но Oracle называет уязвимость легко эксплуатируемой.",
+      "primary_url": "https://bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands",
+      "sources": [
+        {
+          "name": "BleepingComputer",
+          "url": "https://bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands"
+        },
+        {
+          "name": "Xint",
+          "url": "https://xint.io/blog/oracle24shell-remote-code-execution"
+        },
+        {
+          "name": "Бюллетень Oracle, декабрь 2026",
+          "url": "https://www.oracle.com/security-alerts/cspudec2026verbose.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.bleepstatic.com/content/hl-images/2026/10/28/Oracle-headpic.jpg",
+      "ids": [
+        {
+          "id": "CVE-2026-127507",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-127507"
+        }
+      ],
+      "cvss": "9.8",
+      "exploited": false,
+      "patch": "Исправлено в 19.33 и 23.26.4; для ветки 21.x — декабрьское обновление. Пока не обновились, ограничьте доступ к порту 1521 доверенными клиентами и отключите HTTP-доступ к XDB, если он не нужен.",
+      "detect": "Файрвол: обращения к портам 1521 и 8080 сервера СУБД не от серверов приложений. EDR или auditd на сервере: процесс oracle запускает sh, bash, curl или wget. Журнал базы: аварийные завершения процессов сразу после HTTP-запросов к XDB."
+    }
+  ],
+  "tools": [
+    {
+      "title": "Splunk: 13 готовых детектов для Cisco ASA — от отключения логов до копирования файлов с файрвола",
+      "body": "Не новинка, но сегодня особенно к месту: в открытой библиотеке Splunk есть набор Suspicious Cisco Adaptive Security Appliance Activity, последнее обновление — май 2026 года. В нём 13 правил для журналов ASA: отключение или подавление логов, падение объёма ключевых syslog-сообщений, новые локальные учётки, изменение уровня привилегий и политик AAA, запуск захвата пакетов, копирование файлов с устройства, серия разведочных команд.\n\nДаже если у вас другая SIEM, страницы стоит прочитать. В каждом правиле видны сам запрос, источник данных и связь с ATT&CK, а это готовый список того, за чем следить на пограничном устройстве, куда нельзя поставить EDR.",
+      "primary_url": "https://research.splunk.com/stories/suspicious_cisco_adaptive_security_appliance_activity/",
+      "sources": [
+        {
+          "name": "Splunk Threat Research",
+          "url": "https://research.splunk.com/stories/suspicious_cisco_adaptive_security_appliance_activity/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Security Onion 3.5.0: свежие Zeek, Elastic и NetworkMiner в бесплатной платформе для мониторинга",
+      "body": "9 декабря вышла версия 3.5.0 бесплатной платформы Security Onion, которая объединяет анализ сети, журналы и разбор алертов. Обновлены компоненты: Elastic 9.4.10, Zeek 8.0.12, NetworkMiner 3.2, CyberChef 11.6.0; доработан помощник Onion AI из платной редакции Pro.\n\nНовичкам разработчики советуют начать с установки IMPORT: в неё загружают готовый файл PCAP или журнал Windows и разбирают его как настоящий инцидент. Для домашней лаборатории это удобный старт. Ветка 2.4 не поддерживается с 1 октября, а третья версия работает только на Oracle Linux 9.",
+      "primary_url": "https://blog.securityonion.net/2026/12/security-onion-350-now-available.html",
+      "sources": [
+        {
+          "name": "Блог Security Onion",
+          "url": "https://blog.securityonion.net/2026/12/security-onion-350-now-available.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "deep_dive": {
+    "title": "Вход есть, а IdP о нём не знает: как SOC замечает поддельный SAML",
+    "body": "SAML — это способ единого входа. Пользователь вводит пароль один раз у провайдера идентификации (IdP): AD FS, Entra ID, Keycloak. Провайдер выдаёт подписанный документ, SAML assertion: «это Иванов, он прошёл проверку». Приложение (Service Provider, SP) проверяет подпись и пускает. Пароля и второго фактора приложение не видит, оно верит подписи.\n\nОтсюда два способа обмана. Первый — Golden SAML (T1606.002): атакующий крадёт ключ подписи IdP и сам выписывает документы. Подпись настоящая, MFA не нужна. Так действовала APT29 в истории с SolarWinds. Второй — ошибка в приложении, которое подпись не проверяет. Это сегодняшний случай с SAP NetWeaver: ключ красть не пришлось.\n\nСлед в обоих случаях один: приложение записало успешный вход, а IdP ничего не выдавал. Поэтому SOC сравнивает два журнала:\n- приложение: кто вошёл через SAML, когда и с какого адреса;\n- IdP: у AD FS это события 1200 (выдан токен) и 1202 (проверены учётные данные), у Entra ID — журнал входов;\n- контроллер домена: 4769, запрос сервисного билета Kerberos.\n\nВход без пары в журнале IdP — сильный сигнал. Ещё подозрительны слишком долгий срок жизни токена, незнакомый издатель, роли, которых у пользователя нет, и служебные учётки вроде DDIC: они вообще не должны входить через SSO.\n\nЧто делает L1: сверяет часы систем, чтобы не принять сдвиг времени за атаку; ищет выдачу токена за последние минуты; проверяет адрес и действия после входа. Если пары нет, эскалирует сразу. Смена пароля здесь не поможет: нужно завершить сеансы, закрыть уязвимость или дважды подряд сменить сертификат подписи.\n\nЗапрос ниже ищет ранний след атаки на SAP в журнале обратного прокси: чтение метаданных SAML и серию POST-запросов с одного адреса. Порог подберите под свою сеть.",
+    "tags": [
+      "Credential Access",
+      "Идентификация",
+      "SSO"
+    ],
+    "query": {
+      "lang": "SPL",
+      "code": "index=web sourcetype=access_combined uri_path=\"/sap/saml2/sp/*\"\n| eval is_meta=if(uri_path==\"/sap/saml2/sp/metadata\", 1, 0)\n| eval is_acs=if(method==\"POST\" AND like(uri_path, \"/sap/saml2/sp/acs/%\"), 1, 0)\n| bin _time span=10m\n| stats sum(is_meta) AS metadata_reads sum(is_acs) AS saml_posts values(useragent) AS agents BY _time clientip\n| where saml_posts >= 5 OR (metadata_reads > 0 AND saml_posts > 0)\n| sort - saml_posts"
+    },
+    "links": [
+      {
+        "name": "MITRE ATT&CK: Forge Web Credentials: SAML Tokens (T1606.002)",
+        "url": "https://attack.mitre.org/techniques/T1606/002/"
+      },
+      {
+        "name": "MITRE: стратегия обнаружения поддельных SAML-токенов (DET0148)",
+        "url": "https://attack.mitre.org/detectionstrategies/DET0148"
+      },
+      {
+        "name": "Onapsis: разбор CVE-2026-120017 и признаки атаки",
+        "url": "https://onapsis.com/blog/cve-2026-120017-sap-netweaver-saml-auth-bypass/"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": "Wiper",
+      "ru": "Вайпер, программа-уничтожитель",
+      "definition": "Вредоносная программа, которая безвозвратно стирает или портит данные. В отличие от шифровальщика, восстановить их за выкуп нельзя: цель — остановить работу, а не заработать.",
+      "tags": [
+        "Вредоносы",
+        "Impact"
+      ]
+    },
+    {
+      "term": "SAML Assertion",
+      "ru": "SAML-утверждение",
+      "definition": "Подписанный документ, в котором провайдер идентификации сообщает приложению, кто вошёл и какие у него права. Приложение доверяет ему вместо пароля, поэтому проверка подписи критически важна.",
+      "tags": [
+        "Идентификация",
+        "SSO"
+      ]
+    },
+    {
+      "term": "Sinkhole",
+      "ru": "Синкхол, перенаправление трафика",
+      "definition": "Приём защиты, когда обращения заражённых устройств к серверам атакующих перенаправляют на подконтрольный сервер. Вредонос теряет управление, а защитники видят, какие устройства заражены.",
+      "tags": [
+        "Сеть",
+        "Реагирование"
+      ]
+    }
+  ],
+  "career": [],
+  "quiz": {
+    "question": "На пограничный Cisco ASA с включённым SSL VPN сегодня поставили обновление против уязвимости, об атаках на которую известно с ноября. Администратор просит закрыть задачу. Что ответит аналитик SOC?",
+    "answer": "Закрывать рано: обновление устраняет уязвимость, но не удаляет того, кто мог войти раньше. Сначала нужно понять, был ли включён VPN и с какого времени устройство стояло без исправления. Затем проверить журналы за этот период: внезапные перезагрузки, новые локальные учётки, изменения конфигурации и AAA, копирование файлов с устройства, необычные входы в VPN. Отдельно сравнить объём syslog с обычным: провал может означать, что логи глушили. Внутри сети посмотреть соединения от адреса самого файрвола и входы учётных записей, которые на нём хранятся или через него проходят. При любых признаках задачу эскалируют на L2, сохраняют данные с устройства и планируют смену паролей и ключей."
+  }
+}
