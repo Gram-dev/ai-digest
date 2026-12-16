@@ -3,7 +3,7 @@
   "date": "2026-12-17",
   "generated_at": "2026-12-17T06:27:31+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Четыре американских штата потребовали через суд остановить разработку самых мощных моделей у OpenAI, Anthropic, Google и ещё шести компаний, а Google согласилась заплатить рекордный $1 млрд по делу о Gemini, включённом детям по умолчанию. По версии Пекина, Трамп пообещал Си Цзиньпину больше чипов, Google выпустила закрытую модель для киберзащиты Gemini Titanium, Samsung увеличила план вложений в Техасе до $133 млрд, а ByteDance показала модель интерактивных миров.",
   "opinions": [
     {
@@ -51,7 +51,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Пекин: Трамп сказал Си Цзиньпину, что США готовы продавать Китаю больше чипов",
@@ -76,7 +81,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Google заплатит рекордный $1 млрд по делу FTC о Gemini, включённом детям по умолчанию",
@@ -93,7 +103,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Google выпустила Gemini Titanium — модель для киберзащиты, доступную только проверенным партнёрам",
@@ -110,7 +125,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-titanium__blog-cover__16-9.width-1300.png",
+        "image_page": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+        "video": null
+      }
     },
     {
       "title": "Samsung увеличила план вложений в чипы в Техасе с $37 млрд до $133 млрд",
@@ -127,7 +147,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Reuters: Anthropic хочет занять около $17 млрд на покупку чипов Nvidia",
@@ -140,7 +165,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Replit покупает Cline, разработчика открытого агента для программирования",
@@ -157,7 +187,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Cyera привлекла $1 млрд на защиту данных от AI-агентов при оценке $20 млрд",
@@ -174,7 +209,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://cdn.prod.website-files.com/694a42d655201e09edb32d65/6ab2ba123c824ac867040a9d_Cyera-OpenGraph.png",
+        "image_page": "https://www.cyera.com/press-releases/cyera-raises-1-billion-to-deliver-the-intelligent-platform-needed-to-secure-the-agentic-enterprise",
+        "video": null
+      }
     },
     {
       "title": "ByteDance показала Seed-World 1.0 — модель, которая превращает одну картинку в интерактивный мир",
@@ -196,7 +236,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://cms-image.pandaily.com/1/seedworld_157759742f.png"
+      "image_url": "https://cms-image.pandaily.com/1/seedworld_157759742f.png",
+      "media": {
+        "image": "https://cms-image.pandaily.com/1/seedworld_157759742f.png",
+        "image_page": "https://pandaily.com/bytedance-doubao-world-model-seed-world-1-0-preview-interactive-scenes",
+        "video": null
+      }
     },
     {
       "title": "Westpac хочет с помощью AI-агентов забрать часть работы у зарубежных подрядчиков",
@@ -209,7 +254,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://media.grafa.com/cms/media-149585-638349912736605787-4-1200x675.webp",
+        "image_page": "https://grafa.com/en/news/australia/westpac-plans-12-000-offshore-contractor-cuts-with-ai",
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -233,7 +283,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://assets.claude.com/1ea85fa4b321b4534a622c4eb455cd9cdc0c99d9.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
+      "image_url": "https://assets.claude.com/1ea85fa4b321b4534a622c4eb455cd9cdc0c99d9.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop",
+      "media": {
+        "image": "https://assets.claude.com/1ea85fa4b321b4534a622c4eb455cd9cdc0c99d9.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop",
+        "image_page": "https://claude.com/changelog/voice-conversations-in-claude-code",
+        "video": null
+      }
     },
     {
       "title": "QwenPaw-Data 2.0: открытый агент от Alibaba, который сам проводит анализ данных",
@@ -259,7 +314,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://cms-image.pandaily.com/1/qwenpaw_14844fde17.png"
+      "image_url": "https://cms-image.pandaily.com/1/qwenpaw_14844fde17.png",
+      "media": {
+        "image": "https://cms-image.pandaily.com/1/qwenpaw_14844fde17.png",
+        "image_page": "https://pandaily.com/alibaba-open-sources-qwenpaw-data-2-0-enterprise-analytics-agent",
+        "video": null
+      }
     }
   ]
 }
