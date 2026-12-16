@@ -1,0 +1,265 @@
+{
+  "number": 17,
+  "date": "2026-12-17",
+  "generated_at": "2026-12-17T06:27:31+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Четыре американских штата потребовали через суд остановить разработку самых мощных моделей у OpenAI, Anthropic, Google и ещё шести компаний, а Google согласилась заплатить рекордный $1 млрд по делу о Gemini, включённом детям по умолчанию. По версии Пекина, Трамп пообещал Си Цзиньпину больше чипов, Google выпустила закрытую модель для киберзащиты Gemini Titanium, Samsung увеличила план вложений в Техасе до $133 млрд, а ByteDance показала модель интерактивных миров.",
+  "opinions": [
+    {
+      "author": "Питер Нерона",
+      "context": "генеральный прокурор Род-Айленда, об иске четырёх штатов к AI-компаниям",
+      "quote": "Гонка AI создаёт непосредственную опасность для нашего штата и нашего общества, и медлить нельзя.",
+      "url": "https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent"
+    },
+    {
+      "author": "Мэтт Джейкобсон",
+      "context": "директор национальной платформы Сингапура по AI в разработке лекарств, на дискуссии в рамках NeurIPS в Сиднее",
+      "quote": "Пожалуйста, ради всего святого, перестаньте говорить, что мы вылечим все болезни за десять лет.",
+      "url": "https://www.statnews.com/2026/12/16/ai-biology-scientists-find-limits-in-biological-research/"
+    },
+    {
+      "author": "Кристофер Муфарридж",
+      "context": "директор бюро по защите потребителей FTC, о соглашении с Google на $1 млрд",
+      "quote": "Родители, а не технологические компании решают, когда и как их дети пользуются мощными новыми технологиями.",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law"
+    },
+    {
+      "author": "Нейтан Гунан",
+      "context": "финансовый директор австралийского банка Westpac, о возврате работы от подрядчиков внутрь банка с помощью AI-агентов",
+      "quote": "Это, безусловно, станет конкурентным преимуществом в ближайшие 12 месяцев.",
+      "url": "https://grafa.com/en/news/australia/westpac-plans-12-000-offshore-contractor-cuts-with-ai"
+    }
+  ],
+  "news": [
+    {
+      "title": "Четыре штата США подали в суд на девять AI-компаний и требуют остановить выпуск моделей высокого риска",
+      "body": "Генеральные прокуроры Род-Айленда, Кентукки, Нью-Мексико и Нью-Гэмпшира 16 декабря подали иск в федеральный суд Род-Айленда. Ответчики — OpenAI, Anthropic, Google, Meta, SpaceX и китайские Alibaba, DeepSeek, Moonshot AI и Z.ai. Штаты хотят остановить обучение и выпуск новых моделей высокого риска, пока независимые эксперты не подтвердят их безопасность.\n\nГлавное:\n- основания иска: особо опасная деятельность, угроза обществу, халатность и нарушение закона о детской приватности COPPA;\n- истцы просят назначить наблюдателей за счёт компаний, обязать раскрывать инциденты и отдавать на исследования безопасности не меньше 10% вычислений;\n- штрафов штаты не требуют, обычные коммерческие AI-сервисы ограничивать не просят;\n- отдельное ходатайство об ускоренном предварительном запрете касается только пяти американских компаний.\n\nВероятность массовой катастрофы прокуроры оценивают в 10–25%. OpenAI в ответ сослалась на усиленную защиту тестовых сред и независимые проверки. Остальные ответчики, по данным CBS News, сразу не отреагировали.",
+      "primary_url": "https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent",
+      "sources": [
+        {
+          "name": "Генпрокурор Род-Айленда",
+          "url": "https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent"
+        },
+        {
+          "name": "CBS News",
+          "url": "https://www.cbsnews.com/news/states-sue-ai-companies-high-risk-ai-openai-anthropic-google/"
+        },
+        {
+          "name": "Fast Company",
+          "url": "https://www.fastcompany.com/91659238/states-suing-anthropic-openai-meta-spacex-alphabet-over-ai-safety-concerns-what-theyre-demanding"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Пекин: Трамп сказал Си Цзиньпину, что США готовы продавать Китаю больше чипов",
+      "body": "МИД Китая 16 декабря сообщил, что Дональд Трамп на встрече с Си Цзиньпином после саммита G20 заявил о готовности США экспортировать в Китай больше чипов. По версии Пекина, стороны договорились сотрудничать в этой сфере к обоюдной выгоде. О каких чипах речь, не уточняется. Комментария Белого дома в публикации The Hill нет.\n\nКонтекст:\n- накануне Reuters сообщило, что Nvidia приостановила поставки в Китай даже разрешённых моделей;\n- по записям Strider Technologies, переданным CBS News, с июня 2023 по сентябрь 2026 года китайская армия провела больше 300 закупок оборудования Nvidia, и в 64 из них прямо названы чипы под ограничениями;\n- акции Nvidia 16 декабря обновили годовой минимум, $118,25, но закрылись на $123,28 (+3,4%), а AMD подорожала на 9,3%.",
+      "primary_url": "https://www.yahoo.com/news/politics/articles/trump-told-xi-us-willing-160007949.html",
+      "sources": [
+        {
+          "name": "The Hill (Yahoo News)",
+          "url": "https://www.yahoo.com/news/politics/articles/trump-told-xi-us-willing-160007949.html"
+        },
+        {
+          "name": "The Motley Fool",
+          "url": "https://www.fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-nvidia-rises-after-beijing-readout-on-expanded-chip-exports/"
+        },
+        {
+          "name": "AI Weekly",
+          "url": "https://aiweekly.co/ai-news-today/edition/2026-12-16"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/china/nvidia-halts-china-shipments-ai-chips-that-comply-with-us-export-rules-sources-2026-12-15/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Google заплатит рекордный $1 млрд по делу FTC о Gemini, включённом детям по умолчанию",
+      "body": "Федеральная торговая комиссия США (FTC) 16 декабря объявила о соглашении с Google на $1 млрд. Это самое крупное взыскание за нарушение правил детской приватности COPPA. Регулятор утверждает, что компания по умолчанию включила чат-бот Gemini и функцию поиска на его основе детям младше 13 лет, толком не предупредив родителей и школы и не получив согласия.\n\nГлавное:\n- по версии FTC, в мае 2025 года Google открыла чат-бот детям без дополнительной защиты, хотя сотрудники предупреждали о рисках;\n- компания должна удалить данные детей, собранные через Gemini, кроме случаев, когда родители разрешили их хранить или удалением управляет школа;\n- родители получат выключатель Gemini, а дети до 13 лет — поиск без чат-режимов;\n- школам и родителям предложат веб-поиск без чата Gemini, и поднимать за него цену нельзя.\n\nКомиссия одобрила соглашение двумя голосами против нуля, документы поданы в суд Северного округа Калифорнии. По данным Stateline, функции AI от Google уже решили заблокировать школы Лос-Анджелеса, Нью-Йорка, Чикаго и Бостона.",
+      "primary_url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law",
+      "sources": [
+        {
+          "name": "FTC",
+          "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law"
+        },
+        {
+          "name": "Stateline",
+          "url": "https://stateline.org/2026/12/16/google-to-allow-schools-to-opt-out-of-its-ai-features-in-billion-dollar-ftc-settlement/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Google выпустила Gemini Titanium — модель для киберзащиты, доступную только проверенным партнёрам",
+      "body": "Google DeepMind 16 декабря представила Gemini Titanium, свою самую сильную модель для кибербезопасности. Её получают по программе Fairwind Beacon: операторы критической инфраструктуры, правительства стран-союзников и команды, которым разрешено тестировать защиту.\n\nГлавное, по данным компании:\n- цена — $6 за 1 млн входных токенов и $30 за 1 млн выходных;\n- пять внешних исследовательских групп за 48 часов сообщили более чем о 100 уязвимостях нулевого дня;\n- в коде Chrome модель нашла в пять раз больше подтверждённых уязвимостей, чем конкуренты её класса, в том числе 140 неизвестных ранее;\n- в SEC-bench Pro она решает 92,2% задач с первой попытки, в ExploitBench PLUS добивается выполнения кода в Chrome в 63,5% случаев;\n- партнёры могут настраивать ограничения на кибератаки для разрешённых тестов, а защита от помощи с оружием массового поражения остаётся включённой.\n\nВ ближайшие недели модель появится и в агенте CodeMender, который исправляет уязвимости.",
+      "primary_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "sources": [
+        {
+          "name": "Google",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+        },
+        {
+          "name": "AI Weekly",
+          "url": "https://aiweekly.co/alerts/google-debuts-gemini-titanium-cyber-model-on-fairwind-beacon"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Samsung увеличила план вложений в чипы в Техасе с $37 млрд до $133 млрд",
+      "body": "Samsung 16 декабря объявила, что вложит в производство чипов в Техасе до $133 млрд вместо прежних $37 млрд с небольшим. Компания построит ещё три фабрики для техпроцесса 2 нм и тоньше, с мощностями для передовой упаковки.\n\nГлавное:\n- на три новых завода в Тейлоре, по сообщениям СМИ, уйдёт около $75 млрд;\n- массовое производство на первой фабрике в Тейлоре намечено на 2027 год, на второй — на 2030-й, для новых трёх сроки не названы;\n- единственный публично известный заказчик передовых линий — Tesla, контракт на $16,5 млрд действует до 2033 года;\n- корейские СМИ пишут, что базовые кристаллы для памяти HBM там могут заказать AMD и Nvidia, но это не подтверждено.\n\nДнём раньше губернатор Техаса Грег Эбботт сообщил, что TSMC выбрала округ Бразос для комплекса фабрик за $22,6 млрд.",
+      "primary_url": "https://letsdatascience.com/news/samsung-raises-texas-chip-investment-to-133-billion-for-thre-f944e1dc",
+      "sources": [
+        {
+          "name": "Let's Data Science",
+          "url": "https://letsdatascience.com/news/samsung-raises-texas-chip-investment-to-133-billion-for-thre-f944e1dc"
+        },
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/16/samsung-texas-chip-fab-expansion.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Reuters: Anthropic хочет занять около $17 млрд на покупку чипов Nvidia",
+      "body": "Anthropic ведёт переговоры о финансировании примерно на $17 млрд, чтобы купить чипы Nvidia, сообщил 16 декабря Reuters со ссылкой на источник. Среди возможных кредиторов — Blackstone, Apollo Global Management и Goldman Sachs. Сделку, вероятно, закроют уже в новом году. Anthropic от комментариев отказалась.\n\nГлавное:\n- деньги пойдут через платформу, которую Nvidia запустила в августе, чтобы привлечь больше $500 млрд на инфраструктуру со своими чипами;\n- глава Nvidia Дженсен Хуанг говорил, что компания может подстраховать до 25% таких сделок;\n- в октябре банки и Blackstone уже согласились дать Anthropic $63 млрд на чипы и сетевое оборудование Broadcom;\n- одновременно с IPO Anthropic Nvidia купила её акции примерно на $10 млрд.\n\nИнвесторов такие схемы беспокоят: поставщик чипов помогает финансировать собственных покупателей.",
+      "primary_url": "https://www.marketscreener.com/news/anthropic-in-talks-for-17-billion-financing-to-buy-nvidia-chips-source-says-ce7850dcda8df126",
+      "sources": [
+        {
+          "name": "Reuters (MarketScreener)",
+          "url": "https://www.marketscreener.com/news/anthropic-in-talks-for-17-billion-financing-to-buy-nvidia-chips-source-says-ce7850dcda8df126"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Replit покупает Cline, разработчика открытого агента для программирования",
+      "body": "Replit 16 декабря объявила о покупке Cline, своей четвёртой и самой крупной. Сумму компания не раскрыла. The Information со ссылкой на источник пишет, что Replit расплатилась акциями, исходя из последней оценки Cline, около $110 млн.\n\nГлавное:\n- Cline останется открытым под лицензией Apache 2.0, вся команда сразу переходит в Replit;\n- у агента больше 15 млн загрузок и свыше 100 тысяч пользователей в день;\n- среди пользователей называют инженеров Samsung, SAP и Oracle;\n- у самой Replit больше 60 млн пользователей.\n\nСделка нужна Replit для корпоративных клиентов. По словам президента компании Микеле Катасты, вместе с Cline она поможет им внедрять агентов на тех моделях и той инфраструктуре, которые они выберут сами.",
+      "primary_url": "https://mlq.ai/news/replit-buys-open-source-coding-agent-cline-its-largest-acquisition",
+      "sources": [
+        {
+          "name": "MLQ",
+          "url": "https://mlq.ai/news/replit-buys-open-source-coding-agent-cline-its-largest-acquisition"
+        },
+        {
+          "name": "DEV Community",
+          "url": "https://dev.to/hiroki-ii-ai/ai-daily-digest-december-17-2026-deepmind-ships-gemini-titanium-replit-buys-cline-and-samsung-4498"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Cyera привлекла $1 млрд на защиту данных от AI-агентов при оценке $20 млрд",
+      "body": "Cyera 16 декабря сообщила о раунде Series H на $1 млрд. Компанию оценили в $20 млрд, хотя ещё в июне она стоила $12 млрд. Раунд возглавил фонд Cyberstarts, участвовали Accel, Blackstone, Coatue, Goldman Sachs, Sequoia и Temasek.\n\nПлатформа Cyera показывает, к каким данным обращаются агенты, и решает, можно ли конкретному агенту выполнить действие с этими данными. По словам компании, с ней работают 40% из 50 крупнейших корпораций списка Fortune. Деньги пойдут на разработку, выход в новые страны и покупку других компаний.\n\nCyera ссылается на прогноз Gartner: если в 2025 году у средней компании из Fortune 500 было меньше 15 агентов, то в 2028-м их может стать больше 150 тысяч.",
+      "primary_url": "https://www.cyera.com/press-releases/cyera-raises-1-billion-to-deliver-the-intelligent-platform-needed-to-secure-the-agentic-enterprise",
+      "sources": [
+        {
+          "name": "Cyera",
+          "url": "https://www.cyera.com/press-releases/cyera-raises-1-billion-to-deliver-the-intelligent-platform-needed-to-secure-the-agentic-enterprise"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "ByteDance показала Seed-World 1.0 — модель, которая превращает одну картинку в интерактивный мир",
+      "body": "ByteDance 16 декабря представила на конференции Volcano Engine FORCE в Шанхае предварительную версию модели мира Seed-World 1.0. По описанию сцены или одному кадру она строит виртуальный мир со звуком, в котором можно двигаться. Пока доступ дают по приглашениям на платформе Volcano Ark.\n\nГлавное:\n- картинка 720p, 24 кадра в секунду, одна сессия длится до 60 секунд;\n- управление — клавиши W/A/S/D и мышь, сцену можно менять и обычным текстом, например сделать небо темнее;\n- начальное состояние мира хранится на сервере семь дней, запись можно выгрузить в MP4;\n- модель помнит изменения: в демо робот-пылесос убрал листья, и чистый участок остался чистым, когда камера вернулась.\n\nВ тот же день Pandaily написал о двух других китайских новинках: видеомодели ByteDance Seedance 2.6, которая лучше редактирует и продлевает ролики, и модели мира HappyOyster 1.5 от Alibaba, которая держит видео 720p дольше трёх минут.",
+      "primary_url": "https://pandaily.com/bytedance-doubao-world-model-seed-world-1-0-preview-interactive-scenes",
+      "sources": [
+        {
+          "name": "Pandaily",
+          "url": "https://pandaily.com/bytedance-doubao-world-model-seed-world-1-0-preview-interactive-scenes"
+        },
+        {
+          "name": "Pandaily: Seedance 2.6",
+          "url": "https://pandaily.com/bytedance-volcano-engine-seedance-2-6-video-model-editing-extension"
+        },
+        {
+          "name": "Pandaily: HappyOyster 1.5",
+          "url": "https://pandaily.com/alibaba-happyoyster-1-5-world-model-real-time-text-control"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://cms-image.pandaily.com/1/seedworld_157759742f.png"
+    },
+    {
+      "title": "Westpac хочет с помощью AI-агентов забрать часть работы у зарубежных подрядчиков",
+      "body": "Австралийский банк Westpac хочет вернуть в страну часть технической работы и поручить её AI-агентам, сообщило 16 декабря издание Grafa. Сейчас у банка 12 тысяч подрядчиков за рубежом и 5 тысяч в Австралии. Сколько зарубежных мест исчезнет, в публикации не сказано.\n\nГлавное:\n- финансовый директор Нейтан Гунан говорит, что с задачами, для которых раньше требовалось 10–12 человек, теперь справляются трое;\n- сокращать из-за AI сотрудников в Австралии банк, по его словам, не планирует;\n- банк рассчитывает меньше зависеть от Infosys, Genpact и TCS;\n- акции Westpac после новости подешевели на 2,71%.\n\nДругие крупные банки страны пока держат большие офисы в Бангалоре, Ханое и Маниле: у Commonwealth Bank, NAB и ANZ там в сумме 23 тысячи сотрудников.",
+      "primary_url": "https://grafa.com/en/news/australia/westpac-plans-12-000-offshore-contractor-cuts-with-ai",
+      "sources": [
+        {
+          "name": "Grafa",
+          "url": "https://grafa.com/en/news/australia/westpac-plans-12-000-offshore-contractor-cuts-with-ai"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "guides": [
+    {
+      "title": "Голосовой режим в Claude Code: как обсуждать задачу с агентом вслух",
+      "body": "15 декабря Anthropic добавила в Claude Code голосовые разговоры. Вы говорите, агент отвечает голосом, а ваши слова появляются в поле сообщения. Удобно обсуждать план правок или разбирать ошибку, не отрываясь от кода.\n\nКак попробовать:\n- откройте Claude Code в вебе или в приложении для компьютера;\n- запустите сессию, облачную или локальную: голос работает в обеих;\n- нажмите Talk to Claude и говорите.\n\nФункция в бете, она доступна на тарифах Pro, Max, Ultra и Team. О поддержке терминала и телефонов компания пока не объявляла.",
+      "primary_url": "https://claude.com/changelog/voice-conversations-in-claude-code",
+      "sources": [
+        {
+          "name": "Anthropic",
+          "url": "https://claude.com/changelog/voice-conversations-in-claude-code"
+        },
+        {
+          "name": "ClaudeDevs в X",
+          "url": "https://x.com/ClaudeDevs/status/2132951643415367772"
+        },
+        {
+          "name": "The Neuron",
+          "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-16-2026/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://assets.claude.com/1ea85fa4b321b4534a622c4eb455cd9cdc0c99d9.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop"
+    },
+    {
+      "title": "QwenPaw-Data 2.0: открытый агент от Alibaba, который сам проводит анализ данных",
+      "body": "QwenPaw-Data 2.0 берёт на себя весь анализ, а не один запрос: уточняет задачу, согласует определения метрик, собирает данные из разных источников, ищет причины отклонений и пишет отчёт. Отдельный модуль перепроверяет выводы. Pandaily рассказал о релизе 16 декабря, сами пакеты версии 2.0.0 лежат на PyPI с 30 ноября. Лицензия — Apache 2.0.\n\nКак попробовать:\n- поставьте сервис: pip install \"qwenpaw-data-host-core[service]\" uvicorn;\n- задайте токен в переменной QWENPAW_DATA_API_TOKEN и запустите сервис через uvicorn с одним процессом;\n- поставьте веб-консоль: pip install qwenpaw-data-console, и укажите ей адрес сервиса в параметре --host-url;\n- для терминала есть пакет qwenpaw-data-cli с командами run, chat и plan.\n\nНужен Python 3.11 или новее. Консоль рассчитана на локальную работу одного человека, а не на общий сервер.",
+      "primary_url": "https://pandaily.com/alibaba-open-sources-qwenpaw-data-2-0-enterprise-analytics-agent",
+      "sources": [
+        {
+          "name": "Pandaily",
+          "url": "https://pandaily.com/alibaba-open-sources-qwenpaw-data-2-0-enterprise-analytics-agent"
+        },
+        {
+          "name": "PyPI: сервис",
+          "url": "https://pypi.org/project/qwenpaw-data-host-core/"
+        },
+        {
+          "name": "PyPI: консоль",
+          "url": "https://pypi.org/project/qwenpaw-data-console/"
+        },
+        {
+          "name": "GitHub",
+          "url": "https://github.com/agentscope-ai/QwenPaw-Data"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://cms-image.pandaily.com/1/qwenpaw_14844fde17.png"
+    }
+  ]
+}
