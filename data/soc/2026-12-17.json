@@ -3,7 +3,7 @@
   "date": "2026-12-17",
   "generated_at": "2026-12-17T06:30:38+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Главная новость дня — критичная уязвимость в VPN межсетевых экранов Cisco ASA и FTD: её эксплуатируют как минимум с ноября, а CISA за один день внесла в каталог KEV сразу 22 записи, включая эту и обход входа по SAML в SAP NetWeaver. ESET описала вайпер RandReaper, который стирает диски ещё до загрузки Windows, а у двух инженеров Redis угнали учётки GitHub ради секретов сборки. В России F6 и BI.ZONE подвели итоги года: атак шифровальщиков стало на 20% меньше, но крупный бизнес атакуют чаще, а промышленность впервые вышла на первое место по числу расследований.",
   "incidents": [
     {
@@ -43,6 +43,11 @@
         ],
         "logs": "- Журнал аудита GitHub: push с новым файлом в .github/workflows, а через несколько секунд удаление ветки; одна учётка меняет много репозиториев за минуты.\n- Журналы запусков Actions: длинные hex- или Base64-строки в выводе, удалённые запуски, обращение к окружениям с секретами из незнакомой ветки.\n- Облако и реестры пакетов: использование ключей CI с адресов, которые не принадлежат раннерам.\n- Выгружайте аудит в SIEM заранее: git-события в GitHub Enterprise Cloud могут храниться всего около семи дней.",
         "ioc_url": "https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline"
+      },
+      "media": {
+        "image": "https://cdn.prod.website-files.com/673b71f0790aabf30bd30bf8/6b226fc33241558bce146e3a_6b226dfad3302c956804a132_redis-ci-compromise-cover.png",
+        "image_page": "https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline",
+        "video": null
       }
     },
     {
@@ -87,6 +92,11 @@
         ],
         "logs": "После перезагрузки журналов на хосте уже не будет, поэтому ловить нужно подготовку.\n- Sysmon 11 / EDR: файлы .efi на рабочем столе, в Документах или в корне диска C:; запись в системный раздел EFI не от установщика Windows и не от обновления прошивки.\n- Sysmon 1: «установщик Outlook», запущенный с рабочего стола, без подписи Microsoft; монтирование раздела EFI через mountvol.\n- Sysmon 9 / EDR: прямой доступ неизвестного процесса к физическому диску.\n- Инвентаризация: список машин, где Secure Boot выключен.",
         "ioc_url": "https://github.com/eset/malware-ioc/tree/master/randreaper"
+      },
+      "media": {
+        "image": "https://web-assets.esetstatic.com/blog/2026/12-26/randreaper/figure-2.png",
+        "image_page": "https://www.eset.com/blog/en/research/randreaper-uefi-wiper-targets-israeli-company/",
+        "video": null
       }
     },
     {
@@ -116,6 +126,11 @@
         ],
         "logs": "Новый шифровальщик сигнатура может не узнать, но поведение перед запуском одно и то же.\n- Sysmon 1 / Security 4688: удаление теневых копий (vssadmin, wmic), отключение восстановления через bcdedit, массовая остановка служб.\n- System 7045 и Security 4698: новые службы и задачи планировщика сразу на многих хостах.\n- Журналы резервного копирования: удаление заданий и копий, вход в консоль с необычной учётки.\n- Файловые серверы: всплеск переименований и записи файлов от одного пользователя.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     },
     {
@@ -154,6 +169,11 @@
         ],
         "logs": "- Веб-серверы и WAF перед Confluence, SharePoint и GLPI: необычные POST-запросы, обращения к новым файлам, ошибки 5xx перед успешным ответом.\n- EDR на этих серверах: процесс веб-приложения (java, w3wp.exe, php) запускает cmd.exe, PowerShell или sh.\n- Журналы BI и ERP: серия неудачных входов, затем успех, и после него выгрузка отчётов в нетипичном объёме.\n- VPN подрядчиков: вход в нерабочее время, с нового адреса или к системам вне договора.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     },
     {
@@ -207,6 +227,11 @@
         ],
         "logs": "- Sysmon 1: explorer.exe запускает powershell.exe со скрытым окном сразу после открытия архива из папки загрузок Telegram Desktop.\n- Sysmon 7: vmtoolsd.exe или другая подписанная программа работает не из своего обычного каталога и загружает неподписанную DLL.\n- Sysmon 13: новое значение в ключе Run.\n- Sysmon 3: rundll32.exe без понятных параметров устанавливает исходящие соединения.\n- Почтовый шлюз здесь не поможет: файл приходит через мессенджер, поэтому важен EDR на рабочем месте.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     },
     {
@@ -255,6 +280,11 @@
         ],
         "logs": "- EDR / Sysmon 1: python.exe порождает powershell.exe или cmd.exe; на Linux в auditd процесс python запускает sh или curl.\n- Sysmon 3 и файрвол: процесс Python держит долгое соединение с внешним адресом на высоком нестандартном порту.\n- Прокси: загрузка архивов моделей с малоизвестных аккаунтов Hugging Face, следом — обращение к незнакомому серверу.\n- Особое внимание рабочим станциям разработчиков и ML-серверам: там лежат ключи от облака и репозиториев.",
         "ioc_url": "https://securelist.com/python-pickle-exploitation/122317/"
+      },
+      "media": {
+        "image": "https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/12/15205720/pickles1_securelist-featured_1200x600.jpg",
+        "image_page": "https://securelist.com/python-pickle-exploitation/122317/",
+        "video": null
       }
     },
     {
@@ -279,6 +309,11 @@
         ],
         "logs": "Сброс до заводских настроек не помогает, если вредонос в прошивке, поэтому смотрите на сеть и учёт устройств.\n- DNS и прокси в гостевой и корпоративной Wi-Fi: регулярные обращения Android-устройств к доменам управления из списков BSI и Kaspersky.\n- MDM: дешёвые планшеты и ТВ-приставки без сертификации Google, которых нет в реестре.\n- Письмо от провайдера о заражённом устройстве — это тоже алерт: найдите устройство по времени и внутреннему адресу в журналах NAT.",
         "ioc_url": "https://securelist.com/keenadu-android-backdoor/118913/"
+      },
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhMNIKsQhDTBTXvkjeRrwjB1ck4STFE_OFaTrIaBLU7aCP6LmUbb7F663JFcrjZQ4k8kQtqgHadsKnZHjrWo2GLeqrsRrgqanuXoFFTFSwsVEwNT7CHGoHeg6lGQbm_kxalhdK3XKZlGFtaI0S8VYPr4H_CD9el8QjfzqRZSP3fTqtMLUMNBYzQjkl_MIU/s1700-nu-rw-lo-l85-e365/germany-malware.jpg",
+        "image_page": "https://thehackernews.com/2026/12/germany-sends-security-alerts-to.html",
+        "video": null
       }
     }
   ],
@@ -316,7 +351,12 @@
       "cvss": "10.0",
       "exploited": true,
       "patch": "Обходного пути нет, нужно обновление. Для ASA это 9.20.4.54, 9.22.3.50 или 9.24.10.3: они закрывают и четыре соседние ошибки SSL VPN. Ветки 9.18 и старше, а также 9.23 нужно переводить на более новые. Для FTD часть исправлений вышла как hot fix; точную версию проверьте в Cisco Software Checker.",
-      "detect": "Индикаторов для этой уязвимости Cisco не опубликовала, поэтому ищите косвенные признаки: внезапные перезагрузки, новые локальные учётки, изменения конфигурации и правил AAA без заявки, копирование файлов с устройства. В прошлых атаках на ASA, в кампании ArcaneDoor, атакующие глушили часть syslog-сообщений (302013, 302014, 609002, 710005), так что резкое падение потока логов с файрвола — уже повод для алерта."
+      "detect": "Индикаторов для этой уязвимости Cisco не опубликовала, поэтому ищите косвенные признаки: внезапные перезагрузки, новые локальные учётки, изменения конфигурации и правил AAA без заявки, копирование файлов с устройства. В прошлых атаках на ASA, в кампании ArcaneDoor, атакующие глушили часть syslog-сообщений (302013, 302014, 609002, 710005), так что резкое падение потока логов с файрвола — уже повод для алерта.",
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPJc81fzYeD-ugzaWDxjhbMFiuJ2wLTcL_GD7HnYWsJa_X1diFzdxM_tTQce6m9jZPBm51zZkPd7Qe4Nc0mjTaLaCZli3KiKacpwHkGIYyDeBShnReqcq_rkbanqxhBMq8Ik7uoQ2JosX9AgDAxmLLiUcIol3tR9PXtCtZRkN8KfQ8sApOQOaphqIBgek/s1700-nu-rw-lo-l85-e365/cisco-score.jpg",
+        "image_page": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html",
+        "video": null
+      }
     },
     {
       "title": "SAP NetWeaver AS ABAP: система принимает неподписанный SAML-ответ, атакующие входят как DDIC и SAP*",
@@ -343,7 +383,12 @@
       "cvss": "10.0",
       "exploited": true,
       "patch": "SAP Security Note 3849308 от 10 ноября. Обходного пути нет; если SAML не используется, закройте адреса /sap/saml2/ от интернета.",
-      "detect": "Журналы ICM, Web Dispatcher или обратного прокси: запрос метаданных SAML и сразу за ним серия POST-запросов к адресу приёма SAML-ответов с того же источника. Security Audit Log: вход DDIC, SAP* и других привилегированных учёток через SAML, затем новые пользователи, изменения ролей, необычные вызовы RFC."
+      "detect": "Журналы ICM, Web Dispatcher или обратного прокси: запрос метаданных SAML и сразу за ним серия POST-запросов к адресу приёма SAML-ответов с того же источника. Security Audit Log: вход DDIC, SAP* и других привилегированных учёток через SAML, затем новые пользователи, изменения ролей, необычные вызовы RFC.",
+      "media": {
+        "image": "https://onapsis.com/wp-content/uploads/ORL-2.png",
+        "image_page": "https://onapsis.com/blog/cve-2026-120017-sap-netweaver-saml-auth-bypass/",
+        "video": null
+      }
     },
     {
       "title": "Citrix NetScaler SVM: первая замеченная атака, возможно, её вёл AI-агент",
@@ -374,7 +419,12 @@
       "cvss": "9.4 (CVSS 4.0)",
       "exploited": true,
       "patch": "SVM 14.1-73.64 и 13.1-64.43 или новее. Для 13.0 и старше исправления нет. Доступ к адресу управления SVM оставьте только из выделенной админской сети.",
-      "detect": "Журналы SVM: сеансы администратора без обычного входа и выгрузка конфигурации. Сетевые журналы: обращения к управляющему адресу SVM из пользовательских сетей, VPN или интернета и любые исходящие соединения от него. Если SVM была доступна извне, считайте раскрытыми пароли LDAP и RADIUS, строки SNMP и ключи сертификатов."
+      "detect": "Журналы SVM: сеансы администратора без обычного входа и выгрузка конфигурации. Сетевые журналы: обращения к управляющему адресу SVM из пользовательских сетей, VPN или интернета и любые исходящие соединения от него. Если SVM была доступна извне, считайте раскрытыми пароли LDAP и RADIUS, строки SNMP и ключи сертификатов.",
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Oracle24Shell: ошибка 2002 года в Oracle Database даёт выполнить команды без учётной записи",
@@ -406,7 +456,12 @@
       "cvss": "9.8",
       "exploited": false,
       "patch": "Исправлено в 19.33 и 23.26.4; для ветки 21.x — декабрьское обновление. Пока не обновились, ограничьте доступ к порту 1521 доверенными клиентами и отключите HTTP-доступ к XDB, если он не нужен.",
-      "detect": "Файрвол: обращения к портам 1521 и 8080 сервера СУБД не от серверов приложений. EDR или auditd на сервере: процесс oracle запускает sh, bash, curl или wget. Журнал базы: аварийные завершения процессов сразу после HTTP-запросов к XDB."
+      "detect": "Файрвол: обращения к портам 1521 и 8080 сервера СУБД не от серверов приложений. EDR или auditd на сервере: процесс oracle запускает sh, bash, curl или wget. Журнал базы: аварийные завершения процессов сразу после HTTP-запросов к XDB.",
+      "media": {
+        "image": "https://www.bleepstatic.com/content/hl-images/2026/10/28/Oracle-headpic.jpg",
+        "image_page": "https://bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands",
+        "video": null
+      }
     }
   ],
   "tools": [
@@ -421,7 +476,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Security Onion 3.5.0: свежие Zeek, Elastic и NetworkMiner в бесплатной платформе для мониторинга",
@@ -434,7 +494,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg-eX9e4OuRj0IAULHrvwofbEAcIKqlWf8RUmJebHe5ObRQz_DdGWEvCBP88rpLDAGXymLLeVCX3LWEYpwNSJ0EjGJvgvP8mIkK7VG-ucAmpE6jTw5VDiE2o9OeQezVTvqUNlPF-ovh241DRxG15rtY-irW25091fk5im1gRW3FIAMnKtHUWTy9eVij2_c/w1200-h630-p-k-no-nu/51_alerts_play.png",
+        "image_page": "https://blog.securityonion.net/2026/12/security-onion-350-now-available.html",
+        "video": null
+      }
     }
   ],
   "deep_dive": {
