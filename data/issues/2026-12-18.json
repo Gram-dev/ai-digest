@@ -3,7 +3,7 @@
   "date": "2026-12-18",
   "generated_at": "2026-12-18T06:26:29+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Anthropic выложила открытый каталог биологических гипотез, которые нашли агенты Claude, и обещает до $100 млн на их проверку в лабораториях. Micron отчиталась о рекордной выручке $63,6 млрд, акции чипмейкеров в тот же день резко выросли (Nvidia — почти на 12%), а министр торговли США Говард Латник на слушаниях в Сенате пообещал правило, по которому контрабандные чипы в Китае будут отключаться. Mistral выпустила две открытые модели, Physical Intelligence показала робомодель π1, Tencent — Hy Image3.5, а на SpaceXAI подали иск из-за ответов Grok.",
   "opinions": [
     {
@@ -51,7 +51,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://conjectures.claude.com/link-images/site-2.jpg",
+        "image_page": "https://conjectures.claude.com/",
+        "video": null
+      }
     },
     {
       "title": "Латник пообещал правило, по которому чипы, тайно ввезённые в Китай, будут отключаться",
@@ -72,7 +77,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Micron отчиталась о рекордной выручке $63,6 млрд, а Nvidia за день подорожала почти на 12%",
@@ -89,7 +99,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Mistral выпустила открытые модели Mistral Nano и Mistral Flash 5",
@@ -102,7 +117,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://techcrunch.com/wp-content/uploads/2026/03/GettyImages-2264771189.jpg?resize=1200,800",
+        "image_page": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
+        "video": null
+      }
     },
     {
       "title": "Physical Intelligence показала робомодель π1, которая выполняет задачи длиной почти семь минут",
@@ -120,7 +140,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/Pi-1-Robot-Cutting-1200x675.png"
+      "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/Pi-1-Robot-Cutting-1200x675.png",
+      "media": {
+        "image": "https://the-decoder.com/wp-content/uploads/2026/12/Pi-1-Robot-Cutting-1200x675.png",
+        "image_page": "https://the-decoder.com/physical-intelligence-reveals-new-robotic-model-%CF%801-hitting-a-nearly-seven-minute-task-horizon/",
+        "video": null
+      }
     },
     {
       "title": "Claude научился выполнять задачи по голосовой команде, а в десктопном приложении появилась диктовка",
@@ -137,7 +162,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://techcrunch.com/wp-content/uploads/2026/12/Claude_Voice_Work.jpeg?resize=1200,675",
+        "image_page": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
+        "video": null
+      }
     },
     {
       "title": "Meta открыла разработчикам голосовую модель Muse Realtime Voice",
@@ -158,7 +188,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://research.meta.ai/articles/muse-realtime-voice/social/muse-realtime-voice-social-v2.webp",
+        "image_page": "https://research.meta.ai/blog/muse-realtime-voice",
+        "video": null
+      }
     },
     {
       "title": "OpenAI показала, как GPT-6 Cyber подстраивает эксплойт под состояние памяти цели прямо во время атаки",
@@ -179,7 +214,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://images.ctfassets.net/kftzwdyauwt9/6d9tdxmDBdbL2DutOYBSfU/3283c238f891d74f56a0124f12097157/dynamic-weird-machine-programming-social.png?w=1600&h=900&fit=fill",
+        "image_page": "https://openai.com/index/dynamic-weird-machine-programming/",
+        "video": null
+      }
     },
     {
       "title": "Mercor признала, что часть клиентов приостановила проекты после инцидента безопасности",
@@ -192,7 +232,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://techcrunch.com/wp-content/uploads/2026/12/mercor.jpg?resize=1200,800",
+        "image_page": "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/",
+        "video": null
+      }
     },
     {
       "title": "Семья погибшего подала иск к SpaceXAI: по версии истцов, Grok поощрял ставки и давал опасные ответы о суициде",
@@ -205,7 +250,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Tencent выпустила финальную версию Hy Image3.5 для генерации картинок в агентных сценариях",
@@ -219,7 +269,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://cms-image.pandaily.com/1/hy_image_3_5_397e63060c.png"
+      "image_url": "https://cms-image.pandaily.com/1/hy_image_3_5_397e63060c.png",
+      "media": {
+        "image": "https://cms-image.pandaily.com/1/hy_image_3_5_397e63060c.png",
+        "image_page": "https://pandaily.com/tencent-hunyuan-hy-image-3-5-agentic-image-generation",
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -238,7 +293,17 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://assets.lovable.dev/content/marketing/social/lovable-social-preview-fe2fea6c.jpg",
+        "image_page": "https://lovable.dev/mobile-apps",
+        "video": {
+          "kind": "file",
+          "url": "https://assets.lovable.dev/content/marketing/social/lovable-social-preview-59c0ca92.mp4",
+          "mime": "video/mp4",
+          "poster": "https://assets.lovable.dev/content/marketing/social/lovable-social-preview-fe2fea6c.jpg"
+        }
+      }
     },
     {
       "title": "GCPU: открытая «операционная система» для агентов, которая целиком работает внутри GPU",
@@ -255,7 +320,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://opengraph.githubassets.com/fed63785f9497d31d0406afff56cbb39a8b4e4551d9941fee6086cff4ef76aae/Generated-Computers/GCPU",
+        "image_page": "https://github.com/Generated-Computers/GCPU",
+        "video": null
+      }
     }
   ]
 }
