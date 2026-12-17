@@ -3,7 +3,7 @@
   "date": "2026-12-18",
   "generated_at": "2026-12-18T06:22:01+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Волна атак через уязвимость NemesIIS в серверах IIS дошла до Минюста США: по данным Gambit Security, взломщики с AI-фреймворком ARTEX выгрузили файлы системы экстренного оповещения сотрудников, а Unit 42 нашла тот же ARTEX у вымогателей Inception. Microsoft подтвердила атаки через IIS2Bleed, а первая атака на ловушку FortiWeb пришла через два часа после её запуска. В России хостинг AdminVPS сообщил, что через модуль установки SSH-ключей атакующий добавлял свой ключ на VPS клиентов, — это третий взломанный хостинг за два месяца.",
   "incidents": [
     {
@@ -46,6 +46,11 @@
         ],
         "logs": "- Журналы IIS (W3SVC): POST-запросы без аутентификации к редким .aspx/.axd, ответы 500 сериями, необычные User-Agent.\n- Sysmon 1 / Security 4688: w3wp.exe запускает cmd.exe, powershell.exe или whoami.\n- Sysmon 11: новые .aspx/.ashx в каталогах сайта.\n- Доступ к web.config и чтение строк подключения к БД процессом, который обычно этого не делает.",
         "ioc_url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis"
+      },
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhEnnE3VvH4Yt7-WCjIAVqwZ6T3Icwt2YtA_UTmLp-SSQZGBy2e8bpgphQNjvAvkKD2ILV1dlk2TEpthB24ONd1ubFVThhb_Gke2PV5EYHt0QN0_NjoNVf7YRw-cq75JaNuCA-l5qi2vlZ2CZOTCvCfu12Xf1SM0lDkh0z8LhhZz2RizHi9tqPZ-aPHDcU/s1700-nu-rw-lo-l85-e365/usdept.jpg",
+        "image_page": "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html",
+        "video": null
       }
     },
     {
@@ -93,6 +98,11 @@
         ],
         "logs": "- /var/log/auth.log или journalctl -u ssh: «Accepted publickey» с незнакомым отпечатком ключа или с адресов, которых нет в списке администраторов.\n- auditd: запись в ~/.ssh/authorized_keys и /root/.ssh/ не от ваших систем управления конфигурацией.\n- Сверка authorized_keys с эталоном; новые задания cron, службы systemd и правила firewall после даты инцидента.",
         "ioc_url": "https://adminvps.ru/blog/vnimanie-vazhnoe-uvedomlenie-o-bezopasnosti-vashih-vps/"
+      },
+      "media": {
+        "image": "https://adminvps.ru/blog/wp-content/uploads/2017/10/servery-art-prew-scaled.webp",
+        "image_page": "https://adminvps.ru/blog/vnimanie-vazhnoe-uvedomlenie-o-bezopasnosti-vashih-vps/",
+        "video": null
       }
     },
     {
@@ -131,6 +141,11 @@
         ],
         "logs": "- Тикеты службы поддержки: сброс пароля или MFA по телефону, особенно вне рабочего времени и для привилегированных учёток.\n- IdP (Entra ID, Okta): регистрация нового метода MFA и вход с нового устройства сразу после сброса.\n- WAF и API-шлюз: сотни запросов к разным путям API с одного адреса за минуты, всплеск ответов 401/404.",
         "ioc_url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel"
+      },
+      "media": {
+        "image": "https://opengraph.githubassets.com/c998c269baf81c74b12ea3b62d1961a5eb58286180a8b28fc82e26b05a399c19/PaloAltoNetworks/Unit42-timely-threat-intel",
+        "image_page": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel",
+        "video": null
       }
     },
     {
@@ -169,6 +184,11 @@
         ],
         "logs": "- Почтовый шлюз: ссылка во втором-третьем письме длинной переписки с внешним адресом, который раньше не писал в компанию.\n- Entra ID SigninLogs: успешный вход, а затем та же сессия с другого IP или ASN; регистрация нового метода MFA.\n- Exchange Online: новые правила пересылки и скрытия писем после подозрительного входа.",
         "ioc_url": "https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing"
+      },
+      "media": {
+        "image": "https://www.proofpoint.com/sites/default/files/styles/metatag/public/protect-series-imgs/pfpt-dubai-city-img.png.webp?itok=TTejXqbp",
+        "image_page": "https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing",
+        "video": null
       }
     },
     {
@@ -206,6 +226,11 @@
         ],
         "logs": "- Журналы SaaS-подрядчика (если доступны через API): массовое создание сессий или ссылок с одной учётки клиента, выгрузка множества записей подряд.\n- CASB и прокси: необычно большие объёмы скачивания из сервиса проверки документов.\n- Почта и колл-центр: всплеск фишинга «от Booking» к клиентам после утечки — сигнал, что данные уже используют.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://www.au10tix.com/wp-content/uploads/2026/04/Copy-of-WELCOME-1400-x-700-px-9.png",
+        "image_page": "https://www.au10tix.com/blog/security-incident-update/",
+        "video": null
       }
     },
     {
@@ -244,6 +269,11 @@
         ],
         "logs": "- Пакетные менеджеры на серверах: ошибки проверки подписи репозитория Redis после смены ключа — их нельзя «чинить» отключением проверки.\n- Журнал аудита GitHub: новые файлы в .github/workflows и быстро удалённые ветки.\n- Облачные журналы (CloudTrail и аналоги): чтение резервных копий учётками CI или из незнакомых сетей.",
         "ioc_url": "https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline"
+      },
+      "media": {
+        "image": "https://cdn.sanity.io/images/sy1jschh/production/bda4a9c6461b0d88c3f1e02386debdc8627e0725-1200x628.png?w=1200&h=630&fit=crop",
+        "image_page": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+        "video": null
       }
     }
   ],
@@ -273,7 +303,12 @@
       "cvss": "7.5",
       "exploited": true,
       "patch": "Исправлено в декабрьском обновлении Windows (Patch Tuesday). Если обновить нельзя, временно отключите HTTP/2 и HTTP/3 в HTTP.sys; после атаки замените machineKey и другие секреты из конфигурации.",
-      "detect": "В журналах IIS ищите запросы с заголовком Range с множеством диапазонов, особенно по HTTP/2 и HTTP/3, и серии ответов 206/416 с одного адреса. Затем — POST с параметром __VIEWSTATE от тех же адресов, события ASP.NET 1316 об ошибке проверки ViewState и процессы, порождённые w3wp.exe. Неожиданные перезагрузки сервера с BSOD в HTTP.sys тоже повод проверить."
+      "detect": "В журналах IIS ищите запросы с заголовком Range с множеством диапазонов, особенно по HTTP/2 и HTTP/3, и серии ответов 206/416 с одного адреса. Затем — POST с параметром __VIEWSTATE от тех же адресов, события ASP.NET 1316 об ошибке проверки ViewState и процессы, порождённые w3wp.exe. Неожиданные перезагрузки сервера с BSOD в HTTP.sys тоже повод проверить.",
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "FortiWeb: первая атака на ловушку пришла через два часа, атакующие создают своего администратора",
@@ -304,7 +339,12 @@
       "cvss": "9.8",
       "exploited": true,
       "patch": "Исправлено в обновлениях Fortinet от 9 декабря (бюллетень FG-IR-26-280). Обновление не удаляет уже созданные учётки: проверьте список администраторов, смените сохранённые на устройстве пароли и перевыпустите сертификаты.",
-      "detect": "Журналы событий FortiWeb в SIEM: создание администратора, вход нового админа с внешнего адреса, экспорт или скачивание конфигурации, изменение правил перенаправления и серверных пулов. В веб-журналах — запросы к интерфейсу управления с последовательностями ../ и их закодированными вариантами. После этого — входы во внутренние приложения с учётками, которые хранились в конфигурации FortiWeb."
+      "detect": "Журналы событий FortiWeb в SIEM: создание администратора, вход нового админа с внешнего адреса, экспорт или скачивание конфигурации, изменение правил перенаправления и серверных пулов. В веб-журналах — запросы к интерфейсу управления с последовательностями ../ и их закодированными вариантами. После этого — входы во внутренние приложения с учётками, которые хранились в конфигурации FortiWeb.",
+      "media": {
+        "image": "https://www.datocms-assets.com/235501/1797429242-lava-blog-brand_gemini-3-nano-banana-pro-2026-12-16_13-53-02.png?w=1200&h=630&fit=crop&auto=format",
+        "image_page": "https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild",
+        "video": null
+      }
     }
   ],
   "tools": [
@@ -319,7 +359,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Red Security встроила собственную песочницу в SOC: первичный разбор подозрительных файлов идёт автоматически",
@@ -332,7 +377,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     }
   ],
   "deep_dive": {
