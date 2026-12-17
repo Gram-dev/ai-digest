@@ -1,0 +1,398 @@
+{
+  "number": 18,
+  "date": "2026-12-18",
+  "generated_at": "2026-12-18T06:22:01+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Волна атак через уязвимость NemesIIS в серверах IIS дошла до Минюста США: по данным Gambit Security, взломщики с AI-фреймворком ARTEX выгрузили файлы системы экстренного оповещения сотрудников, а Unit 42 нашла тот же ARTEX у вымогателей Inception. Microsoft подтвердила атаки через IIS2Bleed, а первая атака на ловушку FortiWeb пришла через два часа после её запуска. В России хостинг AdminVPS сообщил, что через модуль установки SSH-ключей атакующий добавлял свой ключ на VPS клиентов, — это третий взломанный хостинг за два месяца.",
+  "incidents": [
+    {
+      "title": "Минюст США: систему экстренного оповещения сотрудников взломали в волне атак с AI-фреймворком ARTEX",
+      "body": "По данным израильской Gambit Security, 10 декабря атакующие скопировали файлы с сервера, который рассылает экстренные оповещения сотрудникам федерального ведомства. Источник Forbes назвал жертвой Минюст США. Предположительно украдены телефоны сотрудников и переписка. Исследователи нашли взлом по журналам, которые атакующие оставили на своём сервере с ARTEX — фреймворком, где AI-агенты сами ищут и эксплуатируют уязвимости.\n\nКак проникли, Gambit не уточняет: упомянута лишь уязвимость в популярной платформе Microsoft. Фоном идёт волна атак через NemesIIS (CVE-2026-142748) в IIS: по данным Infrawatch, веб-шеллы появились на 81 сервере американских госорганов за 9–10 декабря. В Минюсте назвали систему устаревшей, выводимой из эксплуатации; она отключена, расследование идёт. Microsoft напоминает: после патча нужна одна перезагрузка, а при подозрении на взлом — смена ключей machineKey.",
+      "primary_url": "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html"
+        },
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/us-justice-department-reportedly-hacked-via-nemesiis-vulnerability/"
+        },
+        {
+          "name": "Politico",
+          "url": "https://www.politico.com/news/2026/12/16/doj-cyberattack-legacy-system-ai-microsoft-01216051"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          },
+          {
+            "id": "T1505.003",
+            "name": "Server Software Component: Web Shell",
+            "url": "https://attack.mitre.org/techniques/T1505/003/"
+          },
+          {
+            "id": "T1552",
+            "name": "Unsecured Credentials",
+            "url": "https://attack.mitre.org/techniques/T1552/"
+          }
+        ],
+        "logs": "- Журналы IIS (W3SVC): POST-запросы без аутентификации к редким .aspx/.axd, ответы 500 сериями, необычные User-Agent.\n- Sysmon 1 / Security 4688: w3wp.exe запускает cmd.exe, powershell.exe или whoami.\n- Sysmon 11: новые .aspx/.ashx в каталогах сайта.\n- Доступ к web.config и чтение строк подключения к БД процессом, который обычно этого не делает.",
+        "ioc_url": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis"
+      }
+    },
+    {
+      "title": "AdminVPS: через модуль установки SSH-ключей атакующий добавлял свой ключ на VPS клиентов",
+      "body": "Российский хостинг AdminVPS сообщил, что в ночь на 16 декабря атакующий использовал уязвимость в модуле, который ставит SSH-ключи на клиентские VPS. По данным Anti-Malware.ru со ссылкой на уведомление компании, запросы на подстановку ключа шли через qemu-agent — службу, через которую гипервизор управляет гостевой ОС. Чужой ключ даёт вход на сервер без пароля.\n\nКомпания заметила доступ около 05:55, через полтора часа отключила модуль и закрыла порт 22, к 15:00 устранила уязвимость. По её словам, атакующий вёл разведку; запуска вредоносов, шифрования и удаления данных не нашли, но и утечку исключить нельзя: видна «подозрительная последовательность команд». Затронуто, по предварительной оценке, ограниченное число VPS. Клиентам советуют проверить входы и authorized_keys, сменить пароли и ключи, а для критичных данных — переустановить ОС. Это третий взлом российского хостинга после Beget и ESTT в ноябре.",
+      "primary_url": "https://adminvps.ru/blog/vnimanie-vazhnoe-uvedomlenie-o-bezopasnosti-vashih-vps/",
+      "sources": [
+        {
+          "name": "AdminVPS",
+          "url": "https://adminvps.ru/blog/vnimanie-vazhnoe-uvedomlenie-o-bezopasnosti-vashih-vps/"
+        },
+        {
+          "name": "Anti-Malware.ru",
+          "url": "https://www.anti-malware.ru/news/2026-12-17-111332/52433"
+        },
+        {
+          "name": "АиФ Казань",
+          "url": "https://kazan.aif.ru/incidents/details/podmena-klyuchey-hakery-vzlomali-hosting-adminvps-17-dekabrya-chto-izvestno"
+        },
+        {
+          "name": "SecurityLab.ru",
+          "url": "https://www.securitylab.ru/news/585673.php"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://adminvps.ru/blog/wp-content/uploads/2017/10/servery-art-prew-scaled.webp",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1098.004",
+            "name": "Account Manipulation: SSH Authorized Keys",
+            "url": "https://attack.mitre.org/techniques/T1098/004/"
+          },
+          {
+            "id": "T1199",
+            "name": "Trusted Relationship",
+            "url": "https://attack.mitre.org/techniques/T1199/"
+          },
+          {
+            "id": "T1021.004",
+            "name": "Remote Services: SSH",
+            "url": "https://attack.mitre.org/techniques/T1021/004/"
+          }
+        ],
+        "logs": "- /var/log/auth.log или journalctl -u ssh: «Accepted publickey» с незнакомым отпечатком ключа или с адресов, которых нет в списке администраторов.\n- auditd: запись в ~/.ssh/authorized_keys и /root/.ssh/ не от ваших систем управления конфигурацией.\n- Сверка authorized_keys с эталоном; новые задания cron, службы systemd и правила firewall после даты инцидента.",
+        "ioc_url": "https://adminvps.ru/blog/vnimanie-vazhnoe-uvedomlenie-o-bezopasnosti-vashih-vps/"
+      }
+    },
+    {
+      "title": "Вымогатели Inception звонят «из ИТ», а уязвимости в API ищут с помощью AI-агентов ARTEX",
+      "body": "Palo Alto Unit 42 описала группу CL-CRI-1331, которая называет себя Inception и связана с сообществом The Com. Вход в сеть обычный для таких групп: звонок сотруднику от имени ИТ-поддержки (vishing) и фишинговая страница, копирующая портал входа компании.\n\nНовое — фреймворк ARTEX, тот же, что фигурирует в атаках через NemesIIS. В одном инциденте его навык api-recon составлял карту открытых API и сервисов жертвы и отмечал слабые места для следующих шагов. Жертвы — здравоохранение, производство, высокие технологии и ретейл. Атакующие на время засветили консоль ARTEX на порту 8787. Unit 42 советует строго проверять личность при сбросе пароля и MFA через поддержку, перейти на FIDO2 и следить за массовым перебором API снаружи.",
+      "primary_url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel",
+      "sources": [
+        {
+          "name": "GBHackers",
+          "url": "https://gbhackers.com/inception-extortion-gang/"
+        },
+        {
+          "name": "Unit 42 Timely Threat Intel",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1566.004",
+            "name": "Phishing: Spearphishing Voice",
+            "url": "https://attack.mitre.org/techniques/T1566/004/"
+          },
+          {
+            "id": "T1656",
+            "name": "Impersonation",
+            "url": "https://attack.mitre.org/techniques/T1656/"
+          },
+          {
+            "id": "T1595.002",
+            "name": "Active Scanning: Vulnerability Scanning",
+            "url": "https://attack.mitre.org/techniques/T1595/002/"
+          }
+        ],
+        "logs": "- Тикеты службы поддержки: сброс пароля или MFA по телефону, особенно вне рабочего времени и для привилегированных учёток.\n- IdP (Entra ID, Okta): регистрация нового метода MFA и вход с нового устройства сразу после сброса.\n- WAF и API-шлюз: сотни запросов к разным путям API с одного адреса за минуты, всплеск ответов 401/404.",
+        "ioc_url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel"
+      }
+    },
+    {
+      "title": "TA393: наёмные хакеры сначала заводят переписку с чиновниками Персидского залива и лишь потом присылают фишинговую ссылку",
+      "body": "Proofpoint описала группу TA393, которая с ноября 2025 по сентябрь 2026 года атаковала министерства, энергетические компании и суверенные фонды ОАЭ и Саудовской Аравии, а также юристов и консультантов, которые с ними работают. Больше трети кампаний начинались с безобидного письма: приглашение на конференцию, просьба об интервью, рассылка «View From DC». Ссылка приходила позже в той же переписке, в одном случае через пять дней.\n\nДля Microsoft 365 использовался EvilGinx: прокси между жертвой и страницей входа Microsoft перехватывает пароль и cookie сессии, поэтому MFA не спасает. Отдельная страница показывала QR-код для привязки устройства атакующего к аккаунту Signal. Proofpoint видит пересечения с Bahamut, но страну и заказчика не называет.",
+      "primary_url": "https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing",
+      "sources": [
+        {
+          "name": "Proofpoint",
+          "url": "https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing"
+        },
+        {
+          "name": "Cyber Security News",
+          "url": "https://cybersecuritynews.com/hackers-for-hire/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1566.002",
+            "name": "Phishing: Spearphishing Link",
+            "url": "https://attack.mitre.org/techniques/T1566/002/"
+          },
+          {
+            "id": "T1557",
+            "name": "Adversary-in-the-Middle",
+            "url": "https://attack.mitre.org/techniques/T1557/"
+          },
+          {
+            "id": "T1539",
+            "name": "Steal Web Session Cookie",
+            "url": "https://attack.mitre.org/techniques/T1539/"
+          }
+        ],
+        "logs": "- Почтовый шлюз: ссылка во втором-третьем письме длинной переписки с внешним адресом, который раньше не писал в компанию.\n- Entra ID SigninLogs: успешный вход, а затем та же сессия с другого IP или ASN; регистрация нового метода MFA.\n- Exchange Online: новые правила пересылки и скрытия писем после подозрительного входа.",
+        "ioc_url": "https://www.proofpoint.com/us/blog/threat-insight/killing-me-softly-ta393-hackers-hire-cultivate-gulf-targets-credential-phishing"
+      }
+    },
+    {
+      "title": "Booking.com: копии паспортов и селфи клиентов могли утечь у подрядчика по проверке личности",
+      "body": "Booking.com 17 декабря подтвердил журналистам инцидент у внешнего подрядчика, который проверяет документы. Собственные системы, по словам компании, не пострадали. Подрядчика не назвали, но в Android-приложении сервиса нашли компоненты израильской AU10TIX. Та 5 декабря сообщила об атаке, замеченной 25 ноября: злоумышленник создавал легитимные ссылки на проверку личности через аккаунт одного корпоративного клиента и так получил данные нескольких организаций.\n\nПод угрозой копии паспортов и удостоверений, селфи и результаты проверки. Скачивание или публикация документов не подтверждены, число пострадавших неизвестно. Saxo Bank тоже предупредил клиентов о возможном доступе к таким данным, но связь двух случаев не установлена.",
+      "primary_url": "https://www.au10tix.com/blog/security-incident-update/",
+      "sources": [
+        {
+          "name": "SecurityLab.ru",
+          "url": "https://www.securitylab.ru/news/585686.php"
+        },
+        {
+          "name": "AU10TIX",
+          "url": "https://www.au10tix.com/blog/security-incident-update/"
+        },
+        {
+          "name": "Cyberattaque.org",
+          "url": "https://www.cyberattaque.org/booking-com-une-cyberattaque-expose-les-pieces-didentite-de-ses-utilisateurs/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1199",
+            "name": "Trusted Relationship",
+            "url": "https://attack.mitre.org/techniques/T1199/"
+          },
+          {
+            "id": "T1078",
+            "name": "Valid Accounts",
+            "url": "https://attack.mitre.org/techniques/T1078/"
+          }
+        ],
+        "logs": "- Журналы SaaS-подрядчика (если доступны через API): массовое создание сессий или ссылок с одной учётки клиента, выгрузка множества записей подряд.\n- CASB и прокси: необычно большие объёмы скачивания из сервиса проверки документов.\n- Почта и колл-центр: всплеск фишинга «от Booking» к клиентам после утечки — сигнал, что данные уже используют.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Redis подтвердила взлом: выгружены резервные копии 26 клиентских баз, ключ подписи пакетов заменён",
+      "body": "Развитие истории из прошлого выпуска. Redis подтвердила: 13 декабря атакующий проник в сервис, где хранятся результаты тестов, и прочитал сохранённые там учётные данные. На следующий день токен GitHub одного из инженеров использовали, чтобы добавить workflow для кражи секретов CI/CD.\n\nПо данным компании, из хранилища дистрибутивов Redis Software атакующий только читал файлы и вынес 8,4 МБ, связанные с резервными копиями 26 клиентских баз начального тарифа Redis Cloud. Подмены пакетов и образов Docker не нашли, официальные клиентские библиотеки не затронуты. Ключ подписи Open Source Redis заменили, для APT и RPM сделали отдельные ключи, подпись перенесли в AWS KMS. Пользователям нужно удалить старый ключ и добавить новый до следующего обновления. GitHub Actions отключены в 208 репозиториях.",
+      "primary_url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+      "sources": [
+        {
+          "name": "Redis",
+          "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/"
+        },
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/redis-development-systems-hacked-customer-data-exposed/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1552",
+            "name": "Unsecured Credentials",
+            "url": "https://attack.mitre.org/techniques/T1552/"
+          },
+          {
+            "id": "T1078",
+            "name": "Valid Accounts",
+            "url": "https://attack.mitre.org/techniques/T1078/"
+          },
+          {
+            "id": "T1195.002",
+            "name": "Supply Chain Compromise: Compromise Software Supply Chain",
+            "url": "https://attack.mitre.org/techniques/T1195/002/"
+          }
+        ],
+        "logs": "- Пакетные менеджеры на серверах: ошибки проверки подписи репозитория Redis после смены ключа — их нельзя «чинить» отключением проверки.\n- Журнал аудита GitHub: новые файлы в .github/workflows и быстро удалённые ветки.\n- Облачные журналы (CloudTrail и аналоги): чтение резервных копий учётками CI или из незнакомых сетей.",
+        "ioc_url": "https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline"
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "title": "IIS2Bleed: Microsoft подтвердила атаки через утечку памяти HTTP.sys, украденный machineKey ведёт к выполнению кода",
+      "body": "Уязвимость в HTTP.sys — драйвере ядра Windows, на котором работает IIS, — позволяет без входа прочитать кусок памяти привилегированного процесса. Там могут оказаться ключи machineKey, строки подключения к БД и чужие страницы. С украденным machineKey атакующий подделывает ViewState ASP.NET и выполняет код на сервере. Технические детали и демо эксплойта исследователи HWG Sababa и Equixly опубликовали 8 декабря, сканирование началось 11-го. 16 декабря Microsoft подтвердила эксплуатацию, CISA внесла уязвимость в KEV со сроком исправления для федеральных ведомств 19 декабря.",
+      "primary_url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
+      "sources": [
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/"
+        },
+        {
+          "name": "Microsoft MSRC",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-145705",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145705"
+        }
+      ],
+      "cvss": "7.5",
+      "exploited": true,
+      "patch": "Исправлено в декабрьском обновлении Windows (Patch Tuesday). Если обновить нельзя, временно отключите HTTP/2 и HTTP/3 в HTTP.sys; после атаки замените machineKey и другие секреты из конфигурации.",
+      "detect": "В журналах IIS ищите запросы с заголовком Range с множеством диапазонов, особенно по HTTP/2 и HTTP/3, и серии ответов 206/416 с одного адреса. Затем — POST с параметром __VIEWSTATE от тех же адресов, события ASP.NET 1316 об ошибке проверки ViewState и процессы, порождённые w3wp.exe. Неожиданные перезагрузки сервера с BSOD в HTTP.sys тоже повод проверить."
+    },
+    {
+      "title": "FortiWeb: первая атака на ловушку пришла через два часа, атакующие создают своего администратора",
+      "body": "Fortinet закрыла уязвимость path traversal в межсетевом экране веб-приложений FortiWeb 9 декабря. Она позволяет без входа выполнять действия администратора. Компания Lava 15 декабря поставила FortiWeb-ловушку, и первая попытка эксплуатации пришла через два часа; за 15–16 декабря атаки шли из семи источников. Один атакующий создал своего администратора, выгрузил конфигурацию с паролями других систем и закрытыми ключами TLS, перенаправил трафик сайта на внутренние серверы и примерно за 2,5 часа добрался до внутреннего приложения.",
+      "primary_url": "https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild",
+      "sources": [
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/"
+        },
+        {
+          "name": "Fortinet PSIRT",
+          "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280"
+        },
+        {
+          "name": "Lava",
+          "url": "https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-142383",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142383"
+        }
+      ],
+      "cvss": "9.8",
+      "exploited": true,
+      "patch": "Исправлено в обновлениях Fortinet от 9 декабря (бюллетень FG-IR-26-280). Обновление не удаляет уже созданные учётки: проверьте список администраторов, смените сохранённые на устройстве пароли и перевыпустите сертификаты.",
+      "detect": "Журналы событий FortiWeb в SIEM: создание администратора, вход нового админа с внешнего адреса, экспорт или скачивание конфигурации, изменение правил перенаправления и серверных пулов. В веб-журналах — запросы к интерфейсу управления с последовательностями ../ и их закодированными вариантами. После этого — входы во внутренние приложения с учётками, которые хранились в конфигурации FortiWeb."
+    }
+  ],
+  "tools": [
+    {
+      "title": "Kaspersky NGFW 2.0: защита от DoS, внешние списки блокировки из TI-фидов и ручной выбор сигнатур IDPS",
+      "body": "«Лаборатория Касперского» выпустила вторую версию межсетевого экрана нового поколения. Для SOC интересны три вещи. Правила против DoS блокируют трафик сверх заданного порога пакетов или сессий в секунду, и такие срабатывания видны в событиях. Внешние динамические списки (EDL) позволяют подтягивать IP-адреса и домены для блокировки из фидов, в том числе из Kaspersky Threat Intelligence Portal. В профиле IDPS теперь видны все сигнатуры: их можно включать вручную и фильтровать по критичности, приложениям и нагрузке. Также появились Double NAT, Hairpin NAT и интеграция с каталогом ALD Pro 3.2. Продукт сертифицирован ФСТЭК по 4-му классу защиты.",
+      "primary_url": "https://safe.cnews.ru/news/line/2026-12-17_vyshel_kaspersky_ngfw_20_s_rasshirennymi",
+      "sources": [
+        {
+          "name": "CNews",
+          "url": "https://safe.cnews.ru/news/line/2026-12-17_vyshel_kaspersky_ngfw_20_s_rasshirennymi"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Red Security встроила собственную песочницу в SOC: первичный разбор подозрительных файлов идёт автоматически",
+      "body": "Сервис-провайдер Red Security рассказал, что развернул в своём SOC собственную песочницу — изолированную среду, где подозрительный файл запускают и смотрят, что он делает: какие процессы создаёт, что меняет в системе, куда подключается. По словам технического директора, среду максимально приблизили к инфраструктуре клиентов, чтобы вредонос не понял, что работает в виртуалке. Результаты попадают во внутреннюю базу знаний и помогают связывать инциденты. Для аналитика L1 это хороший пример: песочница экономит время на первичном разборе, но вердикт и дальнейшее расследование остаются за человеком.",
+      "primary_url": "https://safe.cnews.ru/news/line/2026-12-17_red_security_usilil_vozmozhnosti",
+      "sources": [
+        {
+          "name": "CNews",
+          "url": "https://safe.cnews.ru/news/line/2026-12-17_red_security_usilil_vozmozhnosti"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "deep_dive": {
+    "title": "Чужой ключ в authorized_keys: как SOC замечает закрепление через SSH",
+    "body": "На Linux-сервере вход по SSH чаще всего идёт по ключу. В файле ~/.ssh/authorized_keys хранятся открытые ключи тех, кому разрешено входить под этой учёткой. Кто допишет туда свою строку, тот входит без пароля, и смена пароля его не выгонит. Поэтому это любимый способ закрепления (MITRE T1098.004): после взлома веб-приложения, после кражи пароля или, как в случае AdminVPS, через сервис хостинга, который сам раскладывает ключи по серверам.\n\nЧто видно в журналах:\n- sshd пишет в /var/log/auth.log (или /var/log/secure, journalctl -u ssh) строку «Accepted publickey for root from … ssh2: ED25519 SHA256:…». Отпечаток ключа — главная зацепка: у каждого администратора он свой и постоянный.\n- Новый отпечаток, которого раньше не было на этом хосте, — повод для проверки. Особенно если вход идёт с незнакомого адреса, ночью или сразу под root.\n- auditd с правилом на запись в файлы authorized_keys покажет, какой процесс изменил файл. Ansible или Puppet — нормально; веб-сервер, cron-скрипт или qemu-ga — нет.\n\nКак ловят: держат эталон разрешённых ключей (лучше централизованно), раз в сутки сравнивают с фактическими файлами и строят в SIEM список отпечатков, впервые появившихся за последние сутки. Запрос ниже делает именно это для Splunk. Если находка подтвердилась: удалить ключ, проверить cron, службы systemd и новых пользователей, сменить все ключи и пароли и выяснить, как ключ попал на сервер. Иначе его добавят снова.",
+    "tags": [
+      "Persistence",
+      "Linux",
+      "SSH"
+    ],
+    "query": {
+      "lang": "SPL",
+      "code": "index=linux sourcetype=linux_secure \"Accepted publickey\" earliest=-30d\n| rex \"Accepted publickey for (?<user>\\S+) from (?<src_ip>\\S+) port \\d+ ssh2: (?<key_type>\\S+) (?<fp>\\S+)\"\n| stats min(_time) as first_seen values(src_ip) as src_ips count by host user fp\n| where first_seen >= relative_time(now(), \"-24h\")\n| convert ctime(first_seen)"
+    },
+    "links": [
+      {
+        "name": "MITRE ATT&CK: SSH Authorized Keys (T1098.004)",
+        "url": "https://attack.mitre.org/techniques/T1098/004/"
+      },
+      {
+        "name": "Уведомление AdminVPS с рекомендациями по проверке",
+        "url": "https://adminvps.ru/blog/vnimanie-vazhnoe-uvedomlenie-o-bezopasnosti-vashih-vps/"
+      },
+      {
+        "name": "OpenSSH: параметр AuthorizedKeysFile",
+        "url": "https://man.openbsd.org/sshd_config"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": "Vishing (Voice Phishing)",
+      "ru": "Голосовой фишинг",
+      "definition": "Обман по телефону: атакующий звонит от имени ИТ-поддержки, банка или руководителя и уговаривает назвать код, сбросить MFA или открыть ссылку. В журналах почты такой атаки не видно, поэтому важны тикеты поддержки и события IdP после звонка.",
+      "tags": [
+        "Фишинг",
+        "Социальная инженерия"
+      ]
+    },
+    {
+      "term": "Out-of-Bounds Read",
+      "ru": "Чтение за пределами буфера",
+      "definition": "Ошибка, при которой программа читает память дальше, чем разрешено, и отдаёт эти байты наружу. Так утекают ключи, пароли и чужие данные, как в IIS2Bleed.",
+      "tags": [
+        "Уязвимости"
+      ]
+    },
+    {
+      "term": "Agentic AI Framework",
+      "ru": "Фреймворк AI-агентов",
+      "definition": "Набор программ, где AI-модели сами выполняют цепочку задач: ищут цели, проверяют уязвимости, пробуют эксплуатацию и передают результат следующему шагу. Для SOC это значит, что от сканирования до взлома проходят минуты, а не дни.",
+      "tags": [
+        "AI",
+        "Угрозы"
+      ]
+    }
+  ],
+  "career": [],
+  "quiz": {
+    "question": "На Linux-сервере вы видите в auth.log вход «Accepted publickey for root» с ключом, отпечатка которого нет в вашем списке разрешённых. Ваши действия на первой линии?",
+    "answer": "Сначала уточню контекст: с какого адреса и когда был вход, были ли другие входы с этим ключом и на других серверах, не связан ли он с плановыми работами (спрошу владельца сервера или посмотрю тикеты). Затем проверю, когда и каким процессом изменён authorized_keys, если есть auditd или EDR. Если объяснения нет, это инцидент: эскалирую на L2 и предложу изоляцию хоста или блокировку адреса по регламенту, сохранив журналы. Сам ключ до решения L2 не удаляю молча, чтобы не потерять следы, но фиксирую его отпечаток и время. В карточке инцидента укажу технику T1098.004 и предложу проверить cron, службы systemd и новых пользователей."
+  }
+}
