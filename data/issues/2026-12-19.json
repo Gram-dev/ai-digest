@@ -3,7 +3,7 @@
   "date": "2026-12-19",
   "generated_at": "2026-12-19T06:27:08+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Google сменила нумерацию Gemini и выпустила лёгкую Gemini Helium, OpenAI научила голосовой ChatGPT видеть камеру и экран, а Nvidia ужесточила контроль за облаками, которые перепродают её мощности. Ещё за сутки: OpenAI признала, что её исследователи часто не знают, какие решения принял Codex, британский парламент давит на Anthropic из-за отчёта METR, а регуляторы США взялись за сделки acquihire.",
   "opinions": [
     {
@@ -45,7 +45,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-helium__blog-cover.width-1300.png",
+        "image_page": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+        "video": null
+      }
     },
     {
       "title": "OpenAI выпустила GPT-Live-1.2: голосовой ChatGPT теперь видит камеру и экран телефона",
@@ -80,7 +85,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Nvidia требует от облачных провайдеров проверять клиентов их клиентов и сообщать о нарушениях экспортных правил",
@@ -145,7 +155,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Британский парламент не отступает от Anthropic в споре о скрытых частях отчёта METR",
@@ -184,7 +199,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Ради дата-центра Meta в Луизиане Entergy хочет построить семь газовых электростанций",
@@ -219,7 +239,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Scale Labs выпустила PSI Bench: лучшие персональные агенты справляются лишь с половиной бытовых задач",
@@ -334,7 +359,7 @@
       "video_urls": [],
       "about_person": false,
       "media": {
-        "image": "https://opengraph.githubassets.com/bf998b1d3ad10d742ea98fb4c21ddf656011f1674a4df0c5062628bc63aa9826/anthropics/rattle",
+        "image": "https://opengraph.githubassets.com/4ff7635d6ac6b3b8afb4efaafa9871cfd410d2892e90a8dadad478299a4f207a/anthropics/rattle",
         "image_page": "https://github.com/anthropics/rattle",
         "video": null
       }
