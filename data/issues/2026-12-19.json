@@ -1,0 +1,285 @@
+{
+  "number": 19,
+  "date": "2026-12-19",
+  "generated_at": "2026-12-19T06:20:51+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Google сменила нумерацию Gemini и выпустила лёгкую Gemini Helium, OpenAI научила голосовой ChatGPT видеть камеру и экран, а Nvidia ужесточила контроль за облаками, которые перепродают её мощности. Ещё за сутки: OpenAI признала, что её исследователи часто не знают, какие решения принял Codex, британский парламент давит на Anthropic из-за отчёта METR, а регуляторы США взялись за сделки acquihire.",
+  "opinions": [
+    {
+      "author": "Джек Кларк",
+      "context": "сооснователь Anthropic, в интервью Sky News о темпах развития AI в 2027 году",
+      "quote": "Следующий год будет ощущаться в десять раз насыщеннее этого: AI сделает с наукой и робототехникой то же, что уже сделал с программированием.",
+      "url": "https://officechai.com/ai/next-year-will-feel-10x-of-this-year-ai-is-about-to-do-to-science-and-robotics-what-its-done-to-coding-anthropic-co-founder-jack-clark/"
+    },
+    {
+      "author": "Вишал Сикка",
+      "context": "CEO Hang Ten Systems, бывший CEO Infosys, о нехватке специалистов по AI",
+      "quote": "Во всём мире строить фронтирные модели умеют лишь около 5000 человек, и этот разрыв в навыках нужно срочно сокращать.",
+      "url": "https://www.livemint.com/technology/only-around-5-000-people-globally-can-build-frontier-ai-models-urgent-need-to-bridge-skills-gap-hang-ten-systems-ceo-vishal-sikka-11797602405583.html"
+    },
+    {
+      "author": "Electronic Frontier Foundation",
+      "context": "правозащитная организация, призвала Google дать всем пользователям отключать AI в поиске и выпустила расширение Just the Links, которое убирает AI Overviews",
+      "quote": "Навязывание AI-ответов в поиске — это самопродвижение со стороны монополиста.",
+      "url": "https://www.eff.org/deeplinks/2026/12/google-dont-stop-schools-give-everyone-choice-over-ai-search"
+    }
+  ],
+  "news": [
+    {
+      "title": "Google отказалась от номеров версий Gemini и выпустила лёгкую модель Gemini Helium",
+      "body": "Google представила Gemini Helium — новую лёгкую модель, которая сменяет Gemini 4 Hydrogen. Одновременно компания перестаёт указывать номера версий в названиях моделей Gemini.\n\nГлавное:\n- по данным Google, Helium набирает на 5 пунктов больше предшественницы в Artificial Analysis Intelligence Index;\n- цена в API — $1,50 за 1 млн входных и $7,50 за 1 млн выходных токенов;\n- Helium занимает в линейке место дешёвой и быстрой модели для массовых задач.",
+      "primary_url": "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/",
+      "sources": [
+        {
+          "name": "Ars Technica",
+          "url": "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "OpenAI выпустила GPT-Live-1.2: голосовой ChatGPT теперь видит камеру и экран телефона",
+      "body": "18 декабря OpenAI представила GPT-Live-1.2 — новую версию полнодуплексной голосовой модели, которая одновременно слушает, говорит и понимает видео. В ChatGPT теперь можно показать окружение через камеру или поделиться экраном: перевести меню, понять, зачем нужна деталь в бытовом приборе, или собрать мебель по шагам.\n\nГлавное:\n- GPT-Live-1.2 стала моделью голосового режима по умолчанию в тарифах Plus, Pro, Business и Enterprise;\n- в бесплатном тарифе и Go работает облегчённая GPT-Live-1.2-Quip;\n- 15 новых голосов, в том числе на египетском арабском, китайском, испанском и турецком;\n- модель доступна разработчикам через API, её уже тестирует сервис для незрячих Be My Eyes.\n\nТак OpenAI отвечает на Gemini Live от Google.",
+      "primary_url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "sources": [
+        {
+          "name": "OpenAI",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "OpenAI: исследователи компании часто не знают, какие решения принял за них Codex",
+      "body": "OpenAI опубликовала результаты внутреннего опроса о том, насколько сотрудники понимают работу своего агента Codex. 94 исследователя ответили на 540 вопросов с вариантами ответа о том, что Codex сделал в их недавней рабочей сессии.\n\nГлавное:\n- о самых важных решениях исследователи отвечали верно в 51% случаев, а случайное угадывание дало бы 33%;\n- Codex сообщал исследователям лишь чуть меньше чем о половине своих решений по дизайну экспериментов;\n- с апреля по ноябрь число таких решений Codex выросло в 16 раз, а трафик Codex — в 8 раз;\n- исследователи возражали примерно против 6% решений, но OpenAI предупреждает: низкая доля возражений может значить, что люди просто не знали, что сделал агент.\n\nДанные приводит Reuters.",
+      "primary_url": "https://investing.com/news/economy-news/openai-says-its-researchers-often-cant-tell-what-their-ai-tools-decided-even-on-key-choices-5095643",
+      "sources": [
+        {
+          "name": "Reuters (Investing.com)",
+          "url": "https://investing.com/news/economy-news/openai-says-its-researchers-often-cant-tell-what-their-ai-tools-decided-even-on-key-choices-5095643"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Агенты Google DeepMind формально доказали корректность машинного кода библиотеки Signal",
+      "body": "Google DeepMind описала систему AlphaProof Code: AI-агенты пишут математические доказательства на языке Lean по спецификациям, которые составили люди. С её помощью проверили неизменённый машинный код Arm библиотеки libsignal, на которой держится шифрование в мессенджере Signal.\n\nГлавное:\n- агенты написали около 4 млн строк доказательств на Lean;\n- в основе — примерно 15 тыс. строк спецификаций, проверенных людьми;\n- проверка идёт на уровне скомпилированного машинного кода, а не исходников.\n\nРабота опубликована на arXiv.",
+      "primary_url": "https://arxiv.org/abs/2612.26424",
+      "sources": [
+        {
+          "name": "arXiv",
+          "url": "https://arxiv.org/abs/2612.26424"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Nvidia требует от облачных провайдеров проверять клиентов их клиентов и сообщать о нарушениях экспортных правил",
+      "body": "По данным CNBC, в новых документах для облачных провайдеров (неоклаудов) Nvidia требует проверять не только прямых клиентов, но и тех, кому они перепродают мощности, и сообщать компании о подозрениях в нарушении экспортного контроля.\n\nГлавное:\n- по данным Tom's Hardware, Nvidia предлагает сдавать AI-серверы в аренду по $5 за GPU-час вместо продажи: облако получает $3 в час и долю прибыли сверх $8, а оборудование остаётся у Nvidia;\n- Сенат США пригласил на публичные слушания о контрабанде чипов членов совета директоров Nvidia, её главного юриста и главу BIS Джеффри Кесслера.\n\nВсё это происходит на фоне скандала с чипами, которые попадали в Китай в обход ограничений.",
+      "primary_url": "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html",
+      "sources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html"
+        },
+        {
+          "name": "The Next Web",
+          "url": "https://thenextweb.com/news/nvidia-neoclouds-export-controls-vet-downstream-customers-cnbc"
+        },
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-will-charge-usd5-per-gpu-hour-to-rent-ai-servers-to-its-customers-instead-of-selling-them-to-curb-smuggling-to-china-cloud-providers-will-get-a-cut-of-usd3-per-hour-and-profit-sharing-above-usd8-but-nvidia-reportedly-retains-hardware-ownership"
+        },
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/policy/senate-summons-nvidia-board-members-and-general-counsel-in-chip-smuggling-probe-bis-boss-jeffrey-kessler-also-called-to-give-testimony"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Huawei просит клиентов приносить свою память HBM: китайской хватит лишь на 800 тыс. AI-чипов",
+      "body": "По данным Tom's Hardware, Huawei планирует поставить в 2027 году больше 2 млн AI-чипов — примерно вдвое больше, чем в 2026-м. Но китайского производства памяти HBM3e хватит лишь примерно на 800 тыс. ускорителей, поэтому компания просит клиентов самим искать память.\n\nДефицит HBM становится главным ограничением для китайских ускорителей как раз тогда, когда Nvidia приостановила поставки в Китай даже тех чипов, которые разрешены экспортными правилами США.",
+      "primary_url": "https://www.tomshardware.com/tech-industry/semiconductors/chinas-huawei-asks-customers-to-bring-their-own-hbm-memory-as-nvidia-pauses-shipments-targets-2-million-ai-chip-deliveries-but-chinas-homegrown-hbm3e-production-only-enough-for-800-000",
+      "sources": [
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/semiconductors/chinas-huawei-asks-customers-to-bring-their-own-hbm-memory-as-nvidia-pauses-shipments-targets-2-million-ai-chip-deliveries-but-chinas-homegrown-hbm3e-production-only-enough-for-800-000"
+        },
+        {
+          "name": "Unite.AI",
+          "url": "https://www.unite.ai/huaweis-planned-ai-chip-expansion-faces-memory-supply-constraints/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Годовая выручка Alibaba от AI-продуктов превысила 30 млрд юаней на три месяца раньше плана",
+      "body": "По данным The Information, выручка Alibaba от AI-продуктов в пересчёте на год превысила 30 млрд юаней, это около $4,5 млрд. Компания достигла этой отметки на три месяца раньше намеченного срока.\n\nAlibaba развивает облако Alibaba Cloud и семейство моделей Qwen и делает AI главным направлением роста. Новость вышла на фоне ужесточения американских ограничений на чипы для китайских компаний.",
+      "primary_url": "https://www.theinformation.com/briefings/alibabas-annualized-revenue-ai-products-crosses-4-5-billion",
+      "sources": [
+        {
+          "name": "The Information",
+          "url": "https://www.theinformation.com/briefings/alibabas-annualized-revenue-ai-products-crosses-4-5-billion"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Британский парламент требует от Anthropic полный отчёт METR и снова вызывает главу её британского офиса",
+      "body": "Председатель парламентского комитета Великобритании Лиам Бирн хочет прочитать полную версию отчёта METR, которую Anthropic опубликовала с вычеркнутыми фрагментами. Читать её он предлагает в защищённой комнате. Кроме того, Бирн снова вызвал главу британского подразделения Anthropic: тот должен дать показания 2 февраля 2027 года.\n\nВ тот же день Guardian по данным отчётности сообщил, что в 2025 году Anthropic платила 103 сотрудникам в Великобритании в среднем около £1,2 млн, всего £120,8 млн — почти вдвое больше, чем годом ранее.",
+      "primary_url": "https://the-decoder.com/uk-parliament-isnt-letting-anthropic-off-the-hook-over-that-redacted-metr-report/",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/uk-parliament-isnt-letting-anthropic-off-the-hook-over-that-redacted-metr-report/"
+        },
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/18/anthropic-paid-uk-staff-12m-on-average-last-year"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Антимонопольные ведомства США: сделки acquihire должны проходить обязательную проверку",
+      "body": "По данным Bloomberg, FTC и Минюст США заявили, что сделки acquihire, в которых крупная компания нанимает команду стартапа и лицензирует его технологию вместо формальной покупки, должны уведомляться регуляторам и проходить обязательную антимонопольную проверку.\n\nПо такой схеме в последние годы крупные технологические компании забирали команды AI-стартапов, не оформляя слияние. Заявление означает, что такие сделки больше не смогут обходить стандартную процедуру проверки.",
+      "primary_url": "https://www.bloomberg.com/news/articles/2026-12-17/-acquihire-deals-must-face-antitrust-scrutiny-us-agencies-say",
+      "sources": [
+        {
+          "name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-17/-acquihire-deals-must-face-antitrust-scrutiny-us-agencies-say"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Ради дата-центра Meta в Луизиане Entergy хочет построить семь газовых электростанций",
+      "body": "Энергокомпания Entergy предложила построить семь газовых электростанций для нового AI-дата-центра Meta в сельской Луизиане, и комиссия штата по коммунальным услугам план одобрила. По данным The Verge, проект станет проверкой недавнего двухпартийного закона о разрешениях, который должен защищать жителей от роста тарифов на электричество.\n\nВ тот же день MIT Technology Review опубликовал разбор того, сколько метана добавит строительство газовой генерации для дата-центров.",
+      "primary_url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
+      "sources": [
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law"
+        },
+        {
+          "name": "MIT Technology Review",
+          "url": "https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Google с января 2027 года запретит AI-агентам работать в своих рекламных платформах",
+      "body": "По данным The Decoder, с января 2027 года Google закроет AI-агентам доступ к своим рекламным платформам. Автоматизировать работу с рекламой можно будет только через официальные API.\n\nОграничение касается агентов, которые управляют кампаниями, действуя в интерфейсе так же, как человек. Рекламодателям и агентствам, которые уже используют таких агентов, придётся перейти на API до начала 2027 года.",
+      "primary_url": "https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Scale Labs выпустила PSI Bench: лучшие персональные агенты справляются лишь с половиной бытовых задач",
+      "body": "Новый бенчмарк PSI Bench от Scale Labs проверяет персональных AI-агентов в многодневной симуляции: с почтой, чатами, календарём и покупками. Лучший результат у GPT-6.3 Astra — около 52% из 85 задач.\n\nПо данным The Decoder, чаще всего агенты ошибаются там, где нужно учитывать социальные сигналы и честно вести себя с людьми, а не просто выполнить команду.",
+      "primary_url": "https://the-decoder.com/personal-ai-agents-stumble-on-social-cues-and-honesty-in-scale-labs-new-psi-bench-tests/",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/personal-ai-agents-stumble-on-social-cues-and-honesty-in-scale-labs-new-psi-bench-tests/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Truecaller покупает TaskGenie, разработчика голосового AI-агента hiRobin",
+      "body": "Truecaller 18 декабря договорилась о покупке стартапа TaskGenie, который делает голосового AI-агента hiRobin для звонков. Агент должен появиться на платформе Truecaller.\n\nПо данным компании, Truecaller пользуются 500 млн человек в месяц, а в 2025 году сервис зафиксировал 68 млрд спам- и мошеннических звонков.",
+      "primary_url": "https://www.unite.ai/truecaller-pact-would-add-hirobin-voice-agent-to-its-platform/",
+      "sources": [
+        {
+          "name": "Unite.AI",
+          "url": "https://www.unite.ai/truecaller-pact-would-add-hirobin-voice-agent-to-its-platform/"
+        },
+        {
+          "name": "YourStory",
+          "url": "https://yourstory.com/2026/12/truecaller-acquire-taskgenie-developer-ai-call-agent-hirobin"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "guides": [
+    {
+      "title": "LangChain: как сделать CLI для агентов-программистов и сэкономить до 78% токенов",
+      "body": "LangChain рассказала, как сделала интерфейс командной строки, через который агенты-программисты работают с её платформой. По данным компании, на задачах отладки агенту с CLI требовалось на 30–78% меньше токенов, чем при работе с сырым API.\n\nРазбор полезен тем, кто делает собственные инструменты для Claude Code, Codex и других агентов: он показывает, что интерфейс, удобный именно агенту, экономит контекст и деньги.",
+      "primary_url": "https://www.langchain.com/blog/building-a-cli-for-coding-agents",
+      "sources": [
+        {
+          "name": "LangChain",
+          "url": "https://www.langchain.com/blog/building-a-cli-for-coding-agents"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "LiteRT ускорили для Gemma 4 на настольных компьютерах",
+      "body": "Google добавила в LiteRT, свою среду для запуска моделей на устройствах, новые ускорители для десктопов: NVIDIA TensorRT RTX, Apple Core AI и OpenVINO. По данным Google, на RTX 5080 обработка промпта длиной 64 тыс. токенов идёт в 1,6 раза быстрее, чем в llama.cpp.\n\nЭто вариант для тех, кто хочет запускать Gemma 4 локально на Windows, Mac или Linux без облака.",
+      "primary_url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
+      "sources": [
+        {
+          "name": "Google Developers Blog",
+          "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Критические уязвимости в прокси LiteLLM: обновитесь и смените ключи",
+      "body": "В прокси LiteLLM, который многие команды используют как единый шлюз к API разных моделей, нашли критические уязвимости: опубликовано пять advisory. По данным The Hacker News, они позволяют злоумышленнику получить права администратора и прочитать сохранённые в прокси API-ключи.\n\nЧто сделать:\n- обновить LiteLLM proxy до последней версии с исправлениями;\n- сменить API-ключи провайдеров, которые хранились в прокси;\n- не открывать админ-интерфейс прокси в интернет.",
+      "primary_url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Rattle: экспериментальный язык Anthropic, в котором проверка кода стоит на первом месте",
+      "body": "Anthropic выложила на GitHub Rattle — системный язык, похожий на Rust, с зависимыми типами и контрактами requires/ensures. Язык задуман так, чтобы корректность программ можно было проверять формально.\n\nЭто исследовательский прототип: язык не поддерживается, не прошёл аудит, и внешние правки в репозиторий не принимаются. Подойдёт тем, кому интересно, как может выглядеть язык для проверяемого кода.",
+      "primary_url": "https://github.com/anthropics/rattle",
+      "sources": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/anthropics/rattle"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ]
+}
