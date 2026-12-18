@@ -1,16 +1,16 @@
 {
   "number": 19,
   "date": "2026-12-19",
-  "generated_at": "2026-12-19T06:27:08+07:00",
+  "generated_at": "2026-12-19T06:28:25+07:00",
   "model": "Claude, задача по расписанию",
   "media_checked": true,
   "lead": "Google сменила нумерацию Gemini и выпустила лёгкую Gemini Helium, OpenAI научила голосовой ChatGPT видеть камеру и экран, а Nvidia ужесточила контроль за облаками, которые перепродают её мощности. Ещё за сутки: OpenAI признала, что её исследователи часто не знают, какие решения принял Codex, британский парламент давит на Anthropic из-за отчёта METR, а регуляторы США взялись за сделки acquihire.",
   "opinions": [
     {
-      "author": "Джек Кларк",
-      "context": "сооснователь Anthropic, в интервью Sky News о темпах развития AI в 2027 году",
-      "quote": "Следующий год будет ощущаться в десять раз насыщеннее этого: AI сделает с наукой и робототехникой то же, что уже сделал с программированием.",
-      "url": "https://officechai.com/ai/next-year-will-feel-10x-of-this-year-ai-is-about-to-do-to-science-and-robotics-what-its-done-to-coding-anthropic-co-founder-jack-clark/"
+      "author": "Аналитики Wells Fargo",
+      "context": "в обзоре акций Anthropic; вместе с JPMorgan они допускают, что к 2031 году годовая выручка компании превысит $1 трлн",
+      "quote": "Долгосрочный оптимистичный сценарий для Anthropic строится на том, что её отрыв в возможностях моделей будет только расти.",
+      "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/"
     },
     {
       "author": "Вишал Сикка",
@@ -85,12 +85,7 @@
         }
       ],
       "video_urls": [],
-      "about_person": false,
-      "media": {
-        "image": null,
-        "image_page": null,
-        "video": null
-      }
+      "about_person": false
     },
     {
       "title": "Nvidia требует от облачных провайдеров проверять клиентов их клиентов и сообщать о нарушениях экспортных правил",
@@ -115,12 +110,7 @@
         }
       ],
       "video_urls": [],
-      "about_person": false,
-      "media": {
-        "image": "https://image.cnbcfm.com/api/v1/image/108564013-1796329859278-gettyimages-2308110806-kbd17903_lsdz8eqd.jpeg?v=1796329887&w=1920&h=1080",
-        "image_page": "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html",
-        "video": null
-      }
+      "about_person": true
     },
     {
       "title": "Huawei просит клиентов приносить свою память HBM: китайской хватит лишь на 800 тыс. AI-чипов",
@@ -155,12 +145,7 @@
         }
       ],
       "video_urls": [],
-      "about_person": false,
-      "media": {
-        "image": null,
-        "image_page": null,
-        "video": null
-      }
+      "about_person": false
     },
     {
       "title": "Британский парламент не отступает от Anthropic в споре о скрытых частях отчёта METR",
@@ -199,12 +184,7 @@
         }
       ],
       "video_urls": [],
-      "about_person": false,
-      "media": {
-        "image": null,
-        "image_page": null,
-        "video": null
-      }
+      "about_person": false
     },
     {
       "title": "Ради дата-центра Meta в Луизиане Entergy хочет построить семь газовых электростанций",
@@ -225,24 +205,6 @@
       "media": {
         "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STKS528_DATA_CENTERS_C.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
         "image_page": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
-        "video": null
-      }
-    },
-    {
-      "title": "Google с января 2027 года запретит AI-агентам работать в своих рекламных платформах",
-      "body": "По данным The Decoder, с января 2027 года Google закроет AI-агентам доступ к своим рекламным платформам. Автоматизировать работу с рекламой можно будет только через официальные API.\n\nОграничение касается агентов, которые управляют кампаниями, действуя в интерфейсе так же, как человек. Рекламодателям и агентствам, которые уже используют таких агентов, придётся перейти на API до начала 2027 года.",
-      "primary_url": "https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/",
-      "sources": [
-        {
-          "name": "The Decoder",
-          "url": "https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/"
-        }
-      ],
-      "video_urls": [],
-      "about_person": false,
-      "media": {
-        "image": null,
-        "image_page": null,
         "video": null
       }
     },
