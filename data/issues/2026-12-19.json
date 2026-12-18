@@ -1,9 +1,9 @@
 {
   "number": 19,
   "date": "2026-12-19",
-  "generated_at": "2026-12-19T06:20:51+07:00",
+  "generated_at": "2026-12-19T06:27:08+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": true,
+  "media_checked": false,
   "lead": "Google сменила нумерацию Gemini и выпустила лёгкую Gemini Helium, OpenAI научила голосовой ChatGPT видеть камеру и экран, а Nvidia ужесточила контроль за облаками, которые перепродают её мощности. Ещё за сутки: OpenAI признала, что её исследователи часто не знают, какие решения принял Codex, британский парламент давит на Anthropic из-за отчёта METR, а регуляторы США взялись за сделки acquihire.",
   "opinions": [
     {
@@ -27,22 +27,25 @@
   ],
   "news": [
     {
-      "title": "Google отказалась от номеров версий Gemini и выпустила лёгкую модель Gemini Helium",
-      "body": "Google представила Gemini Helium — новую лёгкую модель, которая сменяет Gemini 4 Hydrogen. Одновременно компания перестаёт указывать номера версий в названиях моделей Gemini.\n\nГлавное:\n- по данным Google, Helium набирает на 5 пунктов больше предшественницы в Artificial Analysis Intelligence Index;\n- цена в API — $1,50 за 1 млн входных и $7,50 за 1 млн выходных токенов;\n- Helium занимает в линейке место дешёвой и быстрой модели для массовых задач.",
-      "primary_url": "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/",
+      "title": "Google выпустила Gemini Helium вместо Hydrogen и убрала номер поколения из названий моделей",
+      "body": "18 декабря Google представила Gemini Helium — лёгкую модель, которая заменяет Gemini 4 Hydrogen, вышедшую около пяти недель назад. Цифру «4» из названий моделей компания убрала.\n\nГлавное:\n- по данным Google, программирование с Helium обходится на 20–30% дешевле, а часть шагов выполняется до двух раз быстрее;\n- в режиме по умолчанию модель достигает лучшего результата Hydrogen, тратя на 40% меньше выходных токенов;\n- Artificial Analysis Intelligence Index v5.1 вырос с 50 до 55, Zapier AutomationBench — с 44% до 52%;\n- цена в API прежняя: $1,50 за 1 млн входных и $7,50 за 1 млн выходных токенов, контекст — 1 млн токенов;\n- Helium доступна в приложении Gemini, AI Mode в поиске, Workspace, Gemini API, AI Studio и Antigravity.",
+      "primary_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
       "sources": [
+        {
+          "name": "Google",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+        },
+        {
+          "name": "Android Headlines",
+          "url": "https://www.androidheadlines.com/2026/12/google-launches-gemini-helium-replaces-hydrogen.html"
+        },
         {
           "name": "Ars Technica",
           "url": "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/"
         }
       ],
       "video_urls": [],
-      "about_person": false,
-      "media": {
-        "image": "https://cdn.arstechnica.net/wp-content/uploads/2026/04/gemini-general-2-1152x648.jpg",
-        "image_page": "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/",
-        "video": null
-      }
+      "about_person": false
     },
     {
       "title": "OpenAI выпустила GPT-Live-1.2: голосовой ChatGPT теперь видит камеру и экран телефона",
@@ -77,30 +80,7 @@
         }
       ],
       "video_urls": [],
-      "about_person": false,
-      "media": {
-        "image": null,
-        "image_page": null,
-        "video": null
-      }
-    },
-    {
-      "title": "Агенты Google DeepMind формально доказали корректность машинного кода библиотеки Signal",
-      "body": "Google DeepMind описала систему AlphaProof Code: AI-агенты пишут математические доказательства на языке Lean по спецификациям, которые составили люди. С её помощью проверили неизменённый машинный код Arm библиотеки libsignal, на которой держится шифрование в мессенджере Signal.\n\nГлавное:\n- агенты написали около 4 млн строк доказательств на Lean;\n- в основе — примерно 15 тыс. строк спецификаций, проверенных людьми;\n- проверка идёт на уровне скомпилированного машинного кода, а не исходников.\n\nРабота опубликована на arXiv.",
-      "primary_url": "https://arxiv.org/abs/2612.26424",
-      "sources": [
-        {
-          "name": "arXiv",
-          "url": "https://arxiv.org/abs/2612.26424"
-        }
-      ],
-      "video_urls": [],
-      "about_person": false,
-      "media": {
-        "image": "https://arxiv.org/icons/licenses/by-4.0.png",
-        "image_page": "https://arxiv.org/abs/2612.26424",
-        "video": null
-      }
+      "about_person": false
     },
     {
       "title": "Nvidia требует от облачных провайдеров проверять клиентов их клиентов и сообщать о нарушениях экспортных правил",
@@ -165,21 +145,20 @@
         }
       ],
       "video_urls": [],
-      "about_person": false,
-      "media": {
-        "image": null,
-        "image_page": null,
-        "video": null
-      }
+      "about_person": false
     },
     {
-      "title": "Британский парламент требует от Anthropic полный отчёт METR и снова вызывает главу её британского офиса",
-      "body": "Председатель парламентского комитета Великобритании Лиам Бирн хочет прочитать полную версию отчёта METR, которую Anthropic опубликовала с вычеркнутыми фрагментами. Читать её он предлагает в защищённой комнате. Кроме того, Бирн снова вызвал главу британского подразделения Anthropic: тот должен дать показания 2 февраля 2027 года.\n\nВ тот же день Guardian по данным отчётности сообщил, что в 2025 году Anthropic платила 103 сотрудникам в Великобритании в среднем около £1,2 млн, всего £120,8 млн — почти вдвое больше, чем годом ранее.",
+      "title": "Британский парламент не отступает от Anthropic в споре о скрытых частях отчёта METR",
+      "body": "Комитет Палаты общин по бизнесу и технологиям во главе с Лиамом Бирном с начала декабря требует от Anthropic полную версию октябрьского отчёта METR об ускорении исследований внутри компании. Anthropic дважды отказала, сославшись на коммерчески чувствительные данные.\n\nПо данным The Decoder, теперь Бирн предлагает прочитать неотредактированный отчёт в защищённой комнате и снова вызвал главу Anthropic в Великобритании и Ирландии дать показания 2 февраля 2027 года.\n\nВ тот же день Guardian по данным отчётности сообщил, что в 2025 году Anthropic платила 103 сотрудникам в Великобритании в среднем около £1,2 млн, всего £120,8 млн — почти вдвое больше, чем годом ранее.",
       "primary_url": "https://the-decoder.com/uk-parliament-isnt-letting-anthropic-off-the-hook-over-that-redacted-metr-report/",
       "sources": [
         {
           "name": "The Decoder",
           "url": "https://the-decoder.com/uk-parliament-isnt-letting-anthropic-off-the-hook-over-that-redacted-metr-report/"
+        },
+        {
+          "name": "Парламент Великобритании",
+          "url": "https://committees.parliament.uk/publications/56191/documents/316863/default/"
         },
         {
           "name": "The Guardian",
@@ -205,12 +184,7 @@
         }
       ],
       "video_urls": [],
-      "about_person": false,
-      "media": {
-        "image": null,
-        "image_page": null,
-        "video": null
-      }
+      "about_person": false
     },
     {
       "title": "Ради дата-центра Meta в Луизиане Entergy хочет построить семь газовых электростанций",
@@ -245,12 +219,7 @@
         }
       ],
       "video_urls": [],
-      "about_person": false,
-      "media": {
-        "image": null,
-        "image_page": null,
-        "video": null
-      }
+      "about_person": false
     },
     {
       "title": "Scale Labs выпустила PSI Bench: лучшие персональные агенты справляются лишь с половиной бытовых задач",
