@@ -3,7 +3,7 @@
   "date": "2026-12-20",
   "generated_at": "2026-12-20T06:18:29+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Anthropic объявила, что следующая Claude Opus откажется помогать с исследованиями предобучения LLM, и получила волну критики. Meta выпустила открытую Muse Glimmer 1.5, которая помещается на одну видеокарту, а Минторг США внёс в Entity List 47 компаний, в основном за перенаправление AI-чипов. Ещё в выпуске: модели OpenAI написали ядра для чипов Etched, Китай провёл первое заседание совета Waico, а через поддельные «исправления» в issues Codex и Claude Code распространяют вредонос.",
   "opinions": [
     {
@@ -55,7 +55,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop",
+        "image_page": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+        "video": null
+      }
     },
     {
       "title": "Meta выпустила открытую модель Muse Glimmer 1.5, которая работает на одной видеокарте",
@@ -77,7 +82,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://research.meta.ai/articles/muse-glimmer-1-5/social/muse-glimmer-1-5-social-v2.webp"
+      "image_url": "https://research.meta.ai/articles/muse-glimmer-1-5/social/muse-glimmer-1-5-social-v2.webp",
+      "media": {
+        "image": "https://research.meta.ai/articles/muse-glimmer-1-5/social/muse-glimmer-1-5-social-v2.webp",
+        "image_page": "https://research.meta.ai/blog/muse-glimmer-1-5",
+        "video": null
+      }
     },
     {
       "title": "США внесли в Entity List 47 организаций, большинство — за перенаправление AI-чипов",
@@ -98,7 +108,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.federalregister.gov/assets/open_graph_site_banner.png",
+        "image_page": "https://www.federalregister.gov/public-inspection/2026-26009/additions-and-revisions-to-the-entity-list",
+        "video": null
+      }
     },
     {
       "title": "Модели OpenAI за 28 часов написали ядро для незнакомых чипов Etched и выжали 97% от потолка",
@@ -119,7 +134,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://images.ctfassets.net/kftzwdyauwt9/1ENI32BV0qrNfiSrp86w5o/74562cc0a8457d110162782679d30b6d/from-better-models-to-faster-inference-with-etched-social.png?w=1600&h=900&fit=fill",
+        "image_page": "https://openai.com/index/faster-inference-with-etched/",
+        "video": null
+      }
     },
     {
       "title": "Meta начнёт передавать интересы пользователей Muse в Facebook и Instagram",
@@ -140,7 +160,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Китайская организация Waico провела в Шанхае первое заседание совета",
@@ -153,7 +178,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Под видом исправлений в issues Codex и Claude Code на GitHub распространяют вредонос",
@@ -167,7 +197,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://www.bleepstatic.com/content/hl-images/2026/12/11/GitHub.jpg"
+      "image_url": "https://www.bleepstatic.com/content/hl-images/2026/12/11/GitHub.jpg",
+      "media": {
+        "image": "https://www.bleepstatic.com/content/hl-images/2026/12/11/GitHub.jpg",
+        "image_page": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -186,7 +221,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://unsloth.ai/docs/~gitbook/image?url=https%3A%2F%2F2815821428-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Forganizations%252FHpyELzcNe0topgVLGCZY%252Fsites%252Fsite_mXXTe%252Fsocialpreview%252FOeFDVbzp4cgwaId7PbvL%252Funsloth%2520docs%2520pic.png%3Falt%3Dmedia%26token%3Df34a6bcc-db15-449a-bc2d-e0e8f52fe953&width=1200&height=630&sign=9a9d6aae5e35625d4a32adaf8cf74290&sv=3",
+        "image_page": "https://unsloth.ai/docs/models/muse-glimmer",
+        "video": null
+      }
     }
   ]
 }
