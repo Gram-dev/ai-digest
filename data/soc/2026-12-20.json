@@ -3,7 +3,7 @@
   "date": "2026-12-20",
   "generated_at": "2026-12-20T06:27:43+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Выходные начались с атаки на разработчиков: в обсуждениях ошибок OpenAI Codex, Claude Code и ещё 40 с лишним проектов на GitHub появились «исправления», которые на деле устанавливают вредонос. В Австралии сеть Aldi сообщила об инциденте, из-за которого поставщики не могут работать с заказами. Из уязвимостей — свежие RCE в PHP (по данным BI.ZONE, по российским сайтам уже идут тысячи попыток эксплуатации), атакуемый обход песочницы ServiceNow и критическая ошибка в Node.js 26. Разбор дня — как SOC замечает PowerShell, который скачивает и запускает код прямо в памяти.",
   "incidents": [
     {
@@ -56,6 +56,11 @@
         ],
         "logs": "- PowerShell Operational 4104 (Script Block Logging): блоки со скачиванием и Invoke-Expression/iex на рабочих станциях разработчиков.\n- Sysmon 1 / EDR: powershell.exe, запущенный из explorer.exe (окно «Выполнить») или терминала, с сетевой загрузкой в командной строке; процесс с именем WinObj вне каталога Sysinternals.\n- Прокси и DNS: обращения PowerShell к недавно зарегистрированным доменам, загрузка ZIP сразу после такого запроса.\n- Реестр RunMRU (HKCU\\...\\Explorer\\RunMRU): что пользователь вставлял в окно «Выполнить».",
         "ioc_url": "https://dfirwire.com/articles/50-fake-github-fixes-deliver-a-powershell-malware-loader-to-developers"
+      },
+      "media": {
+        "image": "https://i0.wp.com/breachnews.com/wp-content/uploads/2026/12/github-issues-codex-claude-code-malware-20261219.webp?fit=1672%2C941&ssl=1",
+        "image_page": "https://breachnews.com/cyber-attacks/fake-github-fixes-openai-codex-claude-code-powershell-malware/",
+        "video": null
       }
     },
     {
@@ -79,6 +84,11 @@
         "techniques": [],
         "logs": "- Журналы входа в портал поставщиков: всплеск ошибок аутентификации, массовые сбросы сессий, входы с новых IP.\n- Мониторинг доступности: когда приложение перестало отвечать и что менялось перед этим (деплой, изменение конфигурации, остановка служб).\n- EDR на серверах приложений: остановка служб, массовое изменение файлов, запуск утилит удалённого администрирования.\n- Обращения в службу поддержки от партнёров — тоже источник сигнала: сопоставляйте их по времени с событиями безопасности.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://news.sulat.com/wp-content/uploads/2026/12/hero-aldi-australia-security-incident-3d-logo.jpg",
+        "image_page": "https://news.sulat.com/2026/12/19/aldi-australia-security-incident/",
+        "video": null
       }
     },
     {
@@ -105,6 +115,11 @@
         "techniques": [],
         "logs": "- MDM/UEM: версии WeChat и других мессенджеров на корпоративных устройствах, устройства без обновления.\n- Mobile Threat Defense: аномальные процессы и сетевые соединения приложения, сработки на известные шпионские платформы.\n- Прокси и DNS для мобильного трафика: обращения устройств к редким доменам сразу после получения сообщений.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://cms.therecord.media/uploads/wechat_a28d674e71.jpg",
+        "image_page": "https://therecord.media/spyware-maker-candiru-developed-zero-click-exploit-targeting-wechat",
+        "video": null
       }
     }
   ],
@@ -143,7 +158,12 @@
       "cvss": "9.2",
       "exploited": true,
       "patch": "Исправлено в PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 и 8.6.1.",
-      "detect": "WAF и журналы веб-сервера: всплеск необычных запросов к PHP-скриптам с одних и тех же IP после 17 декабря. На сервере (EDR, auditd): процессы httpd/apache2, которые запускают sh, bash, curl или wget, и новые PHP-файлы в веб-каталогах."
+      "detect": "WAF и журналы веб-сервера: всплеск необычных запросов к PHP-скриптам с одних и тех же IP после 17 декабря. На сервере (EDR, auditd): процессы httpd/apache2, которые запускают sh, bash, curl или wget, и новые PHP-файлы в веб-каталогах.",
+      "media": {
+        "image": "https://s0.rbk.ru/v6_top_pics/media/img/4/94/317976164007944.jpg",
+        "image_page": "https://www.rbc.ru/technology_and_media/18/12/2026/6b255a9442b2164a498efeb1",
+        "video": null
+      }
     },
     {
       "title": "ServiceNow: обход песочницы скриптов без входа, исправлены только облачные экземпляры",
@@ -174,7 +194,12 @@
       "cvss": "9.3",
       "exploited": true,
       "patch": "Облачные экземпляры исправлены; для самостоятельно размещённых — следить за бюллетенем ServiceNow.",
-      "detect": "Журналы транзакций и системные журналы ServiceNow: запросы без сессии к обработчикам скриптов, ошибки песочницы, новые фоновые скрипты и учётные записи администраторов. На прокси перед экземпляром — всплеск неаутентифицированных запросов с одних адресов."
+      "detect": "Журналы транзакций и системные журналы ServiceNow: запросы без сессии к обработчикам скриптов, ошибки песочницы, новые фоновые скрипты и учётные записи администраторов. На прокси перед экземпляром — всплеск неаутентифицированных запросов с одних адресов.",
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Node.js 26: ошибка в разборе JSON ведёт к выполнению кода, под угрозой MCP-серверы и AI-шлюзы",
@@ -205,7 +230,12 @@
       "cvss": "",
       "exploited": false,
       "patch": "Исправлено в Node.js 26.15.1; после обновления перезапустить процессы и пересобрать контейнеры.",
-      "detect": "Инвентаризация: найти хосты и образы контейнеров с Node.js 26.x. В журналах: аварийные завершения node-процессов после крупных JSON-запросов, дочерние процессы sh или cmd у node."
+      "detect": "Инвентаризация: найти хосты и образы контейнеров с Node.js 26.x. В журналах: аварийные завершения node-процессов после крупных JSON-запросов, дочерние процессы sh или cmd у node.",
+      "media": {
+        "image": "https://nodejs.org/en/next-data/og/vulnerability/Node.js%20%E2%80%94%20Node.js%2026.15.1%20fixes%20a%20critical%20vulnerability%20in%20JSON.parse",
+        "image_page": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+        "video": null
+      }
     }
   ],
   "tools": [
@@ -220,7 +250,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://repository-images.githubusercontent.com/273084758/65ea7d00-bab3-11ea-8ea7-fe85eed8a9bb",
+        "image_page": "https://github.com/elastic/detection-rules/releases",
+        "video": null
+      }
     }
   ],
   "deep_dive": {
