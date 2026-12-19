@@ -1,0 +1,286 @@
+{
+  "number": 20,
+  "date": "2026-12-20",
+  "generated_at": "2026-12-20T06:27:43+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Выходные начались с атаки на разработчиков: в обсуждениях ошибок OpenAI Codex, Claude Code и ещё 40 с лишним проектов на GitHub появились «исправления», которые на деле устанавливают вредонос. В Австралии сеть Aldi сообщила об инциденте, из-за которого поставщики не могут работать с заказами. Из уязвимостей — свежие RCE в PHP (по данным BI.ZONE, по российским сайтам уже идут тысячи попыток эксплуатации), атакуемый обход песочницы ServiceNow и критическая ошибка в Node.js 26. Разбор дня — как SOC замечает PowerShell, который скачивает и запускает код прямо в памяти.",
+  "incidents": [
+    {
+      "title": "«Исправления» в обсуждениях Codex и Claude Code на GitHub: вместо фикса — загрузчик вредоноса",
+      "body": "Атакующие отвечают на свежие сообщения об ошибках в репозиториях GitHub: пишут, что столкнулись с той же проблемой, повторяют версии и тексты ошибок из исходного сообщения и предлагают «быстрое исправление» — команду для PowerShell или окна «Выполнить». По данным исследователя, на которого ссылается BleepingComputer, найдено 50 таких комментариев от 36 учётных записей в 45 репозиториях, среди них openai/codex, anthropics/claude-code, Audacity, Bambu Studio, v2rayN; по данным «Взгляда», похожий текст появился и в обсуждении Dota 2. Некоторые ответы приходили через минуту после создания сообщения — похоже на автоматизацию. Команда скачивает загрузчик и запускает его в памяти, затем загружает архив с программой, замаскированной под утилиту Sysinternals WinObj. Итоговое семейство вредоноса публично не названо; во время публикации его определяли лишь единицы антивирусов. В одном обсуждении Claude Code автор сообщения, судя по всему, выполнил команду.",
+      "primary_url": "https://breachnews.com/cyber-attacks/fake-github-fixes-openai-codex-claude-code-powershell-malware/",
+      "sources": [
+        {
+          "name": "BreachNews",
+          "url": "https://breachnews.com/cyber-attacks/fake-github-fixes-openai-codex-claude-code-powershell-malware/"
+        },
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/"
+        },
+        {
+          "name": "DFIR Wire",
+          "url": "https://dfirwire.com/articles/50-fake-github-fixes-deliver-a-powershell-malware-loader-to-developers"
+        },
+        {
+          "name": "ВЗГЛЯД",
+          "url": "https://vz.ru/news/2026/12/19/1491313.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://i0.wp.com/breachnews.com/wp-content/uploads/2026/12/github-issues-codex-claude-code-malware-20261219.webp?fit=1672%2C941&ssl=1",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1204.004",
+            "name": "User Execution: Malicious Copy and Paste",
+            "url": "https://attack.mitre.org/techniques/T1204/004/"
+          },
+          {
+            "id": "T1059.001",
+            "name": "Command and Scripting Interpreter: PowerShell",
+            "url": "https://attack.mitre.org/techniques/T1059/001/"
+          },
+          {
+            "id": "T1105",
+            "name": "Ingress Tool Transfer",
+            "url": "https://attack.mitre.org/techniques/T1105/"
+          },
+          {
+            "id": "T1036",
+            "name": "Masquerading",
+            "url": "https://attack.mitre.org/techniques/T1036/"
+          }
+        ],
+        "logs": "- PowerShell Operational 4104 (Script Block Logging): блоки со скачиванием и Invoke-Expression/iex на рабочих станциях разработчиков.\n- Sysmon 1 / EDR: powershell.exe, запущенный из explorer.exe (окно «Выполнить») или терминала, с сетевой загрузкой в командной строке; процесс с именем WinObj вне каталога Sysinternals.\n- Прокси и DNS: обращения PowerShell к недавно зарегистрированным доменам, загрузка ZIP сразу после такого запроса.\n- Реестр RunMRU (HKCU\\...\\Explorer\\RunMRU): что пользователь вставлял в окно «Выполнить».",
+        "ioc_url": "https://dfirwire.com/articles/50-fake-github-fixes-deliver-a-powershell-malware-loader-to-developers"
+      }
+    },
+    {
+      "title": "Aldi в Австралии: инцидент безопасности отрезал поставщиков от системы заказов",
+      "body": "Сеть супермаркетов Aldi подтвердила, что «инцидент безопасности» затронул часть внутренних приложений и ограниченное число систем для поставщиков. В пятницу компания сообщила поставщикам о «сбое ИТ-сервиса», позже назвала его инцидентом безопасности. По данным издания Rampart, многие производители, фермеры и оптовики не могут войти в систему, чтобы увидеть заказы, а некоторые не могут отметить отгрузки. Представитель Aldi заявил, что данные покупателей не пострадали, а цепочка поставок работает. Как начался инцидент и кто за ним стоит, не сообщается; кибератаку компания не подтверждает и не опровергает. У Aldi больше 600 магазинов в Австралии. Для SOC это пример, когда первым сигналом становятся жалобы внешних партнёров на недоступность портала.",
+      "primary_url": "https://news.sulat.com/2026/12/19/aldi-australia-security-incident/",
+      "sources": [
+        {
+          "name": "Sulat",
+          "url": "https://news.sulat.com/2026/12/19/aldi-australia-security-incident/"
+        },
+        {
+          "name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-19/aldi-says-australian-systems-impacted-by-security-incident"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://news.sulat.com/wp-content/uploads/2026/12/hero-aldi-australia-security-incident-3d-logo.jpg",
+      "soc": {
+        "techniques": [],
+        "logs": "- Журналы входа в портал поставщиков: всплеск ошибок аутентификации, массовые сбросы сессий, входы с новых IP.\n- Мониторинг доступности: когда приложение перестало отвечать и что менялось перед этим (деплой, изменение конфигурации, остановка служб).\n- EDR на серверах приложений: остановка служб, массовое изменение файлов, запуск утилит удалённого администрирования.\n- Обращения в службу поддержки от партнёров — тоже источник сигнала: сопоставляйте их по времени с событиями безопасности.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Candiru: zero-click цепочка против WeChat на Android, Tencent уже выпустила исправление",
+      "body": "Citizen Lab связала с коммерческим разработчиком шпионского ПО Candiru цепочку из шести шагов, которая позволяла заразить Android-смартфон через WeChat без каких-либо действий пользователя (zero-click). Tencent исправила уязвимости; пользователям нужно обновить приложение. О цепочке сообщили The Record и обзор CSA для руководителей ИБ. Для SOC корпоративный смартфон — тоже конечная точка: zero-click почти не оставляет следов на стороне пользователя, поэтому главные меры — быстрые обновления мессенджеров через MDM и контроль версий приложений на устройствах сотрудников, особенно тех, кто работает с чувствительной информацией или ездит в командировки.",
+      "primary_url": "https://therecord.media/spyware-maker-candiru-developed-zero-click-exploit-targeting-wechat",
+      "sources": [
+        {
+          "name": "The Record",
+          "url": "https://therecord.media/spyware-maker-candiru-developed-zero-click-exploit-targeting-wechat"
+        },
+        {
+          "name": "CISO Daily Briefing 19.12",
+          "url": "https://wpnews.pro/news/ciso-daily-briefing-2026-12-19"
+        },
+        {
+          "name": "Security Affairs",
+          "url": "https://securityaffairs.com/205878/uncategorized/commercial-spyware-vendor-candiru-used-zero-click-exploit-to-target-wechat-android-users.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [],
+        "logs": "- MDM/UEM: версии WeChat и других мессенджеров на корпоративных устройствах, устройства без обновления.\n- Mobile Threat Defense: аномальные процессы и сетевые соединения приложения, сработки на известные шпионские платформы.\n- Прокси и DNS для мобильного трафика: обращения устройств к редким доменам сразу после получения сообщений.",
+        "ioc_url": ""
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "title": "PHP: критические RCE в mod_php, BI.ZONE видит тысячи попыток эксплуатации по российским сайтам",
+      "body": "17 декабря разработчики PHP выпустили обновления, закрывающие 15 уязвимостей, пять из них критические. Среди них две RCE с оценкой 9.2, которые затрагивают только PHP, работающий как модуль Apache (mod_php). По данным BI.ZONE, первые попытки использовать новые уязвимости появились через четыре часа после раскрытия, за одну ночь BI.ZONE WAF зафиксировала больше 5 тысяч попыток, атакам подверглись более 30 российских организаций. Компания также отмечает, что больше 60% выявленных ранее уязвимых российских ресурсов до сих пор не установили октябрьские исправления PHP. Ветка PHP 8.2 перестаёт получать исправления безопасности 31 декабря.",
+      "primary_url": "https://www.rbc.ru/technology_and_media/18/12/2026/6b255a9442b2164a498efeb1",
+      "sources": [
+        {
+          "name": "РБК",
+          "url": "https://www.rbc.ru/technology_and_media/18/12/2026/6b255a9442b2164a498efeb1"
+        },
+        {
+          "name": "BleepingComputer",
+          "url": "https://bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php"
+        },
+        {
+          "name": "CISO Daily Briefing 19.12",
+          "url": "https://wpnews.pro/news/ciso-daily-briefing-2026-12-19"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://s0.rbk.ru/v6_top_pics/media/img/4/94/317976164007944.jpg",
+      "ids": [
+        {
+          "id": "CVE-2026-151113",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151113"
+        },
+        {
+          "id": "CVE-2026-150630",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150630"
+        }
+      ],
+      "cvss": "9.2",
+      "exploited": true,
+      "patch": "Исправлено в PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 и 8.6.1.",
+      "detect": "WAF и журналы веб-сервера: всплеск необычных запросов к PHP-скриптам с одних и тех же IP после 17 декабря. На сервере (EDR, auditd): процессы httpd/apache2, которые запускают sh, bash, curl или wget, и новые PHP-файлы в веб-каталогах."
+    },
+    {
+      "title": "ServiceNow: обход песочницы скриптов без входа, исправлены только облачные экземпляры",
+      "body": "В платформе ServiceNow нашли уязвимость небезопасной рефлексии (unsafe reflection): атакующий без учётной записи может выйти из песочницы скриптов и выполнить код. Это второй такой обход за последние пять месяцев. Данные об эксплуатации противоречат друг другу: в записи CVE упоминается ограниченная эксплуатация до выхода исправления, а ServiceNow, по имеющимся данным, следов атак не нашла. Облачные экземпляры уже исправлены, а самостоятельно размещённые и обслуживаемые партнёрами — пока нет; обходного решения и индикаторов не опубликовано.",
+      "primary_url": "https://www.cve.org/CVERecord?id=CVE-2026-138442",
+      "sources": [
+        {
+          "name": "CVE.org",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-138442"
+        },
+        {
+          "name": "CISO Daily Briefing 19.12",
+          "url": "https://wpnews.pro/news/ciso-daily-briefing-2026-12-19"
+        },
+        {
+          "name": "BreachNews",
+          "url": "https://breachnews.com/cyber-attacks/servicenow-ai-platform-cve-2026-138442-exploited/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-138442",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442"
+        }
+      ],
+      "cvss": "9.3",
+      "exploited": true,
+      "patch": "Облачные экземпляры исправлены; для самостоятельно размещённых — следить за бюллетенем ServiceNow.",
+      "detect": "Журналы транзакций и системные журналы ServiceNow: запросы без сессии к обработчикам скриптов, ошибки песочницы, новые фоновые скрипты и учётные записи администраторов. На прокси перед экземпляром — всплеск неаутентифицированных запросов с одних адресов."
+    },
+    {
+      "title": "Node.js 26: ошибка в разборе JSON ведёт к выполнению кода, под угрозой MCP-серверы и AI-шлюзы",
+      "body": "В JSON-парсере движка V8 нашли ошибку повреждения памяти; команда Node.js воспроизвела выполнение кода на официальной сборке. Уязвимы версии Node.js 26 до 26.15.0, ветки 22 и 24 не затронуты. Опасность в том, что JSON разбирают почти все сервисы, включая MCP-серверы и шлюзы AI-агентов. Сведений об атаках нет.",
+      "primary_url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+      "sources": [
+        {
+          "name": "Node.js",
+          "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html"
+        },
+        {
+          "name": "CISO Daily Briefing 19.12",
+          "url": "https://wpnews.pro/news/ciso-daily-briefing-2026-12-19"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-143945",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143945"
+        }
+      ],
+      "cvss": "",
+      "exploited": false,
+      "patch": "Исправлено в Node.js 26.15.1; после обновления перезапустить процессы и пересобрать контейнеры.",
+      "detect": "Инвентаризация: найти хосты и образы контейнеров с Node.js 26.x. В журналах: аварийные завершения node-процессов после крупных JSON-запросов, дочерние процессы sh или cmd у node."
+    }
+  ],
+  "tools": [
+    {
+      "title": "Elastic detection-rules: открытые правила, среди них детект команд, вставленных в окно «Выполнить»",
+      "body": "Elastic публикует на GitHub свои правила обнаружения для Elastic Security (EQL, ES|QL, KQL). В последних выпусках появилось правило на возможный ClickFix — подозрительную команду, запущенную через окно «Выполнить» Windows. Это ровно тот приём, которым пользуются «исправления» в обсуждениях на GitHub. Даже без Elastic правила полезно читать как учебник: в каждом есть логика, источники данных, техники ATT&CK и пояснение ложных срабатываний.",
+      "primary_url": "https://github.com/elastic/detection-rules/releases",
+      "sources": [
+        {
+          "name": "GitHub — elastic/detection-rules",
+          "url": "https://github.com/elastic/detection-rules/releases"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "deep_dive": {
+    "title": "Скачал и выполнил в памяти: как SOC ловит PowerShell download cradle",
+    "body": "Download cradle («колыбель загрузки») — короткая команда PowerShell, которая скачивает код из интернета и сразу выполняет его в памяти, не сохраняя файл на диск. Обычно в ней две части: загрузка (Invoke-WebRequest, Invoke-RestMethod, Net.WebClient.DownloadString) и выполнение полученного текста (Invoke-Expression или его сокращение iex). Именно так устроены сегодняшние «исправления» на GitHub и большинство атак ClickFix: пользователь сам вставляет такую строку, а антивирус не видит файла.\n\nГде это видно:\n- **Event ID 4104** (журнал Microsoft-Windows-PowerShell/Operational, Script Block Logging) — PowerShell записывает текст выполняемого блока уже после снятия обфускации. Это главный источник: даже если команда была закодирована через -EncodedCommand, в 4104 будет её расшифровка.\n- **Sysmon 1 / 4688 с командной строкой** — родительский процесс и аргументы: powershell.exe, запущенный из explorer.exe (окно «Выполнить»), с флагами -w hidden, -nop, -enc.\n- **Sysmon 3, прокси, DNS** — сетевое соединение самого powershell.exe к домену, которого раньше в сети не было.\n\nНа что смотреть аналитику: связка «загрузка + выполнение» в одной команде; PowerShell у пользователей, которые им никогда не пользовались; цепочку после — скачанный архив, новый процесс из %TEMP% или %APPDATA%, задача в планировщике. Ложные срабатывания дают установщики (например, скрипты установки менеджеров пакетов) — их заносят в исключения по хешу скрипта или конкретному домену, а не по слову iex целиком.\n\nЧто включить заранее: Script Block Logging и Module Logging через групповые политики, сбор журнала PowerShell/Operational в SIEM и Constrained Language Mode для обычных пользователей.",
+    "tags": [
+      "Execution",
+      "Windows",
+      "PowerShell"
+    ],
+    "query": {
+      "lang": "KQL",
+      "code": "DeviceProcessEvents\n| where Timestamp > ago(1d)\n| where FileName in~ (\"powershell.exe\", \"pwsh.exe\")\n| where ProcessCommandLine has_any (\"iex\", \"Invoke-Expression\")\n| where ProcessCommandLine has_any (\"irm\", \"iwr\", \"Invoke-RestMethod\", \"Invoke-WebRequest\", \"DownloadString\", \"Net.WebClient\")\n| project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, ProcessCommandLine\n| order by Timestamp desc"
+    },
+    "links": [
+      {
+        "name": "MITRE ATT&CK — T1059.001 PowerShell",
+        "url": "https://attack.mitre.org/techniques/T1059/001/"
+      },
+      {
+        "name": "Microsoft — about_Logging_Windows (Script Block Logging)",
+        "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging_windows"
+      },
+      {
+        "name": "SigmaHQ — правила для PowerShell",
+        "url": "https://github.com/SigmaHQ/sigma/tree/master/rules/windows/powershell"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": "Download Cradle",
+      "ru": "Загрузчик-однострочник",
+      "definition": "Короткая команда (чаще всего PowerShell), которая скачивает код из интернета и сразу запускает его в памяти. Классический признак — загрузка и Invoke-Expression (iex) в одной строке.",
+      "tags": [
+        "Windows",
+        "Execution"
+      ]
+    },
+    {
+      "term": "Script Block Logging",
+      "ru": "Журналирование блоков скриптов PowerShell",
+      "definition": "Функция PowerShell, которая пишет в журнал (событие 4104) текст каждого выполняемого блока кода, уже после снятия обфускации. Один из самых полезных источников для SOC при расследовании атак через PowerShell.",
+      "tags": [
+        "Журналы",
+        "Windows"
+      ]
+    },
+    {
+      "term": "Fileless Malware",
+      "ru": "Бесфайловый вредонос",
+      "definition": "Вредоносный код, который работает в памяти легитимных процессов (PowerShell, rundll32 и др.) и почти не оставляет файлов на диске. Его ищут по поведению и журналам, а не по сигнатурам файлов.",
+      "tags": [
+        "Вредоносное ПО"
+      ]
+    }
+  ],
+  "career": [],
+  "quiz": {
+    "question": "Пользователь-разработчик пишет в поддержку: «Вставил в PowerShell команду из комментария на GitHub, чтобы починить ошибку, но ничего не изменилось». Что вы сделаете как аналитик L1?",
+    "answer": "Отношусь к этому как к возможному заражению, а не к вопросу поддержки: заводим инцидент, выясняем время и точный текст команды (журнал PowerShell 4104, история RunMRU, EDR). По EDR смотрю дерево процессов после запуска PowerShell: сетевые соединения, скачанные файлы, новые процессы, задачи в планировщике и автозагрузку. Если видно, что код загрузился и выполнился, изолирую хост через EDR по плейбуку и эскалирую на L2. Домен и хеши ищу по другим хостам — в том же репозитории могли оказаться коллеги. Пользователю советую сменить пароли и токены (GitHub, облако, менеджер паролей) с чистого устройства, потому что такие загрузчики часто воруют учётные данные разработчиков."
+  }
+}
