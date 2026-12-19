@@ -1,0 +1,192 @@
+{
+  "number": 20,
+  "date": "2026-12-20",
+  "generated_at": "2026-12-20T06:18:29+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Anthropic объявила, что следующая Claude Opus откажется помогать с исследованиями предобучения LLM, и получила волну критики. Meta выпустила открытую Muse Glimmer 1.5, которая помещается на одну видеокарту, а Минторг США внёс в Entity List 47 компаний, в основном за перенаправление AI-чипов. Ещё в выпуске: модели OpenAI написали ядра для чипов Etched, Китай провёл первое заседание совета Waico, а через поддельные «исправления» в issues Codex и Claude Code распространяют вредонос.",
+  "opinions": [
+    {
+      "author": "Сэм Маккэндлиш",
+      "context": "сооснователь Anthropic и ответственный за политику масштабирования, о запрете Claude помогать с предобучением LLM",
+      "quote": "Мы ожидаем, что такой подход будет непопулярным, и знаем, что он уже расстроил часть наших клиентов.",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+    },
+    {
+      "author": "Юйчэнь Цзинь",
+      "context": "сооснователь и CTO облачного провайдера Hyperbolic, о решении Anthropic",
+      "quote": "Мне ещё никогда так сильно не хотелось, чтобы победил открытый AI.",
+      "url": "https://x.com/Yuchenj_UW/status/2134152068902662206"
+    },
+    {
+      "author": "Гийом Вердон",
+      "context": "основатель движения e/acc (в X — Beff Jezos), о реакции на ограничения Anthropic",
+      "quote": "Смена настроений в отношении Anthropic должна быть библейского масштаба.",
+      "url": "https://x.com/beffjezos/status/2134219351607681431"
+    },
+    {
+      "author": "alphaXiv",
+      "context": "платформа для обсуждения статей arXiv, о новом посте Anthropic",
+      "quote": "Новый пост Anthropic будто взят прямиком из «1984».",
+      "url": "https://x.com/askalphaxiv/status/2134127849896558614"
+    }
+  ],
+  "news": [
+    {
+      "title": "Anthropic запретит следующей Claude Opus помогать с исследованиями предобучения LLM",
+      "body": "Вечером 18 декабря по времени США сооснователь Anthropic Сэм Маккэндлиш объявил: начиная со следующей модели Opus Claude будет отказываться от работы над предобучением больших языковых моделей. Ограничение по умолчанию действует для всех пользователей и для моделей любого размера. Внутренние исследовательские модели Anthropic под него не попадают.\n\nГлавное:\n- под запрет попадают данные для предобучения, токенизаторы, архитектуры, оптимизаторы и масштабирование;\n- заблокированные запросы в приложениях автоматически уходят к более ранней модели Claude, разработчики API могут включить такой режим сами;\n- большая часть работы по RL и вычислительным ядрам на следующей Opus останется доступной, но компания допускает новые ограничения;\n- кроме того, новые модели специально обучают слабее разбираться в методах предобучения, архитектурах и ядрах;\n- причина — «множители вычислений»: алгоритмические находки, которые сокращают число чипов для обучения и после публикации уже не могут быть отозваны.\n\nПо словам Маккэндлиша, улучшение, на поиск которого у людей уходил больше года, современная модель может найти за часы. Решение вызвало резкую критику исследователей и сторонников open source в X.",
+      "primary_url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "sources": [
+        {
+          "name": "Anthropic",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/anthropic-to-block-claude-users-from-ai-pretraining-research-while-exempting-its-own-labs/"
+        },
+        {
+          "name": "Implicator",
+          "url": "https://www.implicator.ai/anthropic-blocks-claude-pretraining-research/"
+        },
+        {
+          "name": "OfficeChai",
+          "url": "https://officechai.com/ai/time-to-boycott-anthropic-anthropic-heavily-criticized-on-x-after-announcing-itll-block-llm-research-on-future-models-for-users/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Meta выпустила открытую модель Muse Glimmer 1.5, которая работает на одной видеокарте",
+      "body": "18 декабря Meta выложила Muse Glimmer 1.5 — плотную мультимодальную модель на 30 млрд параметров под лицензией Apache 2.0. Веса в полной точности, INT4 и NVFP4 лежат на Hugging Face, модель поддерживают llama.cpp, vLLM, SGLang и ExecuTorch.\n\nГлавное:\n- в Artificial Analysis Intelligence Index модель набрала 31 балл — лучший результат среди открытых моделей до 40 млрд параметров; у Qwen4 35B A3B — 24, у первой Muse Glimmer было 6;\n- Terminal-Bench 4.1 — 34,8% против 0,5% у первой версии, DeepSWE v1.1 — 74,1 по данным Meta;\n- в 4-битном виде веса и кэш на 1 млн токенов занимают около 22 ГиБ, на GPU с 24 ГиБ помещается контекст 512 тыс. токенов;\n- слабое место — фактические знания: в AA-Omniscience точность 21%, зато доля галлюцинаций упала с 84% до 34%, потому что модель чаще отказывается отвечать.\n\nСобственного API для модели Meta на старте не открыла, поэтому цены зависят от сторонних провайдеров.",
+      "primary_url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+      "sources": [
+        {
+          "name": "Meta",
+          "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
+        },
+        {
+          "name": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/metas-muse-glimmer-1-5-runs-locally-on-a-single-graphics-card-with-24gb-of-memory/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://research.meta.ai/articles/muse-glimmer-1-5/social/muse-glimmer-1-5-social-v2.webp"
+    },
+    {
+      "title": "США внесли в Entity List 47 организаций, большинство — за перенаправление AI-чипов",
+      "body": "Минторг США в пятницу, 18 декабря, выложил для публичного ознакомления правило о внесении 47 организаций из 12 стран и территорий в Entity List; официальная публикация назначена на 22 декабря. Поставлять им американские технологии теперь можно только по лицензии. Правило появилось на следующий день после слушаний в Сенате, где министр торговли Говард Латник рассказывал о контрабанде чипов Nvidia в Китай.\n\nГлавное:\n- в списке компании из Бразилии, Китая, Франции, Индонезии, Японии, Малайзии, Пакистана, Сингапура, Южной Кореи, Тайваня, Таиланда и ОАЭ;\n- среди новых фигурантов — индонезийская структура Megaspeed International, Novagate Cloud с аффилированными компаниями, Ubitus, Global Chip и Titan AI Tech;\n- отдельная группа — облачные провайдеры, которые могли бы сдавать удалённым клиентам крупные вычислительные мощности;\n- десять тайваньских участников, включая логистические компании, вместе с тремя японскими фирмами подозревают в переправке чипов в Китай;\n- грузы, отправленные до 18 декабря, можно доставить по старым правилам, если они прибудут до 19 января 2027 года.",
+      "primary_url": "https://www.federalregister.gov/public-inspection/2026-26009/additions-and-revisions-to-the-entity-list",
+      "sources": [
+        {
+          "name": "Federal Register",
+          "url": "https://www.federalregister.gov/public-inspection/2026-26009/additions-and-revisions-to-the-entity-list"
+        },
+        {
+          "name": "Ultrathink",
+          "url": "https://ultrathink.ai/news/commerce-adds-47-entities-to-the-entity-list"
+        },
+        {
+          "name": "Latin Times",
+          "url": "https://www.latintimes.com/commerce-adds-47-entities-megaspeed-chip-diversion-603099"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Модели OpenAI за 28 часов написали ядро для незнакомых чипов Etched и выжали 97% от потолка",
+      "body": "OpenAI и разработчик специализированных чипов для инференса Etched рассказали, как модели OpenAI писали и оптимизировали вычислительные ядра для железа, которого не было в их обучающих данных. Ядро Gated MLA для Kimi-K3 модели написали с нуля и за 28 часов довели до 97% от теоретического потолка производительности (roofline).\n\nГлавное:\n- префилл Kimi-K3 на 2,8 трлн параметров ускорился на 14,2% в пересчёте на чип примерно за 30 часов, хотя исходную версию уже оптимизировали инженеры и агенты;\n- декодирование DeepSeek-V3.1 стало быстрее на 27% при одном запросе, на 49% при 16 и на 116% при 256 параллельных запросах;\n- ядро Kimi KDA Decode обогнало вариант, оптимизированный инженером, на 21,25%.\n\nОбычно разработка ядер под новый кремний занимает недели или месяцы. Какие именно модели использовались, OpenAI не уточняет.",
+      "primary_url": "https://openai.com/index/faster-inference-with-etched/",
+      "sources": [
+        {
+          "name": "OpenAI",
+          "url": "https://openai.com/index/faster-inference-with-etched/"
+        },
+        {
+          "name": "Interesting Engineering",
+          "url": "https://interestingengineering.com/ai-robotics/openai-models-etched-chips-97-percent-roofline-28-hours"
+        },
+        {
+          "name": "Crypto Briefing",
+          "url": "https://cryptobriefing.com/openai-etched-kimi-k3-kernel-97-roofline/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Meta начнёт передавать интересы пользователей Muse в Facebook и Instagram",
+      "body": "Meta запускает в своём AI-агенте Muse коннектор Interests: он передаёт в Facebook и Instagram сводку интересов и покупательских предпочтений пользователя. О планах Axios рассказал руководитель AI-продуктов Meta Вишал Шах. Сами переписки, по словам компании, не передаются.\n\nГлавное:\n- у новых пользователей Muse, чей аккаунт связан с профилем в Facebook или Instagram, функция включена по умолчанию, нынешних попросят дать согласие;\n- политические взгляды и сексуальную ориентацию, по данным Meta, из сводки исключают;\n- для персонализации рекламы данные Muse не будут использовать до 31 марта 2027 года;\n- коннектор можно отключить в настройках, но уже переданные сведения Meta может продолжать использовать.",
+      "primary_url": "https://www.axios.com/2026/12/19/meta-muse-ai-ad-targeting-privacy",
+      "sources": [
+        {
+          "name": "Axios",
+          "url": "https://www.axios.com/2026/12/19/meta-muse-ai-ad-targeting-privacy"
+        },
+        {
+          "name": "Digital Trends",
+          "url": "https://www.digitaltrends.com/computing/metas-muse-will-soon-share-what-it-knows-about-you-with-facebook-and-instagram/"
+        },
+        {
+          "name": "All Things Muse",
+          "url": "https://www.allthingsmuse.com/articles/muse-interests-connector-facebook-instagram/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Китайская организация Waico провела в Шанхае первое заседание совета",
+      "body": "19 декабря в Шанхае прошло первое заседание совета Всемирной организации по сотрудничеству в области искусственного интеллекта (Waico), созданной по инициативе Пекина в июле. Министр иностранных дел Китая Ван И призвал страны вместе не допустить бесконтрольного развития AI. По формулировке Xinhua, организация переходит к «новому этапу содержательной работы».\n\nWaico основали 29 стран, в основном из глобального Юга, позже к ним присоединились ещё девять. Организацию считают ответом Китая на американскую инициативу Pax Silica. Какие решения приняли на заседании, SCMP не сообщает.",
+      "primary_url": "https://www.scmp.com/news/china/diplomacy/article/3378722/wang-yi-calls-joint-ai-guard-rails-china-led-body-holds-first-plenary-session",
+      "sources": [
+        {
+          "name": "SCMP",
+          "url": "https://www.scmp.com/news/china/diplomacy/article/3378722/wang-yi-calls-joint-ai-guard-rails-china-led-body-holds-first-plenary-session"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Под видом исправлений в issues Codex и Claude Code на GitHub распространяют вредонос",
+      "body": "Злоумышленники отвечают на баг-репорты в GitHub поддельными «исправлениями», сообщил 19 декабря BleepingComputer. Ответ повторяет детали исходной проблемы, уверяет, что решение сработало, и предлагает вставить в терминал однострочную команду PowerShell, которая скачивает и запускает код прямо в памяти.\n\nГлавное:\n- анонимный исследователь насчитал 50 таких комментариев от 36 аккаунтов в 45 репозиториях, среди них OpenAI Codex, Anthropic Claude Code, Bambu Studio и v2rayN;\n- команда загружает лоадер, который скачивает ZIP с исполняемым файлом под видом утилиты Sysinternals, итоговая нагрузка пока не установлена;\n- домен помечают лишь 7 антивирусов на VirusTotal, больше 50 считают его чистым;\n- как минимум один автор баг-репорта команду выполнил.\n\nЕсли вы запускали такую команду, считайте устройство скомпрометированным и смените пароли и токены с чистой машины.",
+      "primary_url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+      "sources": [
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.bleepstatic.com/content/hl-images/2026/12/11/GitHub.jpg"
+    }
+  ],
+  "guides": [
+    {
+      "title": "Как запустить Muse Glimmer 1.5 локально: гайд Unsloth",
+      "body": "Unsloth обновил руководство по запуску Muse Glimmer 1.5 на своём железе. Для начала советуют 4-битный квант UD-Q4_K_XL: он весит 15,7 ГБ и работает примерно на 18 ГБ оперативной или видеопамяти — подойдёт Mac с 32 ГБ или RTX 4090.\n\nГлавное:\n- кванты от 10,7 ГБ (2 бита) до 29,6 ГБ (8 бит), BF16 — 55,7 ГБ;\n- запуск одной командой через Unsloth или через llama-cli и llama-server с файлом mmproj для зрения;\n- рекомендованные параметры, как у Meta: temperature 1.0, top_p 0.95, top_k 64;\n- модель держит до 1 млн токенов контекста, но начать советуют с 8192; уровень рассуждений по умолчанию xhigh, для быстрых вопросов его стоит снизить;\n- дообучить модель через Unsloth можно на GPU с 24 ГБ.",
+      "primary_url": "https://unsloth.ai/docs/models/muse-glimmer",
+      "sources": [
+        {
+          "name": "Unsloth",
+          "url": "https://unsloth.ai/docs/models/muse-glimmer"
+        },
+        {
+          "name": "Hugging Face",
+          "url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ]
+}
