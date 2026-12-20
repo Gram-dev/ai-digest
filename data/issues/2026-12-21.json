@@ -51,10 +51,10 @@
         }
       ],
       "video_urls": [],
-      "about_person": false,
+      "about_person": true,
       "media": {
-        "image": "https://image.cnbcfm.com/api/v1/image/108573833-17975416462026-12-17t210639z_249033300_rc2w9paovus2_rtrmadp_0_usa-trump-epstein.jpeg?v=1797541697&w=1920&h=1080",
-        "image_page": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html",
+        "image": null,
+        "image_page": null,
         "video": null
       }
     },
@@ -83,8 +83,8 @@
       "video_urls": [],
       "about_person": false,
       "media": {
-        "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2309357767.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
-        "image_page": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+        "image": null,
+        "image_page": null,
         "video": null
       }
     },
@@ -115,28 +115,6 @@
       }
     },
     {
-      "title": "Grok Build научился собирать приложения для iPhone в облачных Mac",
-      "body": "Агент для программирования Grok Build от SpaceXAI теперь запускает Xcode и симулятор iOS на виртуальных Mac в облаке. Благодаря этому собирать и тестировать приложения для iPhone можно без собственного компьютера Apple.\n\nОдновременно The Information пишет, что после покупки Cursor компании SpaceX пока не удаётся удерживать пользователей на собственных моделях Grok: часть разработчиков переходит на них, но удержание неровное.",
-      "primary_url": "https://www.digitaltrends.com/computing/grok-build-virtual-mac-xcode-iphone-app-development/",
-      "sources": [
-        {
-          "name": "Digital Trends",
-          "url": "https://www.digitaltrends.com/computing/grok-build-virtual-mac-xcode-iphone-app-development/"
-        },
-        {
-          "name": "The Information",
-          "url": "https://www.theinformation.com/articles/spacex-struggles-keep-users-locked-grok-ai-coding-tool"
-        }
-      ],
-      "video_urls": [],
-      "about_person": false,
-      "media": {
-        "image": null,
-        "image_page": null,
-        "video": null
-      }
-    },
-    {
       "title": "Pindrop насчитала 2,6 млн звонков от AI-ботов в американские колл-центры с июля",
       "body": "Компания Pindrop, которая защищает колл-центры от мошенников, с июля зафиксировала более 2,6 млн телефонных звонков, сделанных AI-ботами, в американские компании, которые она отслеживает. Об этом 20 декабря рассказала BBC.\n\nЖурналист BBC сам попробовал сервисы, в которых AI-бот звонит в компании вместо человека. Таких звонков становится всё больше, и бизнесу приходится учиться отличать полезных агентов, действующих по поручению клиента, от ботов мошенников.",
       "primary_url": "https://www.bbc.co.uk/news/articles/cm0eve81dlxro",
@@ -149,26 +127,8 @@
       "video_urls": [],
       "about_person": false,
       "media": {
-        "image": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/0a71/live/b9f56f30-faf4-11f1-80c4-a99833a66197.jpg",
-        "image_page": "https://www.bbc.co.uk/news/articles/cm0eve81dlxro",
-        "video": null
-      }
-    },
-    {
-      "title": "Исследователи сделали языковую модель без умножения матриц, которая тратит на 96% меньше энергии",
-      "body": "Группа исследователей показала языковую модель, которая обходится без умножения матриц — главной операции современных нейросетей — и заменяет его более простой арифметикой. По данным Tom's Hardware, такой подход сокращает энергопотребление на 96%: модель выдаёт около 100 слов в секунду при мощности примерно 2,5 Вт и не требует AI-ускорителей.\n\nРабота продолжает линию «бесматричных» архитектур, которые пытаются вынести языковые модели на дешёвое и экономичное железо. На фоне споров об энергии для дата-центров такие результаты привлекают всё больше внимания.",
-      "primary_url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/researchers-develop-energy-efficient-llm-that-cuts-energy-use-96-percent-and-uses-only-2-5-watts-to-produce-100-words-per-second-approach-ditches-matrix-multiplication-for-simpler-arithmetic-without-ai-gpus",
-      "sources": [
-        {
-          "name": "Tom's Hardware",
-          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/researchers-develop-energy-efficient-llm-that-cuts-energy-use-96-percent-and-uses-only-2-5-watts-to-produce-100-words-per-second-approach-ditches-matrix-multiplication-for-simpler-arithmetic-without-ai-gpus"
-        }
-      ],
-      "video_urls": [],
-      "about_person": false,
-      "media": {
-        "image": "https://cdn.mos.cms.futurecdn.net/T6XFraUQWtJWGr3ZneeERk-1920-80.jpg",
-        "image_page": "https://www.tomshardware.com/tech-industry/artificial-intelligence/researchers-develop-energy-efficient-llm-that-cuts-energy-use-96-percent-and-uses-only-2-5-watts-to-produce-100-words-per-second-approach-ditches-matrix-multiplication-for-simpler-arithmetic-without-ai-gpus",
+        "image": null,
+        "image_page": null,
         "video": null
       }
     },
