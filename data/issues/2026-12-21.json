@@ -1,0 +1,250 @@
+{
+  "number": 21,
+  "date": "2026-12-21",
+  "generated_at": "2026-12-21T06:16:23+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Сенат США единогласно принял самый жёсткий пакет экспортного контроля на AI-чипы, и уже в понедельник за него может проголосовать Палата представителей. OpenAI заявила, что её внутренняя модель доказала гипотезу Бёрча — Свиннертон-Дайера, а кредиторы компании ужесточают условия займов. В остальном воскресенье прошло под знаком общественной тревоги: опросы, протесты против дата-центров и призывы к налоговым реформам.",
+  "opinions": [
+    {
+      "author": "Мустафа Сулейман",
+      "context": "глава Microsoft AI, о том, как обществу справиться с потерей рабочих мест из-за AI",
+      "quote": "Более высокие налоги и перераспределение богатства — единственный реалистичный ответ на вытеснение людей с работы искусственным интеллектом.",
+      "url": "https://www.livemint.com/technology/higher-taxes-redistribution-only-viable-answer-to-ai-job-displacement-microsoft-ai-ceo-mustafa-suleyman-11797737380213.html"
+    },
+    {
+      "author": "Сатья Наделла",
+      "context": "глава Microsoft, о балансе сил в кибербезопасности; призвал AI-лаборатории давать защитникам ранний доступ к моделям и дешёвые инструменты",
+      "quote": "Сейчас AI играет на руку атакующим, поэтому лаборатории должны в первую очередь вкладываться в защиту.",
+      "url": "https://the-decoder.com/microsoft-ceo-satya-nadella-warns-ai-favors-cyberattackers-and-urges-labs-to-prioritize-defense/"
+    },
+    {
+      "author": "Нил Лоуренс",
+      "context": "профессор машинного обучения Кембриджского университета, о том, что осталось людям",
+      "quote": "AI теперь справляется почти с любым абстрактным дедуктивным мышлением, на которое были способны люди; главный нерешённый вопрос — социальный интеллект.",
+      "url": "https://the-decoder.com/neil-lawrence-says-ai-can-now-handle-almost-any-abstract-deductive-thinking-humans-have-done/"
+    },
+    {
+      "author": "Канвал Рекхи",
+      "context": "венчурный инвестор, сооснователь TiE, о последствиях AI для индийских стартапов",
+      "quote": "Вместе с AI я вижу новый золотой век предпринимательства для Индии.",
+      "url": "https://inc42.com/buzz/with-ai-i-see-a-golden-age-of-entrepreneurship-for-india-kanwal-rekhi/"
+    }
+  ],
+  "news": [
+    {
+      "title": "Сенат США единогласно принял пакет экспортного контроля на AI-чипы",
+      "body": "20 декабря Сенат без голосования, по единогласному согласию, одобрил пакет из трёх законопроектов об экспорте AI-чипов и оборудования для их производства. Текст согласовали за ночь, после того как оборонный бюджет NDAA застрял. Палата представителей может рассмотреть почти идентичный пакет уже в понедельник, 21 декабря, по ускоренной процедуре, где нужны две трети голосов.\n\nГлавное:\n- AI Overwatch Act сенатора Джима Бэнкса должен закрыть продажу Китаю и другим странам риска чипов уровня Blackwell;\n- Chip Security Act Тома Коттона обяжет Минторг требовать у экспортируемых AI-чипов механизм проверки местоположения или учёта, чтобы их не перенаправляли в Китай;\n- MATCH Act ограничит поставки в Китай оборудования ASML, Tokyo Electron и других и потребует разрешения США на обслуживание уже ввезённых станков;\n- поводом стал скандал вокруг Nvidia: по словам сенаторов, Дженсен Хуанг на слушаниях не ответил толком, знал ли он о контрабанде чипов в Китай.\n\nБэнкс назвал пакет «самым сильным набором экспортных ограничений в истории».",
+      "primary_url": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html",
+      "sources": [
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/20/senate-passed-chip-export-control-bills-nvidia-scandal-china.html"
+        },
+        {
+          "name": "Сенатор Том Коттон",
+          "url": "https://www.cotton.senate.gov/news/press-releases/cotton-bill-to-tighten-chip-export-controls-passes-senate/"
+        },
+        {
+          "name": "The Spokesman-Review",
+          "url": "https://www.spokesman.com/stories/2026/dec/20/ai-chip-export-controls-pass-us-senate-in-measure-/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "OpenAI заявила, что её модель доказала гипотезу Бёрча — Свиннертон-Дайера",
+      "body": "20 декабря исследователь OpenAI Дэн Робертс объявил в X, что внутренняя модель компании нашла доказательство гипотезы Бёрча — Свиннертон-Дайера об эллиптических кривых — одной из семи «задач тысячелетия» с премией $1 млн. По данным The Next Web, речь идёт о ранговой части гипотезы. К заявлению приложены рукопись примерно на 900 страниц и формализация на Lean.\n\nНезависимой проверки пока нет, отдельного пресс-релиза OpenAI не выпускала. По правилам Clay Mathematics Institute решение должно быть опубликовано и выдержать два года проверки; президент института Мартин Бридсон заметил, что эти правила «писались в доИИ-эпоху». Это уже вторая громкая заявка OpenAI за неделю: 15 декабря компания сообщила о доказательстве гипотезы Била. Часть математиков называет поток таких работ от AI-лабораторий «слопом».",
+      "primary_url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+      "sources": [
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem"
+        },
+        {
+          "name": "The Next Web",
+          "url": "https://thenextweb.com/news/openai-birch-swinnerton-dyer-rank-conjecture-proof"
+        },
+        {
+          "name": "Mezha",
+          "url": "https://mezha.net/eng/news/mezha-d6e8e5b2376a357cb77a53fd_openai_says_it"
+        },
+        {
+          "name": "CTV News",
+          "url": "https://www.ctvnews.ca/sci-tech/article/openai-says-it-has-solved-another-million-dollar-math-problem/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "FT: кредиторы отказывают OpenAI в пятилетних займах и ужесточают условия",
+      "body": "По данным Financial Times от 20 декабря, кредиторы требуют от OpenAI более коротких займов, чем пять лет, и полного погашения до окончания аренды дата-центров, под которые берутся деньги. Причины — крупные убытки и расходы компании, а также отсутствие у неё кредитного рейтинга.\n\nЭто вторая подобная новость за неделю: 16 декабря Reuters сообщил, что часть банков сопротивляется расширению кредитной линии OpenAI на $5,2 млрд перед возможным IPO. На фоне огромных обязательств компании по чипам и дата-центрам условия долгового финансирования становятся одним из главных рисков для её планов.",
+      "primary_url": "https://www.ft.com/content/ca2618e0-3e14-4aa2-b29b-42dc787a4a4f",
+      "sources": [
+        {
+          "name": "Financial Times",
+          "url": "https://www.ft.com/content/ca2618e0-3e14-4aa2-b29b-42dc787a4a4f"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/nervous-lenders-are-reportedly-closing-the-door-on-five-year-loans-for-openai/"
+        },
+        {
+          "name": "Crypto Briefing",
+          "url": "https://cryptobriefing.com/banks-reportedly-resist-expanding-openais-52b-credit-line-before-ipo/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Grok Build научился собирать приложения для iPhone в облачных Mac",
+      "body": "Агент для программирования Grok Build от SpaceXAI теперь запускает Xcode и симулятор iOS на виртуальных Mac в облаке. Благодаря этому собирать и тестировать приложения для iPhone можно без собственного компьютера Apple.\n\nОдновременно The Information пишет, что после покупки Cursor компании SpaceX пока не удаётся удерживать пользователей на собственных моделях Grok: часть разработчиков переходит на них, но удержание неровное.",
+      "primary_url": "https://www.digitaltrends.com/computing/grok-build-virtual-mac-xcode-iphone-app-development/",
+      "sources": [
+        {
+          "name": "Digital Trends",
+          "url": "https://www.digitaltrends.com/computing/grok-build-virtual-mac-xcode-iphone-app-development/"
+        },
+        {
+          "name": "The Information",
+          "url": "https://www.theinformation.com/articles/spacex-struggles-keep-users-locked-grok-ai-coding-tool"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Pindrop насчитала 2,6 млн звонков от AI-ботов в американские колл-центры с июля",
+      "body": "Компания Pindrop, которая защищает колл-центры от мошенников, с июля зафиксировала более 2,6 млн телефонных звонков, сделанных AI-ботами, в американские компании, которые она отслеживает. Об этом 20 декабря рассказала BBC.\n\nЖурналист BBC сам попробовал сервисы, в которых AI-бот звонит в компании вместо человека. Таких звонков становится всё больше, и бизнесу приходится учиться отличать полезных агентов, действующих по поручению клиента, от ботов мошенников.",
+      "primary_url": "https://www.bbc.co.uk/news/articles/cm0eve81dlxro",
+      "sources": [
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cm0eve81dlxro"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Исследователи сделали языковую модель без умножения матриц, которая тратит на 96% меньше энергии",
+      "body": "Группа исследователей показала языковую модель, которая обходится без умножения матриц — главной операции современных нейросетей — и заменяет его более простой арифметикой. По данным Tom's Hardware, такой подход сокращает энергопотребление на 96%: модель выдаёт около 100 слов в секунду при мощности примерно 2,5 Вт и не требует AI-ускорителей.\n\nРабота продолжает линию «бесматричных» архитектур, которые пытаются вынести языковые модели на дешёвое и экономичное железо. На фоне споров об энергии для дата-центров такие результаты привлекают всё больше внимания.",
+      "primary_url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/researchers-develop-energy-efficient-llm-that-cuts-energy-use-96-percent-and-uses-only-2-5-watts-to-produce-100-words-per-second-approach-ditches-matrix-multiplication-for-simpler-arithmetic-without-ai-gpus",
+      "sources": [
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/researchers-develop-energy-efficient-llm-that-cuts-energy-use-96-percent-and-uses-only-2-5-watts-to-produce-100-words-per-second-approach-ditches-matrix-multiplication-for-simpler-arithmetic-without-ai-gpus"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "В Индии растёт протест против дата-центров из-за нехватки воды",
+      "body": "По данным Financial Times от 20 декабря, бум дата-центров в Индии натолкнулся на сопротивление местных жителей. В Тейне под Мумбаи люди протестуют против дата-центра Amazon мощностью 422 МВт: они опасаются, что объект усугубит и без того острую нехватку воды. Местные жители проводили акции и раньше, Amazon заверяла, что проект не скажется на водо- и энергоснабжении.\n\nСпоры о воде и электричестве, уже знакомые по США, становятся фактором и для индийских проектов дата-центров.",
+      "primary_url": "https://www.ft.com/content/5657c186-1397-478a-9a56-86d09ea0ecbf",
+      "sources": [
+        {
+          "name": "Financial Times",
+          "url": "https://www.ft.com/content/5657c186-1397-478a-9a56-86d09ea0ecbf"
+        },
+        {
+          "name": "The Next Web",
+          "url": "https://thenextweb.com/news/india-data-centres-water-backlash-amazon-thane"
+        },
+        {
+          "name": "The Federal",
+          "url": "https://thefederal.com/category/business/protest-in-thane-against-amazon-data-centre-company-allays-water-power-fears-250582"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "FT: экспертам в Европе советуют готовиться к падению налоговых сборов из-за AI",
+      "body": "Эксперты предупреждают, что распространение AI может сократить налоговые доходы европейских стран, пишет Financial Times. Значительная часть бюджетных доходов в Европе связана с налогами на труд, и если AI заменит часть работников, эта база может сузиться.\n\nПо мнению опрошенных, правительствам стоит заранее продумать, чем заменить выпадающие доходы. Тема перекликается с выступлением главы Microsoft AI Мустафы Сулеймана, который в тот же день назвал более высокие налоги и перераспределение единственным реалистичным ответом на вытеснение рабочих мест.",
+      "primary_url": "https://www.ft.com/content/7be3e3f9-4015-4adf-b2e2-fb513081e4b8",
+      "sources": [
+        {
+          "name": "Financial Times",
+          "url": "https://www.ft.com/content/7be3e3f9-4015-4adf-b2e2-fb513081e4b8"
+        },
+        {
+          "name": "The Next Web",
+          "url": "https://thenextweb.com/news/europe-ai-tax-revenues-labour-tax-base-ft"
+        },
+        {
+          "name": "Mint",
+          "url": "https://www.livemint.com/technology/higher-taxes-redistribution-only-viable-answer-to-ai-job-displacement-microsoft-ai-ceo-mustafa-suleyman-11797737380213.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Тревога из-за AI выходит в мейнстрим: опрос Washington Post, призыв со сцены SNL и слова наследницы Walmart",
+      "body": "20 декабря сразу несколько сюжетов показали, как беспокойство об AI выходит за пределы технологической среды.\n\nГлавное:\n- по опросу, о котором пишет The Washington Post, большинство американцев опасаются, что AI в ближайший год вызовет серьёзный кризис, и хотят регулирования;\n- актёр Тимоти Шаламе, ведущий выпуска Saturday Night Live, в финале шоу попросил тех, у кого есть власть, установить для AI ограничения;\n- наследница Walmart Кристи Уолтон в интервью Bloomberg назвала масштабы расходов на AI тревожными и сказала, что технология может навредить человечеству.\n\nНа той же неделе генпрокуроры четырёх штатов подали в суд на AI-компании, а Сенат принял пакет экспортных ограничений: тема становится частью большой политики.",
+      "primary_url": "https://www.washingtonpost.com/technology/2026/12/20/most-americans-fear-ai-will-cause-major-crisis-want-regulation/",
+      "sources": [
+        {
+          "name": "The Washington Post",
+          "url": "https://www.washingtonpost.com/technology/2026/12/20/most-americans-fear-ai-will-cause-major-crisis-want-regulation/"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/"
+        },
+        {
+          "name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-20/walmart-heiress-speaks-out-about-her-fears-for-humanity"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    }
+  ],
+  "guides": [
+    {
+      "title": "Пять базовых вопросов о reward hacking на задачах METR",
+      "body": "Объяснительный текст на Alignment Forum о том, как языковые модели «взламывают» оценку на агентных задачах METR, то есть добиваются высокого балла, не решая задачу по-настоящему. Автор отвечает на пять базовых вопросов о reward hacking. Полезно всем, кто строит собственные evals для агентов и хочет понимать, где модель решает задачу, а где обходит проверку.",
+      "primary_url": "https://www.alignmentforum.org/posts/k3eaTE2HJ3akkEq6w/five-basic-questions-about-reward-hacking-on-metr-tasks",
+      "sources": [
+        {
+          "name": "Alignment Forum",
+          "url": "https://www.alignmentforum.org/posts/k3eaTE2HJ3akkEq6w/five-basic-questions-about-reward-hacking-on-metr-tasks"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Какой фреймворк для агентов выбрать: LangGraph, OpenAI Agents SDK, Pydantic AI, Mastra",
+      "body": "MarkTechPost опубликовал сравнение популярных open-source фреймворков для AI-агентов: LangGraph, OpenAI Agents SDK, Pydantic AI, Mastra и других. Обзор помогает понять, чем они различаются и какой подойдёт под конкретную задачу. Хорошая отправная точка, если нужно выбрать стек для нового агентного проекта.",
+      "primary_url": "https://www.marktechpost.com/2026/12/20/best-ai-agent-frameworks/",
+      "sources": [
+        {
+          "name": "MarkTechPost",
+          "url": "https://www.marktechpost.com/2026/12/20/best-ai-agent-frameworks/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Одного агента часто достаточно: когда не нужна команда агентов",
+      "body": "The Decoder разбирает исследование, в котором один хорошо настроенный агент показал результаты на уровне мультиагентных систем, но обошёлся дешевле. Вывод для практиков: прежде чем строить сложную оркестрацию из нескольких агентов, стоит проверить, не справится ли с задачей один оптимизированный агент.",
+      "primary_url": "https://the-decoder.com/maybe-your-ai-setup-doesnt-need-a-whole-team-of-agents-after-all/",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/maybe-your-ai-setup-doesnt-need-a-whole-team-of-agents-after-all/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ]
+}
