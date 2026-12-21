@@ -3,7 +3,7 @@
   "date": "2026-12-22",
   "generated_at": "2026-12-22T06:18:47+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Понедельник прошёл под знаком атак через доверие: IKEA сообщила об утечке отзывов клиентов у подрядчика Yotpo, Rolex — о краже контактов клиентов, а университеты Duke и Carnegie Mellon урезали удалённый доступ после выходных атак (CMU называет свою «AI-assisted»). Разработчиков атакуют с двух сторон: JFrog нашла почти 5 тысяч поддельных навыков для AI-агентов с инфостилером, а ФБР раскрыло подставную компанию КНДР, заражавшую DevOps-инженеров через «тестовые задания». В России «Лаборатория Касперского» описала атаки на iPhone ради криптокошельков, BI.ZONE — фишинг, который теперь в двух случаях из трёх подделывает госсервисы и мессенджеры. Разбор дня — как SOC замечает, что node.exe или python.exe из чужого репозитория скачал и запустил EXE.",
   "incidents": [
     {
@@ -30,6 +30,11 @@
         "techniques": [],
         "logs": "- VPN и шлюзы удалённого доступа: всплеск входов в выходные, новые страны и устройства, одна учётка на многих узлах.\n- Windows Security 4624 (logon type 3 и 10) и 4688: вход одной учёткой на десятки серверов за ночь — признак распространения.\n- EDR: однотипные процессы и службы, появившиеся почти одновременно на многих хостах.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     },
     {
@@ -53,6 +58,11 @@
         "techniques": [],
         "logs": "- Реестр подрядчиков: какие SaaS-сервисы хранят данные клиентов и чьи API-ключи у них есть — после утечки у подрядчика ключи перевыпускают.\n- Почтовый шлюз: волна писем от имени бренда со ссылками на «проверку аккаунта» или «компенсацию» — типичное продолжение утечки почтовых адресов.\n- Журналы API интеграций: выгрузки большого объёма и обращения с новых IP со стороны подрядчика.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://imagedelivery.net/UTUutcta8Gy226BTDjWHNQ/20261221-8db66109bd-IKEA-Data-Breach.webp/Featuredimage",
+        "image_page": "https://cybersecuritynews.com/ikea-customer-data-breach/",
+        "video": null
       }
     },
     {
@@ -75,6 +85,11 @@
         "techniques": [],
         "logs": "- IdP и AD: принудительная смена паролей и отзыв сессий после инцидента — проверь, что старые токены действительно перестали работать (неудачные входы со старыми данными — сигнал).\n- Почтовый шлюз: письма, где упоминается бренд и «инцидент», с внешних доменов, похожих на корпоративный.\n- CRM и клиентские базы: массовые выгрузки и экспорт отчётов в нетипичное время.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://img.gazeta.press/files3/1/16281001/20211124_gaf_u39_1413-pic_32ratio_900x600-900x600-70132.jpg",
+        "image_page": "https://www.gazeta.press/tech/news/2026/12/22/30019207.shtml",
+        "video": null
       }
     },
     {
@@ -103,6 +118,11 @@
         ],
         "logs": "- MDM: список корпоративных iPhone на устаревших версиях iOS — главный показатель риска; такие устройства обновить в первую очередь.\n- DNS и прокси (для устройств в корпоративной сети): обращения мобильных устройств к свежим доменам сразу после открытия ссылок из соцсетей.\n- Журналы мессенджеров и SaaS: новые активные сессии Telegram и Instagram на незнакомых устройствах после подозрительной ссылки.",
         "ioc_url": "https://www.kaspersky.com/about/press-releases/kaspersky-uncovers-iphone-attacks-using-coruna-and-darksword-to-steal-cryptocurrency-and-hijack-instagram-and-telegram-accounts"
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     },
     {
@@ -142,6 +162,11 @@
         ],
         "logs": "- EDR / Sysmon 1: node.exe, запущенный из IDE или CLI агента, порождает загрузку и запуск EXE из %LOCALAPPDATA%.\n- Sysmon 11: новые исполняемые файлы в профиле пользователя сразу после установки навыка или пакета.\n- DNS и прокси: обращения рабочих станций к публичным RPC-узлам блокчейна — для обычного офиса это нетипично.",
         "ioc_url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+      },
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiEeRMVia-zKiVO87L-tNtNjsWLVoEHbfxCPAP2xWuB6w81-R6xlNXQA_W_EKc1y-rSI-TXuOo3biWUJInaimD-p6wTIzruksZP0nr_7KoLAjydLPJNjfCs59Eek4xbAvUd0J6YYtGzMXxB9k4SCZaQiNASsT6HZXoP9GvUJmVZpYyEZbPYb6hl41ptl3o/s1600/skills.jpg",
+        "image_page": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
+        "video": null
       }
     },
     {
@@ -181,6 +206,11 @@
         ],
         "logs": "- EDR: git.exe clone с незнакомого хоста, а затем npm, node или python запускают сетевые соединения и дочерние процессы на машине инженера.\n- Доступ к секретам: чтение файлов с облачными ключами и токенами Terraform процессом, не связанным с обычной работой инженера.\n- Облачные журналы (CloudTrail, журналы Terraform Cloud): использование ключей инженера с новых IP вскоре после такого запуска.",
         "ioc_url": "https://www.ic3.gov/PSA/2026/PSA261217"
+      },
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjgqsEnUu4JBTOeYHV5xwUq3fJ8anAxhrYwWWJL3EpB3v_uCHLU8REnC6E1TX4kq3xMDdPGfpnl-n_CIIikjxvoc1L_L-aspJqmZBwZ1eUm61iY2SA98kgQsuj873VpZq9W7FN05oQFP1oJ1j2TVoYEn1eOaY66RLpg84dh4Ztz7on2HAK6dPOtXqW1udJA/s1600/northkorea-blockchain.jpg",
+        "image_page": "https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html",
+        "video": null
       }
     },
     {
@@ -210,6 +240,11 @@
         ],
         "logs": "- Прокси и DNS: переходы сотрудников на свежие домены со словами «госуслуги», «налог», «штраф» в имени.\n- Почтовый шлюз: письма о «взломе личного кабинета» со ссылкой или номером «службы поддержки».\n- Обращения сотрудников в ИБ: звонок «из службы безопасности» после перехода по ссылке — повод проверить устройство и учётные записи.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     }
   ],
@@ -239,7 +274,12 @@
       "cvss": "8.6",
       "exploited": false,
       "patch": "Исправлено в MLflow 3.16.0; уязвимы версии с 3.10.0 до 3.15.0. Если обновиться нельзя — включить аутентификацию, ограничить сетевой доступ и при необходимости отключить API вебхуков.",
-      "detect": "В журналах MLflow — создание и изменение вебхуков с адресами внутренних сетей, localhost или адресом метаданных облака (169.254.169.254). В сетевых журналах — исходящие запросы сервера MLflow к внутренним сервисам, к которым он обычно не ходит. В облачных журналах — использование ключей роли сервера с чужих IP."
+      "detect": "В журналах MLflow — создание и изменение вебхуков с адресами внутренних сетей, localhost или адресом метаданных облака (169.254.169.254). В сетевых журналах — исходящие запросы сервера MLflow к внутренним сервисам, к которым он обычно не ходит. В облачных журналах — использование ключей роли сервера с чужих IP.",
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "GitLab: картинка с особыми метаданными запускает Perl-код через встроенный ExifTool",
@@ -270,7 +310,12 @@
       "cvss": "",
       "exploited": false,
       "patch": "Исправлено в GitLab 19.6.4, 19.5.11 и 19.4.13.",
-      "detect": "На сервере GitLab — дочерние процессы perl или sh от процессов GitLab (workhorse, puma, sidekiq), которых в норме нет. В журналах приложения — загрузки изображений с необычными метаданными от одной учётки подряд. В сети — новые исходящие соединения с сервера GitLab сразу после загрузки файла."
+      "detect": "На сервере GitLab — дочерние процессы perl или sh от процессов GitLab (workhorse, puma, sidekiq), которых в норме нет. В журналах приложения — загрузки изображений с необычными метаданными от одной учётки подряд. В сети — новые исходящие соединения с сервера GitLab сразу после загрузки файла.",
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzeOmIGockMYA-ASHPzAp7CBaXuoNO6TAFkHaEL3s3mM99G-iSvdk_pcApOTpdmVo9177_kQRuXSGVJl6uIh9yG7Ni950KM9sMkVoOloxy0s-ECSx6F00baIi-GijQCt8Jrobl4i0OGb5nk4xdeUa1ZIkcwZFfbUgmPkPtrCcucN4ACpqXuwjAbmqDIh4E/s1700-nu-rw-lo-l85-e365/gitlab-exiftool.jpg",
+        "image_page": "https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html",
+        "video": null
+      }
     }
   ],
   "tools": [
@@ -285,7 +330,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     }
   ],
   "deep_dive": {
