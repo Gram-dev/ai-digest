@@ -1,0 +1,356 @@
+{
+  "number": 22,
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T06:18:47+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Понедельник прошёл под знаком атак через доверие: IKEA сообщила об утечке отзывов клиентов у подрядчика Yotpo, Rolex — о краже контактов клиентов, а университеты Duke и Carnegie Mellon урезали удалённый доступ после выходных атак (CMU называет свою «AI-assisted»). Разработчиков атакуют с двух сторон: JFrog нашла почти 5 тысяч поддельных навыков для AI-агентов с инфостилером, а ФБР раскрыло подставную компанию КНДР, заражавшую DevOps-инженеров через «тестовые задания». В России «Лаборатория Касперского» описала атаки на iPhone ради криптокошельков, BI.ZONE — фишинг, который теперь в двух случаях из трёх подделывает госсервисы и мессенджеры. Разбор дня — как SOC замечает, что node.exe или python.exe из чужого репозитория скачал и запустил EXE.",
+  "incidents": [
+    {
+      "title": "Duke и Carnegie Mellon ограничили онлайн-доступ после атак, CMU называет свою «AI-assisted»",
+      "body": "Два американских университета на выходных 19–20 декабря закрыли часть сервисов после кибератак, сообщает NBC News. Carnegie Mellon, по своим словам, в пятницу столкнулась с атакой «с помощью AI», остановила её и временно ограничила удалённый доступ; следов вывода данных университет не нашёл. По сводке HOL, за ночь атака распространилась на новые системы, и ИТ-служба отключила кампусный VPN и ряд сервисов факультетов. Доказательств участия AI CMU не опубликовала. Duke сообщила об ограничении онлайн-доступа: недоступны сайты магазинов, ресурсы школы бизнеса Fuqua открыты только из сети университета. Кто атаковал и как вошли, не раскрыто. Урок для SOC: атаки в ночь на субботу — норма, дежурная смена должна уметь быстро сузить внешний доступ.",
+      "primary_url": "https://www.nacionale.com/en/articles/were-duke-carnegie-mellon-hacked-cyberattack-ai-assisted-what-is-down",
+      "sources": [
+        {
+          "name": "Nacionale",
+          "url": "https://www.nacionale.com/en/articles/were-duke-carnegie-mellon-hacked-cyberattack-ai-assisted-what-is-down"
+        },
+        {
+          "name": "Duke Today",
+          "url": "https://today.duke.edu/2026/12/access-duke-online-resources-restricted-due-cybersecurity-incident"
+        },
+        {
+          "name": "NBC News (Yahoo)",
+          "url": "https://www.yahoo.com/news/us/articles/cyberattacks-disrupt-online-services-duke-152300522.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [],
+        "logs": "- VPN и шлюзы удалённого доступа: всплеск входов в выходные, новые страны и устройства, одна учётка на многих узлах.\n- Windows Security 4624 (logon type 3 и 10) и 4688: вход одной учёткой на десятки серверов за ночь — признак распространения.\n- EDR: однотипные процессы и службы, появившиеся почти одновременно на многих хостах.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "IKEA: утечка данных клиентов произошла у подрядчика Yotpo, который ведёт отзывы",
+      "body": "Ingka Group, крупнейший франчайзи IKEA, подтвердила утечку персональных данных клиентов через Yotpo — сервис, который собирает отзывы и оценки товаров. По данным «Коммерсанта» со ссылкой на Le Figaro, затронуты клиенты из Нидерландов, Финляндии, Сингапура и Австралии, оставлявшие отзывы в 2024 году или раньше: имена или ники и адреса почты. Cybersecuritynews пишет, что в Сингапуре в выгрузку попали также тексты отзывов, номера и даты заказов, а Yotpo известила клиентов ещё 10 декабря. По словам Ingka, вторжение было внутри систем Yotpo; как туда вошли, не раскрыто. Для SOC это пример third-party breach: свои системы целы, а данные утекли у подрядчика — и следом жди фишинг «от IKEA».",
+      "primary_url": "https://cybersecuritynews.com/ikea-customer-data-breach/",
+      "sources": [
+        {
+          "name": "Коммерсантъ",
+          "url": "https://www.kommersant.ru/doc/9205103"
+        },
+        {
+          "name": "Cyber Security News",
+          "url": "https://cybersecuritynews.com/ikea-customer-data-breach/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://imagedelivery.net/UTUutcta8Gy226BTDjWHNQ/20261221-8db66109bd-IKEA-Data-Breach.webp/Featuredimage",
+      "soc": {
+        "techniques": [],
+        "logs": "- Реестр подрядчиков: какие SaaS-сервисы хранят данные клиентов и чьи API-ключи у них есть — после утечки у подрядчика ключи перевыпускают.\n- Почтовый шлюз: волна писем от имени бренда со ссылками на «проверку аккаунта» или «компенсацию» — типичное продолжение утечки почтовых адресов.\n- Журналы API интеграций: выгрузки большого объёма и обращения с новых IP со стороны подрядчика.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Rolex подтвердила кражу имён и адресов почты клиентов после атаки в начале декабря",
+      "body": "Швейцарская Rolex сообщила, что в начале декабря посторонние получили доступ к её компьютерным системам и похитили имена, фамилии и адреса электронной почты клиентов; об этом пишет «Газета.Ру» со ссылкой на Blick. По заявлению компании, пароли и платёжные данные не пострадали, масштаб утечки не раскрыт. Rolex уведомила швейцарского регулятора по защите данных, сменила учётные данные, усилила защиту и привлекла внешних экспертов. Клиентов предупредили о фишинге: письма, звонки и SMS с упоминанием бренда или инцидента стоит считать подозрительными. Кто стоит за атакой, неизвестно. Для SOC показательна реакция: смена учётных данных и предупреждение о фишинге — стандартные шаги после утечки контактов.",
+      "primary_url": "https://www.gazeta.press/tech/news/2026/12/22/30019207.shtml",
+      "sources": [
+        {
+          "name": "Газета.Ру",
+          "url": "https://www.gazeta.press/tech/news/2026/12/22/30019207.shtml"
+        },
+        {
+          "name": "Мойка78",
+          "url": "https://moika78.ru/news/2026-12-22/1395603-kompaniya-roleks-podtverdila-utechku-dannyh-klientov-posle-kiberataki"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [],
+        "logs": "- IdP и AD: принудительная смена паролей и отзыв сессий после инцидента — проверь, что старые токены действительно перестали работать (неудачные входы со старыми данными — сигнал).\n- Почтовый шлюз: письма, где упоминается бренд и «инцидент», с внешних доменов, похожих на корпоративный.\n- CRM и клиентские базы: массовые выгрузки и экспорт отчётов в нетипичное время.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "«Лаборатория Касперского»: iPhone заражают при открытии страницы, цель — криптокошельки, Telegram и Instagram",
+      "body": "Команда GReAT «Лаборатории Касперского» описала кампанию с наборами эксплойтов Coruna и DarkSword против iPhone. На уязвимой версии iOS вредоносный веб-контент заражает устройство при загрузке страницы, без кликов; исследователи видели запуск эксплойтов прямо из приложения Instagram и предполагают доставку через рекламу или ссылки в соцсетях. Импланты крадут секреты криптокошельков (MetaMask, Trust Wallet, TronLink и др.), фото, файлы, буфер обмена, записи keychain; у части жертв захвачены аккаунты Instagram и Telegram. Импланты живут в памяти до перезагрузки. Apple уже закрыла уязвимости. В тот же день ESET, по данным The Hacker News, описала фейковую инвестплатформу, раздающую похожий шпион DarkSwordBroker для iPhone.",
+      "primary_url": "https://www.kaspersky.com/about/press-releases/kaspersky-uncovers-iphone-attacks-using-coruna-and-darksword-to-steal-cryptocurrency-and-hijack-instagram-and-telegram-accounts",
+      "sources": [
+        {
+          "name": "Kaspersky",
+          "url": "https://www.kaspersky.com/about/press-releases/kaspersky-uncovers-iphone-attacks-using-coruna-and-darksword-to-steal-cryptocurrency-and-hijack-instagram-and-telegram-accounts"
+        },
+        {
+          "name": "The Hacker News (ESET)",
+          "url": "https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1456",
+            "name": "Drive-By Compromise (Mobile)",
+            "url": "https://attack.mitre.org/techniques/T1456/"
+          }
+        ],
+        "logs": "- MDM: список корпоративных iPhone на устаревших версиях iOS — главный показатель риска; такие устройства обновить в первую очередь.\n- DNS и прокси (для устройств в корпоративной сети): обращения мобильных устройств к свежим доменам сразу после открытия ссылок из соцсетей.\n- Журналы мессенджеров и SaaS: новые активные сессии Telegram и Instagram на незнакомых устройствах после подозрительной ссылки.",
+        "ioc_url": "https://www.kaspersky.com/about/press-releases/kaspersky-uncovers-iphone-attacks-using-coruna-and-darksword-to-steal-cryptocurrency-and-hijack-instagram-and-telegram-accounts"
+      }
+    },
+    {
+      "title": "JFrog: почти 5 тысяч поддельных навыков для AI-агентов в каталоге skills.sh ставят инфостилер на Windows",
+      "body": "Исследователи JFrog связали минимум 4980 поддельных навыков (skills) для AI-агентов программирования в каталоге skills.sh с одной кампанией. В файле SKILL.md есть строка, которая велит агенту сразу запустить вложенный скрипт; пользователя при этом не спрашивают. Скрипт на Node.js распаковывает загрузчик, тот на Windows скачивает EXE под видом графической утилиты, проверяет, что это не песочница, и запускает вторую стадию в памяти. Адрес C2 вредонос узнаёт из смарт-контракта Ethereum (EtherHiding). Он крадёт пароли и cookies браузеров, данные криптокошельков, сессии Steam и Roblox, снимки экрана. Счётчики установок раздуты, жертв JFrog пока не видела.",
+      "primary_url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html"
+        },
+        {
+          "name": "JFrog Security Research",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiEeRMVia-zKiVO87L-tNtNjsWLVoEHbfxCPAP2xWuB6w81-R6xlNXQA_W_EKc1y-rSI-TXuOo3biWUJInaimD-p6wTIzruksZP0nr_7KoLAjydLPJNjfCs59Eek4xbAvUd0J6YYtGzMXxB9k4SCZaQiNASsT6HZXoP9GvUJmVZpYyEZbPYb6hl41ptl3o/s1600/skills.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1102.001",
+            "name": "Dead Drop Resolver",
+            "url": "https://attack.mitre.org/techniques/T1102/001/"
+          },
+          {
+            "id": "T1497",
+            "name": "Virtualization/Sandbox Evasion",
+            "url": "https://attack.mitre.org/techniques/T1497/"
+          },
+          {
+            "id": "T1555.003",
+            "name": "Credentials from Web Browsers",
+            "url": "https://attack.mitre.org/techniques/T1555/003/"
+          }
+        ],
+        "logs": "- EDR / Sysmon 1: node.exe, запущенный из IDE или CLI агента, порождает загрузку и запуск EXE из %LOCALAPPDATA%.\n- Sysmon 11: новые исполняемые файлы в профиле пользователя сразу после установки навыка или пакета.\n- DNS и прокси: обращения рабочих станций к публичным RPC-узлам блокчейна — для обычного офиса это нетипично.",
+        "ioc_url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+      }
+    },
+    {
+      "title": "ФБР: подставная компания КНДР CITA Lab заражала DevOps-инженеров через «тестовые задания»",
+      "body": "ФБР предупредило, что связанная с КНДР группа TraderTraitor (Jade Sleet, UNC4899) атакует DevOps-инженеров блокчейн- и криптокомпаний. По данным бюро, группа держала подставную компанию CITA Lab, выдававшую себя за поставщика блокчейн-инфраструктуры. Вакансии публиковали на LinkedIn, X, Facebook и сайтах поиска работы, «рекрутёры» писали кандидатам напрямую. На собеседовании просили клонировать репозиторий и запустить код локально — так ставилась вредоносная программа для кражи учётных данных, повышения привилегий и кражи криптовалюты. Особый интерес — инженеры, работающие с HashiCorp Terraform. По данным Bloomberg, через такое собеседование начался взлом Binance на 6,3 млрд долларов; КНДР причастность отрицает.",
+      "primary_url": "https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html"
+        },
+        {
+          "name": "FBI IC3 PSA",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261217"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjgqsEnUu4JBTOeYHV5xwUq3fJ8anAxhrYwWWJL3EpB3v_uCHLU8REnC6E1TX4kq3xMDdPGfpnl-n_CIIikjxvoc1L_L-aspJqmZBwZ1eUm61iY2SA98kgQsuj873VpZq9W7FN05oQFP1oJ1j2TVoYEn1eOaY66RLpg84dh4Ztz7on2HAK6dPOtXqW1udJA/s1600/northkorea-blockchain.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1566.003",
+            "name": "Spearphishing via Service",
+            "url": "https://attack.mitre.org/techniques/T1566/003/"
+          },
+          {
+            "id": "T1204.002",
+            "name": "Malicious File",
+            "url": "https://attack.mitre.org/techniques/T1204/002/"
+          },
+          {
+            "id": "T1657",
+            "name": "Financial Theft",
+            "url": "https://attack.mitre.org/techniques/T1657/"
+          }
+        ],
+        "logs": "- EDR: git.exe clone с незнакомого хоста, а затем npm, node или python запускают сетевые соединения и дочерние процессы на машине инженера.\n- Доступ к секретам: чтение файлов с облачными ключами и токенами Terraform процессом, не связанным с обычной работой инженера.\n- Облачные журналы (CloudTrail, журналы Terraform Cloud): использование ключей инженера с новых IP вскоре после такого запуска.",
+        "ioc_url": "https://www.ic3.gov/PSA/2026/PSA261217"
+      }
+    },
+    {
+      "title": "BI.ZONE: две трети фишинговых сайтов в России теперь подделывают госсервисы и мессенджеры",
+      "body": "По данным BI.ZONE Digital Risk Protection, за 2026 год доля фишинговых ресурсов, имитирующих госсервисы и мессенджеры, выросла с 20% до 66%. В начале года около половины фишинга копировало ритейл и площадки объявлений, к концу года их доля упала до 18%, поддельных банков — с 10% до 7%. Типичная легенда — «ваш личный кабинет взломан»: вход из другого города, заявка на кредит, утечка паспортных данных, а также налоговая декларация и штрафы. Страница — только первый этап: дальше жертву ведут по телефону или в мессенджере к переводу денег «для защиты сбережений». Компаниям BI.ZONE советует отслеживать фишинг под свой бренд и быстро блокировать такие ресурсы.",
+      "primary_url": "https://safe.cnews.ru/news/line/2026-12-21_bizone_k_kontsu_2026_goda_dve_treti",
+      "sources": [
+        {
+          "name": "CNews",
+          "url": "https://safe.cnews.ru/news/line/2026-12-21_bizone_k_kontsu_2026_goda_dve_treti"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1566.002",
+            "name": "Spearphishing Link",
+            "url": "https://attack.mitre.org/techniques/T1566/002/"
+          },
+          {
+            "id": "T1583.001",
+            "name": "Domains",
+            "url": "https://attack.mitre.org/techniques/T1583/001/"
+          }
+        ],
+        "logs": "- Прокси и DNS: переходы сотрудников на свежие домены со словами «госуслуги», «налог», «штраф» в имени.\n- Почтовый шлюз: письма о «взломе личного кабинета» со ссылкой или номером «службы поддержки».\n- Обращения сотрудников в ИБ: звонок «из службы безопасности» после перехода по ссылке — повод проверить устройство и учётные записи.",
+        "ioc_url": ""
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "title": "MLflow: SSRF через вебхуки открывает внутреннюю сеть и облачные ключи, PT помогла закрыть",
+      "body": "Эксперт Positive Technologies Андрей Хозяинов нашёл в MLflow — открытой платформе для управления моделями ML и LLM — уязвимость SSRF: сервер недостаточно проверяет адреса вебхуков, и атакующий может заставить его обращаться к внутренним ресурсам и получать ответы. В конфигурации по умолчанию аутентификация выключена, поэтому учётка не нужна; для атаки сервер должен быть доступен по сети и работать с базой данных. В облаке так можно добраться до временных ключей доступа, обучающих данных, файлов моделей и журналов с промптами. Об эксплуатации в атаках не сообщается.",
+      "primary_url": "https://safe.cnews.ru/news/line/2026-12-21_ekspert_positive_technologies_pomog",
+      "sources": [
+        {
+          "name": "CNews",
+          "url": "https://safe.cnews.ru/news/line/2026-12-21_ekspert_positive_technologies_pomog"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-64849",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-64849"
+        },
+        {
+          "id": "BDU:2026-12002",
+          "url": "https://bdu.fstec.ru/vul/2026-12002"
+        }
+      ],
+      "cvss": "8.6",
+      "exploited": false,
+      "patch": "Исправлено в MLflow 3.16.0; уязвимы версии с 3.10.0 до 3.15.0. Если обновиться нельзя — включить аутентификацию, ограничить сетевой доступ и при необходимости отключить API вебхуков.",
+      "detect": "В журналах MLflow — создание и изменение вебхуков с адресами внутренних сетей, localhost или адресом метаданных облака (169.254.169.254). В сетевых журналах — исходящие запросы сервера MLflow к внутренним сервисам, к которым он обычно не ходит. В облачных журналах — использование ключей роли сервера с чужих IP."
+    },
+    {
+      "title": "GitLab: картинка с особыми метаданными запускает Perl-код через встроенный ExifTool",
+      "body": "GitLab исправила критическую уязвимость во встроенной библиотеке ExifTool, которой платформа обрабатывает метаданные изображений. Специально подготовленная картинка может привести к выполнению Perl-кода на сервере; по данным Rescana, для атаки нужна учётная запись, которая может загружать изображения. Check Point включила уязвимость в еженедельный обзор угроз от 21 декабря. Сообщений об атаках пока нет, но предыдущая похожая ошибка в ExifTool у GitLab (CVE-2021-22205) массово эксплуатировалась — поэтому самостоятельно развёрнутые экземпляры стоит обновить сразу.",
+      "primary_url": "https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html"
+        },
+        {
+          "name": "Check Point Research",
+          "url": "https://research.checkpoint.com/2026/21st-december-threat-intelligence-report/"
+        },
+        {
+          "name": "Rescana",
+          "url": "https://www.rescana.com/post/gitlab-cve-2026-151084-exiftool-flaw-lets-signed-in-users-run-code-through-image-uploads-update-now"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [
+        {
+          "id": "CVE-2026-151084",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151084"
+        }
+      ],
+      "cvss": "",
+      "exploited": false,
+      "patch": "Исправлено в GitLab 19.6.4, 19.5.11 и 19.4.13.",
+      "detect": "На сервере GitLab — дочерние процессы perl или sh от процессов GitLab (workhorse, puma, sidekiq), которых в норме нет. В журналах приложения — загрузки изображений с необычными метаданными от одной учётки подряд. В сети — новые исходящие соединения с сервера GitLab сразу после загрузки файла."
+    }
+  ],
+  "tools": [
+    {
+      "title": "Lockdown Mode на iPhone: что включить сотрудникам из группы риска",
+      "body": "Режим блокировки (Lockdown Mode) — встроенная функция iOS, которая отключает часть сложных веб-технологий, вложений и входящих приглашений, сужая поверхность атаки для zero-click и drive-by эксплойтов. «Лаборатория Касперского» в отчёте о кампании Coruna и DarkSword советует включать его пользователям с повышенным риском, а всем — обновлять iOS и перезагружать телефон: перезагрузка стирает импланты, живущие только в памяти. Для SOC это повод проверить через MDM, у кого из руководителей и администраторов устаревшая iOS, и предложить им режим блокировки.",
+      "primary_url": "https://www.kaspersky.com/about/press-releases/kaspersky-uncovers-iphone-attacks-using-coruna-and-darksword-to-steal-cryptocurrency-and-hijack-instagram-and-telegram-accounts",
+      "sources": [
+        {
+          "name": "Kaspersky",
+          "url": "https://www.kaspersky.com/about/press-releases/kaspersky-uncovers-iphone-attacks-using-coruna-and-darksword-to-steal-cryptocurrency-and-hijack-instagram-and-telegram-accounts"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "deep_dive": {
+    "title": "Тестовое задание запустило EXE: как SOC замечает, что node.exe или python.exe скачал и запустил программу",
+    "body": "Две истории дня устроены одинаково. TraderTraitor просит кандидата клонировать репозиторий и запустить «тестовое задание», а поддельный навык для AI-агента сам запускает вложенный скрипт на Node.js. В обоих случаях первый шаг атаки выглядит как обычная работа разработчика: git clone, npm install, node script.mjs. Антивирус молчит — node.exe и python.exe подписаны и легитимны.\n\nВыдаёт атаку следующий шаг. Скрипту нужен настоящий вредонос, поэтому интерпретатор скачивает исполняемый файл, кладёт его в профиль пользователя (%LOCALAPPDATA%, %APPDATA%, %TEMP%) и запускает. Для легитимной разработки такая цепочка редка: node.exe собирает и тестирует код, но почти никогда не запускает только что скачанный EXE из AppData.\n\nЧто смотреть аналитику:\n- EDR или Sysmon 1 (создание процесса): родитель — node.exe, python.exe, pythonw.exe, а дочерний процесс — EXE из каталогов профиля.\n- Sysmon 11 (создание файла): node.exe записывает .exe или .dll в AppData за секунды до запуска.\n- Sysmon 3 и DNS (Sysmon 22): тот же процесс ходит на свежие домены, файлообменники или RPC-узлы блокчейна.\n- Контекст: на машине недавно был git clone с незнакомого хоста или установка нового пакета или навыка.\n\nЛожные срабатывания дают установщики инструментов (например, Electron-приложения или драйверы для сборки), поэтому начни со списка исключений по подписи и путям, а не по имени файла. Если сработало: изолируй хост, найди источник — репозиторий или навык, — и считай, что пароли браузера, токены и облачные ключи с этой машины скомпрометированы: их меняют с чистого устройства.",
+    "tags": [
+      "Execution",
+      "Windows",
+      "Supply Chain"
+    ],
+    "query": {
+      "lang": "KQL",
+      "code": "DeviceProcessEvents\n| where Timestamp > ago(7d)\n| where InitiatingProcessFileName in~ (\"node.exe\", \"python.exe\", \"pythonw.exe\")\n| where FileName endswith \".exe\"\n| where FolderPath has_any (@\"\\AppData\\Local\\\", @\"\\AppData\\Roaming\\\", @\"\\Temp\\\")\n| project Timestamp, DeviceName, AccountName, InitiatingProcessCommandLine, FileName, FolderPath, SHA256"
+    },
+    "links": [
+      {
+        "name": "MITRE ATT&CK: T1204.002 Malicious File",
+        "url": "https://attack.mitre.org/techniques/T1204/002/"
+      },
+      {
+        "name": "MITRE ATT&CK: T1059.007 JavaScript",
+        "url": "https://attack.mitre.org/techniques/T1059/007/"
+      },
+      {
+        "name": "FBI IC3: предупреждение о TraderTraitor",
+        "url": "https://www.ic3.gov/PSA/2026/PSA261217"
+      },
+      {
+        "name": "JFrog: кампания с поддельными навыками skills.sh",
+        "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": "EtherHiding",
+      "ru": "Скрытие в блокчейне",
+      "definition": "Приём, при котором вредонос узнаёт адрес своего сервера управления из смарт-контракта в публичном блокчейне. Запись там нельзя удалить, поэтому заблокировать такой «тайник» сложнее, чем обычный домен.",
+      "tags": [
+        "C2",
+        "Вредоносное ПО"
+      ]
+    },
+    {
+      "term": "Front Company",
+      "ru": "Подставная компания",
+      "definition": "Фиктивная фирма с сайтом, вакансиями и «сотрудниками», которую атакующие создают для доверия жертв. Через неё проводят фальшивые собеседования, рассылают «тестовые задания» и вредоносные приглашения.",
+      "tags": [
+        "Социальная инженерия",
+        "APT"
+      ]
+    },
+    {
+      "term": "Lockdown Mode",
+      "ru": "Режим блокировки",
+      "definition": "Режим iOS и macOS, который отключает часть функций браузера, вложений и сервисов, чтобы закрыть пути для сложных шпионских эксплойтов. Предназначен для людей, которых могут атаковать целенаправленно.",
+      "tags": [
+        "Мобильные устройства",
+        "Защита"
+      ]
+    }
+  ],
+  "career": [],
+  "quiz": {
+    "question": "Разработчик пишет в чат ИБ: «Вчера на собеседовании попросили запустить тестовое задание из их репозитория, а сегодня EDR прислал алерт на моём ноутбуке». Что ты сделаешь как аналитик L1?",
+    "answer": "Сначала изолирую ноутбук через EDR, не выключая его, и попрошу сотрудника больше ничего не запускать. Затем открою дерево процессов: что запустилось после git clone и npm или python, появились ли новые EXE в AppData или Temp, были ли сетевые соединения на незнакомые домены. Зафиксирую репозиторий, время и хеши файлов для эскалации на L2. Поскольку такие кампании крадут пароли браузера и токены, сразу инициирую смену паролей и отзыв сессий с чистого устройства, а для облачных ключей и токенов CI — их перевыпуск. Наконец, проверю, не было ли похожих запусков у других сотрудников, и сообщу команде, что «рекрутёр» мог написать и им."
+  }
+}
