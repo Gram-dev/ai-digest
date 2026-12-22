@@ -3,7 +3,7 @@
   "date": "2026-12-23",
   "generated_at": "2026-12-23T06:27:10+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Главная тема дня — украденные секреты приложений в облаке: Microsoft связывает со злоупотреблением учётными данными Ivanti кампанию Storm-3429, а маркетинговая платформа Click (бывшая ClickDimensions) отключилась после того, как её ключами воспользовались в 18 арендаторах Microsoft 365 и Google Workspace. Через непринятые pull request атакующие запускали свой код в сборках Gemini CLI и других открытых проектов. В России Jet CSIRT подвёл итоги года: у 72% проверенных компаний на периметре висят уязвимости пятилетней давности.",
   "incidents": [
     {
@@ -47,6 +47,11 @@
         ],
         "logs": "Entra ID, журнал входов service principal (AADServicePrincipalSignInLogs): входы приложений Ivanti с новых IP-адресов и из необычных стран.\n- Entra ID Audit Logs: добавление секретов и сертификатов к приложениям (Add service principal credentials) не через обычный процесс изменений.\n- Microsoft Graph Activity Logs и аудит Exchange Online: массовый поиск и чтение писем от имени приложения.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi0MEfBnWNIrrsV-37K-tak5zNSqgFcjuZDkrhgMDNXdJOuPWqxh3RlvP9KiJPPzam5OK-jobUdFuISO8OUhQfRqG1oZavkslNFBU34AZrAhOWb2_ooyhRmas9GXGUCqR-QHrESris9iFI7FPEDv3659mwgKtz9IuShC1eoldxh7vL32Yrgno4HUWm45Dgc/s1600/ivanti-hacks.jpg",
+        "image_page": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+        "video": null
       }
     },
     {
@@ -90,6 +95,11 @@
         ],
         "logs": "Entra ID, входы service principal: приложение Click получает токены с незнакомых IP или с User-Agent скриптовых библиотек Python.\n- Entra ID Audit Logs: новые секреты у приложений, смена владельца, вход владельца приложения без MFA.\n- Журналы Azure Resource Manager и Dataverse: действия приложения, которых раньше не было.",
         "ioc_url": "https://www.reddit.com/r/msp/comments/1yqg1fr/clickdimensions_secret_abuse_across_multiple/"
+      },
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgVToHsiF5fqHzUwWqm9qkXI7-5BjpvM8g0Bk1DUHMULhE2s3aXz2ndr0aGc71BuJRKn1mgWqOyasT0le3wG47iOdgDwccCC9Iiq8KX6eklJIRr83IGY2Fe76Ms0d_Y8nTYnq5kOIZPvj5K0qdlzJW8iNKiD4Fzn6h8HeBHPYmaTo5UnuDwHsFhyphenhyphenr0dQD-I/s1600/click-down.jpg",
+        "image_page": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html",
+        "video": null
       }
     },
     {
@@ -132,6 +142,11 @@
         ],
         "logs": "Журналы GitHub Actions и аудит организации GitHub: задачи, запущенные по pull request из форков, изменения в скриптах сборки и установки.\n- Логи CI: исходящие соединения раннеров к незнакомым доменам, обращения к переменным окружения с секретами.\n- CloudTrail и журналы облака: использование ключей CI/CD с адресов, не принадлежащих раннерам.",
         "ioc_url": "https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack"
+      },
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh3HWSk1WRQE1S_uaOJyLPYNB6r4zjA6QETxjCbtiS809bG8FyrqjkVFEtKfuB-mvRE3UlvnrQCUvyug6FFUYS0-vJCFWgu2v75cEPL5CE4UUHs_9dzOXyGkDv6j7oyUYdMcY56oV7rUUZcMbX2Tt0gLhSgAt-iLkJPaqVMir1WvPnn6R-_WQtOKeWTDIo/s1600/key.jpg",
+        "image_page": "https://safedep.io/blog/fork-pull-request-secret-theft-gemini-cli-supabase",
+        "video": null
       }
     },
     {
@@ -181,6 +196,11 @@
         ],
         "logs": "Windows Security 4624 с LogonType 10 (RDP) и 3 (сеть) между рабочими станциями, где так обычно не ходят.\n- Windows Security 5140/5145: обращения к ADMIN$ и C$ с чужих хостов.\n- Веб-сервер и WAF: всплески ошибок и запросов к админ-панелям, перебор паролей (много 401/403 с одного адреса).\n- EDR: установка AnyDesk и других средств удалённого доступа вне списка разрешённых.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://www.anti-malware.ru/files/images/source/cyber-perimeter-threat-600x450.png",
+        "image_page": "https://jetcsirt.su/analytics/landshaft-kiberugroz-2026/",
+        "video": null
       }
     }
   ],
@@ -211,7 +231,12 @@
       "cvss": "7.0",
       "exploited": true,
       "patch": "Исправлено в iOS и iPadOS 27.3.1, 18.7.13, iPadOS 26.7.5 и 17.7.12, а также в обновлениях macOS, watchOS, tvOS и visionOS.",
-      "detect": "Следов в обычных журналах SIEM такая атака почти не оставляет. Для SOC главное — инвентаризация: отчёт MDM о корпоративных iPhone и iPad с версией ниже 27.3.1 и контроль, что обновление установлено. Для сотрудников из группы риска стоит проверить включённый Lockdown Mode и при подозрениях передать устройство на анализ."
+      "detect": "Следов в обычных журналах SIEM такая атака почти не оставляет. Для SOC главное — инвентаризация: отчёт MDM о корпоративных iPhone и iPad с версией ниже 27.3.1 и контроль, что обновление установлено. Для сотрудников из группы риска стоит проверить включённый Lockdown Mode и при подозрениях передать устройство на анализ.",
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivro-GN6bBa8IC_4mRriJpWJGjAzvD_H59VAju2-eOJtjpRiTU9OBS4EdhxbCr0ZFdG4Vp5HdqQDOC9mTZKtjQ45ZPb44E0sgGld-YHkK_xwgY-4OFa-j8E6XQeu5_LybAbNBbeZUOtoEmSO_PtTG35vtGThqpsxUJqakvdN9Ck5VC8UXukWO7f1sun2Oa/s1600/apple-iphone.jpg",
+        "image_page": "https://support.apple.com/en-us/100100",
+        "video": null
+      }
     },
     {
       "title": "Google Messages: вложение RCS позволяло выполнить код без единого клика",
@@ -234,7 +259,12 @@
       "cvss": "",
       "exploited": false,
       "patch": "Исправлено на стороне Google Messages через Google Play (сборка 329290063 и новее), отдельное обновление безопасности Android не нужно.",
-      "detect": "Это zero-click: пользователь ничего не нажимает, поэтому жалоб и кликов по ссылкам не будет. Для SOC — контроль версий приложения через MDM (Google Messages должна обновляться из Play), а в мобильном EDR — сбои и необычные дочерние процессы приложения сообщений."
+      "detect": "Это zero-click: пользователь ничего не нажимает, поэтому жалоб и кликов по ссылкам не будет. Для SOC — контроль версий приложения через MDM (Google Messages должна обновляться из Play), а в мобильном EDR — сбои и необычные дочерние процессы приложения сообщений.",
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiNp3sEwmBKpzBsJSUoqhg7r7hK_1eISliKrrgHmd0AiduocahpVZgMy-rjRiYpQ0LtRqUjEa6yAUAj0GtJ7zjr3YmPAx5KysB9iZly7tu8B7BGQMLTpRjp-adkHcsMB1O99WQFH1vYLmz83mvHDTpfyyQECxl3hIUkaBeFVSbC9CiP3Vb6RV2R_aByyOg/s1600/rcs.jpg",
+        "image_page": "https://towerofhanoi.it/writeups/google-messages-rcs-rce/",
+        "video": null
+      }
     }
   ],
   "tools": [
@@ -254,7 +284,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://www.bleepstatic.com/content/posts/2025/10/15/huntress-header-identity-risks.png"
+      "image_url": "https://www.bleepstatic.com/content/posts/2025/10/15/huntress-header-identity-risks.png",
+      "media": {
+        "image": "https://www.bleepstatic.com/content/posts/2025/10/15/huntress-header-identity-risks.png",
+        "image_page": "https://github.com/HuskyHacks/cazadora",
+        "video": null
+      }
     }
   ],
   "deep_dive": {
