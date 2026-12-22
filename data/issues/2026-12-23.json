@@ -3,7 +3,7 @@
   "date": "2026-12-23",
   "generated_at": "2026-12-23T06:20:30+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Конгресс США единогласно принял пакет экспортного контроля на AI-чипы и отправил его Трампу. Moonshot и Tencent выпустили дешёвые Flash-модели, Mistral собрала научную команду Discovery, а вокруг ограничений Claude Opus 5.6 разгорелся бойкот #DeClaude. Ещё за сутки: иск против агента Meta Muse, тысячи вредоносных скиллов на skills.sh и забастовка медсестёр Kaiser из-за AI.",
   "opinions": [
     {
@@ -45,7 +45,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Moonshot выпустила Kimi K3.2 Flash за $0,30 за 1 млн токенов, Tencent открыла тест Hy4.1 Flash",
@@ -66,7 +71,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://kimi-img.kimi.ai/pub/slides/kimi-fs/managed-assets/3ef3e780-1564-4652-bc42-698e775fc476.webp?x-tos-process=image%2Fresize%2Cm_fill%2Cw_1200%2Ch_630",
+        "image_page": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+        "video": null
+      }
     },
     {
       "title": "Mistral собрала научную команду Discovery и заявила о рекордах открытых моделей в физике и математике",
@@ -83,7 +93,16 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://mistral.ai/cms-media/api/media/file/Social%20post.png",
+        "image_page": "https://mistral.ai/news/mistral-discovery/",
+        "video": {
+          "kind": "youtube",
+          "id": "VcI5CLW2XJc",
+          "url": "https://www.youtube.com/watch?v=VcI5CLW2XJc"
+        }
+      }
     },
     {
       "title": "Reflection AI выдаёт Beam 2.0 Base на 839 млрд параметров только по программе доверенного доступа",
@@ -100,7 +119,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://images.ctfassets.net/jdtwqhzvc2n1/3juoMN7JpnnEdbRpGOkLnS/9f0449d88b72f80aa1ebadcd1e77f9d8/Code-Lit_Manhattan_in_a_Rain_Puddle.png?w=800&q=75",
+        "image_page": "https://venturebeat.com/technology/reflection-ai-opens-access-to-beam-2-0-base-allowing-approved-enterprises-to-build-and-own-custom-post-trained-models",
+        "video": null
+      }
     },
     {
       "title": "На Meta подали иск: агент Muse якобы читал сообщения Signal через уведомления Android",
@@ -121,7 +145,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://news-api.bloomberglaw.com/v1/resize-image?url=https%3A%2F%2Fbloomberg-bna-brightspot.s3.us-east-1.amazonaws.com%2Fd9%2F3b%2Fa5996d014f89aa238b90c277fc3a%2F469034466.jpg&width=1200&height=630&fit=cover&removeAnimation=true",
+        "image_page": "https://news.bloomberglaw.com/privacy-and-data-security/meta-platforms-sued-after-muse-ai-agent-accessed-signal-app",
+        "video": null
+      }
     },
     {
       "title": "Ограничения Claude Opus 5.6 вызвали среди разработчиков бойкот #DeClaude",
@@ -146,7 +175,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://images.siliconangle.com/blogs.dir/1/files/2026/12/cluadeopussommet56-800x420.png",
+        "image_page": "https://siliconangle.com/2026/12/21/anthropic-ships-claude-opus-5-6-and-sonnet-5-6-amid-backlash-over-its-pretraining-block/",
+        "video": null
+      }
     },
     {
       "title": "JFrog нашла тысячи вредоносных скиллов для агентов-программистов в каталоге skills.sh",
@@ -171,7 +205,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://research.jfrog.com/img/RealTimePostImage/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/thumbnail.png",
+        "image_page": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+        "video": null
+      }
     },
     {
       "title": "25 тыс. медсестёр Kaiser Permanente бастуют, требуя гарантий при использовании AI",
@@ -188,7 +227,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://scpr.brightspotcdn.com/dims4/default/03cc4d7/2147483647/strip/true/crop/2500x1313+0+89/resize/1200x630!/quality/90/?url=http%3A%2F%2Fscpr-brightspot.s3.us-west-2.amazonaws.com%2F48%2F2f%2Fefc598574658b4777b7909c48baa%2Fkaiser-picture.jpeg",
+        "image_page": "https://laist.com/news/health/kaiser-nurses-strike-across-california-over-ai-concerns",
+        "video": null
+      }
     },
     {
       "title": "Эксперимент Итана Моллика: агенты на Opus 5.6 выполнили 52% повседневных офисных задач из базы O*NET",
@@ -205,7 +249,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://opengraph.githubassets.com/9a2914e144caa7ffd38f78893d55e5ff04ef2ec10f3a70f0377ba54cfb789c7a/emollick/onet-tasks",
+        "image_page": "https://github.com/emollick/onet-tasks",
+        "video": null
+      }
     },
     {
       "title": "Google выпустила приложение Antigravity для управления агентами-программистами с телефона",
@@ -222,7 +271,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://9to5google.com/wp-content/uploads/sites/4/2026/12/Google-antigravity-mobile-cover-a.jpg?quality=82&strip=all&resize=1200,628",
+        "image_page": "https://9to5google.com/2026/12/21/google-antigravity-android-iphone/",
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -241,7 +295,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Common Traces: поделитесь логами своих агентов для открытых исследований LLM",
@@ -262,7 +321,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://commontraces.org/static/card.png?v=3bac05b832",
+        "image_page": "https://commontraces.org/",
+        "video": null
+      }
     }
   ]
 }
