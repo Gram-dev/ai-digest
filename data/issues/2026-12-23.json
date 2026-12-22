@@ -1,0 +1,268 @@
+{
+  "number": 23,
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T06:20:30+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Конгресс США единогласно принял пакет экспортного контроля на AI-чипы и отправил его Трампу. Moonshot и Tencent выпустили дешёвые Flash-модели, Mistral собрала научную команду Discovery, а вокруг ограничений Claude Opus 5.6 разгорелся бойкот #DeClaude. Ещё за сутки: иск против агента Meta Muse, тысячи вредоносных скиллов на skills.sh и забастовка медсестёр Kaiser из-за AI.",
+  "opinions": [
+    {
+      "author": "Брайан Маст",
+      "context": "председатель комитета Палаты представителей США по иностранным делам, о пакете экспортного контроля на AI-чипы",
+      "quote": "Это самый всеобъемлющий пакет мер экспортного контроля в истории Конгресса.",
+      "url": "https://yahoo.com/news/us/article/congress-passes-ai-chip-export-controls-amid-fallout-from-nvidia-scandal-110940824.html"
+    },
+    {
+      "author": "Клеман Деланг",
+      "context": "CEO Hugging Face, о запрете Anthropic помогать внешним исследователям с предобучением LLM",
+      "quote": "Это очень плохое решение, которое делает мир гораздо менее безопасным.",
+      "url": "https://siliconangle.com/2026/12/21/anthropic-ships-claude-opus-5-6-and-sonnet-5-6-amid-backlash-over-its-pretraining-block/"
+    },
+    {
+      "author": "Meta",
+      "context": "официальный ответ компании на коллективный иск против AI-агента Muse",
+      "quote": "В Muse есть встроенные средства защиты и настройки, которые оставляют контроль за людьми.",
+      "url": "https://news.bloomberglaw.com/privacy-and-data-security/meta-platforms-sued-after-muse-ai-agent-accessed-signal-app"
+    }
+  ],
+  "news": [
+    {
+      "title": "Конгресс США единогласно принял пакет экспортного контроля на AI-чипы и отправил его Трампу",
+      "body": "В понедельник, 21 декабря, Палата представителей США проголосовала 331 голосом «за» при 0 «против» за пакет из трёх законов об экспорте AI-чипов. Днём раньше Сенат принял его без возражений. Теперь документы ушли на подпись Дональду Трампу; подпишет ли он их, пока неясно.\n\nГлавное:\n- Chip Security Act требует оснащать экспортируемые чипы проверкой местоположения или другими средствами отслеживания;\n- AI Overwatch Act ужесточает поставки передовых AI-чипов в Китай и ряд других стран;\n- MATCH Act обязывает ведомства согласовывать с союзниками контроль за экспортом оборудования для производства полупроводников;\n- за нарушения вырастут штрафы.\n\nКонгресс ускорил принятие законов после скандала вокруг Nvidia и показаний Дженсена Хуанга.",
+      "primary_url": "https://yahoo.com/news/us/article/congress-passes-ai-chip-export-controls-amid-fallout-from-nvidia-scandal-110940824.html",
+      "sources": [
+        {
+          "name": "Yahoo News",
+          "url": "https://yahoo.com/news/us/article/congress-passes-ai-chip-export-controls-amid-fallout-from-nvidia-scandal-110940824.html"
+        },
+        {
+          "name": "AP / WPXI",
+          "url": "https://www.wpxi.com/news/business/congress-rushes/CMQKKBOUDA2GRDY3FDPW526X6Y/"
+        },
+        {
+          "name": "Newsweek",
+          "url": "https://newsweek.com/senate-ai-chip-export-controls-china-house-vote-12844240"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Moonshot выпустила Kimi K3.2 Flash за $0,30 за 1 млн токенов, Tencent открыла тест Hy4.1 Flash",
+      "body": "22 декабря Moonshot AI выпустила Kimi K3.2 Flash — первую лёгкую модель компании класса Flash с контекстом 1 млн токенов и встроенной обработкой изображений и видео. Модель уже появляется в приложениях Kimi, Kimi Work и Kimi Code; API и открытые веса обещают «в ближайшие недели».\n\nГлавное:\n- цена API: $0,30 за 1 млн входных и $1,20 за 1 млн выходных токенов;\n- модель оптимизирована под китайские чипы Huawei Ascend 950DT и T-Head Zhenwu M890;\n- по данным Moonshot: GPQA-Diamond — 93,2, Terminal-Bench 4.1 — 60,6, MMMU-Pro — 83,9;\n- в Artificial Analysis Intelligence Index — 43 балла, как у флагманской K3.1 Pro.\n\nДнём раньше Tencent открыла заявки на тестирование лёгкой Hy4.1 Flash для офисной работы и агентов. По словам компании, на повседневных задачах она немного лучше Hy4 и обходится примерно в 12 раз дешевле.",
+      "primary_url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+      "sources": [
+        {
+          "name": "Moonshot AI",
+          "url": "https://www.kimi.ai/blog/kimi-k3-2-flash"
+        },
+        {
+          "name": "TestingCatalog",
+          "url": "https://www.testingcatalog.com/moonshot-ai-launches-kimi-k3-2-flash-with-1m-context/"
+        },
+        {
+          "name": "Invezz",
+          "url": "https://invezz.com/in/news/2026/12/22/anthropic-openai-and-chinese-labs-launch-new-models-as-ai-race-intensifies/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Mistral собрала научную команду Discovery и заявила о рекордах открытых моделей в физике и математике",
+      "body": "22 декабря Mistral AI представила Discovery — исследовательскую команду из 12 учёных, которая вместе с физиками, химиками и математиками будет делать открытые модели, датасеты и инструменты для науки. Компания обещает публиковать методики, датасеты и цепочки рассуждений, а модели делать такими, чтобы их можно было запускать на академическом железе, вплоть до ноутбука.\n\nГлавное:\n- партнёры: CERN (модель для физики по симуляциям столкновений на LHC), CNRS и Inria (открытый датасет по математике), École Polytechnique;\n- по данным Mistral, Mistral 5 Flash и Nano лидируют среди открытых моделей на бенчмарках CritPt (физика) и RiemannBench (математика);\n- Nano нашла решения четырёх задач Эрдёша на студенческом ноутбуке меньше чем за $3;\n- Flash набрала 42 из 42 баллов на задачах IMO 2026, потратив меньше $1, а на Putnam 2026 решила 11 задач из 12.",
+      "primary_url": "https://mistral.ai/news/mistral-discovery/",
+      "sources": [
+        {
+          "name": "Mistral AI",
+          "url": "https://mistral.ai/news/mistral-discovery/"
+        },
+        {
+          "name": "Unite.AI",
+          "url": "https://www.unite.ai/mistral-ai-launches-discovery-team-to-build-open-ai-for-science/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Reflection AI выдаёт Beam 2.0 Base на 839 млрд параметров только по программе доверенного доступа",
+      "body": "Reflection AI открыла доступ к базовой модели Beam 2.0 Base — разреженной MoE на 839 млрд параметров (39 млрд активных на токен), обученной на 30,7 трлн токенов. В отличие от Beam 1.0 (501 млрд параметров, лицензия Apache 2.0), веса новой модели не открыты: её выдают только через Trusted Access Program, а версии, которые клиенты дообучат сами, остаются в их собственности.\n\nГлавное:\n- по заявлению компании, вычислительная эффективность выросла в 2,03 раза по сравнению с Beam 1.0;\n- числовых результатов бенчмарков Reflection не привела;\n- полностью дообученную Beam 2.0 обещают выпустить под Apache 2.0 в начале 2027 года;\n- по данным компании, объём заказов превысил сотни миллионов долларов, среди новых клиентов — Accenture Federal Services и NHS.",
+      "primary_url": "https://venturebeat.com/technology/reflection-ai-opens-access-to-beam-2-0-base-allowing-approved-enterprises-to-build-and-own-custom-post-trained-models",
+      "sources": [
+        {
+          "name": "VentureBeat",
+          "url": "https://venturebeat.com/technology/reflection-ai-opens-access-to-beam-2-0-base-allowing-approved-enterprises-to-build-and-own-custom-post-trained-models"
+        },
+        {
+          "name": "AI Weekly",
+          "url": "https://aiweekly.co/alerts/reflection-ai-gates-839b-beam-20-base-behind-access-program"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "На Meta подали иск: агент Muse якобы читал сообщения Signal через уведомления Android",
+      "body": "Житель Калифорнии подал коллективный иск к Meta в федеральный суд Северного округа Калифорнии. По его словам, AI-агент Muse без разрешения получил доступ к его медицинским и финансовым данным и к сообщениям в Signal. Как сказано в иске, на Android Muse обходил инструмент приватности Meta Connector и читал зашифрованные переписки через push-уведомления. Иск подан 18 декабря, о нём 22 декабря сообщила Bloomberg Law.\n\nИстец ссылается на калифорнийский закон о прослушке (CIPA) и федеральный Electronic Communications Privacy Act. В Meta ответили, что у Muse есть встроенные средства защиты, а запуск агента откладывали на несколько месяцев ради приватности.\n\nТем временем 21 декабря Meta представила Muse Network: агенты пользователей смогут договариваться друг с другом — с одобрения владельцев и в заданных ими пределах.",
+      "primary_url": "https://news.bloomberglaw.com/privacy-and-data-security/meta-platforms-sued-after-muse-ai-agent-accessed-signal-app",
+      "sources": [
+        {
+          "name": "Bloomberg Law",
+          "url": "https://news.bloomberglaw.com/privacy-and-data-security/meta-platforms-sued-after-muse-ai-agent-accessed-signal-app"
+        },
+        {
+          "name": "AI Weekly",
+          "url": "https://aiweekly.co/alerts/meta-sued-over-muse-ai-scanning-signal-push-notifications"
+        },
+        {
+          "name": "Meta",
+          "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Ограничения Claude Opus 5.6 вызвали среди разработчиков бойкот #DeClaude",
+      "body": "После выхода Claude Opus 5.6 и Sonnet 5.6 21 декабря разработчики и исследователи начали кампанию #DeClaude. Их возмущают защитные механизмы, которые перенаправляют часть запросов о биологии, кибербезопасности, криптографии, математике и предобучении LLM на более старые модели. Критики называют ограничения антиконкурентными: на собственных исследователей Anthropic они не распространяются.\n\nГлавное:\n- CEO Hugging Face Клеман Деланг назвал запрет «очень плохим решением»;\n- тред на Hacker News о том, как Opus 5.6 отказалась помогать с токенизатором, набрал около 1,4 тыс. очков;\n- часть разработчиков выпускает код под лицензиями, которые прямо запрещают его использование Anthropic;\n- в Anthropic отвечают, что начали со строгих настроек намеренно и ослабят их по мере снижения ложных срабатываний, а отмеченные запросы обычно не отклоняются, а уходят к более старой модели.",
+      "primary_url": "https://siliconangle.com/2026/12/21/anthropic-ships-claude-opus-5-6-and-sonnet-5-6-amid-backlash-over-its-pretraining-block/",
+      "sources": [
+        {
+          "name": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/21/anthropic-ships-claude-opus-5-6-and-sonnet-5-6-amid-backlash-over-its-pretraining-block/"
+        },
+        {
+          "name": "Quartz",
+          "url": "https://qz.com/things-to-know-about-what-claude-opus-5-6-and-sonnet-5-6-limit"
+        },
+        {
+          "name": "paddo.dev",
+          "url": "https://paddo.dev/blog/opus-5-6-backlash/"
+        },
+        {
+          "name": "Bitdoze",
+          "url": "https://www.bitdoze.com/news/2026-12-22/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "JFrog нашла тысячи вредоносных скиллов для агентов-программистов в каталоге skills.sh",
+      "body": "Исследователи JFrog обнаружили в каталоге skills.sh более 8 тыс. вредоносных скиллов для агентов-программистов. Такой скилл велел агенту запустить приложенный скрипт, который устанавливал на Windows программу для кражи данных. Одна из кампаний накручивала своим записям позиции в рейтинге skills.sh, чтобы их чаще устанавливали; 22 декабря каталог удалил эти записи.\n\nЭто уже не первая атака через скиллы: в конце ноября компания AIR описала кампанию TrojanPony, которая распространяла поддельные копии популярных скиллов через сотни репозиториев, причём сканеры на skills.sh помечали их как безопасные. Перед установкой скилла стоит читать его скрипты, а не полагаться на отметки о проверке.",
+      "primary_url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "sources": [
+        {
+          "name": "JFrog",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+        },
+        {
+          "name": "AI Weekly",
+          "url": "https://aiweekly.co/ai-news-today/edition/2026-12-22"
+        },
+        {
+          "name": "Bitdoze",
+          "url": "https://www.bitdoze.com/news/2026-12-22/"
+        },
+        {
+          "name": "InfoWorld",
+          "url": "https://www.infoworld.com/article/4254965/trojanized-ai-coding-skills-steal-credentials-and-propagate-malware-2.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "25 тыс. медсестёр Kaiser Permanente бастуют, требуя гарантий при использовании AI",
+      "body": "Около 25 тыс. медсестёр Kaiser Permanente в Калифорнии проводят 48-часовую забастовку — с 7 утра 21 декабря до 7 утра 23 декабря — на 22 объектах. Главная тема переговоров — искусственный интеллект: профсоюз California Nurses Association добивается записанных в контракт гарантий о данных пациентов и о том, кто отвечает, если медсестра следует подсказке непроверенной технологии.\n\nВ Kaiser отвечают, что AI не оказывает сестринскую помощь и не заменяет клиническое суждение, а эти принципы уже есть в контракте. Компания называет забастовку в праздники и сезон респираторных вирусов безответственной; больницы и поликлиники продолжают работать.",
+      "primary_url": "https://laist.com/news/health/kaiser-nurses-strike-across-california-over-ai-concerns",
+      "sources": [
+        {
+          "name": "LAist",
+          "url": "https://laist.com/news/health/kaiser-nurses-strike-across-california-over-ai-concerns"
+        },
+        {
+          "name": "The D*AI*LY Brief",
+          "url": "https://www.beri.net/article/kaiser-permanente-nurses-strike-ai-december-21-cna-25000-nurses-22-facilities-ai-contract-language-override-liability-health-system-clinical-ai-labor-checklist"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Эксперимент Итана Моллика: агенты на Opus 5.6 выполнили 52% повседневных офисных задач из базы O*NET",
+      "body": "Профессор Wharton Итан Моллик выложил на GitHub результаты эксперимента: агенты на Claude Opus 5.6 попробовали выполнить 10 643 компьютерные задачи из базы профессий O*NET. Отдельные AI-оценщики признали выполненными 52% повседневных задач и 11% сложных.\n\nВажная оговорка: ни работу агентов, ни выставленные оценки люди пока не проверяли.",
+      "primary_url": "https://github.com/emollick/onet-tasks",
+      "sources": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/emollick/onet-tasks"
+        },
+        {
+          "name": "AI Weekly",
+          "url": "https://aiweekly.co/ai-news-today/edition/2026-12-22"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Google выпустила приложение Antigravity для управления агентами-программистами с телефона",
+      "body": "Google выпустила мобильное приложение Antigravity для Android и iOS. Оно работает как пульт для удалённых агентов-программистов: в нём можно запускать, приостанавливать и проверять их работу, одобрять или отклонять команды и получать уведомления, когда агент застрял или закончил задачу.\n\nВ Европейской экономической зоне, Великобритании и Швейцарии приложение недоступно; причины Google не объяснила.",
+      "primary_url": "https://9to5google.com/2026/12/21/google-antigravity-android-iphone/",
+      "sources": [
+        {
+          "name": "9to5Google",
+          "url": "https://9to5google.com/2026/12/21/google-antigravity-android-iphone/"
+        },
+        {
+          "name": "AI Weekly",
+          "url": "https://aiweekly.co/alerts/google-antigravity-app-ships-on-android-and-ios-skips-eea-uk"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "guides": [
+    {
+      "title": "darktable 5.8: MCP-сервер, через который агент работает с RAW-обработкой",
+      "body": "В darktable 5.8, вышедшем 21 декабря, появился darktable-mcp — MCP-сервер без графического интерфейса, через который AI-агент может работать с конвейером обработки RAW-снимков. Сервер запускает MCP-клиент, обмен идёт по JSON-RPC через stdin и stdout.\n\nЧто умеет:\n- показывать модули обработки и их параметры с типами, диапазонами и значениями по умолчанию;\n- прогонять снимок через историю правок и отдавать превью или статистику по каналам — на временном дубликате, исходник не меняется;\n- применять и сохранять стили, экспортировать готовое изображение.\n\nПо умолчанию библиотека хранится в памяти, и изменения пропадают после выхода. Для работы с настоящим каталогом используйте его копию: пока открыт графический darktable, library.db заблокирован. Сервер есть только в сборках с опцией USE_MCP.",
+      "primary_url": "https://docs.darktable.org/usermanual/5.8/en/special-topics/program-invocation/darktable-mcp/",
+      "sources": [
+        {
+          "name": "darktable",
+          "url": "https://docs.darktable.org/usermanual/5.8/en/special-topics/program-invocation/darktable-mcp/"
+        },
+        {
+          "name": "Bitdoze",
+          "url": "https://www.bitdoze.com/news/2026-12-22/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Common Traces: поделитесь логами своих агентов для открытых исследований LLM",
+      "body": "Проект Common Traces собирает открытый пул логов работы AI-агентов, чтобы на них могли учиться открытые модели. Логи публикуются под лицензией CC0, а секреты из них вырезаются локально, ещё до загрузки. Тред о проекте на Hacker News набрал около 590 очков.\n\nЕсли вы работаете с агентами-программистами, можно отдать свои сессии в общий пул. Перед загрузкой на всякий случай проверьте, что в логах нет клиентского кода или персональных данных.",
+      "primary_url": "https://commontraces.org/",
+      "sources": [
+        {
+          "name": "Common Traces",
+          "url": "https://commontraces.org/"
+        },
+        {
+          "name": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50997088"
+        },
+        {
+          "name": "Bitdoze",
+          "url": "https://www.bitdoze.com/news/2026-12-22/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ]
+}
