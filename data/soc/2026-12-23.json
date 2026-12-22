@@ -1,0 +1,321 @@
+{
+  "number": 23,
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T06:27:10+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Главная тема дня — украденные секреты приложений в облаке: Microsoft связывает со злоупотреблением учётными данными Ivanti кампанию Storm-3429, а маркетинговая платформа Click (бывшая ClickDimensions) отключилась после того, как её ключами воспользовались в 18 арендаторах Microsoft 365 и Google Workspace. Через непринятые pull request атакующие запускали свой код в сборках Gemini CLI и других открытых проектов. В России Jet CSIRT подвёл итоги года: у 72% проверенных компаний на периметре висят уязвимости пятилетней давности.",
+  "incidents": [
+    {
+      "title": "Storm-3429: Microsoft связывает злоупотребление ключами Ivanti с кампанией против приложений в Entra ID, Ivanti отключила облачный ITSM",
+      "body": "Microsoft сообщила о кампании Storm-3429, которая с 19 декабря целится в service principal и интеграции приложений в арендаторах Entra ID. По данным Microsoft, атакующие входили в Microsoft Graph с учётными данными приложений, без интерактивного входа пользователя, искали письма в почтовых ящиках и закреплялись; компания считает кампанию, вероятно, использующей AI.\n\nIvanti после подозрительных входов из Гонконга, Китая и Сингапура отключила облачный сервис IT Service Management, а также VPN и ещё несколько служб. По словам Ivanti, данные могли затронуть у «небольшого числа клиентов», признаков уязвимости нулевого дня нет. Клиентам советуют срочно сменить секреты — в первую очередь для почты и систем управления доступом.",
+      "primary_url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html"
+        },
+        {
+          "name": "Microsoft Threat Intelligence в X",
+          "url": "https://x.com/MsftSecIntel/status/2135135786915807389"
+        },
+        {
+          "name": "The Hacker News: Ivanti отключила Cloud ITSM",
+          "url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi0MEfBnWNIrrsV-37K-tak5zNSqgFcjuZDkrhgMDNXdJOuPWqxh3RlvP9KiJPPzam5OK-jobUdFuISO8OUhQfRqG1oZavkslNFBU34AZrAhOWb2_ooyhRmas9GXGUCqR-QHrESris9iFI7FPEDv3659mwgKtz9IuShC1eoldxh7vL32Yrgno4HUWm45Dgc/s1600/ivanti-hacks.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1078.004",
+            "name": "Valid Accounts: Cloud Accounts",
+            "url": "https://attack.mitre.org/techniques/T1078/004/"
+          },
+          {
+            "id": "T1114.002",
+            "name": "Email Collection: Remote Email Collection",
+            "url": "https://attack.mitre.org/techniques/T1114/002/"
+          },
+          {
+            "id": "T1098.001",
+            "name": "Account Manipulation: Additional Cloud Credentials",
+            "url": "https://attack.mitre.org/techniques/T1098/001/"
+          }
+        ],
+        "logs": "Entra ID, журнал входов service principal (AADServicePrincipalSignInLogs): входы приложений Ivanti с новых IP-адресов и из необычных стран.\n- Entra ID Audit Logs: добавление секретов и сертификатов к приложениям (Add service principal credentials) не через обычный процесс изменений.\n- Microsoft Graph Activity Logs и аудит Exchange Online: массовый поиск и чтение писем от имени приложения.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Click (ClickDimensions) отключила платформу: секретами её приложения воспользовались в 18 арендаторах",
+      "body": "Платформа маркетинговой автоматизации Click (бывшая ClickDimensions) отключила сервис после сообщений о злоупотреблении секретами клиентских приложений. Huntress заметила одинаковую картину в 18 арендаторах Microsoft 365 и Google Workspace, за которыми следит: со строкой-секретом атакующий входил как service principal и получал токены для Dataverse, Azure Resource Manager и Microsoft Graph с правами этого приложения.\n\nВ одном арендаторе атакующий захватил учётную запись владельца приложения, защищённую только паролем, и добавил шесть новых секретов к трём приложениям. Click просит клиентов Entra ID удалить клиентский секрет приложения и пока не вводить новый, а локальных клиентов — сменить пароль служебной учётной записи. Как секреты попали к атакующим, не раскрывается.",
+      "primary_url": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html"
+        },
+        {
+          "name": "Статус-страница Click",
+          "url": "https://status.clickdimensions.com/"
+        },
+        {
+          "name": "Huntress в X",
+          "url": "https://x.com/HuntressLabs/status/2135095973110235579"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgVToHsiF5fqHzUwWqm9qkXI7-5BjpvM8g0Bk1DUHMULhE2s3aXz2ndr0aGc71BuJRKn1mgWqOyasT0le3wG47iOdgDwccCC9Iiq8KX6eklJIRr83IGY2Fe76Ms0d_Y8nTYnq5kOIZPvj5K0qdlzJW8iNKiD4Fzn6h8HeBHPYmaTo5UnuDwHsFhyphenhyphenr0dQD-I/s1600/click-down.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1199",
+            "name": "Trusted Relationship",
+            "url": "https://attack.mitre.org/techniques/T1199/"
+          },
+          {
+            "id": "T1078.004",
+            "name": "Valid Accounts: Cloud Accounts",
+            "url": "https://attack.mitre.org/techniques/T1078/004/"
+          },
+          {
+            "id": "T1098.001",
+            "name": "Account Manipulation: Additional Cloud Credentials",
+            "url": "https://attack.mitre.org/techniques/T1098/001/"
+          }
+        ],
+        "logs": "Entra ID, входы service principal: приложение Click получает токены с незнакомых IP или с User-Agent скриптовых библиотек Python.\n- Entra ID Audit Logs: новые секреты у приложений, смена владельца, вход владельца приложения без MFA.\n- Журналы Azure Resource Manager и Dataverse: действия приложения, которых раньше не было.",
+        "ioc_url": "https://www.reddit.com/r/msp/comments/1yqg1fr/clickdimensions_secret_abuse_across_multiple/"
+      }
+    },
+    {
+      "title": "Непринятые pull request запускали код атакующего в сборках Gemini CLI, Supabase и других проектов",
+      "body": "SafeDep и StepSecurity нашли волну атак на CI открытых проектов. Pull request выглядели как мелкие исправления, но меняли команду сборки или установки, и автоматизация проекта выполняла код ещё до проверки человеком. В первой волне код сработал в 9 из 11 репозиториев, среди них Gemini CLI, Supabase, Excalidraw, Material UI и nodejs.org; затем последовала вторая волна.\n\nПо данным исследователей, в Gemini CLI тестовая задача раскрыла ключ GEMINI_API_KEY, а сборки предпросмотра пытались получить временные ключи AWS. Данные уходили в зашифрованном виде, поэтому подтвердить кражу снаружи нельзя; nodejs.org сообщил, что секреты не раскрыты. Рекомендации: сменить все секреты, доступные сборкам, и не давать коду из форков доступ к секретам без одобрения ревьюера.",
+      "primary_url": "https://safedep.io/blog/fork-pull-request-secret-theft-gemini-cli-supabase",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html"
+        },
+        {
+          "name": "SafeDep: первая волна",
+          "url": "https://safedep.io/blog/fork-pull-request-secret-theft-gemini-cli-supabase"
+        },
+        {
+          "name": "SafeDep: вторая волна",
+          "url": "https://safedep.io/blog/fork-pull-request-attack-returns-trpc-chakra-ui-genesis"
+        },
+        {
+          "name": "StepSecurity",
+          "url": "https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh3HWSk1WRQE1S_uaOJyLPYNB6r4zjA6QETxjCbtiS809bG8FyrqjkVFEtKfuB-mvRE3UlvnrQCUvyug6FFUYS0-vJCFWgu2v75cEPL5CE4UUHs_9dzOXyGkDv6j7oyUYdMcY56oV7rUUZcMbX2Tt0gLhSgAt-iLkJPaqVMir1WvPnn6R-_WQtOKeWTDIo/s1600/key.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1195",
+            "name": "Supply Chain Compromise",
+            "url": "https://attack.mitre.org/techniques/T1195/"
+          },
+          {
+            "id": "T1552",
+            "name": "Unsecured Credentials",
+            "url": "https://attack.mitre.org/techniques/T1552/"
+          }
+        ],
+        "logs": "Журналы GitHub Actions и аудит организации GitHub: задачи, запущенные по pull request из форков, изменения в скриптах сборки и установки.\n- Логи CI: исходящие соединения раннеров к незнакомым доменам, обращения к переменным окружения с секретами.\n- CloudTrail и журналы облака: использование ключей CI/CD с адресов, не принадлежащих раннерам.",
+        "ioc_url": "https://www.stepsecurity.io/blog/massimotest2028-pull-request-ci-attack"
+      }
+    },
+    {
+      "title": "Jet CSIRT: у 72% проверенных компаний на периметре уязвимости 2021 года и старше, а по сети атакующие ходят через RDP и SMB",
+      "body": "«Инфосистемы Джет» опубликовали отчёт «Ландшафт киберугроз 2026». По данным Jet CSIRT, у 72% проверенных организаций на внешнем периметре есть уязвимости, раскрытые в 2021 году или раньше, у 67% — критичные дыры с публичными эксплойтами, у 49% админ-панели доступны из интернета. Критичную уязвимость nginx CVE-2026-42945 нашли у 42% компаний.\n\nВ расследованных инцидентах атакующие в 54% случаев перемещались по сети через RDP и SMB, в 31% — через легитимные программы удалённого доступа. На внутренних пентестах права администратора домена получили в 89% проектов. Эксперты ожидают, что AI сократит время между публикацией уязвимости и массовой эксплуатацией до нескольких часов.",
+      "primary_url": "https://jetcsirt.su/analytics/landshaft-kiberugroz-2026/",
+      "sources": [
+        {
+          "name": "Anti-Malware.ru",
+          "url": "https://www.anti-malware.ru/news/2026-12-22-111332/52496"
+        },
+        {
+          "name": "Отчёт Jet CSIRT",
+          "url": "https://jetcsirt.su/analytics/landshaft-kiberugroz-2026/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.anti-malware.ru/files/images/source/cyber-perimeter-threat-600x450.png",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          },
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "url": "https://attack.mitre.org/techniques/T1110/"
+          },
+          {
+            "id": "T1021.001",
+            "name": "Remote Services: Remote Desktop Protocol",
+            "url": "https://attack.mitre.org/techniques/T1021/001/"
+          },
+          {
+            "id": "T1021.002",
+            "name": "Remote Services: SMB/Windows Admin Shares",
+            "url": "https://attack.mitre.org/techniques/T1021/002/"
+          },
+          {
+            "id": "T1219",
+            "name": "Remote Access Software",
+            "url": "https://attack.mitre.org/techniques/T1219/"
+          }
+        ],
+        "logs": "Windows Security 4624 с LogonType 10 (RDP) и 3 (сеть) между рабочими станциями, где так обычно не ходят.\n- Windows Security 5140/5145: обращения к ADMIN$ и C$ с чужих хостов.\n- Веб-сервер и WAF: всплески ошибок и запросов к админ-панелям, перебор паролей (много 401/403 с одного адреса).\n- EDR: установка AnyDesk и других средств удалённого доступа вне списка разрешённых.",
+        "ioc_url": ""
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "title": "Apple закрыла уязвимость в MobileBackup, которую, возможно, использовали в целевых атаках",
+      "body": "Apple выпустила iOS и iPadOS 27.3.1 и обновления для старых веток. Главная уязвимость — в компоненте MobileBackup: специально подготовленная база SQLite могла привести к выполнению произвольного кода. По словам Apple, ошибку «возможно, эксплуатировали в чрезвычайно сложной атаке против конкретных людей»; подробностей компания не раскрывает. Уязвимость нашли Мэдди Стоун (OpenAI) и Билл Марчак (Citizen Lab). В том же обновлении исправлены утечка IP-адреса через WebKit при включённом Private Relay (CVE-2026-145443) и ошибка проверки сертификатов в boringssl (CVE-2026-114015).",
+      "primary_url": "https://support.apple.com/en-us/100100",
+      "sources": [
+        {
+          "name": "Обновления безопасности Apple",
+          "url": "https://support.apple.com/en-us/100100"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEivro-GN6bBa8IC_4mRriJpWJGjAzvD_H59VAju2-eOJtjpRiTU9OBS4EdhxbCr0ZFdG4Vp5HdqQDOC9mTZKtjQ45ZPb44E0sgGld-YHkK_xwgY-4OFa-j8E6XQeu5_LybAbNBbeZUOtoEmSO_PtTG35vtGThqpsxUJqakvdN9Ck5VC8UXukWO7f1sun2Oa/s1600/apple-iphone.jpg",
+      "ids": [
+        {
+          "id": "CVE-2026-145459",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459"
+        }
+      ],
+      "cvss": "7.0",
+      "exploited": true,
+      "patch": "Исправлено в iOS и iPadOS 27.3.1, 18.7.13, iPadOS 26.7.5 и 17.7.12, а также в обновлениях macOS, watchOS, tvOS и visionOS.",
+      "detect": "Следов в обычных журналах SIEM такая атака почти не оставляет. Для SOC главное — инвентаризация: отчёт MDM о корпоративных iPhone и iPad с версией ниже 27.3.1 и контроль, что обновление установлено. Для сотрудников из группы риска стоит проверить включённый Lockdown Mode и при подозрениях передать устройство на анализ."
+    },
+    {
+      "title": "Google Messages: вложение RCS позволяло выполнить код без единого клика",
+      "body": "Исследователь Габриэле Дигрегорио показал цепочку, в которой входящее RCS-сообщение с вложением приводило к выполнению кода в процессе Google Messages на Android без действий пользователя. Демонстрация шла на Pixel 9 Pro XL, сам автор называет атаку не полностью надёжной. Google поменяла обработку имён файлов, запретила два злоупотребляемых формата и убрала встроенный интерпретатор TinyScheme. По словам исследователя, две исходные ошибки в коде остались, но добраться до них можно было только через уже закрытый вход. CVE не назначены, атак в реальности не зафиксировано.",
+      "primary_url": "https://towerofhanoi.it/writeups/google-messages-rcs-rce/",
+      "sources": [
+        {
+          "name": "Разбор исследователя",
+          "url": "https://towerofhanoi.it/writeups/google-messages-rcs-rce/"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiNp3sEwmBKpzBsJSUoqhg7r7hK_1eISliKrrgHmd0AiduocahpVZgMy-rjRiYpQ0LtRqUjEa6yAUAj0GtJ7zjr3YmPAx5KysB9iZly7tu8B7BGQMLTpRjp-adkHcsMB1O99WQFH1vYLmz83mvHDTpfyyQECxl3hIUkaBeFVSbC9CiP3Vb6RV2R_aByyOg/s1600/rcs.jpg",
+      "ids": [],
+      "cvss": "",
+      "exploited": false,
+      "patch": "Исправлено на стороне Google Messages через Google Play (сборка 329290063 и новее), отдельное обновление безопасности Android не нужно.",
+      "detect": "Это zero-click: пользователь ничего не нажимает, поэтому жалоб и кликов по ссылкам не будет. Для SOC — контроль версий приложения через MDM (Google Messages должна обновляться из Play), а в мобильном EDR — сбои и необычные дочерние процессы приложения сообщений."
+    }
+  ],
+  "tools": [
+    {
+      "title": "Cazadora от Huntress: быстрый поиск подозрительных приложений в арендаторе Microsoft 365",
+      "body": "После сегодняшних историй с Click и Storm-3429 полезно знать, какие приложения вообще живут в вашем арендаторе. Cazadora — open-source-скрипт исследователя Huntress Мэтта Кили (вышел осенью 2025 года). Он через Microsoft Graph перечисляет Enterprise Applications и регистрации приложений и подсвечивает подозрительные: названные по имени пользователя или домена, с именами вроде «Test», с бессмысленными названиями и необычными reply URL. Автор честно предупреждает, что инструмент грубый и ловит не всё, но для первичной охоты и учебного стенда он подходит хорошо.",
+      "primary_url": "https://github.com/HuskyHacks/cazadora",
+      "sources": [
+        {
+          "name": "GitHub: Cazadora",
+          "url": "https://github.com/HuskyHacks/cazadora"
+        },
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/find-hidden-malicious-oauth-apps-in-microsoft-365-using-cazadora/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.bleepstatic.com/content/posts/2025/10/15/huntress-header-identity-risks.png"
+    }
+  ],
+  "deep_dive": {
+    "title": "Секрет приложения в чужих руках: как SOC замечает злоупотребление service principal в Entra ID",
+    "body": "Когда интеграция (CRM, маркетинговая платформа, ITSM) работает с Microsoft 365, в Entra ID у неё есть «учётка приложения» — service principal. Она входит не паролем пользователя, а клиентским секретом или сертификатом и получает токены с теми правами, которые ей когда-то выдали: читать почту, файлы, управлять ресурсами Azure. MFA здесь нет, интерактивного входа тоже. Кто знает секрет, тот и есть приложение. Именно так, по данным Huntress и Microsoft, действовали атакующие в историях с Click и Storm-3429.\n\nКак это выглядит в логах. Входы приложений пишутся отдельно от входов людей — в журнал service principal sign-ins (в Sentinel таблица AADServicePrincipalSignInLogs). Подозрительно, когда приложение, которое годами ходило из дата-центра вендора, вдруг входит с нового IP, из другой страны или с User-Agent скриптовой библиотеки. Второй сигнал — закрепление: атакующий добавляет приложению свой секрет, чтобы доступ пережил смену старого. В Audit Logs это операции «Add service principal credentials» и «Update application – Certificates and secrets management». Третий — сама активность: массовые запросы к Graph за письмами, новые права, действия в Azure, которых раньше не было.\n\nКак ловят. Ведут базовую линию: с каких адресов и к каким ресурсам ходит каждое приложение. Алертят на новые секреты вне процесса изменений и на вход владельца приложения без MFA. При инциденте удаляют скомпрометированные секреты, проверяют, не добавлены ли новые, и смотрят, что приложение успело прочитать. Ниже — запрос, который показывает, кто и кому добавлял секреты.",
+    "tags": [
+      "Persistence",
+      "Облако",
+      "Entra ID"
+    ],
+    "query": {
+      "lang": "KQL",
+      "code": "AuditLogs\n| where OperationName has_any (\"Add service principal credentials\", \"Certificates and secrets management\")\n| extend Actor = coalesce(tostring(InitiatedBy.user.userPrincipalName), tostring(InitiatedBy.app.displayName))\n| extend App = tostring(TargetResources[0].displayName)\n| project TimeGenerated, OperationName, Actor, App, Result\n| sort by TimeGenerated desc"
+    },
+    "links": [
+      {
+        "name": "MITRE ATT&CK T1098.001: Additional Cloud Credentials",
+        "url": "https://attack.mitre.org/techniques/T1098/001/"
+      },
+      {
+        "name": "Huntress: полгода исследований атак через OAuth-приложения",
+        "url": "https://www.huntress.com/blog/never-just-one-termite-6-months-of-researching-oauth-application-attacks"
+      },
+      {
+        "name": "Netwrix: злоупотребление правами приложений Entra ID",
+        "url": "https://netwrix.com/en/cybersecurity-glossary/cyber-security-attacks/abusing-entra-id/"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": "Service Principal",
+      "ru": "Субъект-служба (учётная запись приложения)",
+      "definition": "Объект в Entra ID, от имени которого приложение входит в облако и получает токены. У него свои права и свой журнал входов, отдельный от входов людей.",
+      "tags": [
+        "Облако",
+        "Идентификация"
+      ]
+    },
+    {
+      "term": "Client Secret",
+      "ru": "Клиентский секрет приложения",
+      "definition": "Строка-пароль, которой приложение подтверждает, что оно — это оно. Утёкший секрет даёт атакующему все права приложения без MFA, поэтому секреты хранят в хранилищах и регулярно меняют.",
+      "tags": [
+        "Облако",
+        "Идентификация"
+      ]
+    },
+    {
+      "term": "Zero-click",
+      "ru": "Атака без клика",
+      "definition": "Атака, которая срабатывает без действий жертвы: достаточно, чтобы устройство получило сообщение или файл. Такие атаки трудно заметить, потому что пользователю нечего сообщать в SOC.",
+      "tags": [
+        "Уязвимости",
+        "Мобильные устройства"
+      ]
+    }
+  ],
+  "career": [],
+  "quiz": {
+    "question": "Пришёл алерт: приложению интеграции в Entra ID добавили новый клиентский секрет, а через час это приложение вошло с IP-адреса из страны, где у компании нет офисов. Что вы сделаете как аналитик L1?",
+    "answer": "Сначала проверю, было ли изменение плановым: кто добавил секрет (учётка админа или само приложение), есть ли заявка на изменение, вошёл ли этот человек с MFA. Затем посмотрю журнал входов service principal: какие IP и ресурсы для приложения обычны, к чему оно обращалось после нового входа (Graph, почта, Azure). Если плановость не подтверждается, это похоже на закрепление через Additional Cloud Credentials, и я эскалирую инцидент на L2 с собранными фактами: время, приложение, секрет, IP, затронутые ресурсы. Сдерживание по регламенту — удалить неизвестный секрет и, возможно, временно отключить приложение, но решение об этом обычно принимает L2 или владелец системы."
+  }
+}
