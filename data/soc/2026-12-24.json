@@ -3,7 +3,7 @@
   "date": "2026-12-24",
   "generated_at": "2026-12-24T06:28:58+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "«Лаборатория Касперского» предупреждает о рассылке по российским компаниям под видом уведомлений об изменении зарплат и премий: во вложении новый троян Winimbus. NemesIIS продолжает кормить вымогателей: Seqrite и Sophos описывают шифровальщик Sorry, который запускают в памяти через MSBuild. CISA дала ведомствам срок до 25 декабря, чтобы закрыть уже эксплуатируемую уязвимость ServiceNow.",
   "incidents": [
     {
@@ -48,6 +48,11 @@
         ],
         "logs": "- Почтовый шлюз: зашифрованные архивы, которые нельзя проверить, и пароль от архива в теле письма; отправитель — «служба» без связи с вашим отделом кадров.\n- Sysmon 1 / Event ID 4688: процесс запущен из временной папки архиватора (%TEMP%\\Rar$…, 7z…), одновременно браузер открывает PDF.\n- Event ID 4698 и журнал TaskScheduler/Operational: новая задача с повтором каждый час под учёткой пользователя.\n- Прокси и Sysmon 3: регулярные соединения с рабочей станции на неизвестный адрес, входящие сессии «через» рабочую станцию к внутренним ресурсам.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     },
     {
@@ -97,6 +102,11 @@
         ],
         "logs": "- Журналы IIS (W3C) и HTTPERR: всплески ошибок от одного адреса; журнал Application — события ASP.NET 3005.\n- Sysmon 1 / Event ID 4688: дочерние процессы w3wp.exe (notepad.exe без аргументов, cmd, powershell), MSBuild.exe под SYSTEM с проектом из C:\\ProgramData\\DeviceHealth_*.\n- Event ID 4698: новая задача в \\Microsoft\\Windows\\DeviceHealth\\.\n- System 7036/7040: внезапная остановка SQL Server, MySQL и агентов резервного копирования.",
         "ioc_url": "https://www.sophos.com/en-us/blog/nemesiis-leads-to-multiple-strains-of-ransomware"
+      },
+      "media": {
+        "image": "https://imagedelivery.net/UTUutcta8Gy226BTDjWHNQ/20261222-102280063a-Sorry-Ransomware-Deployment.webp/Featuredimage",
+        "image_page": "https://gbhackers.com/sorry-ransomware-deployment/",
+        "video": null
       }
     },
     {
@@ -142,6 +152,11 @@
         ],
         "logs": "- Инвентаризация EDR/ПО: агент ManageEngine или другой RMM, который ИТ-отдел не ставил и который ходит на чужой сервер.\n- Межсетевой экран и прокси: исходящие соединения на порты 8027, 8383, 8443 к неизвестным адресам.\n- EDR: процесс, который не является браузером, читает файлы Cookies и Login Data; запуск «документа» из загрузок с повышением прав (Event ID 4688 с TokenElevationType full).",
         "ioc_url": "https://www.acronis.com/en/tru/posts/wa-extractor-and-wa-sync-inside-a-large-scale-whatsapp-account-theft-operation/"
+      },
+      "media": {
+        "image": "https://staticfiles.acronis.com/images/content/25c4fbb6e559b9cdb696e8dfd3de4ed4.jpg",
+        "image_page": "https://www.acronis.com/en/tru/posts/wa-extractor-and-wa-sync-inside-a-large-scale-whatsapp-account-theft-operation/",
+        "video": null
       }
     },
     {
@@ -161,6 +176,11 @@
         "techniques": [],
         "logs": "- Журналы входа в консоль колл-центра и в IdP: входы под учётками консультантов из новых стран, ASN и устройств после даты утечки.\n- Журнал приложения: массовые выгрузки справочника сотрудников или экспорт таблиц пользователей.\n- Почтовый шлюз: фишинговые письма на адреса из утечки в ближайшие недели.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://cdnn21.imgria.ru/images/sharing/article/2140714277.jpg",
+        "image_page": "https://ria.ru/20261223/mid-2140714277.html",
+        "video": null
       }
     },
     {
@@ -180,6 +200,11 @@
         "techniques": [],
         "logs": "- Для компаний, подававших заявки: почтовый шлюз — письма «от ведомства» с вложениями и ссылками на «обновление заявки».\n- Прокси и DNS: обращения к доменам, похожим на домен ведомства.\n- Журналы входа на портал заявок: смена паролей и входы с новых адресов после даты инцидента.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://images.newsru.co.il/l/239/97/2399749.jpg?cb=1798048674",
+        "image_page": "https://www.newsru.co.il/israel/23dec2026/hack322.html",
+        "video": null
       }
     }
   ],
@@ -206,7 +231,12 @@
       "cvss": "9.3",
       "exploited": true,
       "patch": "Облачные экземпляры ServiceNow исправила сама; владельцам собственных установок нужно поставить обновления для релизов Zurich, Australia и Brazil (по записи CVE затронут и Yokohama).",
-      "detect": "Проверьте системный журнал и журнал транзакций ServiceNow: необычные выполнения серверных скриптов, новые учётки и роли admin, массовые выгрузки таблиц и обращения к API с непривычных адресов. При подозрении — сохраните журналы до обновления и проведите проверку экземпляра, как требует CISA."
+      "detect": "Проверьте системный журнал и журнал транзакций ServiceNow: необычные выполнения серверных скриптов, новые учётки и роли admin, массовые выгрузки таблиц и обращения к API с непривычных адресов. При подозрении — сохраните журналы до обновления и проведите проверку экземпляра, как требует CISA.",
+      "media": {
+        "image": "https://www.securityweek.com/wp-content/uploads/2026/06/ServiceNow.webp",
+        "image_page": "https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/",
+        "video": null
+      }
     },
     {
       "title": "Dirty Wrap: ошибка в kTLS ядра Linux даёт обычному пользователю права root, публичный PoC уже есть",
@@ -230,7 +260,12 @@
       "cvss": "7.8",
       "exploited": false,
       "patch": "Исправлено в стабильных ядрах 6.1.195, 6.6.165, 6.12.122, 6.18.68 и 7.3.9 (и в 7.4-rc6); у дистрибутивов проверяйте их бюллетени, нужна перезагрузка. Временная мера, если tls собран модулем: запретить его загрузку — это ломает kTLS.",
-      "detect": "auditd/EDR: процесс обычного пользователя внезапно получает euid=0 или запускает root-оболочку; загрузка модуля tls на серверах, где kTLS не нужен; изменения системных файлов, которых нет на диске — проверка файла на диске может не показать изменение в памяти."
+      "detect": "auditd/EDR: процесс обычного пользователя внезапно получает euid=0 или запускает root-оболочку; загрузка модуля tls на серверах, где kTLS не нужен; изменения системных файлов, которых нет на диске — проверка файла на диске может не показать изменение в памяти.",
+      "media": {
+        "image": "https://ostechnix.com/wp-content/uploads/2026/12/Dirty-Wrap-CVE-2026-145930-Linux-Kernel.png",
+        "image_page": "https://ostechnix.com/dirty-wrap-cve-2026-145930-linux-kernel-vulnerability/",
+        "video": null
+      }
     }
   ],
   "tools": [
@@ -253,7 +288,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://opengraph.githubassets.com/6d406b6fa05e5189e64046f015a940c0dcbc50cdf99ae95fe413f1b4da2c427d/offseq/nemesiis-check",
+        "image_page": "https://github.com/offseq/nemesiis-check",
+        "video": null
+      }
     }
   ],
   "deep_dive": {
