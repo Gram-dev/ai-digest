@@ -3,7 +3,7 @@
   "date": "2026-12-25",
   "generated_at": "2026-12-25T06:16:36+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Google нашла бэкдор в Debian-пакете anacron: закладка с декабря 2025 года успела попасть в Debian testing, Kali и Ubuntu 26.10. W3C сбросил все пароли после взлома через собственный HTML-валидатор, а МВД Франции отключило систему управления служебными телефонами. В России, по данным F6, 65% серьёзных инцидентов квартала начались с внешнего периметра.",
   "incidents": [
     {
@@ -42,6 +42,11 @@
         ],
         "logs": "- Инвентаризация пакетов: найдите хосты с anacron от 2.3-46 до 2.3-53. Начните с рабочих станций разработчиков и машин с Kali.\n- Файловая система: файлы вида /tmp/anacron-* размером ровно 4096 байт.\n- auditd или EDR: дочерние процессы anacron, которых нет в /etc/anacrontab и каталогах /etc/cron.*. Журналу самого anacron здесь доверять нельзя.\n- Если затронутая версия стояла, проверьте задания, учётки и действия root за весь этот период.",
         "ioc_url": "https://forethreat.com/news/debian-anacron-backdoor-dec-2026/"
+      },
+      "media": {
+        "image": "https://forethreat.com/media/2026/12/57a5cce9132b2e49-debian-anacron-backdoor-hero.jpg",
+        "image_page": "https://forethreat.com/news/debian-anacron-backdoor-dec-2026/",
+        "video": null
       }
     },
     {
@@ -99,6 +104,11 @@
         ],
         "logs": "- Журналы веб-сервера: запросы к валидатору с посторонними значениями schema или preset. Тело POST обычно не пишется, поэтому пустой результат ещё ничего не доказывает.\n- EDR или auditd: дочерние процессы Java-сервиса (sh, bash, curl), которых раньше не было.\n- sshd (auth.log, secure): вход по ключу с публичного веб-сервера на серверы резервного копирования и управления конфигурациями.\n- Журнал аудита Git и внутренних систем: новый токен доступа, которого никто не заказывал.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://www.bleepstatic.com/content/hl-images/2026/12/23/w3c.jpg",
+        "image_page": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
+        "video": null
       }
     },
     {
@@ -121,6 +131,11 @@
         "techniques": [],
         "logs": "- Журнал аудита MDM: входы администраторов с новых адресов, массовая выгрузка профилей, выпуск сертификатов вне графика.\n- Почтовый сервер: подключения мобильных протоколов (ActiveSync, EWS) с адресов, которые не принадлежат мобильным операторам и VPN компании.\n- Удостоверяющий центр: какие сертификаты выданы через MDM и где ими пользовались.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     },
     {
@@ -160,6 +175,11 @@
         ],
         "logs": "- Аудит СУБД: сервисная учётка приложения делает запросы, которых раньше не делала, — перечисляет таблицы, выгружает их целиком.\n- EDR на веб-сервере: чтение файлов конфигурации не процессом приложения, создание архивов во временных каталогах.\n- Входы служебных учёток на серверы, где они раньше не появлялись (Windows 4624, Linux auth.log).\n- Прокси и NetFlow: серия похожих по размеру исходящих передач на один адрес.\n- Одинаковые команды с нескольких адресов с интервалом в секунды — признак автоматики.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     },
     {
@@ -199,6 +219,11 @@
         ],
         "logs": "- WAF и журналы веб-серверов: всплеск ошибок 500 и обращений к редким путям сразу после выхода громкого патча.\n- EDR на серверах периметра: командная оболочка, запущенная процессом веб-сервера или базы данных.\n- Майнер выдают постоянная высокая загрузка CPU и долгие соединения с пулами. Найденный майнер — повод искать, как он попал на сервер, а не просто удалить файл.\n- Список внешних адресов компании: сверяйте его с тем, что реально отправляет журналы в SIEM.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://sharing.vedomosti.ru/1798102146/vedomosti.ru/press_releases/2026/12/24/f6-glavnoi-tochkoi-vhoda-dlya-kiberprestupnikov-stanovitsya-vneshnii-perimetr.jpg",
+        "image_page": "https://www.vedomosti.ru/press_releases/2026/12/24/f6-glavnoi-tochkoi-vhoda-dlya-kiberprestupnikov-stanovitsya-vneshnii-perimetr",
+        "video": null
       }
     },
     {
@@ -233,6 +258,11 @@
         ],
         "logs": "- Журнал входов Entra ID или Google Workspace: успешный вход с MFA с адреса хостинга, из новой страны или с незнакомого устройства.\n- Прокси и DNS: незадолго до входа сотрудник открыл недавно созданный домен.\n- Почта: новые правила пересылки и удаления писем, необычные отправленные письма после такого входа.\n- Реакция: завершить все сессии и отозвать токены, затем сменить пароль. Одной смены пароля мало.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://imagedelivery.net/UTUutcta8Gy226BTDjWHNQ/20261224-44bb5c2f39-Phishing-Kit-Hijacks-Webmail.webp/Featuredimage",
+        "image_page": "https://cyberpress.org/phishing-kit-hijacks-webmail/",
+        "video": null
       }
     },
     {
@@ -286,6 +316,11 @@
         ],
         "logs": "- EDR или auditd: имя процесса похоже на службу, но файл лежит в /tmp, /dev/shm или домашнем каталоге. Сверяйте имя с реальным путём /proc/<PID>/exe.\n- Сеть: сервер слушает порт, которого нет в его паспорте; входящее соединение на такой порт.\n- Монтирование новых tmpfs, изменения контекста SELinux.\n- Автозапуск: cron, systemd, rc-скрипты — ищите, что запускает файл. YARA-правило есть в отчёте Securelist.",
         "ioc_url": "https://securelist.ru/new-rekoobe-variant-linux-backdoor/118225/"
+      },
+      "media": {
+        "image": "https://xakep.ru/wp-content/uploads/2026/12/588707/rekoobe.jpg",
+        "image_page": "https://xakep.ru/2026/12/24/rekoobe/",
+        "video": null
       }
     }
   ],
@@ -320,7 +355,12 @@
       "cvss": "9.1",
       "exploited": true,
       "patch": "Исправлено в CatDV Server 10.8.1 (вышла 4 декабря). До обновления Quantum советует отключить сервер от сети.",
-      "detect": "Сверьте список администраторов CatDV с утверждённым: незнакомая учётка — признак взлома. Ищите новые файлы на сервере, записанные процессом CatDV, запуск отчётов в нерабочее время и обращения к серверу с внешних адресов."
+      "detect": "Сверьте список администраторов CatDV с утверждённым: незнакомая учётка — признак взлома. Ищите новые файлы на сервере, записанные процессом CatDV, запуск отчётов в нерабочее время и обращения к серверу с внешних адресов.",
+      "media": {
+        "image": "https://www.securityweek.com/wp-content/uploads/2025/07/CISA-KEV.jpg",
+        "image_page": "https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/",
+        "video": null
+      }
     },
     {
       "title": "OpenWrt: ошибка 2013 года в веб-сервере uhttpd даёт root на роутере без пароля",
@@ -343,7 +383,12 @@
       "cvss": "9.8",
       "exploited": false,
       "patch": "Исправлено в OpenWrt 25.12.7. Для 24.10 и старше патчей нет, нужен переход на 25.12. Временно: открыть веб-интерфейс только доверенным адресам или отключить uhttpd.",
-      "detect": "Отправляйте syslog роутеров в SIEM: падения и перезапуски uhttpd без причины — сигнал для проверки. В сети ищите обращения к /ubus на роутерах с машин, которые не принадлежат администраторам."
+      "detect": "Отправляйте syslog роутеров в SIEM: падения и перезапуски uhttpd без причины — сигнал для проверки. В сети ищите обращения к /ubus на роутерах с машин, которые не принадлежат администраторам.",
+      "media": {
+        "image": "https://xakep.ru/wp-content/uploads/2026/12/588705/OpenWRTflaw.jpg",
+        "image_page": "https://xakep.ru/2026/12/24/openwrt-bug/",
+        "video": null
+      }
     },
     {
       "title": "Samba: хеши паролей утекают из памяти сервера без входа, PoC уже опубликован",
@@ -371,7 +416,12 @@
       "cvss": "9.8",
       "exploited": false,
       "patch": "Samba 4.25.4, 4.24.11 и 4.23.15; у дистрибутивов свои сборки, для Debian bookworm на 20 декабря исправления не было. Обновление не отменяет уже украденные хеши: при подозрении меняйте пароли.",
-      "detect": "Анонимные SMB-сессии (порты 139 и 445) с обращением к svcctl, особенно много подряд с одного адреса. На контроллерах домена — падения процессов LDAP и запросы репликации от учёток, которые не являются контроллерами."
+      "detect": "Анонимные SMB-сессии (порты 139 и 445) с обращением к svcctl, особенно много подряд с одного адреса. На контроллерах домена — падения процессов LDAP и запросы репликации от учёток, которые не являются контроллерами.",
+      "media": {
+        "image": "https://corgea.com/cms/research/samba-4-25-4-ldap-heap-overflow-svcctl-hash-leak-cve-2026-135113-december-2026/cover.png",
+        "image_page": "https://corgea.com/research/samba-4-25-4-ldap-heap-overflow-svcctl-hash-leak-cve-2026-135113-december-2026",
+        "video": null
+      }
     },
     {
       "title": "Windows: подпись SMB на AES-GMAC можно подделать, исправления пока нет",
@@ -398,7 +448,12 @@
       "cvss": "",
       "exploited": false,
       "patch": "Для Windows — обходные меры: требовать шифрование SMB, отказаться от AES-GMAC или отключить SMB Multichannel. В Samba исправлено в 4.23.14, 4.24.10 и 4.25.3.",
-      "detect": "Саму подделку подписи в журналах увидеть трудно. Ищите подготовку перехвата: ARP- и DHCP-аномалии на коммутаторах, неожиданный шлюз. На файловых серверах включите аудит доступа (Event ID 5145) и смотрите на массовое чтение или удаление от одного пользователя."
+      "detect": "Саму подделку подписи в журналах увидеть трудно. Ищите подготовку перехвата: ARP- и DHCP-аномалии на коммутаторах, неожиданный шлюз. На файловых серверах включите аудит доступа (Event ID 5145) и смотрите на массовое чтение или удаление от одного пользователя.",
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     }
   ],
   "tools": [
@@ -414,7 +469,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://www.proofpoint.com/sites/default/files/styles/metatag/public/sm-image/12.21.26_AREX-Sigs_Blog.png.webp?itok=iSIsVvcT"
+      "image_url": "https://www.proofpoint.com/sites/default/files/styles/metatag/public/sm-image/12.21.26_AREX-Sigs_Blog.png.webp?itok=iSIsVvcT",
+      "media": {
+        "image": "https://www.proofpoint.com/sites/default/files/styles/metatag/public/sm-image/12.21.26_AREX-Sigs_Blog.png.webp?itok=iSIsVvcT",
+        "image_page": "https://www.proofpoint.com/us/blog/threat-insight/security-brief-emerging-threats-artex-signatures-available-community",
+        "video": null
+      }
     },
     {
       "title": "Готовое правило Elastic: кто-то создал или изменил задание cron",
@@ -427,7 +487,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.elastic.co/docs/_static/og-default.png?v=9853dc31bc187ecd",
+        "image_page": "https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/linux/persistence_cron_job_creation",
+        "video": null
+      }
     }
   ],
   "deep_dive": {
