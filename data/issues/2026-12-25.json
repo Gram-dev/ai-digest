@@ -3,7 +3,7 @@
   "date": "2026-12-25",
   "generated_at": "2026-12-25T06:10:26+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Главное за сутки: Трамп пообещал подписать закон об экспорте AI-чипов, а США и Китай продлили торговое перемирие до 10 июля 2027 года. Амстердамский суд запретил Meta продавать умные очки в Нидерландах, OpenAI снова включила модель EIM-1 с более жёсткими ограничениями, а SpaceX, по данным NYT, готовится купить чипы Nvidia на $250 млрд.",
   "opinions": [
     {
@@ -45,7 +45,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Суд в Амстердаме запретил Meta продавать умные очки в Нидерландах",
@@ -59,7 +64,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://i.abcnewsfe.com/a/2e6d154c-5d31-455a-ba0b-2343653f9ad9/wirestory_18dbbeb3bfd5f4401945d70ae9c43b5f_16x9.jpg?w=992"
+      "image_url": "https://i.abcnewsfe.com/a/2e6d154c-5d31-455a-ba0b-2343653f9ad9/wirestory_18dbbeb3bfd5f4401945d70ae9c43b5f_16x9.jpg?w=992",
+      "media": {
+        "image": "https://i.abcnewsfe.com/a/2e6d154c-5d31-455a-ba0b-2343653f9ad9/wirestory_18dbbeb3bfd5f4401945d70ae9c43b5f_16x9.jpg?w=992",
+        "image_page": "https://abcnews.com/International/wireStory/dutch-court-bans-sales-meta-glasses-netherlands-citing-139164747",
+        "video": null
+      }
     },
     {
       "title": "OpenAI опубликовала разбор инцидента с EIM-1 и снова включила модель, но с ограничениями",
@@ -76,7 +86,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://images.ctfassets.net/kftzwdyauwt9/5ruko0SDpbkDiAsQYB0iiu/9c0b3b6b1b53eaf3e156c00574593ecb/option-1-peach-violet-share-a-sonnet-for-another-machine.png?w=1600&h=900&fit=fill",
+        "image_page": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+        "video": null
+      }
     },
     {
       "title": "NYT: SpaceX может купить в 2027 году чипы Nvidia примерно на $250 млрд",
@@ -97,7 +112,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "SK Hynix вложит $10 млрд в AI и полупроводники через внешний фонд",
@@ -114,7 +134,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://s.yimg.com/lo/mysterio/api/4f1802996d0b82e213b75662887e595bf19ca599979cac5fd44c0dbe5ef9ac70/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fverdict_626%2Fe555b89de52d252a5c720d57a1ec6b37.jpg",
+        "image_page": "https://finance.yahoo.com/news/sk-hynix-invest-10bn-ai-102132534.html",
+        "video": null
+      }
     },
     {
       "title": "AI-агенты с середины ноября атаковали или прощупывали 51 госорганизацию США",
@@ -135,7 +160,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://socradar.io/wp-content/uploads/2026/12/artex-agents-against-us-government-networks.jpg",
+        "image_page": "https://socradar.io/research/artex-agents-us-government-networks/",
+        "video": null
+      }
     },
     {
       "title": "Palo Alto Networks покупает Terra Security, чьи AI-агенты ищут уязвимости учебными атаками",
@@ -156,7 +186,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.paloaltonetworks.com/etc/clientlibs/pan-templates/seoimages/social-news.png",
+        "image_page": "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-terra-security--bringing-agentic-offensive-security-to-defenders",
+        "video": null
+      }
     },
     {
       "title": "Nature: AI добавил в научные работы 2025 года около 128 тыс. выдуманных ссылок",
@@ -177,7 +212,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Pangram обновила детектор AI-текста: на Astra 6.3 он пропускает 2,2% вместо 7,1%",
@@ -194,7 +234,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.pangram.com/api/og/model-card/pangram-4-2",
+        "image_page": "https://www.pangram.com/research/model-card/pangram-4-2",
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -209,7 +254,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "GemJam: восемь музыкальных скиллов для AI-агентов от Google Creative Lab",
@@ -226,7 +276,16 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://the-decoder.com/wp-content/uploads/2026/12/google_music_tools.jpg",
+        "image_page": "https://the-decoder.com/google-creative-lab-open-sources-eight-skills-that-teach-ai-agents-music-theory-and-browser-audio/",
+        "video": {
+          "kind": "youtube",
+          "id": "53M1MRb08bw",
+          "url": "https://www.youtube.com/watch?v=53M1MRb08bw"
+        }
+      }
     },
     {
       "title": "Datasette Edit: создание и чистка баз SQLite в браузере, с AI по желанию",
@@ -239,7 +298,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://img.youtube.com/vi/gC27QLuCSAA/maxresdefault.jpg",
+        "image_page": "https://simonwillison.net/2026/Dec/23/datasette-edit/",
+        "video": null
+      }
     }
   ]
 }
