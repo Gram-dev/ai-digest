@@ -1,0 +1,494 @@
+{
+  "number": 25,
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T06:16:36+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Google нашла бэкдор в Debian-пакете anacron: закладка с декабря 2025 года успела попасть в Debian testing, Kali и Ubuntu 26.10. W3C сбросил все пароли после взлома через собственный HTML-валидатор, а МВД Франции отключило систему управления служебными телефонами. В России, по данным F6, 65% серьёзных инцидентов квартала начались с внешнего периметра.",
+  "incidents": [
+    {
+      "title": "Бэкдор в Debian: пакет anacron год хранил скрытый запуск чужого файла от root",
+      "body": "Google Security сообщила в рассылке oss-security о закладке в пакете anacron — планировщике, который выполняет пропущенные задания cron. Затронуты версии с 2.3-46 по 2.3-53: Debian testing, Kali rolling и Ubuntu 26.10. Debian stable и Ubuntu 26.04 LTS используют более старые версии, в них бэкдора нет.\n\nЗакладка попала в пакет в декабре 2025 года под видом исправления ошибки. Она ищет в /tmp файл с особым именем и размером, сверяет его хеш и при совпадении выполняет содержимое от root, причём скрывает это от журнала anacron. Воспользоваться ею может только тот, у кого есть нужный файл; что в нём, исследователи не знают. Об атаках не сообщалось. Debian выпустила исправленную версию 2.3-53.1 в unstable; уязвимость получила номер CVE-2026-159651.",
+      "primary_url": "https://forethreat.com/news/debian-anacron-backdoor-dec-2026/",
+      "sources": [
+        {
+          "name": "ForeThreat",
+          "url": "https://forethreat.com/news/debian-anacron-backdoor-dec-2026/"
+        },
+        {
+          "name": "OffSeq Radar: CVE-2026-159651",
+          "url": "https://radar.offseq.com/threat/cve-2026-159651-cwe-506-embedded-malicious-code-in-itzur-anacron-61bc49e37e7b561f"
+        },
+        {
+          "name": "LavX News",
+          "url": "https://news.lavx.hu/article/google-finds-backdoor-in-anacron-that-runs-payload-as-root"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://forethreat.com/media/2026/12/57a5cce9132b2e49-debian-anacron-backdoor-hero.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1195.002",
+            "name": "Supply Chain Compromise: Compromise Software Supply Chain",
+            "url": "https://attack.mitre.org/techniques/T1195/002/"
+          },
+          {
+            "id": "T1053.003",
+            "name": "Scheduled Task/Job: Cron",
+            "url": "https://attack.mitre.org/techniques/T1053/003/"
+          }
+        ],
+        "logs": "- Инвентаризация пакетов: найдите хосты с anacron от 2.3-46 до 2.3-53. Начните с рабочих станций разработчиков и машин с Kali.\n- Файловая система: файлы вида /tmp/anacron-* размером ровно 4096 байт.\n- auditd или EDR: дочерние процессы anacron, которых нет в /etc/anacrontab и каталогах /etc/cron.*. Журналу самого anacron здесь доверять нельзя.\n- Если затронутая версия стояла, проверьте задания, учётки и действия root за весь этот период.",
+        "ioc_url": "https://forethreat.com/news/debian-anacron-backdoor-dec-2026/"
+      }
+    },
+    {
+      "title": "W3C взломали через собственный HTML-валидатор: 32 часа внутри сети и сброс всех паролей",
+      "body": "19–20 декабря атакующий использовал критическую уязвимость в Nu HTML Checker, на котором работает публичный валидатор W3C. Сервис принимал адрес схемы от любого посетителя, и через специальную схему можно было выполнить команды на сервере без входа (CVSS 9.8, CVE не присвоен).\n\nОколо 32 часов атакующий перемещался по сети с найденными SSH-ключами и паролями, добрался до систем резервного копирования и управления конфигурациями. Возможно, раскрыты хеши паролей, базы участников, почта сотрудников, исходный код. В письмах искали упоминания платежей и криптовалют, поэтому W3C предполагает финансовый мотив. Взлом заметили по оповещению о токене доступа, который никто в W3C не создавал. Опубликованные стандарты, по данным консорциума, не изменены. Уязвимость закрыта в версии 26.12.22.",
+      "primary_url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
+      "sources": [
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/"
+        },
+        {
+          "name": "Хакер",
+          "url": "https://xakep.ru/2026/12/24/w3c-leak/"
+        },
+        {
+          "name": "Cloud Security Alliance: разбор уязвимости и рекомендации",
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-nu-html-checker-rce-w3c-breach-20261223-cs/"
+        },
+        {
+          "name": "Заявление W3C",
+          "url": "https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.bleepstatic.com/content/hl-images/2026/12/23/w3c.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          },
+          {
+            "id": "T1552.004",
+            "name": "Unsecured Credentials: Private Keys",
+            "url": "https://attack.mitre.org/techniques/T1552/004/"
+          },
+          {
+            "id": "T1021.004",
+            "name": "Remote Services: SSH",
+            "url": "https://attack.mitre.org/techniques/T1021/004/"
+          },
+          {
+            "id": "T1078",
+            "name": "Valid Accounts",
+            "url": "https://attack.mitre.org/techniques/T1078/"
+          },
+          {
+            "id": "T1114",
+            "name": "Email Collection",
+            "url": "https://attack.mitre.org/techniques/T1114/"
+          }
+        ],
+        "logs": "- Журналы веб-сервера: запросы к валидатору с посторонними значениями schema или preset. Тело POST обычно не пишется, поэтому пустой результат ещё ничего не доказывает.\n- EDR или auditd: дочерние процессы Java-сервиса (sh, bash, curl), которых раньше не было.\n- sshd (auth.log, secure): вход по ключу с публичного веб-сервера на серверы резервного копирования и управления конфигурациями.\n- Журнал аудита Git и внутренних систем: новый токен доступа, которого никто не заказывал.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "МВД Франции отключило систему управления служебными телефонами: через неё был доступ к почте",
+      "body": "МВД Франции 24 декабря сообщило о подозрительных вредоносных подключениях к HESPERIS — системе, которая управляет служебными мобильными телефонами. Предупреждение пришло от национального агентства по кибербезопасности ANSSI. Подключения открывали доступ к почтовым ящикам; большинство телефонов закреплено за административным персоналом. Служебные системы полиции и жандармерии, по данным министерства, не затронуты.\n\nСистему выключили, чтобы очистить и усилить защиту, а сертификаты всех затронутых учётных записей перевыпустили. Министерство обратилось в прокуратуру Парижа и уведомило регулятора CNIL. Источник атаки и объём данных, которые могли увидеть посторонние, ещё выясняют.\n\nДля SOC это напоминание: сервер управления телефонами (MDM) хранит сертификаты и настройки почты сразу для тысяч устройств, поэтому следить за ним нужно как за контроллером домена.",
+      "primary_url": "https://www.interieur.gouv.fr/actualites/communiques-de-presse/decouverte-de-connexions-suspectes-malveillantes-a-destination-du-systeme-dinformation-de-gestion",
+      "sources": [
+        {
+          "name": "МВД Франции",
+          "url": "https://www.interieur.gouv.fr/actualites/communiques-de-presse/decouverte-de-connexions-suspectes-malveillantes-a-destination-du-systeme-dinformation-de-gestion"
+        },
+        {
+          "name": "Lenta.ru",
+          "url": "https://lenta.ru/news/2026/12/24/mvd-frantsii-podverglos-kiberatake/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [],
+        "logs": "- Журнал аудита MDM: входы администраторов с новых адресов, массовая выгрузка профилей, выпуск сертификатов вне графика.\n- Почтовый сервер: подключения мобильных протоколов (ActiveSync, EWS) с адресов, которые не принадлежат мобильным операторам и VPN компании.\n- Удостоверяющий центр: какие сертификаты выданы через MDM и где ими пользовались.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Jet CSIRT: ИИ-агент на базе ARTEX сам прошёл по сети российской компании и вынес данные",
+      "body": "Аналитики Jet CSIRT («Инфосистемы Джет») рассказали об осеннем расследовании в российской компании; её название не раскрывают. Заказчик заметил необычные запросы к базе данных от собственного интернет-сервиса. Оказалось, что сервис взломан: ключи приложений, пароли администраторов и служебных учёток лежали в конфигурационных файлах открытым текстом, а сеть не была разделена на сегменты.\n\nПо версии аналитиков, работал ИИ-агент на базе фреймворка ARTEX: с нескольких адресов шли очень похожие команды, и эти адреса уже встречались в чужих отчётах об ARTEX. Агент собрал данные в архив и передал их по частям. Во втором случае атака началась с уязвимости в программе для банковских гарантий; серверы успели изолировать, пока агент изучал сеть.",
+      "primary_url": "https://hi-tech.mail.ru/news/164499-v-rossii-rassledovali-ataku-avtonomnogo-ii-agenta/",
+      "sources": [
+        {
+          "name": "Hi-Tech Mail",
+          "url": "https://hi-tech.mail.ru/news/164499-v-rossii-rassledovali-ataku-avtonomnogo-ii-agenta/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          },
+          {
+            "id": "T1552.001",
+            "name": "Unsecured Credentials: Credentials In Files",
+            "url": "https://attack.mitre.org/techniques/T1552/001/"
+          },
+          {
+            "id": "T1560",
+            "name": "Archive Collected Data",
+            "url": "https://attack.mitre.org/techniques/T1560/"
+          },
+          {
+            "id": "T1030",
+            "name": "Data Transfer Size Limits",
+            "url": "https://attack.mitre.org/techniques/T1030/"
+          }
+        ],
+        "logs": "- Аудит СУБД: сервисная учётка приложения делает запросы, которых раньше не делала, — перечисляет таблицы, выгружает их целиком.\n- EDR на веб-сервере: чтение файлов конфигурации не процессом приложения, создание архивов во временных каталогах.\n- Входы служебных учёток на серверы, где они раньше не появлялись (Windows 4624, Linux auth.log).\n- Прокси и NetFlow: серия похожих по размеру исходящих передач на один адрес.\n- Одинаковые команды с нескольких адресов с интервалом в секунды — признак автоматики.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "F6: 65% серьёзных инцидентов в IV квартале начались с уязвимостей на внешнем периметре",
+      "body": "F6 подвела итоги года по инцидентам, которые нейтрализовал её SOC MDR. Доля атак, начавшихся со взлома публичного сервиса, выросла с 5% в первом полугодии 2026 года до 48% во втором, а в IV квартале дошла до 65%. На фишинг пришлось 4%, на заражённые флешки — 1% против 12% годом раньше.\n\nЧаще всего после входа находят майнеры (33% критичных инцидентов), следом идут компрометация внешних сервисов (22%) и стилеры (13%). У 85% клиентов сервиса F6 Managed ASM есть хотя бы один внешний актив с опасной уязвимостью, для которой уже опубликован эксплойт или известны атаки.\n\nВажная оговорка: это статистика клиентов одной компании, и в неё вошли только инциденты высокой критичности. Угрозы, которые средства защиты остановили автоматически, не считали.",
+      "primary_url": "https://www.vedomosti.ru/press_releases/2026/12/24/f6-glavnoi-tochkoi-vhoda-dlya-kiberprestupnikov-stanovitsya-vneshnii-perimetr",
+      "sources": [
+        {
+          "name": "Ведомости: пресс-релиз F6",
+          "url": "https://www.vedomosti.ru/press_releases/2026/12/24/f6-glavnoi-tochkoi-vhoda-dlya-kiberprestupnikov-stanovitsya-vneshnii-perimetr"
+        },
+        {
+          "name": "CNews",
+          "url": "https://safe.cnews.ru/news/line/2026-12-24_bronya_tonka_glavnoj_tochkoj"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://sharing.vedomosti.ru/1798102146/vedomosti.ru/press_releases/2026/12/24/f6-glavnoi-tochkoi-vhoda-dlya-kiberprestupnikov-stanovitsya-vneshnii-perimetr.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          },
+          {
+            "id": "T1496",
+            "name": "Resource Hijacking",
+            "url": "https://attack.mitre.org/techniques/T1496/"
+          },
+          {
+            "id": "T1078",
+            "name": "Valid Accounts",
+            "url": "https://attack.mitre.org/techniques/T1078/"
+          }
+        ],
+        "logs": "- WAF и журналы веб-серверов: всплеск ошибок 500 и обращений к редким путям сразу после выхода громкого патча.\n- EDR на серверах периметра: командная оболочка, запущенная процессом веб-сервера или базы данных.\n- Майнер выдают постоянная высокая загрузка CPU и долгие соединения с пулами. Найденный майнер — повод искать, как он попал на сервер, а не просто удалить файл.\n- Список внешних адресов компании: сверяйте его с тем, что реально отправляет журналы в SIEM.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "BlueKit: жертва входит в настоящий Gmail или Outlook, но сессия открывается у атакующего",
+      "body": "Исследователи заметили почти 70 новых адресов фишинговой платформы BlueKit за одну неделю. Это число сайтов, а не взломанных аккаунтов. У платформы есть шаблоны для Gmail и Outlook, а о приёме browser-in-the-middle в ней Netcraft писала ещё в июне.\n\nАтакующий открывает настоящую страницу входа в браузере на своём сервере и показывает её картинку жертве через фишинговый сайт. Человек вводит пароль и подтверждает MFA, вход проходит успешно — но авторизованная сессия остаётся в браузере атакующего. Красть cookie отдельно может и не понадобиться. О взломе самих Gmail и Outlook речи нет.\n\nВывод для аналитика: успешный MFA в журнале не доказывает, что вошёл сам сотрудник.",
+      "primary_url": "https://cyberpress.org/phishing-kit-hijacks-webmail/",
+      "sources": [
+        {
+          "name": "Cyber Press",
+          "url": "https://cyberpress.org/phishing-kit-hijacks-webmail/"
+        },
+        {
+          "name": "Netcraft о BlueKit",
+          "url": "https://www.netcraft.com/blog/bluekit-phishing-as-a-service-threat"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://imagedelivery.net/UTUutcta8Gy226BTDjWHNQ/20261224-44bb5c2f39-Phishing-Kit-Hijacks-Webmail.webp/Featuredimage",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1566.002",
+            "name": "Phishing: Spearphishing Link",
+            "url": "https://attack.mitre.org/techniques/T1566/002/"
+          },
+          {
+            "id": "T1557",
+            "name": "Adversary-in-the-Middle",
+            "url": "https://attack.mitre.org/techniques/T1557/"
+          }
+        ],
+        "logs": "- Журнал входов Entra ID или Google Workspace: успешный вход с MFA с адреса хостинга, из новой страны или с незнакомого устройства.\n- Прокси и DNS: незадолго до входа сотрудник открыл недавно созданный домен.\n- Почта: новые правила пересылки и удаления писем, необычные отправленные письма после такого входа.\n- Реакция: завершить все сессии и отозвать токены, затем сменить пароль. Одной смены пароля мало.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Rekoobe: Linux-бэкдор из арсенала APT31 притворяется системной службой",
+      "body": "«Лаборатория Касперского» нашла новый вариант бэкдора Rekoobe при расследовании инцидента; отчёт вышел 18 декабря. Программа построена на открытом проекте Tiny SHell и входит в набор APT31, но авторы не исключают, что её применяют и другие. Активность в 2025–2026 годах отмечали в том числе в России, Китае и Индии.\n\nБэкдор меняет имя и аргументы процесса на похожие на обычную службу, шифрует настройки, отключает дампы памяти и старается ослабить ограничения SELinux. Он ждёт подключения на заданном порту и отвечает только тому, кто знает секрет, поэтому проверка портов покажет лишь открытый порт, но не бэкдор. Своего закрепления в этом образце нет — значит, при находке нужно выяснять, что его запускает и как атакующие вошли.",
+      "primary_url": "https://xakep.ru/2026/12/24/rekoobe/",
+      "sources": [
+        {
+          "name": "Хакер",
+          "url": "https://xakep.ru/2026/12/24/rekoobe/"
+        },
+        {
+          "name": "«Лаборатория Касперского»",
+          "url": "https://www.kaspersky.com/about/press-releases/kaspersky-discovers-new-rekoobe-backdoor-variant-targeting-linux"
+        },
+        {
+          "name": "SecurityLab",
+          "url": "https://www.securitylab.ru/news/585723.php"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://xakep.ru/wp-content/uploads/2026/12/588707/rekoobe.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1036",
+            "name": "Masquerading",
+            "url": "https://attack.mitre.org/techniques/T1036/"
+          },
+          {
+            "id": "T1027",
+            "name": "Obfuscated Files or Information",
+            "url": "https://attack.mitre.org/techniques/T1027/"
+          },
+          {
+            "id": "T1059.004",
+            "name": "Command and Scripting Interpreter: Unix Shell",
+            "url": "https://attack.mitre.org/techniques/T1059/004/"
+          },
+          {
+            "id": "T1573.001",
+            "name": "Encrypted Channel: Symmetric Cryptography",
+            "url": "https://attack.mitre.org/techniques/T1573/001/"
+          },
+          {
+            "id": "T1040",
+            "name": "Network Sniffing",
+            "url": "https://attack.mitre.org/techniques/T1040/"
+          }
+        ],
+        "logs": "- EDR или auditd: имя процесса похоже на службу, но файл лежит в /tmp, /dev/shm или домашнем каталоге. Сверяйте имя с реальным путём /proc/<PID>/exe.\n- Сеть: сервер слушает порт, которого нет в его паспорте; входящее соединение на такой порт.\n- Монтирование новых tmpfs, изменения контекста SELinux.\n- Автозапуск: cron, systemd, rc-скрипты — ищите, что запускает файл. YARA-правило есть в отчёте Securelist.",
+        "ioc_url": "https://securelist.ru/new-rekoobe-variant-linux-backdoor/118225/"
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "title": "Quantum CatDV: атакующие без входа создают себе администратора, CISA дала срок до 26 декабря",
+      "body": "CISA добавила в каталог KEV две уязвимости CatDV Server — системы, где телеканалы и студии хранят видеоархивы. Первая позволяет удалённо создать учётную запись администратора без входа, вторая — SQL-инъекция для уже вошедшего пользователя (CVSS 7.7). Quantum знает об атаке на одного клиента: там создали своих администраторов и через функцию отчётов записали файлы на сервер.\n\nОбновление само по себе не покажет, был ли взлом, поэтому CISA требует ещё и криминалистическую проверку. В тот же день в KEV попали две уязвимости Movable Type.",
+      "primary_url": "https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/",
+      "sources": [
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.securityweek.com/wp-content/uploads/2025/07/CISA-KEV.jpg",
+      "ids": [
+        {
+          "id": "CVE-2026-156441",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156441"
+        },
+        {
+          "id": "CVE-2026-156442",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156442"
+        }
+      ],
+      "cvss": "9.1",
+      "exploited": true,
+      "patch": "Исправлено в CatDV Server 10.8.1 (вышла 4 декабря). До обновления Quantum советует отключить сервер от сети.",
+      "detect": "Сверьте список администраторов CatDV с утверждённым: незнакомая учётка — признак взлома. Ищите новые файлы на сервере, записанные процессом CatDV, запуск отчётов в нерабочее время и обращения к серверу с внешних адресов."
+    },
+    {
+      "title": "OpenWrt: ошибка 2013 года в веб-сервере uhttpd даёт root на роутере без пароля",
+      "body": "В веб-сервере uhttpd, через который работает интерфейс LuCI, нашли запись за пределами буфера. Она срабатывает при обработке запроса, доступного без входа. Последствия — от падения веб-сервера до выполнения команд с правами root. Независимый исследователь показал выполнение команд на версии 25.12.6; о реальных атаках не сообщалось.\n\nПри стандартных настройках интерфейс из интернета закрыт, поэтому атакующему нужен доступ в локальную сеть. Но гостевой Wi-Fi или один заражённый компьютер это условие выполняют. CVE пока нет, поэтому сканеры, которые ищут только по номерам CVE, проблему могут пропустить.",
+      "primary_url": "https://xakep.ru/2026/12/24/openwrt-bug/",
+      "sources": [
+        {
+          "name": "Хакер",
+          "url": "https://xakep.ru/2026/12/24/openwrt-bug/"
+        },
+        {
+          "name": "Бюллетень OpenWrt GHSA-788h-w5m4-j5xv",
+          "url": "https://github.com/openwrt/uhttpd/security/advisories/GHSA-788h-w5m4-j5xv"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://xakep.ru/wp-content/uploads/2026/12/588705/OpenWRTflaw.jpg",
+      "ids": [],
+      "cvss": "9.8",
+      "exploited": false,
+      "patch": "Исправлено в OpenWrt 25.12.7. Для 24.10 и старше патчей нет, нужен переход на 25.12. Временно: открыть веб-интерфейс только доверенным адресам или отключить uhttpd.",
+      "detect": "Отправляйте syslog роутеров в SIEM: падения и перезапуски uhttpd без причины — сигнал для проверки. В сети ищите обращения к /ubus на роутерах с машин, которые не принадлежат администраторам."
+    },
+    {
+      "title": "Samba: хеши паролей утекают из памяти сервера без входа, PoC уже опубликован",
+      "body": "В обновлениях Samba от 17 декабря закрыто 15 уязвимостей. Самая срочная для SOC — ошибка в службе svcctl: анонимный запрос возвращает кусок памяти сервера, где могут лежать хеши паролей. Затронуты серверы Samba начиная с версии 3.4.0, не только контроллеры домена. 21–22 декабря появились публичные PoC; об атаках не сообщалось, в KEV уязвимости нет.\n\nВторая критическая ошибка тех же обновлений (CVE-2026-135113) — переполнение памяти в LDAP-сервере контроллера домена Samba, которое тоже не требует входа.",
+      "primary_url": "https://corgea.com/research/samba-4-25-4-ldap-heap-overflow-svcctl-hash-leak-cve-2026-135113-december-2026",
+      "sources": [
+        {
+          "name": "Corgea",
+          "url": "https://corgea.com/research/samba-4-25-4-ldap-heap-overflow-svcctl-hash-leak-cve-2026-135113-december-2026"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://corgea.com/cms/research/samba-4-25-4-ldap-heap-overflow-svcctl-hash-leak-cve-2026-135113-december-2026/cover.png",
+      "ids": [
+        {
+          "id": "CVE-2026-125632",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125632"
+        },
+        {
+          "id": "CVE-2026-135113",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135113"
+        }
+      ],
+      "cvss": "9.8",
+      "exploited": false,
+      "patch": "Samba 4.25.4, 4.24.11 и 4.23.15; у дистрибутивов свои сборки, для Debian bookworm на 20 декабря исправления не было. Обновление не отменяет уже украденные хеши: при подозрении меняйте пароли.",
+      "detect": "Анонимные SMB-сессии (порты 139 и 445) с обращением к svcctl, особенно много подряд с одного адреса. На контроллерах домена — падения процессов LDAP и запросы репликации от учёток, которые не являются контроллерами."
+    },
+    {
+      "title": "Windows: подпись SMB на AES-GMAC можно подделать, исправления пока нет",
+      "body": "Microsoft предупредила об уязвимости в подписи SMB. Если атакующий может перехватывать трафик сессии, подписанной алгоритмом AES-GMAC, он способен выдать себя за пользователя: читать, менять и удалять его файлы. Затронуты Windows 11 от 23H2 до 26H2, Windows Server 2022 и 2025. Атак Microsoft не видит.\n\nТа же ошибка (CVE общий) уже исправлена в Samba. Там причиной был повтор одноразового числа (nonce) с одним ключом, когда сессия идёт по нескольким соединениям (SMB Multichannel). По данным stack.watch, публичный PoC существует.",
+      "primary_url": "https://www.hbs.net/cybersecurity-weekly/this-week-in-cybersecurity-december-24th-2026",
+      "sources": [
+        {
+          "name": "HBS: This Week in Cybersecurity, 24 декабря",
+          "url": "https://www.hbs.net/cybersecurity-weekly/this-week-in-cybersecurity-december-24th-2026"
+        },
+        {
+          "name": "stack.watch: CVE-2026-126983",
+          "url": "https://stack.watch/vuln/CVE-2026-126983/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "ids": [
+        {
+          "id": "CVE-2026-126983",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126983"
+        }
+      ],
+      "cvss": "",
+      "exploited": false,
+      "patch": "Для Windows — обходные меры: требовать шифрование SMB, отказаться от AES-GMAC или отключить SMB Multichannel. В Samba исправлено в 4.23.14, 4.24.10 и 4.25.3.",
+      "detect": "Саму подделку подписи в журналах увидеть трудно. Ищите подготовку перехвата: ARP- и DHCP-аномалии на коммутаторах, неожиданный шлюз. На файловых серверах включите аудит доступа (Event ID 5145) и смотрите на массовое чтение или удаление от одного пользователя."
+    }
+  ],
+  "tools": [
+    {
+      "title": "Emerging Threats Open: 12 бесплатных правил Suricata против ARTEX",
+      "body": "Proofpoint 21 декабря добавила в открытый набор ET OPEN двенадцать правил для фреймворка ARTEX — того самого, о котором говорит Jet CSIRT. Пять правил смотрят на ответы управляющего сервера по HTTP, пять — на характерные User-Agent, ещё два — на DNS и TLS-соединения с инфраструктурой проекта.\n\nProofpoint предупреждает: срабатывание не доказывает атаку, его даст и легальный пентест. К тому же ARTEX действует каждый раз по-разному, и постоянных признаков у него почти нет. Используйте правила как подсказку: увидели срабатывание — проверьте, согласован ли тест, и посмотрите на поведение хоста.",
+      "primary_url": "https://www.proofpoint.com/us/blog/threat-insight/security-brief-emerging-threats-artex-signatures-available-community",
+      "sources": [
+        {
+          "name": "Proofpoint",
+          "url": "https://www.proofpoint.com/us/blog/threat-insight/security-brief-emerging-threats-artex-signatures-available-community"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.proofpoint.com/sites/default/files/styles/metatag/public/sm-image/12.21.26_AREX-Sigs_Blog.png.webp?itok=iSIsVvcT"
+    },
+    {
+      "title": "Готовое правило Elastic: кто-то создал или изменил задание cron",
+      "body": "Правило Cron Job Created or Modified следит за созданием и переименованием файлов в /etc/crontab, /etc/cron.d, каталогах cron.hourly, daily, weekly и monthly, а также в /var/spool/cron и /var/spool/anacron. Уровень — средний, нужен агент Elastic Defend.\n\nПолезно прочитать его, даже если у вас другой SIEM: в запросе видно, сколько исключений нужно на практике — менеджеры пакетов, Puppet, Chef, Docker, временные файлы редакторов. В описании есть и порядок разбора: проверить сам файл, дерево родительских процессов, другие оповещения хоста за 48 часов и плановые работы.",
+      "primary_url": "https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/linux/persistence_cron_job_creation",
+      "sources": [
+        {
+          "name": "Elastic",
+          "url": "https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/linux/persistence_cron_job_creation"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "deep_dive": {
+    "title": "Кто добавил задание в cron: как SOC замечает закрепление через планировщик Linux",
+    "body": "cron запускает команды по расписанию, а anacron догоняет задания, пропущенные, пока компьютер был выключен. Оба обычно работают от root. Поэтому атакующему хватает одной строки в расписании: даже если его процесс убьют, cron поднимет его снова. История с бэкдором в anacron показала и обратную сторону — доверенный планировщик сам может стать дверью.\n\nГде лежат задания: /etc/crontab, /etc/cron.d, /etc/cron.hourly (daily, weekly, monthly), /etc/anacrontab и личные расписания в /var/spool/cron.\n\nКак это выглядит в логах:\n- cron пишет каждый запуск строкой CMD: в Debian и Ubuntu — в syslog, в RHEL — в /var/log/cron. Правка через crontab оставляет запись REPLACE с именем пользователя.\n- auditd или EDR видят, какой процесс записал файл в каталоги cron.\n- У запущенного задания родитель — cron, crond или anacron.\n\nЧто подозрительно:\n- файл в /etc/cron.d создал веб-сервер, база данных, curl или python, а не менеджер пакетов;\n- расписание появилось у служебной учётки вроде www-data;\n- команда запускает файл из /tmp, /dev/shm или /var/tmp, скачивает скрипт или раскодирует base64;\n- задание выполняется каждую минуту.\n\nКак разбирать: найдите автора изменения и время, сверьте с плановыми работами, посмотрите входы по SSH перед правкой и сетевые соединения после. Не удаляйте задание сразу — сначала сохраните файл и копию того, что он запускал.\n\nЗапрос ниже показывает правки расписаний, сделанные не менеджером пакетов. Список исключений дополните своими системами управления. И помните об ограничении: бэкдор в anacron прятал запуск от журнала, поэтому сверяйте журнал cron с событиями процессов из EDR.",
+    "tags": [
+      "Persistence",
+      "Linux",
+      "Cron"
+    ],
+    "query": {
+      "lang": "KQL",
+      "code": "DeviceFileEvents\n| where ActionType in (\"FileCreated\", \"FileModified\", \"FileRenamed\")\n| where FolderPath startswith \"/etc/cron\"\n    or FolderPath startswith \"/var/spool/cron\"\n    or FolderPath startswith \"/etc/anacrontab\"\n| where InitiatingProcessFileName !in~ (\"dpkg\", \"rpm\", \"dnf\", \"yum\", \"apt\", \"apt-get\", \"puppet\")\n| project Timestamp, DeviceName, FolderPath, InitiatingProcessAccountName, InitiatingProcessFileName, InitiatingProcessCommandLine\n| order by Timestamp desc"
+    },
+    "links": [
+      {
+        "name": "MITRE ATT&CK T1053.003: Cron",
+        "url": "https://attack.mitre.org/techniques/T1053/003/"
+      },
+      {
+        "name": "Elastic: правило Cron Job Created or Modified",
+        "url": "https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/linux/persistence_cron_job_creation"
+      },
+      {
+        "name": "ForeThreat: бэкдор в anacron",
+        "url": "https://forethreat.com/news/debian-anacron-backdoor-dec-2026/"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": "Browser-in-the-Middle (BitM)",
+      "ru": "Браузер посередине",
+      "definition": "Фишинг, при котором жертва видит настоящую страницу входа, но открыта она в браузере на сервере атакующего. После ввода пароля и MFA авторизованная сессия остаётся у атакующего. Помогают passkeys и ключи FIDO2: они привязаны к адресу настоящего сайта.",
+      "tags": [
+        "Фишинг",
+        "Идентификация"
+      ]
+    },
+    {
+      "term": "MDM (Mobile Device Management)",
+      "ru": "Управление мобильными устройствами",
+      "definition": "Система, через которую компания настраивает служебные телефоны: раздаёт почту, сертификаты и приложения, блокирует потерянные устройства. Взлом сервера MDM опасен тем, что открывает путь сразу ко всем подключённым телефонам и их данным.",
+      "tags": [
+        "Мобильные устройства",
+        "Инфраструктура"
+      ]
+    },
+    {
+      "term": "ASM (Attack Surface Management)",
+      "ru": "Управление поверхностью атаки",
+      "definition": "Постоянный поиск и проверка всего, что компания выставила в интернет: сайтов, VPN, забытых тестовых серверов. Цель — найти уязвимый или неучтённый сервис раньше атакующего.",
+      "tags": [
+        "Уязвимости",
+        "Периметр"
+      ]
+    }
+  ],
+  "career": [],
+  "quiz": {
+    "question": "Пришло оповещение: в корпоративном Git создан новый токен доступа, но никто из администраторов его не заказывал. Что проверите как аналитик L1?",
+    "answer": "По такому сигналу W3C и обнаружил взлом, поэтому не закрываю его как ложный. Сначала по журналу аудита выясняю, от чьей учётки, когда и с какого адреса создан токен, какие у него права и пользовались ли им. Затем связываюсь с владельцем учётки по независимому каналу: возможно, это плановая автоматизация. Если он не подтверждает, эскалирую на L2 и предлагаю отозвать токен, завершить сессии учётки и сменить её пароль и ключи. Параллельно смотрю, что делали с того же адреса: входы по SSH, клонирование репозиториев, обращения к резервным копиям. Журналы сохраняю до любых изменений, чтобы не потерять следы."
+  }
+}
