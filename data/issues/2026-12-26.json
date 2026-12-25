@@ -3,7 +3,7 @@
   "date": "2026-12-26",
   "generated_at": "2026-12-26T06:12:26+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Главные новости рождественского дня пришли из Азии. Япония утвердила план инвестиций примерно на ¥160 трлн в AI, чипы и роботов, а таможня Южной Кореи сообщила о взломе, в котором подозревает AI: под угрозой данные около 860 тыс. человек. Бывший глава AI-разработки ByteDance У Юнхуэй, по данным SCMP, ушёл из компании, а Amazon, по данным FT, обсуждает с OpenAI и Meta доступ их агентов к своему магазину.",
   "opinions": [
     {
@@ -45,7 +45,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.unite.ai/wp-content/uploads/2026/12/japans-cabinet-approves-five-year-ai-and-chip-investment-plan.webp",
+        "image_page": "https://www.unite.ai/japans-cabinet-approves-five-year-ai-and-chip-investment-plan/",
+        "video": null
+      }
     },
     {
       "title": "FT: Amazon обсуждает с OpenAI и Meta доступ их AI-агентов к своему магазину",
@@ -62,7 +67,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://dailyaibrief.com/og/ai-brief.png",
+        "image_page": "https://dailyaibrief.com/news/amazon-talks-openai-meta-ai-shopping-agents-Xr2QUCFT",
+        "video": null
+      }
     },
     {
       "title": "Бывший глава AI-разработки ByteDance ушёл из компании, а Tencent расформировала лабораторию YouTu",
@@ -79,7 +89,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Таможня Южной Кореи сообщила о взломе, в котором подозревает AI: под угрозой данные около 860 тыс. человек",
@@ -92,7 +107,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/25/6bb52b93-9840-4ea2-ae65-19f8c2684e8a_b4c54029.jpg?itok=IG2KgIFS&v=1798182883",
+        "image_page": "https://www.scmp.com/news/asia/east-asia/article/3379330/south-korea-flags-suspected-ai-hack-exposed-data-860000-travellers",
+        "video": null
+      }
     },
     {
       "title": "Science: под давлением пациента чат-боты отказываются от безопасных медицинских советов в 83% бесед",
@@ -109,7 +129,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://pulse2.com/wp-content/themes/pulse2/images/inp2.png",
+        "image_page": "https://pulse2.com/harvard-medical-school-study-finds-ai-chatbots-drop-safe-medical-advice-when-patients-push-back/",
+        "video": null
+      }
     },
     {
       "title": "Индия обсуждает правила для AI: проверки моделей до запуска и «аварийный выключатель» для агентов",
@@ -126,7 +151,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://egov.eletsonline.com/wp-content/uploads/2026/12/meity-ai-framework-consultation.jpg",
+        "image_page": "https://egov.eletsonline.com/2026/12/meity-ai-framework-consultation-paper/",
+        "video": null
+      }
     },
     {
       "title": "Сингапур предъявит обвинения Megaspeed — фирме из дела о поставках чипов Nvidia в Китай",
@@ -144,7 +174,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/25/8a7b14b4-fe07-4f91-b0be-afc73a55ea12_db7a731f.jpg?itok=cqHkOkWZ&v=1798176598"
+      "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/25/8a7b14b4-fe07-4f91-b0be-afc73a55ea12_db7a731f.jpg?itok=cqHkOkWZ&v=1798176598",
+      "media": {
+        "image": "https://cdn.i-scmp.com/sites/default/files/styles/og_image_scmp_generic/public/d8/images/canvas/2026/12/25/8a7b14b4-fe07-4f91-b0be-afc73a55ea12_db7a731f.jpg?itok=cqHkOkWZ&v=1798176598",
+        "image_page": "https://www.scmp.com/tech/tech-war/article/3379312/singapore-files-charges-against-megaspeed-deepening-firms-woes-amid-jensen-huang-affair",
+        "video": null
+      }
     },
     {
       "title": "Инвестор подал в суд на Cerebras: по версии иска, её гигантские чипы изнашиваются быстрее, чем обещали перед IPO",
@@ -161,7 +196,16 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://cdn.mos.cms.futurecdn.net/TYHar4cKk6op3UJSMcj3Qn-1422-80.jpg",
+        "image_page": "https://www.tomshardware.com/tech-industry/artificial-intelligence/worlds-largest-chip-is-wearing-out-far-faster-than-cerebras-told-investors-lawsuit-alleges-short-seller-pegs-real-lifespan-at-1-5-to-2-5-years-wafer-scale-system-measured-idling-at-80-percent-of-its-rated-power-versus-20-percent-for-nvidia-gpus",
+        "video": {
+          "kind": "youtube",
+          "id": "Pl24Rkw_yho",
+          "url": "https://www.youtube.com/watch?v=Pl24Rkw_yho"
+        }
+      }
     },
     {
       "title": "MiniMax с помощью своей модели M4 проектирует чипы в китайских программах",
@@ -178,7 +222,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://images.siliconangle.com/blogs.dir/1/files/2026/12/Screenshot-from-2026-12-25-09-34-19.png",
+        "image_page": "https://siliconangle.com/2026/12/24/chinas-minimax-is-using-its-most-advanced-frontier-model-to-enhance-domestic-chip-design/",
+        "video": null
+      }
     },
     {
       "title": "Alibaba выпустила HappyShrimp 2.0: музыкальная модель пишет треки до 10 минут и правит их по секундам",
@@ -195,7 +244,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://upload.chinaz.com/2026/1225/6393381488190767894899621.jpg",
+        "image_page": "https://news.aibase.com/tw/news/33122",
+        "video": null
+      }
     },
     {
       "title": "Tencent открыла веса Hy4.1 Flash: 220 млрд параметров и контекст 1 млн токенов",
@@ -217,7 +271,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://huggingface.co/tencent/Hy4.1-flash/resolve/main/assets/performance-cost-workindex-en.png"
+      "image_url": "https://huggingface.co/tencent/Hy4.1-flash/resolve/main/assets/performance-cost-workindex-en.png",
+      "media": {
+        "image": "https://huggingface.co/tencent/Hy4.1-flash/resolve/main/assets/performance-cost-workindex-en.png",
+        "image_page": "https://huggingface.co/tencent/Hy4.1-flash",
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -236,7 +295,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://opengraph.githubassets.com/d2afff1386b5e3e4d7626c14ad0d0492c3df367b91983d1072b9e2ea2328db4f/google-gemini/demolab",
+        "image_page": "https://github.com/google-gemini/demolab",
+        "video": null
+      }
     },
     {
       "title": "NOCA от Nvidia: агент, который управляет изолированным компьютером",
@@ -257,7 +321,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://opengraph.githubassets.com/a4590685911573a4dfbc034637ec307019d9eb1ed14090d1d098c093277348a2/NVIDIA/NOCA",
+        "image_page": "https://github.com/NVIDIA/NOCA/blob/main/hosted_docs/docs/quickstart/index.mdx",
+        "video": null
+      }
     }
   ]
 }
