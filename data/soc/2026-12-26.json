@@ -3,7 +3,7 @@
   "date": "2026-12-26",
   "generated_at": "2026-12-26T06:16:18+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Российский хостинг SpaceWeb сообщил о краже хешей паролей от почтовых ящиков и сбрасывает пароли клиентам. В Японии, Южной Корее и Сингапуре за два дня раскрыли три утечки из государственных сервисов и медицины, вместе под угрозой данные более 2 млн человек. BI.ZONE подвела итоги года: ИИ применяла треть активных группировок, атаковавших Россию и СНГ, а одного ИИ-агента в сети жертвы не замечали два дня.",
   "incidents": [
     {
@@ -27,6 +27,11 @@
         "techniques": [],
         "logs": "- Инвентаризация: есть ли у компании или подрядчиков ящики на SpaceWeb и кто ими пользуется.\n- Журнал входов в почту (веб, IMAP, SMTP): успешные входы с новых адресов и стран до сброса пароля.\n- Настройки ящиков: новые правила пересылки и внешние адреса, которых владелец не добавлял.\n- Почтовый шлюз: поддельные письма «от SpaceWeb» о сбросе пароля. После таких новостей фишинг под них — обычное дело.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://habrastorage.org/extt/32/7d/ea/327dea3003a54c9514e42c24c0f39926.png",
+        "image_page": "https://habr.com/ru/articles/1125360/",
+        "video": null
       }
     },
     {
@@ -64,6 +69,11 @@
         ],
         "logs": "- WAF и журналы веб-сервера: всплеск ошибок 4xx и 5xx, перебор идентификаторов заявок, необычно большие ответы одному адресу.\n- Журнал приложения и CRM: одна сессия или ключ используется с разных адресов, массовое чтение записей.\n- База данных: выборки, которые намного больше обычных для этого сервиса.\n- Хранение журналов: взлом NHG нашли через 3–4 месяца. Если журналы живут 30 дней, такое расследование невозможно.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://nippon.ismcdn.jp/mwimgs/f/3/1200wm/img_f3c34a51ec24c2e1071795b7bee4a3d241921.jpg",
+        "image_page": "https://www.nippon.com/en/articles/-/59548",
+        "video": null
       }
     },
     {
@@ -101,6 +111,11 @@
         ],
         "logs": "- EDR или Sysmon 11: один процесс или учётка создаёт сотни .ps1, .py, .sh или .bat за час. Для человека это нереальный темп.\n- PowerShell 4104 и Sysmon 1: поток коротких, похожих команд на многих хостах сразу.\n- Event ID 4624 и 4625: одна учётка за минуты входит на десятки машин.\n- Покрытие: сверьте список хостов в SIEM и EDR с инвентаризацией. Агент без присмотра живёт там, где нет датчиков.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     },
     {
@@ -144,6 +159,11 @@
         ],
         "logs": "- Контроль целостности файлов: новые .php, .phtml, .php7 и файлы .htaccess в wp-content/uploads и папках плагинов.\n- Журнал веб-сервера: POST к форме загрузки, а сразу после — GET к новому PHP-файлу с кодом 200.\n- EDR или auditd: процесс php-fpm, apache или nginx запускает sh, bash, curl.\n- Исходящий трафик: веб-сервер обращается к api.telegram.org, хотя сайту это не нужно.\n- Обновлённый плагин не удаляет старый веб-шелл: проверяйте файлы, а не только версии.",
         "ioc_url": "https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall/"
+      },
+      "media": {
+        "image": "https://forethreat.com/media/2026/12/0f69b0eb90580c6f-censys-wordpress-upload-campaign-zd95-hero.jpg",
+        "image_page": "https://forethreat.com/news/censys-wordpress-file-upload-campaign-university-firewall-dec-2026/",
+        "video": null
       }
     },
     {
@@ -178,6 +198,11 @@
         ],
         "logs": "- Прокси и DNS: кто с 5 по 9 декабря скачивал утилиты Keychron. Начните с разработчиков и администраторов.\n- EDR или Sysmon 1 и 11: появление и запуск twake.exe, запуск KeychronAssist из папки Downloads.\n- Sysmon 3 и 22: сетевые соединения этих процессов сразу после установки.\n- Предупреждение браузера или антивируса на файл с официального сайта — не повод закрыть алерт как ложный.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://xakep.ru/wp-content/uploads/2026/12/588764/Keychrone.jpg",
+        "image_page": "https://xakep.ru/2026/12/25/keychron-malware/",
+        "video": null
       }
     },
     {
@@ -196,6 +221,11 @@
         "techniques": [],
         "logs": "- Реестр подрядчиков: у кого есть доступ к вашим данным и кому звонить ночью и в праздники.\n- Журналы API и учёток подрядчика: выгрузки больше обычных, запросы вне графика, новые адреса.\n- Почтовый шлюз: письма и SMS о «неоплаченном штрафе» с реальными деталями. Утёкшие коды квитанций делают их убедительными.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     }
   ],
@@ -234,7 +264,12 @@
       "cvss": "9.3",
       "exploited": true,
       "patch": "Все три закрыты в Movable Type 9.3.3, 9.0.13 и 8.8.9 (Premium — 9.3.3, 9.0.13 и 2.21). Старые версии без поддержки тоже уязвимы, их нужно менять. Временно: удалить mt-wizard.cgi, отключить Data API, открыть mt.cgi только доверенным адресам.",
-      "detect": "Журнал веб-сервера: внешние обращения к mt-wizard.cgi, mt-data-api.cgi и mt.cgi, особенно к мастеру установки на давно работающем сайте. EDR или auditd: процесс веб-сервера или Perl запускает оболочку. Индикаторов компрометации пока не публиковали."
+      "detect": "Журнал веб-сервера: внешние обращения к mt-wizard.cgi, mt-data-api.cgi и mt.cgi, особенно к мастеру установки на давно работающем сайте. EDR или auditd: процесс веб-сервера или Perl запускает оболочку. Индикаторов компрометации пока не публиковали.",
+      "media": {
+        "image": "https://www.securityweek.com/wp-content/uploads/2024/09/update-patch-exploited.jpeg",
+        "image_page": "https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/",
+        "video": null
+      }
     },
     {
       "title": "Forgejo: чужой pull request запускал workflow с доступом к секретам репозитория",
@@ -262,7 +297,12 @@
       "cvss": "9.9",
       "exploited": true,
       "patch": "Исправлено в Forgejo 17.0.5 и 15.0.15. Для ветки 16 исправления нет, нужен переход на 17.0.5. Временно можно выключить Actions в app.ini.",
-      "detect": "Проверьте pull request, у которых базовая ветка похожа на служебное имя коммита: «имя-число-gХЕШ», например main-1-g65f1bf2. Для них посмотрите запуски pull_request_target: чтение секретов, незнакомые исходящие соединения, шаги публикации. Нашли совпадение — меняйте секреты репозитория и ключи runner."
+      "detect": "Проверьте pull request, у которых базовая ветка похожа на служебное имя коммита: «имя-число-gХЕШ», например main-1-g65f1bf2. Для них посмотрите запуски pull_request_target: чтение секретов, незнакомые исходящие соединения, шаги публикации. Нашли совпадение — меняйте секреты репозитория и ключи runner.",
+      "media": {
+        "image": "https://blog.ostorlab.co/static/img/2026-12-24_forgejo_actions_flaw_secrets_cve_2026_159194/cover.png",
+        "image_page": "https://blog.ostorlab.co/forgejo-actions-flaw-secrets-cve-2026-159194.html",
+        "video": null
+      }
     },
     {
       "title": "Argo CD: две уязвимости 9.9 дают выполнение команд на сервере развёртывания",
@@ -298,7 +338,12 @@
       "cvss": "9.9",
       "exploited": false,
       "patch": "Исправлено в Argo CD 3.4.19, 3.5.13 и 3.6.7. Временно: не включать --enable-helm в kustomize.buildOptions, задать safe.bareRepository=explicit в системных настройках Git на repo-server.",
-      "detect": "Журналы контейнеров: repo-server в норме запускает git, helm и kustomize. Оболочка, curl или wget среди его дочерних процессов — повод для эскалации. Проверьте, кто имеет право applications, get, и найдите коммиты с символическими ссылками в отслеживаемых репозиториях."
+      "detect": "Журналы контейнеров: repo-server в норме запускает git, helm и kustomize. Оболочка, curl или wget среди его дочерних процессов — повод для эскалации. Проверьте, кто имеет право applications, get, и найдите коммиты с символическими ссылками в отслеживаемых репозиториях.",
+      "media": {
+        "image": "https://forethreat.com/media/2026/12/7c606bb15e1bb314-argo-cd-repo-server-rce-hero.jpg",
+        "image_page": "https://forethreat.com/news/argo-cd-repo-server-rce-cve-2026-159564-cve-2026-159562/",
+        "video": null
+      }
     }
   ],
   "tools": [
@@ -313,7 +358,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.elastic.co/docs/_static/og-default.png?v=9853dc31bc187ecd",
+        "image_page": "https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/integrations/azure/initial_access_entra_id_signin_impossible_travel",
+        "video": null
+      }
     }
   ],
   "deep_dive": {
