@@ -1,0 +1,380 @@
+{
+  "number": 26,
+  "date": "2026-12-26",
+  "generated_at": "2026-12-26T06:16:18+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Российский хостинг SpaceWeb сообщил о краже хешей паролей от почтовых ящиков и сбрасывает пароли клиентам. В Японии, Южной Корее и Сингапуре за два дня раскрыли три утечки из государственных сервисов и медицины, вместе под угрозой данные более 2 млн человек. BI.ZONE подвела итоги года: ИИ применяла треть активных группировок, атаковавших Россию и СНГ, а одного ИИ-агента в сети жертвы не замечали два дня.",
+  "incidents": [
+    {
+      "title": "SpaceWeb: у почтового хостинга украли хеши паролей, пароли сбрасывают принудительно",
+      "body": "Петербургский хостинг-провайдер SpaceWeb (ГК «Рунити») 25 декабря сообщил об атаке на почтовый хостинг. По данным компании, атакующие получили доступ к хешам паролей пользователей почты. Персональные и платёжные данные, паспорта и биллинг, как утверждает SpaceWeb, не затронуты. Атаку заметил мониторинг, инцидент локализован, расследование продолжается; сколько ящиков пострадало, не сообщается.\n\nПароли ящиков сбрасывают, новые приходят на контактный адрес из аккаунта хостинга. Тем, кто не пользуется почтой SpaceWeb, делать ничего не нужно.\n\nХеш — ещё не пароль, но слабые пароли по нему подбирают на своём оборудовании, без единой попытки входа на сервер. Поэтому сброс нужен, даже если подозрительных входов не видно. Если такой же пароль стоял в других системах, его надо сменить и там.",
+      "primary_url": "https://habr.com/ru/articles/1125360/",
+      "sources": [
+        {
+          "name": "Хабр",
+          "url": "https://habr.com/ru/articles/1125360/"
+        },
+        {
+          "name": "Фонтанка",
+          "url": "https://www.fontanka.ru/2026/12/25/76860061/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://habrastorage.org/extt/32/7d/ea/327dea3003a54c9514e42c24c0f39926.png",
+      "soc": {
+        "techniques": [],
+        "logs": "- Инвентаризация: есть ли у компании или подрядчиков ящики на SpaceWeb и кто ими пользуется.\n- Журнал входов в почту (веб, IMAP, SMTP): успешные входы с новых адресов и стран до сброса пароля.\n- Настройки ящиков: новые правила пересылки и внешние адреса, которых владелец не добавлял.\n- Почтовый шлюз: поддельные письма «от SpaceWeb» о сбросе пароля. После таких новостей фишинг под них — обычное дело.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Япония, Южная Корея, Сингапур: три утечки из госсервисов и медицины за два дня",
+      "body": "Цифровое агентство Японии 25 декабря сообщило о взломе двух систем подачи заявлений, связанных с порталом Mynaportal. Могли утечь имена и адреса около 300 тысяч человек, 9 тысяч личных номеров My Number и 11 тысяч номеров банковских счетов. Доступ обнаружили 19 декабря и в тот же день остановили сервисы.\n\nТаможня Южной Кореи рассказала об атаке 22 декабря на сервис онлайн-деклараций: под угрозой данные около 860 тысяч путешественников. Ведомство подозревает использование ИИ, но не объяснило почему.\n\nВ Сингапуре медицинская группа NHG Health сообщила о доступе к данным 1,1 млн человек. В её CRM трижды входили в августе и сентябре через приложение для опросов, а нашли это 22 декабря, когда подняли старые журналы. Следов выгрузки не нашли, медкарты, по данным группы, не затронуты.\n\nВывод для SOC: форма обратной связи или опрос — такой же вход в сеть, как VPN.",
+      "primary_url": "https://www.nippon.com/en/articles/-/59548",
+      "sources": [
+        {
+          "name": "Nippon.com / Jiji Press: Япония",
+          "url": "https://www.nippon.com/en/articles/-/59548"
+        },
+        {
+          "name": "Cryptika: хронология по Японии",
+          "url": "https://www.cryptika.com/japans-my-number-portal-breach-may-expose-300000-peoples-data-and-bank-account-numbers/"
+        },
+        {
+          "name": "ForkLog: Южная Корея",
+          "url": "https://forklog.com/news/ai/tamozhnya-yuzhnoj-korei-zayavila-o-vozmozhnoj-ii-atake-i-utechke-dannyh-860-000-chelovek"
+        },
+        {
+          "name": "BleepingComputer: Сингапур",
+          "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://nippon.ismcdn.jp/mwimgs/f/3/1200wm/img_f3c34a51ec24c2e1071795b7bee4a3d241921.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          }
+        ],
+        "logs": "- WAF и журналы веб-сервера: всплеск ошибок 4xx и 5xx, перебор идентификаторов заявок, необычно большие ответы одному адресу.\n- Журнал приложения и CRM: одна сессия или ключ используется с разных адресов, массовое чтение записей.\n- База данных: выборки, которые намного больше обычных для этого сервиса.\n- Хранение журналов: взлом NHG нашли через 3–4 месяца. Если журналы живут 30 дней, такое расследование невозможно.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "BI.ZONE: треть активных группировок применяла ИИ, а ИИ-агент два дня работал в сети незамеченным",
+      "body": "BI.ZONE Threat Intelligence изучила 138 кластеров, нацеленных на Россию и СНГ. В 2026 году активны были 53, из них 20 появились впервые. ИИ использовали 32% активных: в основном чтобы писать вредоносный код и делать файлы-приманки. Автономный фреймворк с ИИ-агентами нашли только у одного кластера.\n\nВ одном инциденте такой агент два дня оставался незамеченным и создал около 8 тысяч файлов со скриптами на 40 хостах — всего 87 тысяч команд. Исследователи объясняют это не хитростью инструмента, а пробелами в мониторинге.\n\nПодтверждены два инструмента. Cairn в октябре помог украсть данные российской компании; среди целей была подмена реквизитов для выплат. ARTEX в декабре применяли в попытках взлома через NemesIIS — уязвимость в Microsoft IIS.",
+      "primary_url": "https://safe.cnews.ru/news/line/2026-12-25_bolee_treti_aktivnyh_kiberprestupnyh",
+      "sources": [
+        {
+          "name": "CNews: итоги 2026 года",
+          "url": "https://safe.cnews.ru/news/line/2026-12-25_bolee_treti_aktivnyh_kiberprestupnyh"
+        },
+        {
+          "name": "CNews: Cairn и ARTEX в атаках на Россию",
+          "url": "https://safe.cnews.ru/news/line/2026-12-25_eksperty_raskryli_osobennosti"
+        },
+        {
+          "name": "ТАСС",
+          "url": "https://tass.ru/ekonomika/28452217"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          },
+          {
+            "id": "T1059",
+            "name": "Command and Scripting Interpreter",
+            "url": "https://attack.mitre.org/techniques/T1059/"
+          }
+        ],
+        "logs": "- EDR или Sysmon 11: один процесс или учётка создаёт сотни .ps1, .py, .sh или .bat за час. Для человека это нереальный темп.\n- PowerShell 4104 и Sysmon 1: поток коротких, похожих команд на многих хостах сразу.\n- Event ID 4624 и 4625: одна учётка за минуты входит на десятки машин.\n- Покрытие: сверьте список хостов в SIEM и EDR с инвентаризацией. Агент без присмотра живёт там, где нет датчиков.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Атака на WordPress с файрвола университета: 351 тысяча сайтов в одном скане, 14 CVE, шесть веб-шеллов",
+      "body": "Censys разобрала массовую атаку на плагины WordPress с загрузкой файлов. Оператор работал с файрвола OPNsense в сети индонезийского университета: там лежали его рабочая папка, списки целей и веб-шеллы — 1103 файла. Один из сканов охватил 351 366 сайтов.\n\nВ скриптах — 14 уязвимостей 2026 года в 13 плагинах и ядре WordPress; вход для атаки не нужен. Веб-шелл Alfa Team нашли только на шести сайтах пяти организаций: многие цели уже обновили плагины. На взломанных сайтах копии шелла прятали вне папок плагинов и загружали заново после ежечасной очистки. О каждом успехе скрипт сообщал в Telegram.\n\nСледы среды OpenCode в сканерах Censys считает признаком разработки с помощью ИИ.",
+      "primary_url": "https://forethreat.com/news/censys-wordpress-file-upload-campaign-university-firewall-dec-2026/",
+      "sources": [
+        {
+          "name": "ForeThreat",
+          "url": "https://forethreat.com/news/censys-wordpress-file-upload-campaign-university-firewall-dec-2026/"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html"
+        },
+        {
+          "name": "Censys: исходный отчёт",
+          "url": "https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://forethreat.com/media/2026/12/0f69b0eb90580c6f-censys-wordpress-upload-campaign-zd95-hero.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1595.002",
+            "name": "Active Scanning: Vulnerability Scanning",
+            "url": "https://attack.mitre.org/techniques/T1595/002/"
+          },
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          },
+          {
+            "id": "T1505.003",
+            "name": "Server Software Component: Web Shell",
+            "url": "https://attack.mitre.org/techniques/T1505/003/"
+          }
+        ],
+        "logs": "- Контроль целостности файлов: новые .php, .phtml, .php7 и файлы .htaccess в wp-content/uploads и папках плагинов.\n- Журнал веб-сервера: POST к форме загрузки, а сразу после — GET к новому PHP-файлу с кодом 200.\n- EDR или auditd: процесс php-fpm, apache или nginx запускает sh, bash, curl.\n- Исходящий трафик: веб-сервер обращается к api.telegram.org, хотя сайту это не нужно.\n- Обновлённый плагин не удаляет старый веб-шелл: проверяйте файлы, а не только версии.",
+        "ioc_url": "https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall/"
+      }
+    },
+    {
+      "title": "Keychron: с сайта производителя клавиатур несколько дней раздавали утилиты с вредоносом",
+      "body": "Поддержка Keychron подтвердила, что в декабре ссылки на загрузку Keychron Assist и QMK Toolbox на официальном сайте были подменены. Под подозрением всё, что скачали с 5 по 9 декабря. Отдельного предупреждения на сайте, как пишет «Хакер», на 25 декабря не было: компания ответила пользователям на Reddit.\n\nПо данным PCMag, подменённый KeychronAssist-1.1.6.exe — вредонос для Windows. У пострадавших появлялся файл twake.exe; его же видели после недавнего взлома сайта G.Skill, поэтому журналисты подозревают связь двух атак. Число пострадавших и причина взлома неизвестны.\n\nИсторию вскрыл пользователь: Chrome пытался остановить загрузку, но он продолжил, а затем Bitdefender заметил подозрительную сетевую активность.",
+      "primary_url": "https://xakep.ru/2026/12/25/keychron-malware/",
+      "sources": [
+        {
+          "name": "Хакер",
+          "url": "https://xakep.ru/2026/12/25/keychron-malware/"
+        },
+        {
+          "name": "TechSpot",
+          "url": "https://www.techspot.com/news/115061-keychron-official-launcher-may-have-served-up-tampered.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://xakep.ru/wp-content/uploads/2026/12/588764/Keychrone.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1195.002",
+            "name": "Supply Chain Compromise: Compromise Software Supply Chain",
+            "url": "https://attack.mitre.org/techniques/T1195/002/"
+          },
+          {
+            "id": "T1204.002",
+            "name": "User Execution: Malicious File",
+            "url": "https://attack.mitre.org/techniques/T1204/002/"
+          }
+        ],
+        "logs": "- Прокси и DNS: кто с 5 по 9 декабря скачивал утилиты Keychron. Начните с разработчиков и администраторов.\n- EDR или Sysmon 1 и 11: появление и запуск twake.exe, запуск KeychronAssist из папки Downloads.\n- Sysmon 3 и 22: сетевые соединения этих процессов сразу после установки.\n- Предупреждение браузера или антивируса на файл с официального сайта — не повод закрыть алерт как ложный.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Франция: портал оплаты штрафов отключён, хакер заявляет о 2,7 млн записей",
+      "body": "МВД Франции заблокировало портал ANTAI, через который платят штрафы; сбой начался 24 декабря. Хакер утверждает, что похитил данные о 2,7 млн постановлений: даты, суммы, коды квитанций и часть реквизитов банковских карт. Министерство отрицает прямой взлом государственных серверов и предполагает утечку у стороннего платёжного подрядчика. Пока штрафы оплачивают по почте, по телефону и в табачных киосках.\n\nПоявились и подробности о системе HESPERIS из вчерашнего выпуска: скомпрометированы менее 20 из 15 тысяч учётных записей, расследование поручено контрразведке DGSI.\n\nЗаявление атакующего — ещё не факт, объём утечки никто не подтвердил. Но если виноват подрядчик, отвечать перед людьми всё равно придётся ведомству.",
+      "primary_url": "https://ru.euronews.com/2026/12/25/novogodnij-kibershtorm-vo-francii-hakery-atakovali-servisy-i-paralizovali-oplatu-shtrafov",
+      "sources": [
+        {
+          "name": "Euronews",
+          "url": "https://ru.euronews.com/2026/12/25/novogodnij-kibershtorm-vo-francii-hakery-atakovali-servisy-i-paralizovali-oplatu-shtrafov"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [],
+        "logs": "- Реестр подрядчиков: у кого есть доступ к вашим данным и кому звонить ночью и в праздники.\n- Журналы API и учёток подрядчика: выгрузки больше обычных, запросы вне графика, новые адреса.\n- Почтовый шлюз: письма и SMS о «неоплаченном штрафе» с реальными деталями. Утёкшие коды квитанций делают их убедительными.",
+        "ioc_url": ""
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "title": "Movable Type: эксплуатируют уже три уязвимости, две из них дают выполнение команд без входа",
+      "body": "Six Apart 24 декабря дополнила бюллетень: атакуют и третью уязвимость CMS Movable Type. CVE-2026-125615 — внедрение команд через мастер установки, CVE-2026-139968 — выполнение кода на Perl, обе без входа и с CVSS 9.3. CVE-2026-144980 (8.7) раскрывает скрытые данные через Data API.\n\nДве из трёх CISA внесла в каталог KEV со сроком до 26 декабря, CVE-2026-139968 там на 24 декабря ещё не было. Это хороший пример, почему нельзя ориентироваться только на KEV: атаки уже идут, а записи нет.",
+      "primary_url": "https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/",
+      "sources": [
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/"
+        },
+        {
+          "name": "CIPHERS Security",
+          "url": "https://cipherssecurity.com/movable-type-cve-2026-139968-exploited-rce/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.securityweek.com/wp-content/uploads/2024/09/update-patch-exploited.jpeg",
+      "ids": [
+        {
+          "id": "CVE-2026-139968",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968"
+        },
+        {
+          "id": "CVE-2026-125615",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615"
+        },
+        {
+          "id": "CVE-2026-144980",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144980"
+        }
+      ],
+      "cvss": "9.3",
+      "exploited": true,
+      "patch": "Все три закрыты в Movable Type 9.3.3, 9.0.13 и 8.8.9 (Premium — 9.3.3, 9.0.13 и 2.21). Старые версии без поддержки тоже уязвимы, их нужно менять. Временно: удалить mt-wizard.cgi, отключить Data API, открыть mt.cgi только доверенным адресам.",
+      "detect": "Журнал веб-сервера: внешние обращения к mt-wizard.cgi, mt-data-api.cgi и mt.cgi, особенно к мастеру установки на давно работающем сайте. EDR или auditd: процесс веб-сервера или Perl запускает оболочку. Индикаторов компрометации пока не публиковали."
+    },
+    {
+      "title": "Forgejo: чужой pull request запускал workflow с доступом к секретам репозитория",
+      "body": "В Forgejo, открытой платформе для хранения кода, любой пользователь с учётной записью мог создать pull request с нестандартной базовой веткой. Тогда его собственный workflow с событием pull_request_target запускался с доступом к секретам репозитория: токенам, ключам развёртывания.\n\nВ записи CVE указано, что уязвимость эксплуатировали в декабре. Codeberg уточняет: эксплойт применил участник проекта против организации Forgejo на Codeberg, других пострадавших нет. Публичного кода эксплойта, по данным Ostorlab, на 24 декабря не было.",
+      "primary_url": "https://blog.ostorlab.co/forgejo-actions-flaw-secrets-cve-2026-159194.html",
+      "sources": [
+        {
+          "name": "Ostorlab",
+          "url": "https://blog.ostorlab.co/forgejo-actions-flaw-secrets-cve-2026-159194.html"
+        },
+        {
+          "name": "Forgejo: заметки к версии 17.0.5",
+          "url": "https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blog.ostorlab.co/static/img/2026-12-24_forgejo_actions_flaw_secrets_cve_2026_159194/cover.png",
+      "ids": [
+        {
+          "id": "CVE-2026-159194",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159194"
+        }
+      ],
+      "cvss": "9.9",
+      "exploited": true,
+      "patch": "Исправлено в Forgejo 17.0.5 и 15.0.15. Для ветки 16 исправления нет, нужен переход на 17.0.5. Временно можно выключить Actions в app.ini.",
+      "detect": "Проверьте pull request, у которых базовая ветка похожа на служебное имя коммита: «имя-число-gХЕШ», например main-1-g65f1bf2. Для них посмотрите запуски pull_request_target: чтение секретов, незнакомые исходящие соединения, шаги публикации. Нашли совпадение — меняйте секреты репозитория и ключи runner."
+    },
+    {
+      "title": "Argo CD: две уязвимости 9.9 дают выполнение команд на сервере развёртывания",
+      "body": "Argo CD раскатывает приложения в Kubernetes из Git, поэтому его компонент repo-server видит содержимое репозиториев и учётные данные к ним. CVE-2026-159562 позволяет тому, кто может отправлять код в отслеживаемый репозиторий, выполнить команды на repo-server через символические ссылки. CVE-2026-159564 даёт то же через параметры Helm в Kustomize, если включена опция --enable-helm; хватает даже права на просмотр приложений.\n\nОб атаках не сообщалось. ForeThreat отмечает, что PoC уже опубликован, но не уточняет, для какой из уязвимостей.",
+      "primary_url": "https://forethreat.com/news/argo-cd-repo-server-rce-cve-2026-159564-cve-2026-159562/",
+      "sources": [
+        {
+          "name": "ForeThreat",
+          "url": "https://forethreat.com/news/argo-cd-repo-server-rce-cve-2026-159564-cve-2026-159562/"
+        },
+        {
+          "name": "Argo CD: бюллетень GHSA-43vj-mr2c-f2gw",
+          "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-43vj-mr2c-f2gw"
+        },
+        {
+          "name": "Argo CD: бюллетень GHSA-32j2-vqvw-hj3m",
+          "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-32j2-vqvw-hj3m"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://forethreat.com/media/2026/12/7c606bb15e1bb314-argo-cd-repo-server-rce-hero.jpg",
+      "ids": [
+        {
+          "id": "CVE-2026-159562",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159562"
+        },
+        {
+          "id": "CVE-2026-159564",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159564"
+        }
+      ],
+      "cvss": "9.9",
+      "exploited": false,
+      "patch": "Исправлено в Argo CD 3.4.19, 3.5.13 и 3.6.7. Временно: не включать --enable-helm в kustomize.buildOptions, задать safe.bareRepository=explicit в системных настройках Git на repo-server.",
+      "detect": "Журналы контейнеров: repo-server в норме запускает git, helm и kustomize. Оболочка, curl или wget среди его дочерних процессов — повод для эскалации. Проверьте, кто имеет право applications, get, и найдите коммиты с символическими ссылками в отслеживаемых репозиториях."
+    }
+  ],
+  "tools": [
+    {
+      "title": "Готовое правило Elastic: вход в Entra ID из двух мест, между которыми не успеть долететь",
+      "body": "Правило Microsoft Entra ID Impossible Travel Sign-in ищет успешные интерактивные входы одного пользователя из разных регионов за 90 минут. Порог — не меньше 500 км и скорость от 800 км/ч. Фоновые входы исключены: обновление токенов часто идёт через другие облачные регионы и дало бы много ложных срабатываний.\n\nПолезно прочитать, даже если у вас другой SIEM: в описании есть порядок разбора (сравнить IP, провайдера, браузер и ОС), типичные ложные срабатывания (VPN, мобильные операторы, облачные рабочие столы) и действия при подтверждении.",
+      "primary_url": "https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/integrations/azure/initial_access_entra_id_signin_impossible_travel",
+      "sources": [
+        {
+          "name": "Elastic",
+          "url": "https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/integrations/azure/initial_access_entra_id_signin_impossible_travel"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "deep_dive": {
+    "title": "Два города за десять минут: как SOC разбирает impossible travel",
+    "body": "Impossible travel — два успешных входа одной учётки из мест, между которыми нельзя успеть переместиться. Частая причина: пароль или сессия у чужого. Свежий пример — фишинговый набор Demon Cookies: в разобранном случае сразу после первого входа в Microsoft 365 появился второй, с французского IP, где стояла панель атакующих.\n\nКак это выглядит в логах. В Entra ID это две записи SigninLogs с ResultType 0: разные IPAddress и страна, часто другой UserAgent. В почте на своём сервере — записи IMAP или веб-почты с двух далёких адресов. Правило считает расстояние между точками и делит на время.\n\nПочему много ложных срабатываний:\n- сотрудник включил VPN, и «страна» сменилась за секунду;\n- мобильный оператор выпускает трафик через другой регион;\n- облачный рабочий стол выходит в сеть из дата-центра;\n- база геолокации ошиблась.\n\nКак разбирать алерт:\n- Чей второй IP: корпоративный VPN, оператор связи или хостинг? Интерактивный вход с хостинга подозрителен.\n- Совпадают ли устройство, браузер и ОС? Разные — сильный признак.\n- Как пройдена MFA: новым подтверждением или по уже выданному токену?\n- Что было после входа: правила пересылки, новый способ MFA, согласие приложению, массовое чтение почты.\n- Спросите сотрудника по телефону, а не письмом: почту может читать атакующий.\n\nЕсли вход чужой, одной смены пароля мало. Нужно отозвать сессии и токены, проверить способы MFA, правила ящика и зарегистрированные устройства.\n\nСлабое место метода: атакующий берёт прокси в городе жертвы, и расстояние равно нулю. Поэтому смотрите ещё на новые устройства и нетипичных провайдеров.\n\nЗапрос ниже находит пары входов дальше 500 км со скоростью выше 800 км/ч. Адреса своего VPN добавьте в исключения.",
+    "tags": [
+      "Initial Access",
+      "Идентификация",
+      "Entra ID"
+    ],
+    "query": {
+      "lang": "KQL",
+      "code": "SigninLogs\n| where TimeGenerated > ago(1d) and ResultType == \"0\"\n| extend Lat = toreal(LocationDetails.geoCoordinates.latitude),\n         Lon = toreal(LocationDetails.geoCoordinates.longitude),\n         Country = tostring(LocationDetails.countryOrRegion)\n| where isnotnull(Lat) and isnotnull(Lon)\n| sort by UserPrincipalName asc, TimeGenerated asc\n| extend SameUser = UserPrincipalName == prev(UserPrincipalName),\n         PrevIP = prev(IPAddress), PrevCountry = prev(Country),\n         Km = geo_distance_2points(prev(Lon), prev(Lat), Lon, Lat) / 1000,\n         Hours = datetime_diff(\"second\", TimeGenerated, prev(TimeGenerated)) / 3600.0\n| where SameUser and Km > 500 and Km / max_of(Hours, 0.01) > 800\n| project TimeGenerated, UserPrincipalName, PrevCountry, PrevIP,\n          Country, IPAddress, Km, Hours, UserAgent"
+    },
+    "links": [
+      {
+        "name": "MITRE ATT&CK T1078.004: Cloud Accounts",
+        "url": "https://attack.mitre.org/techniques/T1078/004/"
+      },
+      {
+        "name": "Elastic: правило Impossible Travel для Entra ID",
+        "url": "https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/integrations/azure/initial_access_entra_id_signin_impossible_travel"
+      },
+      {
+        "name": "The Hacker News: фишинговый набор Demon Cookies",
+        "url": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": "Impossible Travel",
+      "ru": "Невозможное перемещение",
+      "definition": "Признак взлома учётной записи: два входа из мест, между которыми человек не успел бы переместиться. Часто срабатывает ложно из-за VPN и мобильных операторов, поэтому такой алерт всегда проверяют по устройству, провайдеру и действиям после входа.",
+      "tags": [
+        "Идентификация",
+        "Детект"
+      ]
+    },
+    {
+      "term": "Offline Password Cracking",
+      "ru": "Офлайн-подбор паролей",
+      "definition": "Подбор пароля по украденному хешу на своём оборудовании. Сервер жертвы ничего не видит: нет ни неудачных входов, ни блокировок. Поэтому после утечки хешей пароли меняют сразу, не дожидаясь подозрительных входов.",
+      "tags": [
+        "Credential Access",
+        "Пароли"
+      ]
+    },
+    {
+      "term": "Web Shell",
+      "ru": "Веб-шелл",
+      "definition": "Файл со скриптом, который атакующий оставил на веб-сервере, чтобы управлять им через обычные HTTP-запросы. Обновление уязвимого плагина веб-шелл не удаляет, его ищут отдельно по новым файлам и дочерним процессам веб-сервера.",
+      "tags": [
+        "Persistence",
+        "Веб"
+      ]
+    }
+  ],
+  "career": [],
+  "quiz": {
+    "question": "Почтовый провайдер сообщил, что у него украли хеши паролей, и сбросил пароли ящиков. У вашей компании там 40 ящиков, неудачных входов в журналах нет. Можно ли закрыть тикет?",
+    "answer": "Нет. Хеши подбирают офлайн, поэтому отсутствие неудачных входов ничего не доказывает: атакующий войдёт с первой попытки правильным паролем. Сначала запрашиваю у провайдера или беру из консоли журнал успешных входов до сброса и ищу новые адреса, страны и почтовые клиенты. Затем проверяю в ящиках правила пересылки и внешние адреса, потому что они переживают смену пароля. Отдельно выясняю, не использовали ли сотрудники тот же пароль в VPN, домене или облаке, и прошу сменить его и там. Предупреждаю пользователей о фишинге на тему сброса. Если нашёлся чужой вход, эскалирую на L2 с адресами, временем и списком затронутых ящиков."
+  }
+}
