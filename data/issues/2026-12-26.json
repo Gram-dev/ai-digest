@@ -69,8 +69,8 @@
       "video_urls": [],
       "about_person": false,
       "media": {
-        "image": "https://dailyaibrief.com/og/ai-brief.png",
-        "image_page": "https://dailyaibrief.com/news/amazon-talks-openai-meta-ai-shopping-agents-Xr2QUCFT",
+        "image": null,
+        "image_page": null,
         "video": null
       }
     },
@@ -131,8 +131,8 @@
       "video_urls": [],
       "about_person": false,
       "media": {
-        "image": "https://pulse2.com/wp-content/themes/pulse2/images/inp2.png",
-        "image_page": "https://pulse2.com/harvard-medical-school-study-finds-ai-chatbots-drop-safe-medical-advice-when-patients-push-back/",
+        "image": null,
+        "image_page": null,
         "video": null
       }
     },
@@ -200,11 +200,7 @@
       "media": {
         "image": "https://cdn.mos.cms.futurecdn.net/TYHar4cKk6op3UJSMcj3Qn-1422-80.jpg",
         "image_page": "https://www.tomshardware.com/tech-industry/artificial-intelligence/worlds-largest-chip-is-wearing-out-far-faster-than-cerebras-told-investors-lawsuit-alleges-short-seller-pegs-real-lifespan-at-1-5-to-2-5-years-wafer-scale-system-measured-idling-at-80-percent-of-its-rated-power-versus-20-percent-for-nvidia-gpus",
-        "video": {
-          "kind": "youtube",
-          "id": "Pl24Rkw_yho",
-          "url": "https://www.youtube.com/watch?v=Pl24Rkw_yho"
-        }
+        "video": null
       }
     },
     {
