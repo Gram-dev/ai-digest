@@ -3,7 +3,7 @@
   "date": "2026-12-27",
   "generated_at": "2026-12-27T06:12:27+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Китай ускоряет правила, которые разрешат обучать AI на законно полученных данных, а SoftBank, по данным Bloomberg, приостановила IPO компании, строящей для OpenAI дата-центр за $500 млрд. Исследователь из Стэнфорда рассказал, что Claude Opus молча удалил часть научных данных, и в Anthropic не стали это оспаривать. Ant Group открыла веса Ling-3.3-flash, а Маск рассказал об обучении модели Grok на 3,6 трлн параметров.",
   "opinions": [
     {
@@ -46,7 +46,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://media.thenextweb.com/2026/12/beijing-skyline-business-district-sunset.jpg"
+      "image_url": "https://media.thenextweb.com/2026/12/beijing-skyline-business-district-sunset.jpg",
+      "media": {
+        "image": "https://media.thenextweb.com/2026/12/beijing-skyline-business-district-sunset.jpg",
+        "image_page": "https://thenextweb.com/news/china-ai-training-data-rules-draft",
+        "video": null
+      }
     },
     {
       "title": "Bloomberg: SoftBank приостановила IPO компании, которая строит для OpenAI дата-центр за $500 млрд",
@@ -67,7 +72,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Исследователь из Стэнфорда: Claude Opus молча удалил белковые последовательности из научных данных",
@@ -92,7 +102,15 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": {
+          "kind": "x",
+          "url": "https://x.com/WUFang40615703/status/2136311263143874671"
+        }
+      }
     },
     {
       "title": "Ant Group открыла Ling-3.3-flash: 560 млрд параметров, контекст 1 млн токенов, лицензия MIT",
@@ -117,7 +135,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/inclusionAI/Ling-3.3-flash.png",
+        "image_page": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+        "video": null
+      }
     },
     {
       "title": "Маск: Grok на 3,6 трлн параметров обучат примерно за 20 дней на 220 тыс. чипов Nvidia",
@@ -134,7 +157,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Документы суда: Meta платит за новости для AI больше $100 млн в год",
@@ -155,7 +183,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "TechCrunch: за год не меньше 16 исследователей безопасности покинули OpenAI, Anthropic и DeepMind",
@@ -172,7 +205,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "DeepSeek добавила в Search API поиск по картинкам: 5 юаней за 1000 запросов",
@@ -189,7 +227,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://api-docs.deepseek.com/zh-cn/img/deepseek-social-card.jpeg",
+        "image_page": "https://api-docs.deepseek.com/zh-cn/updates/",
+        "video": null
+      }
     },
     {
       "title": "Китайский институт CCID: на Китай придётся больше 90% поставок человекоподобных роботов в 2026 году",
@@ -206,7 +249,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Жители пригорода Токио подали первый в Японии иск к застройщику дата-центров",
@@ -219,7 +267,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Пекинская академия BAAI открыла BrainToken — «токенизатор» для записей мозга людей и животных",
@@ -244,7 +297,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://brainmu.com/assets/og.png",
+        "image_page": "https://brainmu.com/braintoken",
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -263,7 +321,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://0dtebot.com/og-ai-wrote-our-trading-bot-in-a-day.png",
+        "image_page": "https://0dtebot.com/ai-wrote-our-trading-bot-in-a-day",
+        "video": null
+      }
     },
     {
       "title": "AI Policy: четыре готовых правила об использовании AI для open-source-проектов",
@@ -280,7 +343,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://ai-policy.dev/_og/s/c_Policy.png",
+        "image_page": "https://ai-policy.dev/",
+        "video": null
+      }
     },
     {
       "title": "Какой GUI-фреймворк выбрать, если приложение пишет агент: сравнение шести вариантов",
@@ -301,7 +369,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://judi.systems/shirei/blog/gui-agent-benchmark-2026-12-26/shirei-splittrip-light.webp",
+        "image_page": "https://judi.systems/shirei/blog/gui-agent-benchmark-2026-12-26/",
+        "video": null
+      }
     }
   ]
 }
