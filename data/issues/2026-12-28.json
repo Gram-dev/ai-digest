@@ -3,7 +3,7 @@
   "date": "2026-12-28",
   "generated_at": "2026-12-28T06:13:25+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "OpenAI заявила, что её модель доказала гипотезу Бёрча — Свиннертон-Дайера уже целиком, а не только ранговую часть; независимой проверки пока нет. Азия завершает год волной AI-взломов: Caixin сообщил о 50 с лишним пострадавших платёжных компаниях в Китае. SK hynix раньше Samsung начала массовый выпуск памяти HBM4E, DeepSeek и Moonshot переходят на чипы Huawei, а Google вслед за Anthropic и OpenAI ограничила помощь модели в криптоанализе.",
   "opinions": [
     {
@@ -45,7 +45,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://opengraph.githubassets.com/c93463cc4195ee032720f69bca1fbfb8bb694618859ceb21edb3f670bd607c68/openai/math/pull/11",
+        "image_page": "https://github.com/openai/math/pull/11",
+        "video": null
+      }
     },
     {
       "title": "Caixin: AI-атаки задели больше 50 платёжных компаний Китая, в Сингапуре назвали инструменты взлома NHG Health",
@@ -71,7 +76,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://techcrunch.com/wp-content/uploads/2023/10/GettyImages-1310129244.jpg?resize=1200,646"
+      "image_url": "https://techcrunch.com/wp-content/uploads/2023/10/GettyImages-1310129244.jpg?resize=1200,646",
+      "media": {
+        "image": "https://techcrunch.com/wp-content/uploads/2023/10/GettyImages-1310129244.jpg?resize=1200,646",
+        "image_page": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+        "video": null
+      }
     },
     {
       "title": "Nikkei: DeepSeek и Moonshot переходят на чипы Huawei, чтобы меньше зависеть от Nvidia",
@@ -92,7 +102,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "SK hynix раньше Samsung начала массовый выпуск памяти HBM4E",
@@ -114,7 +129,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://wimg.heraldcorp.com/news/cms/2026/12/27/news-p.v1.20261227.c64be2b33e2d4e6c87a90bef6eb9eace_P1.jpg"
+      "image_url": "https://wimg.heraldcorp.com/news/cms/2026/12/27/news-p.v1.20261227.c64be2b33e2d4e6c87a90bef6eb9eace_P1.jpg",
+      "media": {
+        "image": "https://wimg.heraldcorp.com/news/cms/2026/12/27/news-p.v1.20261227.c64be2b33e2d4e6c87a90bef6eb9eace_P1.jpg",
+        "image_page": "https://www.koreaherald.com/article/10980844",
+        "video": null
+      }
     },
     {
       "title": "Китайские разработчики запрещают Anthropic использовать их модели: появилась лицензия «No Claude»",
@@ -132,7 +152,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/1020x680/public/d8/images/canvas/2026/12/27/5ef49e1d-8b0e-4ab3-a245-35bcb7e32fc3_fa6059ed.jpg?itok=GSEWzJrG&v=1798361898"
+      "image_url": "https://cdn.i-scmp.com/sites/default/files/styles/1020x680/public/d8/images/canvas/2026/12/27/5ef49e1d-8b0e-4ab3-a245-35bcb7e32fc3_fa6059ed.jpg?itok=GSEWzJrG&v=1798361898",
+      "media": {
+        "image": "https://cdn.i-scmp.com/sites/default/files/styles/1020x680/public/d8/images/canvas/2026/12/27/5ef49e1d-8b0e-4ab3-a245-35bcb7e32fc3_fa6059ed.jpg?itok=GSEWzJrG&v=1798361898",
+        "image_page": "https://www.scmp.com/tech/tech-war/article/3379446/some-chinese-developers-adopt-no-claude-licence-lock-anthropic-out-ai-models",
+        "video": null
+      }
     },
     {
       "title": "Google DeepMind запретила Gemini помогать со взломом распространённой криптографии",
@@ -153,7 +178,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://lh3.googleusercontent.com/_nRi1Tr2FTHrOZxsCUoUH1NBvNd4-6ph8apqgWi0tMMhOOdam5LFB5M3mCwf_mcaZg_iLcKGE79BsKkPjDstGhu0rYjLgY9AWw3sTykZ1sRMLczYPFA=w1200-h630-n-nu-rw",
+        "image_page": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+        "video": null
+      }
     },
     {
       "title": "FT: страховка от дефолта по долгам AI-компаний подорожала до рекорда",
@@ -178,7 +208,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Индия хочет поддержать минимум двух разработчиков моделей на 1 трлн параметров",
@@ -195,7 +230,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Япония разрешила беспилотные машины без руля, педалей и зеркал",
@@ -216,7 +256,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.mlit.go.jp/common/001391890.png",
+        "image_page": "https://www.mlit.go.jp/report/press/jidosha10_hh_000367.html",
+        "video": null
+      }
     },
     {
       "title": "Рынок слияний в Южной Корее вырос на 40%, среди крупных сделок — вложения в AI",
@@ -230,7 +275,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://wimg.sedaily.com/news/cms/2026/12/27/news-p.v1.20261226.c4ab7656a5e14fd2a2a006cf2bab498f_P1.jpg"
+      "image_url": "https://wimg.sedaily.com/news/cms/2026/12/27/news-p.v1.20261226.c4ab7656a5e14fd2a2a006cf2bab498f_P1.jpg",
+      "media": {
+        "image": "https://wimg.sedaily.com/news/cms/2026/12/27/news-p.v1.20261226.c4ab7656a5e14fd2a2a006cf2bab498f_P1.jpg",
+        "image_page": "https://en.sedaily.com/news/2026/12/27/ai-awakens-big-deal-instincts-korea-ma-jumps-40-percent",
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -250,7 +300,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://assets.insightmediagroup.io/media/1797947928451_4m98ub.jpg"
+      "image_url": "https://assets.insightmediagroup.io/media/1797947928451_4m98ub.jpg",
+      "media": {
+        "image": "https://assets.insightmediagroup.io/media/1797947928451_4m98ub.jpg",
+        "image_page": "https://towardsdatascience.com/prompt-injection-detectors-in-practice-testing-three-models-on-a-support-inbox/",
+        "video": null
+      }
     },
     {
       "title": "DeepSeek Harness 0.4.0-rc.1: поиск по сессиям и что проверить перед обновлением",
@@ -267,7 +322,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://opengraph.githubassets.com/e04c1a2a15d2200674b83a74b672f2c076a6088c85a813afd072b7e6baeabba8/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1",
+        "image_page": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1",
+        "video": null
+      }
     }
   ]
 }
