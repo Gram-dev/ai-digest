@@ -3,7 +3,7 @@
   "date": "2026-12-29",
   "generated_at": "2026-12-29T06:12:33+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Китай внёс в парламент первый закон об искусственном интеллекте, а Трамп передумал подписывать закон об экспорте AI-чипов, но позволит ему вступить в силу. OpenAI, по данным FT, рассчитывает в 2027 году окупить бесплатных пользователей рекламой и начать продавать собственные чипы. Anthropic отключила скрытую проверку компьютеров в Claude Desktop, а Mistral подтвердила ноябрьский взлом песочниц Vibe.",
   "opinions": [
     {
@@ -45,7 +45,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "http://society.people.com.cn/img/2020peopleindex/img/arrow2.png",
+        "image_page": "http://society.people.com.cn/n1/2026/1228/c1008-40859091.html",
+        "video": null
+      }
     },
     {
       "title": "Трамп отказался подписывать закон об экспорте AI-чипов, но позволит ему вступить в силу",
@@ -62,7 +67,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "FT: OpenAI хочет в 2027 году окупить бесплатных пользователей рекламой и продавать свои чипы",
@@ -87,7 +97,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Anthropic отключила скрытую проверку компьютеров в Claude Desktop после публикации разбора",
@@ -112,7 +127,15 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": {
+          "kind": "x",
+          "url": "https://x.com/addyosmani/status/2137276318526148657"
+        }
+      }
     },
     {
       "title": "Mistral подтвердила взлом песочниц Vibe: у клиентов могли утечь код и история сессий",
@@ -133,7 +156,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.securityweek.com/wp-content/uploads/2026/12/Mistral.webp",
+        "image_page": "https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/",
+        "video": null
+      }
     },
     {
       "title": "Sand AI выложила веса MAGI-2 — модели на 482 млрд параметров, которая создаёт видео со звуком",
@@ -154,7 +182,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://opengraph.githubassets.com/c26d798e6527625a5f9a922a7403147e5b33c1c646b81a8c2b35c79ad763265f/SandAI-org/MAGI-2",
+        "image_page": "https://github.com/SandAI-org/MAGI-2",
+        "video": null
+      }
     },
     {
       "title": "Reuters: крупнейшие банки Китая увеличат расходы на кибербезопасность на 10–15% из-за AI-взломов",
@@ -171,7 +204,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://www.bnnbloomberg.ca/resizer/v2/W56NNEOWOJD4S47OYSOZRYMFTY.jpg?smart=true&auth=5b84cbde7dc93ad07d7fea99ff3543f59631aa9ea73e46c11ee736e579cebf5c&width=1200&height=630",
+        "image_page": "https://www.bnnbloomberg.ca/business/technology/2026/12/28/chinese-banks-to-raise-cybersecurity-spending-in-2027-as-ai-hacking-fears-mount-sources-say-reuters-exclusive/",
+        "video": null
+      }
     },
     {
       "title": "Троян охотится на AI-разработчиков: крадёт доступы Claude Code и Cursor и майнит криптовалюту",
@@ -192,7 +230,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Южная Корея срочно исправляет ошибки государственного AI-сервиса",
@@ -205,7 +248,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Дело Megaspeed: Сингапур назвал сумму — 576 серверов с чипами Nvidia на $161,8 млн",
@@ -227,7 +275,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://cdn.mos.cms.futurecdn.net/MX3wtXkzY2VMNtNaYVQnFA-1920-80.jpg"
+      "image_url": "https://cdn.mos.cms.futurecdn.net/MX3wtXkzY2VMNtNaYVQnFA-1920-80.jpg",
+      "media": {
+        "image": "https://cdn.mos.cms.futurecdn.net/MX3wtXkzY2VMNtNaYVQnFA-1920-80.jpg",
+        "image_page": "https://tomshardware.com/tech-industry/big-tech/singapore-charges-former-nvidia-customer-megaspeed-over-usd162-million-ai-server-smuggling-conspiracy-embattled-firm-faces-fines-up-to-twice-the-alleged-fraud-proceeds",
+        "video": null
+      }
     },
     {
       "title": "XPeng поставит свой чип Turing в беспилотные грузовики",
@@ -244,7 +297,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "http://n.sinaimg.cn/spider20261228/157/w503h454/20261228/99a8-fa4ccfa5bcf9cb981edf41db09d46700.jpg",
+        "image_page": "http://finance.sina.com.cn/roll/2026-12-28/doc-inkfsswc5112476.shtml",
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -267,7 +325,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://pipc.go.kr/np/resources/images/common/icon2.jpg",
+        "image_page": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12762",
+        "video": null
+      }
     },
     {
       "title": "garak от Nvidia: как проверить LLM-приложение на взлом и утечки",
@@ -288,7 +351,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://opengraph.githubassets.com/f47332ca9e1b6f76346aa0729db443016da729f9835acd5c6533ec00d7869b21/NVIDIA/garak",
+        "image_page": "https://github.com/NVIDIA/garak",
+        "video": null
+      }
     },
     {
       "title": "xllama: Xbox Series X|S как домашний сервер для локальных моделей",
@@ -305,7 +373,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://repository-images.githubusercontent.com/1243523634/65117258-4da0-45c0-b8fe-1bcee2e9167d",
+        "image_page": "https://github.com/gianlucamazza/xllama",
+        "video": null
+      }
     }
   ]
 }
