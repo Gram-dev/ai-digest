@@ -1,0 +1,311 @@
+{
+  "number": 29,
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T06:12:33+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Китай внёс в парламент первый закон об искусственном интеллекте, а Трамп передумал подписывать закон об экспорте AI-чипов, но позволит ему вступить в силу. OpenAI, по данным FT, рассчитывает в 2027 году окупить бесплатных пользователей рекламой и начать продавать собственные чипы. Anthropic отключила скрытую проверку компьютеров в Claude Desktop, а Mistral подтвердила ноябрьский взлом песочниц Vibe.",
+  "opinions": [
+    {
+      "author": "Эдди Османи",
+      "context": "сотрудник Anthropic, о скрытой проверке устройств в Claude Desktop; по его словам, он не участвовал в этих изменениях и добивался их отключения, как только о них узнал",
+      "quote": "Я попросил, чтобы в будущем мы держали более высокую планку.",
+      "url": "https://x.com/addyosmani/status/2137377593381032216"
+    },
+    {
+      "author": "Кай-Фу Ли",
+      "context": "глава 01.AI, в прогнозе на 2027 год для китайского Форума предпринимателей в Ябули",
+      "quote": "В будущем останется только два типа компаний: крупные, которые перестроились и стали AI-native, и новички, которые были такими с первого дня.",
+      "url": "http://finance.sina.com.cn/cj/2026-12-28/doc-inkfsnqf5175714.shtml"
+    },
+    {
+      "author": "Дональд Трамп",
+      "context": "президент США, в соцсети о законе, который запрещает продавать Китаю передовые AI-чипы; несколькими днями раньше он обещал его подписать",
+      "quote": "Я позволю этому ошибочному закону двигаться дальше, но подписывать его не буду.",
+      "url": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507"
+    }
+  ],
+  "news": [
+    {
+      "title": "Китай внёс в парламент первый проект закона об искусственном интеллекте",
+      "body": "28 декабря проект Закона КНР об искусственном интеллекте поступил на первое чтение в Постоянный комитет Всекитайского собрания народных представителей. Сессия идёт в Пекине до 31 декабря. В документе 6 глав и 81 статья, сообщает «Синьхуа».\n\nГлавное:\n- государство создаёт механизм координации в сфере AI и систему предотвращения рисков на всём жизненном цикле технологии;\n- надзор делится по уровням и категориям, для «ключевого» AI предусмотрены особые правила;\n- отдельные разделы посвящены поддержке разработок, оценке влияния AI на общество и этическим принципам;\n- ответственность вводится за невыполнение обязанностей по безопасности и за действия, которые угрожают безопасности самих AI-систем.\n\nРазмеры штрафов и определение «ключевого» AI в сообщениях о проекте не приводятся. До сих пор отрасль регулировали отдельные правила и поправки, включая нормы об AI в законе о кибербезопасности, которые действуют с 1 января 2026 года.",
+      "primary_url": "http://society.people.com.cn/n1/2026/1228/c1008-40859091.html",
+      "sources": [
+        {
+          "name": "People's Daily",
+          "url": "http://society.people.com.cn/n1/2026/1228/c1008-40859091.html"
+        },
+        {
+          "name": "Синьхуа / NetEase",
+          "url": "https://www.163.com/dy/article/LF7SU0L705198NMR.html"
+        },
+        {
+          "name": "Sina",
+          "url": "https://k.sina.cn/article_1733360754_6750fc7202001mfx4.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Трамп отказался подписывать закон об экспорте AI-чипов, но позволит ему вступить в силу",
+      "body": "27 декабря Дональд Трамп сообщил, что не подпишет Export Controls Modernization Act of 2026, потому что считает его ненужным. Налагать вето он тоже не станет. По данным NBC News, без подписи и вето документ станет законом 1 января. Несколькими днями раньше президент обещал его подписать.\n\nЧто меняет закон:\n- Минторг США не сможет выдавать лицензии на поставку в Китай чипов из «ограниченной» категории, куда входят Nvidia Blackwell;\n- чипы уровня H200 продавать можно, но с уведомлением Конгресса за 15 дней;\n- китайским компаниям ограничат доступ к передовым чипам через облака;\n- союзники получат 150 дней, чтобы согласовать свои правила по оборудованию для производства чипов.\n\nПалата представителей приняла закон 331 голосом при нуле против, Сенат — без возражений. Трамп считает, что запрет подтолкнёт Китай быстрее развивать своё производство. Пекин обещает ответные меры и рассматривает новые ограничения на редкоземельные металлы.",
+      "primary_url": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507",
+      "sources": [
+        {
+          "name": "ABC News",
+          "url": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507"
+        },
+        {
+          "name": "Quartz",
+          "url": "https://qz.com/trump-sign-ai-chip-export-bill-become-law-122826"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "FT: OpenAI хочет в 2027 году окупить бесплатных пользователей рекламой и продавать свои чипы",
+      "body": "OpenAI рассчитывает, что в 2027 году реклама покроет расходы на всех бесплатных пользователей ChatGPT. Об этом 28 декабря написала Financial Times со ссылкой на инвесторов и людей, знакомых с планами. OpenAI от комментариев отказалась.\n\nГлавное:\n- со следующего года компания планирует продавать сторонним клиентам чипы Jalapeño, которые разрабатывает с Broadcom;\n- ещё один канал продаж — облака партнёров: Microsoft, AWS, Oracle и Google;\n- новый раунд предлагают по оценке $1,25 трлн; в пересказе Oninvest, большинство инвесторов ею недовольны;\n- IPO намечено на первую половину 2027 года, но инвесторы сомневаются в этом сроке;\n- отток денег за последний квартал составил $13,5 млрд, а обязательства по вычислениям до 2030 года составляют около $600 млрд.\n\nГодовая выручка летом достигла $50 млрд, затем рост замедлился. Реклама, по данным WSJ, приносит около $3 млрд в пересчёте на год.",
+      "primary_url": "https://www.ft.com/content/2041badc-7d50-419d-aa76-fa40c01d530a",
+      "sources": [
+        {
+          "name": "Financial Times",
+          "url": "https://www.ft.com/content/2041badc-7d50-419d-aa76-fa40c01d530a"
+        },
+        {
+          "name": "Oninvest",
+          "url": "https://en.oninvest.com/article/openai-investors-express-doubts-about-the-company-s-2027-ipo-ft-what-concerns-them"
+        },
+        {
+          "name": "The Deep Dive",
+          "url": "https://thedeepdive.ca/openai-reportedly-bets-on-ads-in-2027-to-cover-free-chatgpt-costs/"
+        },
+        {
+          "name": "AIBase",
+          "url": "https://news.aibase.com/flash/298146762121620706"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Anthropic отключила скрытую проверку компьютеров в Claude Desktop после публикации разбора",
+      "body": "Авторы проекта LiteLoaderCC нашли в Claude Desktop зашифрованный модуль Umber Finch, который собирал сведения о компьютере. 27 декабря сотрудник Anthropic Эдди Османи объяснил, что это был тест на части аккаунтов: так компания искала фермы аккаунтов и перепродавцов доступа. По его словам, чаты модуль не читал, тест отключён.\n\nЧто показал разбор:\n- модуль мог запрашивать идентификаторы Windows, данные о железе, сети, открытых портах, защите системы и запущенных процессах;\n- пять секунд он считал нажатия клавиш и события мыши в окне Claude, но не сами символы;\n- в перехваченном сеансе сервер запросил 26 проверок, часть ответа ушла в зашифрованном виде;\n- отключить проверку пользователь не мог, а в политике конфиденциальности о ней не было ни слова.\n\nПризнаков чтения чатов исследователи не нашли. В сборках 19.39161.8 и 20.3155.2 от 28 декабря модуля уже нет. Официального отчёта Anthropic не публиковала: неизвестно, сколько аккаунтов проверили и хранятся ли собранные данные.",
+      "primary_url": "https://x.com/addyosmani/status/2137276318526148657",
+      "sources": [
+        {
+          "name": "Эдди Османи в X",
+          "url": "https://x.com/addyosmani/status/2137276318526148657"
+        },
+        {
+          "name": "Valletta Software",
+          "url": "https://vallettasoftware.com/blog/post/is-claude-desktop-safe"
+        },
+        {
+          "name": "IBTimes UK",
+          "url": "https://www.ibtimes.co.uk/anthropic-claude-desktop-device-scanning-test-1841309"
+        },
+        {
+          "name": "Data Studios",
+          "url": "https://www.datastudios.org/post/anthropic-turns-off-umber-finch-device-check-claude-desktop"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Mistral подтвердила взлом песочниц Vibe: у клиентов могли утечь код и история сессий",
+      "body": "Mistral AI признала, что посторонний получил доступ к части облачных песочниц, в которых работают инструменты Vibe. Клиентов компания начала предупреждать 24 декабря, а 27 декабря подтвердила инцидент агентству AFP.\n\nГлавное:\n- затронуты песочницы, созданные 3 и 4 ноября;\n- под угрозой исходный код, загруженные файлы и история AI-сессий;\n- доступ, по словам Mistral, перекрыли за несколько часов, украденные системные ключи отозвали, песочницы удалили;\n- что именно скопировали, компания точно сказать не может.\n\nMistral не раскрыла, как злоумышленник попал внутрь, когда взлом обнаружили и сколько клиентов пострадало. Тем, кто работал в Vibe 3–4 ноября, советуют заменить все пароли, токены и ключи, которые были в песочнице. В мае у Mistral уже был другой инцидент, тогда посторонние получили доступ к части репозиториев.",
+      "primary_url": "https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/",
+      "sources": [
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/"
+        },
+        {
+          "name": "AFP / TV5Monde",
+          "url": "https://information.tv5monde.com/economie/incident-de-securite-en-novembre-chez-mistral-qui-depuis-renforce-sa-plateforme-2850529"
+        },
+        {
+          "name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-27/france-s-mistral-ai-suffered-cyberattack-in-november-afp-says"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Sand AI выложила веса MAGI-2 — модели на 482 млрд параметров, которая создаёт видео со звуком",
+      "body": "28 декабря стали доступны веса и код запуска MAGI-2. Модель делает ролики по тексту, картинке или референсам и сразу генерирует к ним звук. В облачном сервисе Higgsfield она работала с 24 ноября, теперь её можно скачать с Hugging Face.\n\nГлавное:\n- 482 млрд параметров, из них на каждый токен активны около 27 млрд;\n- видео 540p или 720p, до 25 кадров в секунду, стереозвук 44,1 кГц, по умолчанию 10 секунд;\n- веса занимают около 965 ГБ, для запуска нужны восемь GPU примерно по 240 ГБ памяти;\n- некоммерческое использование бесплатно, для коммерческого нужна письменная лицензия, даже если модель только тестируют внутри компании.\n\nОбучать другие модели на MAGI-2 и её роликах без разрешения запрещено. Независимых тестов качества пока нет: четвёртое место в рейтинге Video Arena заявляет сам Higgsfield.",
+      "primary_url": "https://github.com/SandAI-org/MAGI-2",
+      "sources": [
+        {
+          "name": "Sand AI на GitHub",
+          "url": "https://github.com/SandAI-org/MAGI-2"
+        },
+        {
+          "name": "Hugging Face",
+          "url": "https://huggingface.co/sand-ai/MAGI-2"
+        },
+        {
+          "name": "explainx.ai",
+          "url": "https://explainx.ai/blog/sand-ai-magi-2-482b-open-weights-audio-video-8-gpus-non-commercial-license-december-2026"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Reuters: крупнейшие банки Китая увеличат расходы на кибербезопасность на 10–15% из-за AI-взломов",
+      "body": "ICBC, Agricultural Bank of China и China Construction Bank в 2027 году поднимут бюджеты на кибербезопасность примерно на 10–15%, сообщило 28 декабря Reuters со ссылкой на три источника. Причина — волна атак с применением AI, которая, по данным Caixin, задела больше 50 платёжных компаний страны.\n\nГлавное:\n- у одного из трёх банков рост составит около 15%, хотя в этом году был меньше 5%;\n- один из акционерных банков увеличит расходы на AI-безопасность больше чем на 50%, но с низкой базы;\n- ещё один крупный госбанк потратит не меньше 10 млн юаней ($1,5 млн) на устранение последствий декабрьской атаки через стороннее ПО;\n- сотрудникам крупных госбанков запретили зарубежные модели, включая OpenAI и Anthropic; вместо них на своих серверах работают Moonshot AI, Zhipu и DeepSeek.\n\nСами банки и регуляторы на запросы не ответили. Bloomberg в тот же день сообщил, что банки и компании Китая ужесточают контроль платежей, в том числе ограничивают ночные операции.",
+      "primary_url": "https://www.bnnbloomberg.ca/business/technology/2026/12/28/chinese-banks-to-raise-cybersecurity-spending-in-2027-as-ai-hacking-fears-mount-sources-say-reuters-exclusive/",
+      "sources": [
+        {
+          "name": "Reuters / BNN Bloomberg",
+          "url": "https://www.bnnbloomberg.ca/business/technology/2026/12/28/chinese-banks-to-raise-cybersecurity-spending-in-2027-as-ai-hacking-fears-mount-sources-say-reuters-exclusive/"
+        },
+        {
+          "name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-28/china-tightens-corporate-payment-controls-following-cyberattacks"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Троян охотится на AI-разработчиков: крадёт доступы Claude Code и Cursor и майнит криптовалюту",
+      "body": "Китайский центр реагирования на компьютерные вирусы CVERC 28 декабря предупредил о трояне для Windows, который нацелен на компьютеры разработчиков AI. Он крадёт данные для входа и тайно использует видеокарту для майнинга.\n\nГлавное:\n- троян забирает учётные данные Claude Code и Cursor, Telegram и Discord, а также 18 браузеров;\n- в нём семь майнеров, которые умеют добывать больше 30 криптовалют;\n- программа выдаёт себя за системную службу Windows и подписана поддельным сертификатом с именем Nvidia;\n- нагрузка подстраивается под температуру GPU, чтобы владелец ничего не заметил.\n\nCVERC советует отключить заражённый компьютер от сети, сменить все пароли и ключи, которые могли утечь, и не хранить важные доступы в браузере. Центр выложил и технический отчёт в PDF.",
+      "primary_url": "https://www.cverc.org.cn/head/zhaiyao/news20261228-fhxmmbd.htm",
+      "sources": [
+        {
+          "name": "CVERC",
+          "url": "https://www.cverc.org.cn/head/zhaiyao/news20261228-fhxmmbd.htm"
+        },
+        {
+          "name": "Отчёт CVERC (PDF)",
+          "url": "https://www.cverc.org.cn/head/zhaiyao/fhxmmbd/CVERC-VAR-20261228.pdf"
+        },
+        {
+          "name": "Cointelegraph",
+          "url": "https://cointelegraph.com/news/china-ai-malware-mine-30-cryptocurrencies"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Южная Корея срочно исправляет ошибки государственного AI-сервиса",
+      "body": "Бесплатный сервис AI for All, который заработал в Южной Корее 15 декабря, путается в простых вопросах. Например, он неверно отвечал, какое число больше: 9,11 или 9,9. Это признало министерство науки. Комментарий старшего секретаря президента по AI Ли Хэ Мин на брифинге 28 декабря: «Мы отвечаем на ошибки всеми силами».\n\nГлавное:\n- помощник также пытался проверять номера телефонов, прежде чем позвонить по голосовой команде;\n- добровольцы тестируют сервис до среды, 30 декабря;\n- Kakao, SK Telecom и KT дообучат модели на наборах вопросов и ответов.\n\nТочных данных об аудитории власти не привели: по словам Ли, активность за две недели «не так уж плоха». Уже в первой половине 2027 года страна может начать разработку собственной передовой модели и к концу года хочет догнать китайские модели с открытыми весами. Обсуждается и экспорт корейских AI-технологий в Саудовскую Аравию и ОАЭ.",
+      "primary_url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/28/south-korea-mounts-all-out-efforts-to-fix-errors-in-homegrown-ai-service/",
+      "sources": [
+        {
+          "name": "Reuters / BNN Bloomberg",
+          "url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/28/south-korea-mounts-all-out-efforts-to-fix-errors-in-homegrown-ai-service/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Дело Megaspeed: Сингапур назвал сумму — 576 серверов с чипами Nvidia на $161,8 млн",
+      "body": "28 декабря прокуратура Сингапура предъявила Megaspeed два обвинения в сговоре с целью передать серверы, которые, по версии следствия, получены обманным путём. Речь о 576 машинах с чипами Nvidia H800.\n\nГлавное:\n- первый эпизод — 512 серверов Dell на $142,8 млн, он связан с Aperia International;\n- второй — 64 сервера Asus на $19,04 млн, он связан с Aperia Cloud Services;\n- по каждому обвинению грозит штраф в 1 млн сингапурских долларов или вдвое больше суммы преступных доходов, в зависимости от того, что больше;\n- следующее заседание назначено на 22 февраля.\n\nПод расследованием в Сингапуре и ещё три компании: Monster Investment, Aurica и Luxuriate Your Life. США начали собственное уголовное расследование в отношении Megaspeed в ноябре.",
+      "primary_url": "https://tomshardware.com/tech-industry/big-tech/singapore-charges-former-nvidia-customer-megaspeed-over-usd162-million-ai-server-smuggling-conspiracy-embattled-firm-faces-fines-up-to-twice-the-alleged-fraud-proceeds",
+      "sources": [
+        {
+          "name": "Tom's Hardware",
+          "url": "https://tomshardware.com/tech-industry/big-tech/singapore-charges-former-nvidia-customer-megaspeed-over-usd162-million-ai-server-smuggling-conspiracy-embattled-firm-faces-fines-up-to-twice-the-alleged-fraud-proceeds"
+        },
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html"
+        },
+        {
+          "name": "BBC",
+          "url": "https://www.bbc.com/news/articles/c6wyy9080x2mo"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://cdn.mos.cms.futurecdn.net/MX3wtXkzY2VMNtNaYVQnFA-1920-80.jpg"
+    },
+    {
+      "title": "XPeng поставит свой чип Turing в беспилотные грузовики",
+      "body": "XPeng 28 декабря объявила о стратегическом соглашении с двумя партнёрами: разработчиком автономных грузовиков Sinian Zhijia (斯年智驾) и компанией Joynext, «дочкой» Joyson Electronics. Вместе они сделают на основе чипа Turing мощный бортовой компьютер и систему четвёртого уровня автономности (L4) для тяжёлых грузовиков, пишет Sina Finance.\n\nДля XPeng это способ зарабатывать на чипе за пределами собственных машин. Конкуренты ищут похожие пути: NIO изучает внешние продажи своих чипов, а Li Auto делает ставку на роботов. Сроки и суммы в сообщении не приводятся.",
+      "primary_url": "http://finance.sina.com.cn/roll/2026-12-28/doc-inkfsswc5112476.shtml",
+      "sources": [
+        {
+          "name": "Sina Finance",
+          "url": "http://finance.sina.com.cn/roll/2026-12-28/doc-inkfsswc5112476.shtml"
+        },
+        {
+          "name": "Sina, обзор AI-новостей",
+          "url": "https://k.sina.com.cn/article_7857201856_1d45362c001908y2cj.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "guides": [
+    {
+      "title": "Как давать AI-агентам доступ к личным данным: руководство корейского регулятора",
+      "body": "28 декабря комиссия по защите персональных данных Южной Кореи (PIPC) выпустила 71-страничное руководство по AI-агентам. В нём 10 обязанностей из действующего закона и 25 рекомендаций, новых требований нет. Главная мысль: если агент действует сам, за данные всё равно отвечает компания.\n\nЧто можно применить у себя:\n- нарисовать схему, куда и какие данные передаёт агент;\n- выдавать права под конкретную задачу и ограничивать их технически, а не только в промпте;\n- требовать подтверждения человека для действий с серьёзными последствиями;\n- заранее решить, что агент хранит в памяти и кто разбирает инциденты.\n\nПример из руководства: для брони отелю можно передать имя и телефон, а сведения о визите к врачу — нельзя. Документ выложен на корейском сайте PIPC. Вместе с ним обновили модель рисков, куда вошли и непрямые prompt injection.",
+      "primary_url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12762",
+      "sources": [
+        {
+          "name": "PIPC",
+          "url": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12762"
+        },
+        {
+          "name": "PPC Land",
+          "url": "https://ppc.land/book-the-hotel-skip-the-medical-history-south-korea-briefs-ai-agents/"
+        },
+        {
+          "name": "Unite.AI",
+          "url": "https://www.unite.ai/south-koreas-pipc-issues-privacy-guidance-for-agentic-ai/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "garak от Nvidia: как проверить LLM-приложение на взлом и утечки",
+      "body": "garak — открытый сканер уязвимостей для языковых моделей, что-то вроде nmap для LLM. Свежее пошаговое руководство по нему вышло 28 декабря на explainx.ai. В сканере больше 190 проверок: prompt injection, утечки данных, jailbreak, токсичность, выдумки.\n\nС чего начать:\n- установка: python -m pip install -U garak, нужен Python 3.11 или новее;\n- список проверок: garak --list_probes;\n- первый запуск лучше ограничить одним набором: python3 -m garak --target_type openai --target_name <модель> --spec probes.encoding.\n\nПо умолчанию garak запускает все активные проверки, а это много запросов к платному API. В отчёте для каждой проверки видна доля неудачных ответов. Работает с локальными моделями через Hugging Face, Ollama и llama.cpp и с API OpenAI, Anthropic, Bedrock и Mistral. Последняя версия — 0.18.0 от 4 декабря.",
+      "primary_url": "https://github.com/NVIDIA/garak",
+      "sources": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/NVIDIA/garak"
+        },
+        {
+          "name": "PyPI",
+          "url": "https://pypi.org/project/garak/"
+        },
+        {
+          "name": "explainx.ai",
+          "url": "https://explainx.ai/blog/nvidia-garak-llm-vulnerability-scanner-github-trending-install-probes-owasp-v0-18-december-2026"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "xllama: Xbox Series X|S как домашний сервер для локальных моделей",
+      "body": "Открытый проект xllama запускает языковые модели прямо на Xbox Series X|S. Приставка должна работать в режиме разработчика (Developer Mode). Автор — Джанлука Мацца, лицензия MIT, Microsoft к проекту отношения не имеет. 28 декабря о нём написали китайские медиа со ссылкой на Windows Central.\n\nГлавное:\n- поддерживаются модели в формате GGUF: llama.cpp считает на процессоре, для видеочипа есть отдельный бэкенд на D3D12;\n- заявленная скорость — до 103,9 токена в секунду;\n- можно включить API для домашней сети, совместимый с OpenAI и Ollama, и подключать к нему свои программы. По умолчанию он выключен.\n\nСкорость приводится по данным автора, независимых замеров мы не нашли.",
+      "primary_url": "https://github.com/gianlucamazza/xllama",
+      "sources": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/gianlucamazza/xllama"
+        },
+        {
+          "name": "Sina Tech",
+          "url": "http://finance.sina.com.cn/tech/roll/2026-12-28/doc-inkfsnqk6106978.shtml"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ]
+}
