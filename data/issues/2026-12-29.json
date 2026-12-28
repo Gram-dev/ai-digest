@@ -47,7 +47,7 @@
       "video_urls": [],
       "about_person": false,
       "media": {
-        "image": "http://society.people.com.cn/img/2020peopleindex/img/arrow2.png",
+        "image": null,
         "image_page": "http://society.people.com.cn/n1/2026/1228/c1008-40859091.html",
         "video": null
       }
@@ -206,7 +206,7 @@
       "video_urls": [],
       "about_person": false,
       "media": {
-        "image": "https://www.bnnbloomberg.ca/resizer/v2/W56NNEOWOJD4S47OYSOZRYMFTY.jpg?smart=true&auth=5b84cbde7dc93ad07d7fea99ff3543f59631aa9ea73e46c11ee736e579cebf5c&width=1200&height=630",
+        "image": null,
         "image_page": "https://www.bnnbloomberg.ca/business/technology/2026/12/28/chinese-banks-to-raise-cybersecurity-spending-in-2027-as-ai-hacking-fears-mount-sources-say-reuters-exclusive/",
         "video": null
       }
@@ -299,7 +299,7 @@
       "video_urls": [],
       "about_person": false,
       "media": {
-        "image": "http://n.sinaimg.cn/spider20261228/157/w503h454/20261228/99a8-fa4ccfa5bcf9cb981edf41db09d46700.jpg",
+        "image": null,
         "image_page": "http://finance.sina.com.cn/roll/2026-12-28/doc-inkfsswc5112476.shtml",
         "video": null
       }
@@ -327,7 +327,7 @@
       "video_urls": [],
       "about_person": false,
       "media": {
-        "image": "https://pipc.go.kr/np/resources/images/common/icon2.jpg",
+        "image": null,
         "image_page": "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12762",
         "video": null
       }
