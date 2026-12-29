@@ -53,7 +53,7 @@
       "video_urls": [],
       "about_person": false,
       "media": {
-        "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/image-1.width-1300.jpg",
+        "image": null,
         "image_page": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
         "video": null
       }
@@ -107,11 +107,7 @@
       "media": {
         "image": "https://npr.brightspotcdn.com/dims4/default/b02d35d/2147483647/strip/true/crop/795x417+0+15/resize/1200x630!/quality/90/?url=https%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2Fa8%2F41%2Fe9c0018a4d26b35cb69c2f0e7e54%2Funtitled-design-2.jpg",
         "image_page": "https://www.wyomingpublicmedia.org/politics-government/2026-12-28/gordon-declares-state-of-emergency-over-cyberattacks",
-        "video": {
-          "kind": "youtube",
-          "id": "T9wX2GTqjwo",
-          "url": "https://www.youtube.com/watch?v=T9wX2GTqjwo"
-        }
+        "video": null
       }
     },
     {
@@ -173,7 +169,7 @@
       "video_urls": [],
       "about_person": false,
       "media": {
-        "image": "https://imgpai.thepaper.cn/newpai/image/media/1798512412181_31J7Tf_1798512412181.png",
+        "image": null,
         "image_page": "https://www.thepaper.cn/newsDetail_forward_34806615",
         "video": null
       }
@@ -221,7 +217,7 @@
       "video_urls": [],
       "about_person": false,
       "media": {
-        "image": "https://image.theregister.com/5318539.jpg?imageId=5318539&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+        "image": null,
         "image_page": "https://www.theregister.com/columnists/2026/12/29/aws-has-a-new-way-to-hike-prices-and-gpus-may-just-be-the-beginning/5318535",
         "video": null
       }
@@ -302,7 +298,7 @@
       "video_urls": [],
       "about_person": false,
       "media": {
-        "image": "https://downloads.intercomcdn.com/i/o/lupk8zyo/792494/717b10d3ebd874823db64841659b/76f3062d78ebbb04863fb1de3ef9cca0.png",
+        "image": null,
         "image_page": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
         "video": null
       }
@@ -364,7 +360,7 @@
       "video_urls": [],
       "about_person": false,
       "media": {
-        "image": "https://img.biggo.com/LWWu9Zy2pciBoh85msDmR4aYuPuPWgjB8OHxaiPdJXY/fit/1200/0/sm/0/aHR0cHM6Ly9pbWcuYmdvLm9uZS9uZXdzLWltYWdlL2FpX2dlbmVyYXRlZC8yMDI2LTEyLzljOGU0ZmE2LTQyMDYtNGU5YS05NGUwLTJiY2NjZWQ2OTQ0Ml8xNzk4NTEzMjU2X2RlZmF1bHQud2VicA.jpg",
+        "image": null,
         "image_page": "https://finance.biggo.com/news/9c8e4fa6-4206-4e9a-94e0-2bccced69442",
         "video": null
       }
