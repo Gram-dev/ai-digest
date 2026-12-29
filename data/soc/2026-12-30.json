@@ -1,0 +1,517 @@
+{
+  "number": 30,
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T06:14:59+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Google признала, что в рождественские дни у неё скопировали код двух моделей Gemini, а Citrix — что из её облачной службы управления устройствами украли данные клиентов. В России Positive Technologies нашла взломанные серверы Nextcloud, через которые управляют вредоносом в чужих сетях, а F6 насчитала не меньше 20 жертв шифровальщика VantaCore. Исправление PaperCut, которого мы ждали вчера, вышло: ставьте 26.0.8 или 25.0.15 и проверяйте сервер на следы взлома.",
+  "incidents": [
+    {
+      "title": "Google: из тестовой среды скопировали код Gemini 4 Hydrogen и Carbon",
+      "body": "29 декабря Google сообщила о взломе, который произошёл 24–25 декабря. По словам компании, атакующий использовал уязвимость, связанную с учётными данными сотрудника, и попал в отдельную облачную тестовую среду с моделями Gemini. Там он скопировал код двух общедоступных моделей.\n\nДоступ заблокирован, расследование идёт вместе с правоохранительными органами. Google не нашла признаков подмены моделей, участия инсайдера или доступа к данным клиентов и обучающим данным. Кто стоит за атакой, неизвестно. Были ли в украденном веса моделей, компания не уточнила, заметил CyberScoop.\n\nДля SOC здесь два урока. Тестовая среда часто защищена слабее рабочей, а ценного в ней бывает не меньше. И праздники — любимое время атакующих: дежурных мало, реакция медленнее.",
+      "primary_url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "sources": [
+        {
+          "name": "Google: заявление о взломе",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+        },
+        {
+          "name": "CyberScoop: что сказано в отчёте для SEC",
+          "url": "https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach/"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1078",
+            "name": "Valid Accounts",
+            "url": "https://attack.mitre.org/techniques/T1078/"
+          }
+        ],
+        "logs": "Как именно использовали учётные данные, Google не раскрыла, поэтому это общие проверки для облачных тестовых сред.\n- Журналы входа (IdP, облако): учётка сотрудника входит с нового устройства, адреса или в нерабочий день.\n- Аудит облака: первое обращение учётки к проекту или хранилищу, с которым она раньше не работала.\n- Хранилища и Git: массовое чтение или клонирование за короткое время.\n- Проверьте, что журналы тестовых сред вообще попадают в SIEM.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Citrix: из облачной службы управления устройствами украли данные клиентов и сохранённые секреты",
+      "body": "24 декабря атакующий взломал сервер облачной службы Citrix Endpoint Management (CEM), через которую компании управляют телефонами и ноутбуками. Он воспользовался CVE-2026-90436 в старом компоненте Apache Axis. Об уязвимости знали с 6 ноября, а с 18 ноября она была в каталоге KEV.\n\nПо данным Citrix, скопированы базы клиентов, резервные копии и служебные учётные данные. Среди возможных утечек — имена, почта, телефоны, история местоположения устройств, настройки каталога и шлюзов. Пострадала часть клиентов, сколько именно, компания не говорит.\n\nВсе ключи и пароли пострадавших клиентов, даже зашифрованные, Citrix считает раскрытыми и просит заменить: сертификаты, ключи API, учётки Active Directory и Entra ID, пароли VPN и Wi-Fi. Облако уже исправлено, но украденный пароль от этого не перестаёт работать.",
+      "primary_url": "https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/",
+      "sources": [
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/"
+        },
+        {
+          "name": "ForeThreat: хронология и что менять",
+          "url": "https://forethreat.com/news/citrix-endpoint-management-cloud-breach-xenmobile-cve-2026-90436-dec-2026/"
+        },
+        {
+          "name": "Citrix: уведомление об инциденте",
+          "url": "https://community.citrix.com/techzone-blogs/110_security-updates/notice-of-security-incident-citrix-endpoint-management-cloud-service-r1675/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          }
+        ],
+        "logs": "Если компания пользуется CEM, возьмите период с 24 декабря.\n- Контроллер домена (4624, 4625, 4776): учётка, под которой CEM подключалась к каталогу, входит с незнакомого адреса.\n- Entra ID: входы и новые секреты у приложений, связанных с CEM.\n- VPN: входы по сертификатам и паролям, которые раздавались через CEM.\n- Сама консоль CEM: незнакомые устройства и учётки, появившиеся после 24 декабря.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Ansible Galaxy взломали через сам механизм проверки коллекций, каталог отключён",
+      "body": "Red Hat отключила Ansible Galaxy — общий каталог готовых модулей для автоматизации серверов. Взлом нашла компания Lava и 26 декабря сообщила о нём Red Hat, хотя сама атака была ещё 7 декабря.\n\nАтакующий загрузил в каталог свои коллекции, а служба импорта при проверке выполнила их код. Так, по подсчётам Lava, раскрылись пароль рабочей базы, ключи AWS, 62 токена GitHub и 31 токен Galaxy.\n\nГлавный вопрос — подменили ли чужие коллекции. StepSecurity проверила 1026 версий, вышедших с 7 по 26 декабря, и вредоносных изменений не нашла. Но сами авторы предупреждают: это ещё не гарантия.\n\nЧто делать: выписать всё, что скачивали с 7 декабря, сохранить кеши и журналы сборок, отозвать доступ приложения Ansible Galaxy в настройках GitHub и сменить токены публикации.",
+      "primary_url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure",
+      "sources": [
+        {
+          "name": "StepSecurity: что проверено и что делать",
+          "url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+        },
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/"
+        },
+        {
+          "name": "Lava: первое сообщение о взломе",
+          "url": "https://lava.security/blog/ansible-galaxy-compromise"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          },
+          {
+            "id": "T1528",
+            "name": "Steal Application Access Token",
+            "url": "https://attack.mitre.org/techniques/T1528/"
+          }
+        ],
+        "logs": "- CI/CD: какие задачи с 7 декабря обращались к galaxy.ansible.com и какие версии скачали.\n- Аудит GitHub: действия через OAuth-приложение Ansible Galaxy, клонирование репозиториев с новых адресов.\n- Прокси и DNS: обращения серверов сборки к незнакомым узлам сразу после установки коллекций.\n- Не чистите кеши и зеркала: по ним сверяют хеши.",
+        "ioc_url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+      }
+    },
+    {
+      "title": "Positive Technologies: взломанные Nextcloud российских компаний служат серверами управления для шпионажа",
+      "body": "Эксперты Positive Technologies расследовали инцидент у заказчика и увидели, что заражённые компьютеры общаются с Nextcloud — популярным «своим облаком» для файлов. Серверы принадлежали другим российским организациям, которые сами были взломаны. APT-группировка использовала их как C2: через них вредонос получал команды.\n\nСреди владельцев таких серверов есть и частные компании, и госструктуры. На серверах лежали лишние PHP-файлы с именами, похожими на штатные. Название группировки и способ взлома Nextcloud не раскрыты.\n\nПриём неприятен тем, что адрес выглядит безобидно: российская компания, привычный сервис, хорошая репутация. По данным Bitsight, на которые ссылается PT, Россия входит в четвёрку стран, где больше всего Nextcloud доступно из интернета.",
+      "primary_url": "https://safe.cnews.ru/news/line/2026-12-29_zloumyshlenniki_ispolzuyut",
+      "sources": [
+        {
+          "name": "CNews: сообщение Positive Technologies",
+          "url": "https://safe.cnews.ru/news/line/2026-12-29_zloumyshlenniki_ispolzuyut"
+        },
+        {
+          "name": "SecurityLab",
+          "url": "https://www.securitylab.ru/news/586033.php"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1584.004",
+            "name": "Compromise Infrastructure: Server",
+            "url": "https://attack.mitre.org/techniques/T1584/004/"
+          },
+          {
+            "id": "T1071.001",
+            "name": "Application Layer Protocol: Web Protocols",
+            "url": "https://attack.mitre.org/techniques/T1071/001/"
+          },
+          {
+            "id": "T1036.005",
+            "name": "Masquerading: Match Legitimate Resource Name or Location",
+            "url": "https://attack.mitre.org/techniques/T1036/005/"
+          }
+        ],
+        "logs": "- Прокси, NDR: рабочая станция регулярно шлёт POST на чужой Nextcloud, с которым у компании нет дел.\n- EDR, Sysmon 3: соединение открывает не браузер и не клиент Nextcloud, а другой процесс.\n- Если Nextcloud ваш: в журнале веб-сервера повторяются POST к одному PHP-файлу с одних и тех же внешних адресов.\n- На сервере: файлы, которых нет в официальной поставке, и свежие даты изменения. Сверяйте целостность ядра и каждого приложения.",
+        "ioc_url": "https://safe.cnews.ru/news/line/2026-12-29_zloumyshlenniki_ispolzuyut"
+      }
+    },
+    {
+      "title": "VantaCore: не меньше 20 жертв в России и Беларуси, вымогатели завели «поддержку» и предлагают торг",
+      "body": "29 декабря F6 описала изнутри портал группы VantaCore, о шифровальщике которой мы писали 3 декабря. Известно минимум о 20 жертвах с июня, хотя в конце августа F6 знала о семи. В отдельных случаях требовали миллионы долларов.\n\nПортал работает как CRM: список жертв, переписка, сроки ультиматумов, статистика. Операторы представляются службой поддержки, предлагают жертве самой назвать сумму, обещают расшифровку за сутки и советы по безопасности. По версии F6, VantaCore — это переименованная проукраинская группа THOR.\n\nВежливый тон ничего не меняет: до шифрования данные крадут, а резервные копии портят. Дешифраторы вымогателей часто работают с ошибками, а украденное могут продать и после оплаты.",
+      "primary_url": "https://habr.com/ru/companies/F6/articles/1126470/",
+      "sources": [
+        {
+          "name": "F6 на Хабре: обзор портала VantaCore",
+          "url": "https://habr.com/ru/companies/F6/articles/1126470/"
+        },
+        {
+          "name": "SecurityLab (Рамблер)",
+          "url": "https://news.rambler.ru/tech/57690118-hakery-vantacore-otkryli-sluzhbu-podderzhki-zhertv-rossiyskomu-biznesu-predlagayut-samomu-naznachit-vykup/"
+        },
+        {
+          "name": "Securelist: технический разбор VantaCore",
+          "url": "https://securelist.ru/tr/vantacore/117830/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          },
+          {
+            "id": "T1486",
+            "name": "Data Encrypted for Impact",
+            "url": "https://attack.mitre.org/techniques/T1486/"
+          },
+          {
+            "id": "T1490",
+            "name": "Inhibit System Recovery",
+            "url": "https://attack.mitre.org/techniques/T1490/"
+          }
+        ],
+        "logs": "Ловить группу нужно до шифрования.\n- Периметр: обращения к старым уязвимостям Microsoft Exchange, к Check Point и Palo Alto GlobalProtect — их называют среди точек входа.\n- EDR: остановка антивируса, загрузка незнакомого драйвера (Sysmon 6).\n- Sysmon 1, 4688: удаление теневых копий и заданий резервного копирования.\n- Security 1102: очистка журнала.",
+        "ioc_url": "https://securelist.ru/tr/vantacore/117830/"
+      }
+    },
+    {
+      "title": "Basware: взлом сервиса электронных счетов ударил по его клиентам в Европе",
+      "body": "Финская Basware обрабатывает счета поставщиков для крупных компаний. По данным BeyondMachines, посторонние получили доступ 18 декабря, а заметили их 21 декабря. С тех пор о последствиях по одному сообщают клиенты.\n\n28 декабря производитель упаковки Huhtamaki подтвердил, что раскрыты данные его поставщиков, включая номера банковских счетов, и временно остановил платежи через Basware. Ramirent пишет, что её данных затронуто очень мало. Сколько всего клиентов пострадало и как вошли атакующие, неизвестно.\n\nСледующий шаг мошенников легко угадать: письмо от «поставщика» с настоящим номером заказа и новыми реквизитами. Поэтому Ramirent советует перепроверить по надёжному каналу все просьбы сменить реквизиты, полученные с 18 декабря. Например, позвонить по номеру из договора, а не из письма.",
+      "primary_url": "https://www.huhtamaki.com/en/highlights/recent/cybersecurity-incident-at-service-provider-basware-related-supplier-payments-temporarily-paused/",
+      "sources": [
+        {
+          "name": "Huhtamaki: заявление от 28 декабря",
+          "url": "https://www.huhtamaki.com/en/highlights/recent/cybersecurity-incident-at-service-provider-basware-related-supplier-payments-temporarily-paused/"
+        },
+        {
+          "name": "Ramirent: заявление и советы партнёрам",
+          "url": "https://www.ramirent.com/stories/security-incident-at-our-service-provider-basware/"
+        },
+        {
+          "name": "BeyondMachines: хронология",
+          "url": "https://beyondmachines.net/event_details/attackers-reportedly-breach-basware-systems-exposing-customer-accounting-data-u-s-h-6-9"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [],
+        "logs": "Это подготовка к BEC — мошенничеству с деловой перепиской.\n- Почтовый шлюз: письма про смену реквизитов с похожих или недавно созданных доменов, Reply-To не совпадает с From.\n- Почта (Exchange, Microsoft 365): новые правила пересылки у бухгалтеров.\n- Предупредите бухгалтерию: просьба сменить счёт — повод позвонить, а не платить.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Госсервисы трёх стран: утечка в Южной Корее, шифровальщик в Индонезии, режим ЧС в Вайоминге",
+      "body": "**Южная Корея.** Минюст сообщил, что с миграционных сайтов могли утечь около 398 тысяч записей об иностранцах: заявления на визы, K-ETA, вид на жительство. Портал Hi Korea взломали 14 декабря и ещё раз 19-го. Цифра предварительная.\n\n**Индонезия.** Шифровальщик нашли на старых серверах службы, которая выдаёт удостоверения личности. Чтобы остановить его, 25 декабря доступ закрыли по всей стране. К 16:00 29 декабря работали 489 из 514 отделений. Признаков утечки пока не видят.\n\n**Вайоминг, США.** После четырёх атак за декабрь губернатор объявил чрезвычайное положение и привлёк Национальную гвардию. Часть персональных данных похищена. Атака 25 декабря шла через уязвимости веб-серверов и, по словам главы ИТ-службы, с помощью ИИ.\n\nУрок Кореи: когда через пять дней входят снова, первую причину, скорее всего, не нашли или не закрыли.",
+      "primary_url": "https://www.koreaherald.com/article/10983400",
+      "sources": [
+        {
+          "name": "The Korea Herald",
+          "url": "https://www.koreaherald.com/article/10983400"
+        },
+        {
+          "name": "BreachNews: Индонезия",
+          "url": "https://breachnews.com/cyber-attacks/indonesia-civil-registry-ransomware-id-cards-birth-certificates/"
+        },
+        {
+          "name": "WyoFile: Вайоминг",
+          "url": "https://wyofile.com/wyoming-governor-readies-national-guard-under-cyberattack-state-of-emergency/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://wimg.heraldcorp.com/news/cms/2026/12/29/ams.V01.photo.HDN.P.20260609.P32026060916195352004585546_P1.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          },
+          {
+            "id": "T1486",
+            "name": "Data Encrypted for Impact",
+            "url": "https://attack.mitre.org/techniques/T1486/"
+          }
+        ],
+        "logs": "- WAF и веб-серверы: перебор номеров заявлений или записей с одного адреса, много ответов 200 на похожие запросы.\n- Базы данных: веб-приложение читает намного больше записей, чем обычно.\n- Старые серверы: проверьте, стоит ли на них EDR и идут ли с них журналы. Индонезийский шифровальщик нашли именно там.\n- После инцидента поставьте отдельное оповещение на повтор того же следа.",
+        "ioc_url": ""
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "title": "PaperCut NG/MF: вышло исправление для семи уязвимостей, часть уже использовали в атаках",
+      "body": "29 декабря PaperCut выпустила версии 26.0.8 и 25.0.15 и раскрыла семь CVE. Две критические: выполнение кода через десериализацию Java и повышение прав через имя пользователя с особыми символами Unicode. По данным компании, в целевых атаках на доступные из интернета серверы соединяли до четырёх уязвимостей. Какие именно, она не уточнила.\n\nОбновление не лечит уже взломанный сервер. Если нашли следы, PaperCut советует сохранить резервные копии, переустановить сервер с нуля и восстановить чистую копию, сделанную до подозрительной активности.",
+      "primary_url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/",
+      "sources": [
+        {
+          "name": "PaperCut: бюллетень от 29 декабря",
+          "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
+        },
+        {
+          "name": "BleepingComputer: список CVE",
+          "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "ids": [
+        {
+          "id": "CVE-2026-160619",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160619"
+        },
+        {
+          "id": "CVE-2026-160620",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160620"
+        },
+        {
+          "id": "CVE-2026-160621",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160621"
+        },
+        {
+          "id": "CVE-2026-160616",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160616"
+        },
+        {
+          "id": "CVE-2026-160617",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160617"
+        },
+        {
+          "id": "CVE-2026-150054",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150054"
+        },
+        {
+          "id": "CVE-2026-160618",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160618"
+        }
+      ],
+      "cvss": "9.2",
+      "exploited": true,
+      "patch": "Исправлено в 26.0.8 и 25.0.15. Для 24.x и старше исправления не будет, нужно переходить на 26.0.8. Для macOS и Linux вендор тоже советует 26.0.8. До обновления закройте доступ к серверу из интернета, в том числе через обратный прокси.",
+      "detect": "Проверьте и те серверы, которые уже обновили. В PaperCut: незнакомые или быстро удалённые учётки, новые права администратора, чужие действия сканирования. На диске: JAR-файлы в lib-ext (обычно там пусто), обрезанный или пропавший журнал сервера. В сети: исходящие соединения сервера печати к незнакомым адресам."
+    },
+    {
+      "title": "Citrix XenMobile Server: та же ошибка Apache Axis, через которую взломали облако Citrix",
+      "body": "CVE-2026-90436 — ошибка в Apache Axis 1.x, который больше не поддерживают. Без входа можно заставить сервер создать чужой объект, а в итоге выполнить код. Облако CEM Citrix исправила сама, а XenMobile Server на своих серверах компании обновляют сами.\n\nCitrix уже видела атаки на незащищённые XenMobile. Раньше через эту же ошибку атаковали Confluence Data Center и N-able N-central: старая библиотека прячется внутри многих продуктов.",
+      "primary_url": "https://forethreat.com/news/citrix-endpoint-management-cloud-breach-xenmobile-cve-2026-90436-dec-2026/",
+      "sources": [
+        {
+          "name": "ForeThreat",
+          "url": "https://forethreat.com/news/citrix-endpoint-management-cloud-breach-xenmobile-cve-2026-90436-dec-2026/"
+        },
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/"
+        },
+        {
+          "name": "Citrix: бюллетень CTX697472",
+          "url": "https://support.citrix.com/external/article/CTX697472/citrix-security-advisory-for-impact-of-c.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "ids": [
+        {
+          "id": "CVE-2026-90436",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-90436"
+        }
+      ],
+      "cvss": "9.8",
+      "exploited": true,
+      "patch": "XenMobile Server 10.15 Rolling Patch 15 Hotfix или 10.16 Rolling Patch 10 Hotfix и новее.",
+      "detect": "Готовых индикаторов в уведомлении об инциденте Citrix нет. Журнал веб-сервера XenMobile: SOAP-запросы с незнакомых адресов. EDR: процесс Java на сервере запускает оболочку или скачивает файлы. Сеть: новые исходящие соединения сервера. Потом проверьте незнакомые устройства и учётки в самой консоли."
+    },
+    {
+      "title": "CISA: атакуют GLPI, контроллеры CAREL и Nu.Validator, срок для ведомств США — 1 января",
+      "body": "29 декабря CISA добавила в каталог KEV четыре уязвимости:\n- **GLPI, плагин GenericObject** (CVE-2026-52728): пользователь с правом менять типы объектов выполняет PHP на сервере. По данным CISA, в атаках ошибку соединяют с другой и обходятся без входа.\n- **GLPI до 9.5.2** (CVE-2020-15175): можно удалить файл .htaccess и прочитать сессии и журналы. Исправление вышло ещё в 2020 году.\n- **CAREL boss** (CVE-2026-149358): предсказуемый пароль служебной учётки в системе управления холодильным и климатическим оборудованием.\n- **Nu.Validator** (CVE-2026-161211): выполнение кода без входа в сервисе проверки HTML.\n\nGLPI — система учёта техники и заявок: внутри список всего, что есть в компании.",
+      "primary_url": "https://forethreat.com/news/glpi-cve-2026-52728-cve-2020-15175-added-to-cisa-kev-dec-2026/",
+      "sources": [
+        {
+          "name": "ForeThreat: GLPI",
+          "url": "https://forethreat.com/news/glpi-cve-2026-52728-cve-2020-15175-added-to-cisa-kev-dec-2026/"
+        },
+        {
+          "name": "Windows Forum: все четыре уязвимости",
+          "url": "https://windowsforum.com/news/cisa-adds-four-actively-exploited-glpi-carel-boss-and-nu-validator-flaws-to-kev.459053/"
+        },
+        {
+          "name": "CISA: объявление",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://forethreat.com/media/2026/12/0b1e92acc5d5c3d7-glpi-kev-zd128-hero.jpg",
+      "ids": [
+        {
+          "id": "CVE-2026-52728",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52728"
+        },
+        {
+          "id": "CVE-2020-15175",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175"
+        },
+        {
+          "id": "CVE-2026-149358",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358"
+        },
+        {
+          "id": "CVE-2026-161211",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211"
+        }
+      ],
+      "cvss": "до 9.8",
+      "exploited": true,
+      "patch": "GenericObject 2.14.15, GLPI 9.5.2 и новее, CAREL boss Service Pack 1.15.0 (для boss mini ещё и отдельный hotfix), Nu.Validator 26.12.22.",
+      "detect": "GLPI: переименованные типы объектов и PHP-код в файлах локализации плагина; пропавший .htaccess в каталоге files и обращения к этому каталогу в журнале веб-сервера; сессия администратора с нового адреса. CAREL: входы служебной учётки в веб-интерфейс, изменения уставок и расписаний."
+    },
+    {
+      "title": "Laravel Livewire: выполнение кода без входа через обычную постраничную навигацию",
+      "body": "Livewire — популярная библиотека для сайтов на PHP-фреймворке Laravel. В версиях 4.3.2–4.4.13 любой, кто может открыть компонент со списком по страницам, способен выполнить свой код на сервере. Особых настроек для этого не нужно, рабочий режим сайта не спасает.\n\nРазработчики оценили ошибку как критическую, но номера CVE и балла CVSS пока нет — ищите её по идентификатору GHSA-cj62-77f8-5j8p. Данных об атаках пока нет. Обратите внимание: сканер, который сверяется только со списком CVE, такую уязвимость не покажет.",
+      "primary_url": "https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p",
+      "sources": [
+        {
+          "name": "Livewire: бюллетень на GitHub",
+          "url": "https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p"
+        },
+        {
+          "name": "ForeThreat",
+          "url": "https://forethreat.com/news/laravel-livewire-ghsa-cj62-77f8-5j8p-unauthenticated-rce-dec-2026/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "ids": [],
+      "cvss": "",
+      "exploited": false,
+      "patch": "Исправлено в 4.4.14, обходного решения нет. Ветка 3.x и версии 4.0.0–4.3.1 не затронуты. Если сайт могли атаковать, после обновления смените APP_KEY и пароли базы, почты и внешних сервисов.",
+      "detect": "Журнал веб-сервера: необычно длинные POST к адресам обновления Livewire и серии ответов 500. На сервере: новые PHP-файлы в каталоге сайта, процесс php-fpm запускает оболочку. В журнале Laravel: ошибки создания незнакомых классов."
+    }
+  ],
+  "tools": [
+    {
+      "title": "Готовое правило Elastic: учётка с привычным адресом вдруг вошла с нового",
+      "body": "Правило Potential Account Takeover — Logon from New Source IP смотрит на успешные входы Windows (4624), сетевые и по RDP. Оно срабатывает, если у учётки ровно два адреса: с одного не меньше 1000 входов, с другого — от одного до пяти, и вошла она хотя бы на два узла. Уровень средний, риск 47.\n\nЭто простая и понятная идея базовой линии: сначала узнать, что обычно, потом искать непохожее. Она же лежит в основе сегодняшнего разбора.\n\nОграничения: окно всего 15 минут, поэтому тысяча входов набирается только у очень активных учёток, обычно сервисных. Ложные срабатывания дают новый ноутбук, VPN и общие учётки на нескольких серверах. Порог Elastic советует подстроить под себя.",
+      "primary_url": "https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/windows/privilege_escalation_takeover_new_source_ip",
+      "sources": [
+        {
+          "name": "Elastic: описание правила",
+          "url": "https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/windows/privilege_escalation_takeover_new_source_ip"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Wireshark 5.0.1: 17 уязвимостей в самом анализаторе, обновите рабочую станцию",
+      "body": "27 декабря хендлер SANS ISC Дидье Стивенс напомнил о выходе Wireshark 5.0.1: в нём закрыто 17 уязвимостей и исправлено 8 ошибок. О новинках ветки 5.0 мы писали 7 декабря.\n\nПочему это важно аналитику: вы открываете файлы трафика с заражённых машин, то есть данные, которые мог подготовить атакующий. Инструмент защитника — тоже программа с ошибками. Чужие pcap лучше открывать в отдельной виртуальной машине, без прав администратора и на свежей версии.",
+      "primary_url": "https://isc.sans.edu/diary/Wireshark+501+Released/33656/",
+      "sources": [
+        {
+          "name": "SANS ISC",
+          "url": "https://isc.sans.edu/diary/Wireshark+501+Released/33656/"
+        },
+        {
+          "name": "Wireshark: список изменений",
+          "url": "https://www.wireshark.org/docs/relnotes/wireshark-5.0.1.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    }
+  ],
+  "deep_dive": {
+    "title": "Сервисная учётка вошла не с того сервера: как SOC замечает украденный служебный пароль",
+    "body": "Citrix просит клиентов заменить учётку, под которой её служба подключалась к Active Directory. Причина в том, что служебные пароли лежат в настройках программ, и вместе с программой их крадут.\n\n**Чем такая учётка отличается от человека.** Она предсказуема: одни и те же серверы, одно расписание, один способ входа. У неё нет отпуска и нового ноутбука. Поэтому любое отклонение заметнее, чем у сотрудника. Зато у неё часто нет MFA, пароль не меняли годами, а прав больше, чем нужно.\n\n**Как это выглядит в Windows.** Главное событие — 4624, успешный вход. Смотрите на Logon Type:\n- 5 — запуск службы, 4 — задание по расписанию: обычно норма;\n- 3 — вход по сети: норма, если адрес привычный;\n- 2 и 10 — вход с клавиатуры и по RDP: для сервисной учётки почти всегда тревога.\n\nРядом полезны 4625 (неудачный вход), 4648 (вход с явно указанным паролем) и 4769 (запрос билета Kerberos).\n\n**Что подозрительно**\n- новый адрес источника, особенно рабочая станция или пул VPN;\n- за минуты учётка обошла много серверов;\n- вход в час, когда её задания не работают.\n\n**Что делает L1.** Находит владельца учётки и спрашивает, переносили ли сервис. Смотрит в EDR, какой процесс на узле-источнике начал вход. Проверяет, что учётка делала потом: новые службы (7045), задания (4698), группы (4728). Если объяснения нет — эскалирует. Сам не блокирует: вместе с учёткой может остановиться рабочая система.\n\n**Ложные срабатывания.** Перенос сервиса, новый узел кластера, сканер уязвимостей, администратор, который вошёл под служебной учёткой «на минутку». Последнее — тоже нарушение, о нём стоит сообщить.\n\n**Как предотвратить.** Использовать gMSA (Windows сама меняет пароль), запретить интерактивный вход, разрешить вход только с нужных серверов.\n\nЗапрос сравнивает последние сутки с двумя предыдущими неделями и показывает новые сочетания «учётка — адрес — сервер». Префикс svc_ замените на свой.",
+    "tags": [
+      "Lateral Movement",
+      "Windows",
+      "Active Directory"
+    ],
+    "query": {
+      "lang": "KQL (Microsoft Sentinel)",
+      "code": "let Prefix = \"svc_\"; // как называются сервисные учётки у вас\nlet Known = SecurityEvent\n| where TimeGenerated between (ago(14d) .. ago(1d))\n| where EventID == 4624 and TargetUserName startswith Prefix\n| distinct TargetUserName, IpAddress, Computer;\nSecurityEvent\n| where TimeGenerated > ago(1d)\n| where EventID == 4624 and TargetUserName startswith Prefix\n// 3 - вход по сети, 10 - RDP\n| where LogonType in (3, 10) and IpAddress !in (\"-\", \"127.0.0.1\", \"::1\")\n| join kind=leftanti Known on TargetUserName, IpAddress, Computer\n| summarize Logons = count(), FirstSeen = min(TimeGenerated) by TargetUserName, IpAddress, Computer, LogonType\n| sort by FirstSeen desc"
+    },
+    "links": [
+      {
+        "name": "MITRE ATT&CK: Valid Accounts (T1078)",
+        "url": "https://attack.mitre.org/techniques/T1078/"
+      },
+      {
+        "name": "Microsoft Learn: событие 4624 и типы входа",
+        "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4624"
+      },
+      {
+        "name": "Microsoft: как отслеживать сервисные учётки и горизонтальное перемещение",
+        "url": "https://learn.microsoft.com/en-us/archive/blogs/jepayne/tracking-lateral-movement-part-one-special-groups-and-specific-service-accounts"
+      },
+      {
+        "name": "Elastic: вход с нового адреса",
+        "url": "https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/windows/privilege_escalation_takeover_new_source_ip"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": "Service Account",
+      "ru": "Сервисная учётная запись",
+      "definition": "Учётка, под которой работает программа, а не человек: резервное копирование, база данных, связь с каталогом. Пароль от неё хранится в настройках программы, меняется редко, а прав обычно много, поэтому атакующие охотятся именно за ней.",
+      "tags": [
+        "Идентификация",
+        "Windows"
+      ]
+    },
+    {
+      "term": "Insecure Deserialization",
+      "ru": "Небезопасная десериализация",
+      "definition": "Программа восстанавливает объект из присланных данных и не проверяет, что именно ей прислали, поэтому подставной объект может привести к выполнению кода. Сегодня такие ошибки — в PaperCut и в Apache Axis, через который взломали облако Citrix.",
+      "tags": [
+        "Уязвимости",
+        "Веб"
+      ]
+    },
+    {
+      "term": "FIM (File Integrity Monitoring)",
+      "ru": "Контроль целостности файлов",
+      "definition": "Система запоминает хеши важных файлов и сообщает, когда файл изменился или появился лишний. Так находят чужой PHP-файл в каталоге Nextcloud, даже если его имя похоже на настоящее.",
+      "tags": [
+        "Мониторинг",
+        "Серверы"
+      ]
+    }
+  ],
+  "career": [
+    {
+      "title": "Скан или атака: стажёр SANS ISC разобрал 51 запрос ToolShell — хороший образец отчёта для L1",
+      "body": "29 декабря SANS ISC опубликовал разбор стажёра Тревора Баумана. За 32 дня его ловушка записала 519 запросов к SharePoint, из них 51 — попытка использовать цепочку ToolShell. Выглядит как атака, но автор раскодировал по одному образцу каждого размера и увидел: они только проверяют, выполняется ли код, веб-шелл ни один не ставит. 42 запроса из 51 пришли от сервиса сканирования ONYPHE.\n\nЧему поучиться:\n- прежде чем эскалировать, посмотреть, что внутри запроса;\n- отделять проверку от взлома: веб-шелл или PowerShell от процесса w3wp.exe — это уже взлом;\n- честно писать ограничения: один датчик, часть образцов.\n\nПопробуйте написать такой же разбор по своей лабораторной: его можно показать на собеседовании.",
+      "primary_url": "https://isc.sans.edu/diary/Scan+or+Attack+51+ToolShell+Requests+Hit+My+Honeypot+Guest+Diary/33658/",
+      "sources": [
+        {
+          "name": "SANS ISC: гостевой дневник",
+          "url": "https://isc.sans.edu/diary/Scan+or+Attack+51+ToolShell+Requests+Hit+My+Honeypot+Guest+Diary/33658/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://isc.sans.edu/diaryimages/images/Trevor_Baumann_pic1.png"
+    }
+  ],
+  "quiz": {
+    "question": "30 декабря, 11:20. NDR показывает: компьютер бухгалтера каждые пять минут отправляет POST к PHP-файлу на Nextcloud другой российской компании. Репутация домена хорошая, прокси пропускает. Коллега предлагает закрыть как ложное срабатывание: «это же просто облако партнёра». Что вы ответите и что проверите?",
+    "answer": "Хорошая репутация домена не доказывает, что всё в порядке: сервер партнёра могли взломать и превратить в C2. Ровные интервалы похожи на beaconing, человек так файлы не загружает. Сначала смотрю в EDR или Sysmon 3, какой процесс открывает соединение: клиент Nextcloud и браузер — одно, незнакомый exe или rundll32.exe — совсем другое. Затем проверяю, работает ли компания с этим партнёром, когда соединения начались и что запускалось на компьютере перед первым из них. Ищу по прокси другие узлы, которые ходят на тот же адрес. Если процесс нештатный, эскалирую на L2, предлагаю изолировать компьютер и не выключать его, чтобы сохранить память. Партнёра предупреждаем через ответственных и не по почте: его сервер, возможно, взломан."
+  }
+}
