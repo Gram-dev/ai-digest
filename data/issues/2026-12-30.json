@@ -3,7 +3,7 @@
   "date": "2026-12-30",
   "generated_at": "2026-12-30T06:11:30+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Google сообщила, что на Рождество злоумышленник скопировал код двух моделей Gemini 4, а Вайоминг ввёл режим ЧС после кибератак, в которых власти видят помощь AI. Глав пяти крупнейших AI-компаний ждут в Конгрессе США 9 февраля, Moore Threads показала чипы и кластеры для моделей на триллионы параметров, а анонимный автор заявил, что с помощью AI доказал часть программы Ленглендса: проверка ещё идёт.",
   "opinions": [
     {
@@ -51,7 +51,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/image-1.width-1300.jpg",
+        "image_page": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+        "video": null
+      }
     },
     {
       "title": "Амодеи, Альтмана, Маска, Цукерберга и Пичаи ждут на слушаниях в Конгрессе 9 февраля",
@@ -72,7 +77,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Вайоминг ввёл режим ЧС после кибератак, в которых власти видят помощь AI",
@@ -93,7 +103,16 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://npr.brightspotcdn.com/dims4/default/b02d35d/2147483647/strip/true/crop/795x417+0+15/resize/1200x630!/quality/90/?url=https%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2Fa8%2F41%2Fe9c0018a4d26b35cb69c2f0e7e54%2Funtitled-design-2.jpg",
+        "image_page": "https://www.wyomingpublicmedia.org/politics-government/2026-12-28/gordon-declares-state-of-emergency-over-cyberattacks",
+        "video": {
+          "kind": "youtube",
+          "id": "T9wX2GTqjwo",
+          "url": "https://www.youtube.com/watch?v=T9wX2GTqjwo"
+        }
+      }
     },
     {
       "title": "Анонимный автор заявил, что доказал часть программы Ленглендса с помощью AI",
@@ -122,7 +141,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://opengraph.githubassets.com/4277c279858b8c9b65cd7fa18cdf0112975f7fe48bb01cdf83fefa263b114887/constantterm/gln",
+        "image_page": "https://github.com/constantterm/gln",
+        "video": null
+      }
     },
     {
       "title": "Moore Threads представила AI-чип S6000 и систему из 256 ускорителей",
@@ -147,7 +171,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://imgpai.thepaper.cn/newpai/image/media/1798512412181_31J7Tf_1798512412181.png",
+        "image_page": "https://www.thepaper.cn/newsDetail_forward_34806615",
+        "video": null
+      }
     },
     {
       "title": "Reuters: хватка Nvidia на рынке AI-чипов слабеет",
@@ -164,7 +193,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "AWS убрала скидки крупных клиентов с новых предложений по аренде AI-чипов",
@@ -185,7 +219,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://image.theregister.com/5318539.jpg?imageId=5318539&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683",
+        "image_page": "https://www.theregister.com/columnists/2026/12/29/aws-has-a-new-way-to-hike-prices-and-gpus-may-just-be-the-beginning/5318535",
+        "video": null
+      }
     },
     {
       "title": "Robbyant от Ant Group привлекла 6 млрд юаней на «мозг» для роботов",
@@ -206,7 +245,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Waymo первой получила право возить без водителя в Пенсильвании",
@@ -227,7 +271,15 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": {
+          "kind": "x",
+          "url": "https://x.com/Waymo/status/2137665269296406834"
+        }
+      }
     },
     {
       "title": "Anthropic признала, что скрытая проверка Claude Desktop была шире нужного, и удаляет данные",
@@ -248,7 +300,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://downloads.intercomcdn.com/i/o/lupk8zyo/792494/717b10d3ebd874823db64841659b/76f3062d78ebbb04863fb1de3ef9cca0.png",
+        "image_page": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+        "video": null
+      }
     },
     {
       "title": "AI из Оксфорда находит воспаление сосудов сердца на обычных КТ-снимках",
@@ -265,7 +322,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Южная Корея описала, как человекоподобным роботам работать рядом с людьми без ограждений",
@@ -278,7 +340,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Kakao начала закрытый тест AI-агента Hearts внутри KakaoTalk",
@@ -295,7 +362,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://img.biggo.com/LWWu9Zy2pciBoh85msDmR4aYuPuPWgjB8OHxaiPdJXY/fit/1200/0/sm/0/aHR0cHM6Ly9pbWcuYmdvLm9uZS9uZXdzLWltYWdlL2FpX2dlbmVyYXRlZC8yMDI2LTEyLzljOGU0ZmE2LTQyMDYtNGU5YS05NGUwLTJiY2NjZWQ2OTQ0Ml8xNzk4NTEzMjU2X2RlZmF1bHQud2VicA.jpg",
+        "image_page": "https://finance.biggo.com/news/9c8e4fa6-4206-4e9a-94e0-2bccced69442",
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -315,7 +387,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-21862-figure1.png"
+      "image_url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-21862-figure1.png",
+      "media": {
+        "image": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-21862-figure1.png",
+        "image_page": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+        "video": null
+      }
     },
     {
       "title": "Как в PyTorch ускорили обратный проход index_select на AMD до 119 раз",
@@ -333,7 +410,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://pytorch.org/wp-content/uploads/2026/12/figure_3_optimized_path_hd-1024x614.png"
+      "image_url": "https://pytorch.org/wp-content/uploads/2026/12/figure_3_optimized_path_hd-1024x614.png",
+      "media": {
+        "image": "https://pytorch.org/wp-content/uploads/2026/12/figure_3_optimized_path_hd-1024x614.png",
+        "image_page": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+        "video": null
+      }
     }
   ]
 }
