@@ -1,0 +1,339 @@
+{
+  "number": 30,
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T06:11:30+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "Google сообщила, что на Рождество злоумышленник скопировал код двух моделей Gemini 4, а Вайоминг ввёл режим ЧС после кибератак, в которых власти видят помощь AI. Глав пяти крупнейших AI-компаний ждут в Конгрессе США 9 февраля, Moore Threads показала чипы и кластеры для моделей на триллионы параметров, а анонимный автор заявил, что с помощью AI доказал часть программы Ленглендса: проверка ещё идёт.",
+  "opinions": [
+    {
+      "author": "Фрэнк Паллоне",
+      "context": "будущий председатель комитета Палаты представителей США по энергетике и торговле, о слушаниях с главами AI-компаний 9 февраля",
+      "quote": "Американцы хотят, чтобы Конгресс установил для AI правила дорожного движения.",
+      "url": "https://www.axios.com/2026/12/29/ai-anthropic-amodei-altman-musk-meta-hearing"
+    },
+    {
+      "author": "Чжан Цзяньчжун",
+      "context": "основатель и CEO Moore Threads, на конференции разработчиков MUSA 29 декабря",
+      "quote": "В эпоху AI независимость в вычислениях определяет, у кого инициатива в промышленности.",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34806615"
+    },
+    {
+      "author": "Даг О’Лафлин",
+      "context": "аналитик SemiAnalysis, в материале Reuters — о том, станет ли Nvidia вести себя на рынке мягче",
+      "quote": "Это всё равно что попросить Дженсена сменить имя на AMD.",
+      "url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/29/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist/"
+    },
+    {
+      "author": "Эктор Пастен",
+      "context": "математик, Папский католический университет Чили, в Scientific American — о значении заявленного доказательства части программы Ленглендса",
+      "quote": "Людям казалось, что до этого ещё очень далеко.",
+      "url": "https://www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai/"
+    }
+  ],
+  "news": [
+    {
+      "title": "Google: злоумышленник украл код моделей Gemini 4 Hydrogen и Gemini 4 Carbon",
+      "body": "29 декабря Google рассказала о взломе отдельной облачной тестовой среды, где размещались модели Gemini. 24 и 25 декабря неизвестный скопировал код Gemini 4 Hydrogen и Gemini 4 Carbon. По данным компании, он использовал уязвимость, связанную с учётными данными сотрудника.\n\nГлавное:\n- доступ закрыт, Google вместе с правоохранительными органами ищет атаковавшего;\n- признаков доступа к данным клиентов, пользователей и обучающим данным компания не нашла;\n- нет и признаков подмены моделей или участия сотрудников;\n- другие модели, включая ещё не выпущенные, по данным Google, не затронуты;\n- продукты работают в обычном режиме.\n\nЭксперты, с которыми говорило Reuters, называют это первой публично известной кражей кода у ведущей AI-компании. Несколькими днями раньше о взломе своих песочниц Vibe сообщила Mistral. Google обещает поделиться данными об угрозе с партнёрами.",
+      "primary_url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "sources": [
+        {
+          "name": "Google",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+        },
+        {
+          "name": "9to5Google",
+          "url": "https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/"
+        },
+        {
+          "name": "Reuters / Techmeme",
+          "url": "https://www.techmeme.com/261229/p15"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Амодеи, Альтмана, Маска, Цукерберга и Пичаи ждут на слушаниях в Конгрессе 9 февраля",
+      "body": "Комитет Палаты представителей США по энергетике и торговле проведёт 9 февраля слушания с руководителями пяти компаний, которые создают передовые модели. Об этом 29 декабря объявил демократ Фрэнк Паллоне, который возглавит комитет в новом составе Конгресса.\n\nВ списке свидетелей:\n- Дарио Амодеи (Anthropic);\n- Сэм Альтман (OpenAI);\n- Илон Маск;\n- Марк Цукерберг (Meta);\n- Сундар Пичаи (Google).\n\nПо данным Axios, конгрессмены намерены спросить о методах и планах разработки, защите и механизмах на случай сбоя, о влиянии AI на работников и потребителей. Отдельные темы — экспериментальные модели OpenAI и июльский взлом Hugging Face. Паллоне говорит, что Конгресс обязан установить для AI общие правила.",
+      "primary_url": "https://www.axios.com/2026/12/29/ai-anthropic-amodei-altman-musk-meta-hearing",
+      "sources": [
+        {
+          "name": "Axios",
+          "url": "https://www.axios.com/2026/12/29/ai-anthropic-amodei-altman-musk-meta-hearing"
+        },
+        {
+          "name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-29/musk-altman-pichai-and-amodei-to-sit-for-house-ai-hearing"
+        },
+        {
+          "name": "Time",
+          "url": "https://time.com/article/2026/12/29/democrats-set-blockbuster-hearing-with-musk-altman-amodei-zuckerberg-testifying/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Вайоминг ввёл режим ЧС после кибератак, в которых власти видят помощь AI",
+      "body": "28 декабря губернатор Вайоминга Марк Гордон объявил чрезвычайное положение из-за атак на серверы штата. Указ позволяет привлечь Национальную гвардию: ИТ-ведомству штата помогают пять гвардейцев и специалисты федерального агентства CISA.\n\nЧто известно:\n- в указе перечислены четыре инцидента: 8, 9, 20 и 25 декабря;\n- атаки 20 и 25 декабря, по словам ИТ-директора штата Джеффа Клайнса, шли с помощью AI — на это указывают их скорость и сложность;\n- атаковавшие пытались украсть машинные ключи шифрования, вымогательского ПО не было;\n- похищена часть личных данных жителей и госслужащих, объём выясняют.\n\nНесколько сайтов, включая сайт секретаря штата, отключены до проверки. Выплата зарплат и пенсий работает. По словам чиновников, это уже четвёртый штат, который ввёл режим ЧС после атак с помощью AI.",
+      "primary_url": "https://www.wyomingpublicmedia.org/politics-government/2026-12-28/gordon-declares-state-of-emergency-over-cyberattacks",
+      "sources": [
+        {
+          "name": "Wyoming Public Media",
+          "url": "https://www.wyomingpublicmedia.org/politics-government/2026-12-28/gordon-declares-state-of-emergency-over-cyberattacks"
+        },
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/"
+        },
+        {
+          "name": "The Washington Post",
+          "url": "https://www.washingtonpost.com/nation/2026/12/29/wyoming-declares-emergency-deploys-national-guard-over-cyber-attacks/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Анонимный автор заявил, что доказал часть программы Ленглендса с помощью AI",
+      "body": "29 декабря на GitHub появился репозиторий gln: 18 млн строк кода на Lean, языке для машинной проверки доказательств. Автор под ником constantterm заявляет, что доказал взаимность Ленглендса для GL(n) над числовыми полями и обобщение гипотезы Римана (grand Riemann hypothesis). Научной статьи нет, автор себя не назвал. Какие модели он использовал, тоже неизвестно: в комментарии к коду упомянут Claude.\n\nПроверку ведёт математик MIT Эндрю Сазерленд. К вечеру 29 декабря:\n- пройдено пять проверок из восьми;\n- одна ещё шла;\n- две не дали ответа, потому что файл слишком велик для инструмента;\n- ошибок не найдено.\n\nЭто ещё не признание результата. Проверки показывают, что доказательство верно для определений самого автора. Совпадают ли эти определения с настоящими гипотезами, должны отдельно оценить математики.",
+      "primary_url": "https://github.com/constantterm/gln",
+      "sources": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/constantterm/gln"
+        },
+        {
+          "name": "Проверка Сазерленда, MIT",
+          "url": "https://math.mit.edu/~drew/gln/"
+        },
+        {
+          "name": "Scientific American",
+          "url": "https://www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai/"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/someone-may-have-proved-part-of-the-grand-unified-theory-of-mathematics-with-ai/"
+        },
+        {
+          "name": "MLQ",
+          "url": "https://mlq.ai/news/anonymous-lean-upload-claims-langlands-proof-as-mit-checks-pass-5-of-8/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Moore Threads представила AI-чип S6000 и систему из 256 ускорителей",
+      "body": "29 декабря китайский разработчик GPU Moore Threads показал новое поколение продуктов на своей конференции MUSA. Все характеристики приводит сама компания, независимых тестов пока нет.\n\nГлавное:\n- S6000 втрое быстрее предыдущего S5000 в AI-вычислениях;\n- C256 объединяет 256 чипов и при обучении Kimi K3.1 Pro выдаёт 106% пропускной способности Nvidia GB300 NVL72, но у Nvidia в такой системе 72 чипа;\n- проект кластера на 100 тыс. ускорителей рассчитан на модели с 10 трлн параметров;\n- видеокарта S180 получила 96 ГБ памяти;\n- проект «Лушань» должен перенести в Китай всю цепочку, от проектирования чипа до кластера.\n\nВыручки новинки пока не приносят, идут переговоры с заказчиками. CEO Чжан Цзяньчжун оценил отставание Китая от США по AI-мощностям примерно в семь раз.\n\nСпрос на местные чипы растёт: по данным TrendForce, Tencent готовит с другим китайским разработчиком, Enflame, соглашение о поставках до конца 2028 года.",
+      "primary_url": "https://www.thepaper.cn/newsDetail_forward_34806615",
+      "sources": [
+        {
+          "name": "The Paper",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34806615"
+        },
+        {
+          "name": "TokenPost",
+          "url": "https://www.tokenpost.com/news/technology/83577"
+        },
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai"
+        },
+        {
+          "name": "TrendForce",
+          "url": "https://trendforce.com/news/2026/12/29/news-tencent-steps-up-enflame-ai-chip-purchases-eyes-supply-through-2028-as-nvidia-access-narrows"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Reuters: хватка Nvidia на рынке AI-чипов слабеет",
+      "body": "Reuters 29 декабря описало, как крупные клиенты Nvidia ищут замену её чипам. Сама компания говорит, что спрос выше предложения, и ждёт роста выручки на 75% в следующем финансовом году. Тогда она, вероятно, превысит $700 млрд.\n\nЧто меняется:\n- Google продаёт свои TPU за пределами собственных дата-центров; ожидается, что в 2027 году TSMC выпустит их примерно столько же, сколько чипов Nvidia;\n- Meta арендует большую часть мощностей на TPU, которые в 2027 году будут у Crux AI — совместного предприятия Google и Blackstone;\n- клиенты всё чаще рассматривают чипы AMD;\n- Microsoft разрабатывает свои чипы и не хочет зависеть от одного поставщика.\n\nНа компанию давят и история с Megaspeed, бывшим клиентом, которого в Сингапуре обвиняют в незаконной передаче чипов, и несколько недель падения акций.",
+      "primary_url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/29/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist/",
+      "sources": [
+        {
+          "name": "Reuters / BNN Bloomberg",
+          "url": "https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/29/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist/"
+        },
+        {
+          "name": "Reuters / Investing.com",
+          "url": "https://www.investing.com/news/stock-market-news/nvidias-grip-on-ai-market-loosens-as-huangs-troubles-persist-5106307"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "AWS убрала скидки крупных клиентов с новых предложений по аренде AI-чипов",
+      "body": "28 декабря AWS дополнила публичный список услуг, на которые не действуют индивидуальные скидки за объём. В него попали новые предложения Capacity Blocks (аренда AI-чипов на заданный срок) и Flexible Training Plans (планы для обучения моделей). Изменение заметил облачный экономист Кори Куинн и описал в колонке для The Register.\n\nГлавное:\n- правило касается предложений, запущенных с 1 декабря 2026 года, старых оно не затрагивает;\n- под него подпадают системы Nvidia Vera Rubin, которые AWS сдаёт с 1 декабря;\n- самая большая система на 72 чипа стоит $2082,96 в час, около $350 тыс. в неделю;\n- клиент, у которого была скидка 15%, заплатит примерно на $52,5 тыс. в неделю больше за каждую систему.\n\n15% — предположение Куинна: условия договоров AWS закрыты. Отдельного объявления или комментария компании в публикациях нет.",
+      "primary_url": "https://www.theregister.com/columnists/2026/12/29/aws-has-a-new-way-to-hike-prices-and-gpus-may-just-be-the-beginning/5318535",
+      "sources": [
+        {
+          "name": "The Register",
+          "url": "https://www.theregister.com/columnists/2026/12/29/aws-has-a-new-way-to-hike-prices-and-gpus-may-just-be-the-beginning/5318535"
+        },
+        {
+          "name": "The Next Web",
+          "url": "https://thenextweb.com/news/aws-discounts-new-ai-chip-bookings-capacity-blocks"
+        },
+        {
+          "name": "Цены AWS",
+          "url": "https://aws.amazon.com/ec2/capacityblocks/pricing/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Robbyant от Ant Group привлекла 6 млрд юаней на «мозг» для роботов",
+      "body": "29 декабря компания Robbyant, основанная при участии Ant Group, объявила о раунде серии A на 6 млрд юаней. СМИ оценивают его в $840–896 млн. Оценка самой компании в сообщениях не приводится.\n\nГлавное:\n- в раунде больше 20 инвесторов, среди них AI-фонд China Telecom, Shenzhen Capital Group, Legend Capital, Primavera Capital и Cathay Capital;\n- вложились также государственные фонды робототехники и сама Ant Group;\n- деньги пойдут на разработку моделей и коммерческие внедрения.\n\nRobbyant появилась в декабре 2024 года. Она делает универсальные модели, с которыми роботы распознают обстановку, планируют задачи и выполняют движения. С партнёрами компания пробует их на переноске грузов на заводах, сортировке кабелей и посылок.",
+      "primary_url": "https://technode.com/2026/12/29/ant-groups-robotics-startup-robbyant-raises-nearly-900-million-in-series-a-funding/",
+      "sources": [
+        {
+          "name": "TechNode",
+          "url": "https://technode.com/2026/12/29/ant-groups-robotics-startup-robbyant-raises-nearly-900-million-in-series-a-funding/"
+        },
+        {
+          "name": "Robotics & Automation News",
+          "url": "https://roboticsandautomationnews.com/2026/12/29/robbyant-raises-840-million-to-develop-embodied-ai-foundation-models/109490"
+        },
+        {
+          "name": "Unite.AI",
+          "url": "https://www.unite.ai/robbyant-raises-rmb-6b-series-a-to-advance-embodied-ai-models/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Waymo первой получила право возить без водителя в Пенсильвании",
+      "body": "28 декабря Waymo сообщила, что Министерство транспорта Пенсильвании разрешило ей ездить без человека в машине. Такой сертификат штат выдал впервые. В Филадельфии полностью автономные поездки начнутся в ближайшие недели, в Питтсбурге — в 2027 году.\n\nУсловия:\n- разрешение действует в части муниципалитетов округов Филадельфия, Делавэр, Монтгомери и Аллегейни;\n- на скоростные автомагистрали выезжать без водителя нельзя, для этого нужен новый сертификат;\n- власти городов надо предупреждать минимум за 10 дней;\n- для платных поездок нужно отдельное одобрение комиссии по коммунальным услугам штата, а в Филадельфии — ещё и парковочного управления.\n\nWaymo зарегистрировала в штате 75 машин. К концу 2026 года она работает в 15 городах США, в парке больше 7000 роботакси.",
+      "primary_url": "https://x.com/Waymo/status/2137665269296406834",
+      "sources": [
+        {
+          "name": "Waymo в X",
+          "url": "https://x.com/Waymo/status/2137665269296406834"
+        },
+        {
+          "name": "EVWire",
+          "url": "https://evwire.com/p/waymo-pennsylvania-driverless-approval-philadelphia-pittsburgh-2027"
+        },
+        {
+          "name": "WTAE",
+          "url": "https://www.wtae.com/article/waymo-driverless-vehicles-allegheny-county/74810001"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Anthropic признала, что скрытая проверка Claude Desktop была шире нужного, и удаляет данные",
+      "body": "Anthropic опубликовала официальное объяснение про модуль Umber Finch, о котором мы писали вчера. Тест против мошенничества шёл с 15 по 27 декабря и затронул меньше 10% пользователей тарифов Free, Pro, Max и Ultra. Компания признала, что код собирал больше, чем требовалось.\n\nЧто нового:\n- собранные данные удаляют, кроме тех, что обязаны хранить по закону;\n- среди данных были серийные номера железа, сведения о VPN и прокси, антивирусе и шифровании диска;\n- тест не касался тарифов Team и Enterprise, API и Claude Code в терминале;\n- такой же код был в приложениях для iOS и Android: там он отключён, удалят его в следующих обновлениях.\n\nПо словам компании, переписку, документы и вводимый текст модуль не читал. Из Claude Desktop его убирает версия 20.3155.2. Эдди Османи из Anthropic извинился за слишком широкий сбор данных и за то, что пользователей не предупредили.",
+      "primary_url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "sources": [
+        {
+          "name": "Anthropic",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+        },
+        {
+          "name": "Эдди Османи в X",
+          "url": "https://x.com/addyosmani/status/2137782466043654191"
+        },
+        {
+          "name": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "AI из Оксфорда находит воспаление сосудов сердца на обычных КТ-снимках",
+      "body": "Учёные Оксфордского университета научили AI определять воспаление коронарных артерий по обычной КТ без контраста, которую делают для подсчёта кальция. Дополнительное облучение и время на сканере не нужны. О работе 29 декабря рассказала The Guardian.\n\nГлавное:\n- использованы снимки больше 19 тыс. пациентов, за которыми наблюдали около семи лет;\n- за это время произошло 1727 серьёзных сердечно-сосудистых событий, 536 человек умерли от болезней сердца и сосудов;\n- больше половины серьёзных событий случилось у людей с небольшим количеством кальция или совсем без него;\n- показатель воспаления предсказывал риск независимо от кальция, а по точности был сопоставим с КТ с контрастом.\n\nВ работе участвовали 27 учреждений из Великобритании, Европы, США и Австралии, её поддержал Британский фонд сердца. Мы опираемся на сообщения СМИ: саму научную статью найти не удалось.",
+      "primary_url": "https://www.theguardian.com/society/2026/dec/29/new-ai-tool-spots-heart-inflammation-years-before-it-can-cause-heart-attack",
+      "sources": [
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/society/2026/dec/29/new-ai-tool-spots-heart-inflammation-years-before-it-can-cause-heart-attack"
+        },
+        {
+          "name": "Nacionale",
+          "url": "https://www.nacionale.com/en/articles/ai-tool-detects-heart-inflammation-before-heart-attack"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Южная Корея описала, как человекоподобным роботам работать рядом с людьми без ограждений",
+      "body": "29 декабря министерства промышленности и труда Южной Кореи выпустили руководство по безопасности человекоподобных роботов. Это первый в стране государственный стандарт для работы рядом с людьми без защитных ограждений. Он охватывает двуногих и колёсных роботов.\n\nЧто в документе:\n- требования к устойчивости, чтобы робот не упал на человека;\n- контроль расстояния до людей, пределы скорости и силы, защитная остановка;\n- правила для зарядки и аварийного отключения;\n- разделение ролей: производитель и установщик отвечают за безопасность робота, работодатель — за оценку рисков и обучение;\n- чек-лист для самопроверки.\n\nРуководство добровольное и действует до появления международных стандартов и подробных законов. Если риск столкновения или падения остаётся значительным, зону всё равно нужно ограждать или ограничивать в неё доступ. В январе для компаний проведут разъяснительные встречи.",
+      "primary_url": "https://en.sedaily.com/society/2026/12/29/korea-clears-humanoid-robots-to-work-beside-humans-if",
+      "sources": [
+        {
+          "name": "Seoul Economic Daily",
+          "url": "https://en.sedaily.com/society/2026/12/29/korea-clears-humanoid-robots-to-work-beside-humans-if"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Kakao начала закрытый тест AI-агента Hearts внутри KakaoTalk",
+      "body": "29 декабря Kakao открыла Hearts части пользователей, которые записались заранее. Полный запуск намечен на первую половину 2027 года. Отдельное приложение не нужно: агента вызывают свайпом двумя пальцами вниз в мессенджере KakaoTalk, которым в Южной Корее пользуются около 49,7 млн человек в месяц.\n\nHearts умеет:\n- отправлять сообщения и готовить ответы;\n- искать по старым перепискам и заносить дела в календарь;\n- дарить подарки, переводить деньги через Kakao Pay и делить общие расходы.\n\nПереводы и отправку сообщений пользователь подтверждает сам. Конкурент — агент Bird от Naver, запущенный 16 декабря. По данным WiseApp, за неделю с 21 по 27 декабря им воспользовались 900 628 человек, на 163,6% больше, чем неделей раньше. Рост во многом дала акция с баллами за приглашённых друзей.",
+      "primary_url": "https://finance.biggo.com/news/9c8e4fa6-4206-4e9a-94e0-2bccced69442",
+      "sources": [
+        {
+          "name": "BigGo Finance",
+          "url": "https://finance.biggo.com/news/9c8e4fa6-4206-4e9a-94e0-2bccced69442"
+        },
+        {
+          "name": "Unite.AI",
+          "url": "https://www.unite.ai/kakao-begins-closed-beta-for-hearts-ai-agent-in-kakaotalk/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ],
+  "guides": [
+    {
+      "title": "Как дать Claude Code в CI доступ к моделям без входа через браузер: инструкция AWS",
+      "body": "Агенты в CI или по тикету запускаются без человека, поэтому войти через браузер некому. 29 декабря AWS показала, как выдать каждому агенту собственную учётную запись и короткоживущий токен.\n\nКак это устроено:\n- агент зарегистрирован как OAuth-клиент и получает JWT через AgentCore Identity;\n- Claude Code отправляет запросы в AgentCore Gateway с этим токеном;\n- шлюз проверяет токен и вызывает Bedrock со своей ролью IAM, у самого агента прав на Bedrock нет;\n- чтобы отозвать доступ, достаточно отключить клиента, а уже выданный токен доживёт до своего срока.\n\nПонадобятся Python 3.10+, свежий boto3 и Docker с поддержкой linux/arm64. Авторы предупреждают: apiKeyHelper в Claude Code здесь даёт ошибку 401, нужен ANTHROPIC_AUTH_TOKEN. В долгих сессиях токен может истечь. После проверки запустите cleanup.py, чтобы не платить за оставшиеся ресурсы.",
+      "primary_url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+      "sources": [
+        {
+          "name": "AWS",
+          "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/"
+        },
+        {
+          "name": "Пример кода на GitHub",
+          "url": "https://github.com/awslabs/agentcore-samples/tree/main/01-features/02-host-your-agent/01-runtime/04-coding-agents/07-claude-code-with-gateway-inference-targets"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://d2908q01vomqb2.cloudfront.net/f1f836cb4ea6efb2a0b1b99f41ad8b103eff4b59/2026/12/24/ML-21862-figure1.png"
+    },
+    {
+      "title": "Как в PyTorch ускорили обратный проход index_select на AMD до 119 раз",
+      "body": "Инженеры Meta и AMD 29 декабря разобрали узкое место в обучении рекомендательных моделей на MI300X и MI350X. Когда много строк пишут градиент в одну и ту же ячейку, атомарные сложения ждут друг друга. В тесте на 7 млн индексов худший случай занимал около 168 мс против 3,2 мс без повторов.\n\nРешение — сначала отсортировать индексы, сложить повторы по частям и только потом записать результат.\n\nЧто это даёт:\n- до 100 раз быстрее на MI350X и до 119 раз на MI300X;\n- в среднем (геометрическом) 5,6 и 6,7 раза;\n- шаг обучения рабочих моделей Meta стал короче на 5–8%.\n\nКод менять не нужно, но путь включается не всегда: требуется от 1 млн индексов, размер строки 128 или 256 и формат fp16, bf16, fp32 или fp64. Для остальных вызовов всё останется по-старому. Приём с сортировкой пригодится и в своих ядрах, где много повторяющихся индексов.",
+      "primary_url": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+      "sources": [
+        {
+          "name": "PyTorch",
+          "url": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/"
+        },
+        {
+          "name": "Pull request на GitHub",
+          "url": "https://github.com/pytorch/pytorch/pull/200477"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://pytorch.org/wp-content/uploads/2026/12/figure_3_optimized_path_hd-1024x614.png"
+    }
+  ]
+}
