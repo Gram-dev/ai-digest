@@ -1,0 +1,326 @@
+{
+  "number": 31,
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T06:11:19+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "По данным NYT, инженеры SpaceX больше года тайно обучали Grok на ответах Claude, пока Anthropic не пожаловалась. Южная Корея вложит $3,5 млрд в компанию, которая создаст национальную фронтирную модель, Oracle берёт в долг до $15,7 млрд на AI-оборудование, а Пекин обвинил власти Тайваня в уступках США из-за закона об экспорте чипов.",
+  "opinions": [
+    {
+      "author": "Нейт Сильвер",
+      "context": "статистик и автор Silver Bulletin, о том, почему скандал вокруг главы AI в Meta — только начало; в 2027 году он ждёт массового недовольства",
+      "quote": "Мало кто за пределами пузыря хочет жить в мире, который обещают AI-лаборатории, даже если всё пойдёт как надо.",
+      "url": "https://www.natesilver.net/p/nobody-asked-for-this-ai-future"
+    },
+    {
+      "author": "Пэ Гён Хун",
+      "context": "вице-премьер и министр науки и ИКТ Южной Кореи, о том, зачем стране новая компания для разработки больших моделей",
+      "quote": "AI на 1 трлн параметров или меньше не может сравниться с фронтирным AI на 10 трлн параметров.",
+      "url": "https://news.sbs.co.kr/english/article.do?news_id=N1008916951"
+    },
+    {
+      "author": "Джеймс Лукассен, Бак Шлегерис и Робби Томпсон",
+      "context": "исследователи Redwood Research; по их оценке, с полным доступом к сетям американских лабораторий Китай догнал бы их примерно за 4 месяца",
+      "quote": "Мы считаем, что без защиты интеллектуальной собственности у американских разработчиков нет прочного отрыва в возможностях AI.",
+      "url": "https://blog.redwoodresearch.org/p/could-chinese-ip-theft-destroy-the"
+    }
+  ],
+  "news": [
+    {
+      "title": "NYT: SpaceX больше года тайно обучала Grok на ответах Claude",
+      "body": "Инженеры SpaceX больше года использовали модели Anthropic, чтобы улучшать Grok, сообщила 30 декабря The New York Times. Условия Anthropic запрещают обучать на Claude конкурирующие модели без разрешения. В ноябре компания пожаловалась, и доступ закрыли.\n\nГлавное:\n- в одном из проектов хотели собрать миллион примеров того, как Claude пошагово решает задачи по программированию, но остановились на 100 тысячах;\n- часть инженеров работала через личные аккаунты, а потом через сторонние сервисы;\n- команде, которая обучает Grok, доступ закрыт навсегда, а Anthropic, по словам источника, получила право проверять, как SpaceX использует её модели;\n- инженеры Tesla тоже лишились Claude, но через несколько дней доступ им вернули.\n\nПри этом компании — крупные партнёры: Anthropic арендует у SpaceX вычислительные мощности примерно за $3 млрд в месяц. SpaceX и Tesla не ответили на вопросы газеты, Anthropic отказалась от комментариев.",
+      "primary_url": "https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation",
+      "sources": [
+        {
+          "name": "The Next Web",
+          "url": "https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation"
+        },
+        {
+          "name": "The New York Times",
+          "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html"
+        },
+        {
+          "name": "Electrek",
+          "url": "https://electrek.co/2026/12/30/tesla-claude-access-spacex-grok-training/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://media.thenextweb.com/2026/10/grok-logo-smartphone-laptop-keyboard.jpg"
+    },
+    {
+      "title": "Южная Корея вложит $3,5 млрд в компанию, которая создаст фронтирную модель",
+      "body": "Правительство Южной Кореи 30 декабря одобрило создание государственно-частной компании для разработки собственной модели мирового уровня. Государство вложит 4,65 трлн вон, около $3,5 млрд. Запуск намечен на июль 2027 года.\n\nУсловия:\n- партнёра выберут на конкурсе, заявки принимают с 31 декабря по 30 марта 2027 года;\n- частным инвесторам достанется больше 70%, они должны внести не меньше 6,97 трлн вон до 2030 года, а консорциумы во главе со стартапами и малым бизнесом — не меньше 4,65 трлн;\n- участник должен доказать, что уже в 2027 году начнёт разработку модели минимум на 2 трлн параметров;\n- государство даст 2000 новейших ускорителей Nvidia Vera Rubin.\n\nВ 2027 году власти хотят догнать лучшие открытые модели. Долгосрочная цель, по данным SBS, — 10 трлн параметров. Чиновники признали, что действующей программы национальных моделей для этого мало.",
+      "primary_url": "https://www.koreajoongangdaily.com/business/korea-to-invest-35-billion-in-publicprivate-frontier-ai-company/13047653",
+      "sources": [
+        {
+          "name": "Korea JoongAng Daily",
+          "url": "https://www.koreajoongangdaily.com/business/korea-to-invest-35-billion-in-publicprivate-frontier-ai-company/13047653"
+        },
+        {
+          "name": "SBS News",
+          "url": "https://news.sbs.co.kr/english/article.do?news_id=N1008916951"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Oracle берёт в долг у поставщика до $15,7 млрд, по данным СМИ — на чипы OpenAI",
+      "body": "Oracle договорилась о кредите до $15,7 млрд, чтобы купить чипы Jalapeño, которые OpenAI разработала вместе с Broadcom. Об этом сообщила The Information, а 30 декабря подробности привёл CNBC. По этим данным, деньги даёт сама Broadcom, а Oracle может купить чипы и сдавать их OpenAI в аренду.\n\nЧто есть в отчётности:\n- Oracle раскрыла кредит от поставщика на $15,7 млрд под фиксированные 5,50% годовых;\n- брать деньги можно частями до 29 марта 2029 года, каждую часть возвращают за пять лет;\n- залог — само оборудование для дата-центров;\n- Broadcom сообщила о кредите клиенту на ту же сумму и с тем же сроком выборки;\n- на конец ноября Oracle ещё ничего не заняла.\n\nНи одна из компаний не назвала в отчёте другую сторону и чипы Jalapeño. Oracle отказалась от комментариев.",
+      "primary_url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+      "sources": [
+        {
+          "name": "Отчёт Oracle (SEC)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm"
+        },
+        {
+          "name": "Отчёт Broadcom (SEC)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm"
+        },
+        {
+          "name": "Ultrathink",
+          "url": "https://ultrathink.ai/news/oracle-broadcom-15-7-billion-jalapeno-loan-reported"
+        },
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html"
+        },
+        {
+          "name": "Quartz",
+          "url": "https://qz.com/oracle-broadcom-openai-chips-loan-financing-123026"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Reuters: Anthropic отбила попытки взлома, похожие на атаку на Google",
+      "body": "Anthropic обнаружила и остановила попытки проникнуть в её системы, сообщило 30 декабря Reuters со ссылкой на источник. По его словам, они похожи на атаку, при которой 24–25 декабря у Google украли код двух моделей Gemini 4.\n\nПо данным источника, признаков кражи нет: исходный код, данные клиентов и сотрудников, модели и их веса не пострадали.\n\nСтоит ли за обоими случаями один и тот же злоумышленник, Reuters подтвердить не смогло. Google раньше говорила, что знает о попытках украсть код моделей и у других AI-компаний, но не назвала их. OpenAI, Meta и SpaceX не ответили агентству сразу, ФБР отказалось от комментариев.",
+      "primary_url": "https://live.euronext.com/en/financial-news/exclusive-anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai",
+      "sources": [
+        {
+          "name": "Reuters / Euronext",
+          "url": "https://live.euronext.com/en/financial-news/exclusive-anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Пекин обвинил власти Тайваня в предательстве интересов острова из-за закона США об AI-чипах",
+      "body": "Канцелярия по делам Тайваня КНР 30 декабря раскритиковала правящую на острове Демократическую прогрессивную партию. Представитель ведомства Чжу Фэнлянь заявила, что партия угождает США в ущерб тайваньской промышленности, а новый американский закон неизбежно заденет цепочки поставок чипов.\n\nРечь о законопроекте, который ограничивает доступ Китая к передовым AI-чипам. Дональд Трамп обещал, что не подпишет его, но даст вступить в силу. Пекин грозит ответными мерами, если закон начнёт действовать.\n\nРаньше Трамп говорил, что закон может привести к «неизбежному» вторжению Китая на Тайвань. Тайбэй назвал его слова ошибочными и заявил, что главный сдерживающий фактор — тесное партнёрство с США.",
+      "primary_url": "https://ca.finance.yahoo.com/news/china-blames-taiwan-betraying-own-044411124.html",
+      "sources": [
+        {
+          "name": "Reuters / Yahoo Finance",
+          "url": "https://ca.finance.yahoo.com/news/china-blames-taiwan-betraying-own-044411124.html"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/china/china-blames-taiwan-betraying-its-own-interests-over-us-chip-bill-2026-12-30/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Anthropic ограничила нулевое хранение данных для Claude Opus 5.6",
+      "body": "Anthropic требует хранить данные запросов к Claude Opus 5.6 через API 30 дней. Режим нулевого хранения (zero data retention, ZDR) остаётся только у организаций, которые компания признает подходящими. Условия потребительских тарифов не изменились.\n\nО недовольстве части корпоративных клиентов пишут The Information и The Next Web.\n\nЕсли вы отправляете в Opus 5.6 чувствительные данные и рассчитывали на ZDR, проверьте, сохранилось ли это условие для вашей организации.",
+      "primary_url": "https://thenextweb.com/news/anthropic-opus-5-6-data-retention-business-customers",
+      "sources": [
+        {
+          "name": "The Next Web",
+          "url": "https://thenextweb.com/news/anthropic-opus-5-6-data-retention-business-customers"
+        },
+        {
+          "name": "The Information",
+          "url": "https://www.theinformation.com/articles/anthropics-new-data-policy-opus-model-sparks-backlash"
+        },
+        {
+          "name": "ExplainX",
+          "url": "https://explainx.ai/catch-up-on-ai/2026-12-30"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Alibaba выпустила Qwen-Image-3.5 для длинных цепочек правок картинок",
+      "body": "Команда Qwen из Alibaba 30 декабря представила Qwen-Image-3.5 — модель, которая создаёт и редактирует изображения. Компания заявляет, что картинку можно править больше 100 раз подряд без заметных искажений, но замеров по шагам не опубликовала.\n\nГлавное:\n- до 10 картинок-образцов в одном запросе;\n- прозрачный фон сразу на выходе, без отдельного удаления;\n- разрешение до 2048×2048;\n- цена: $0,012 за картинку 1K и $0,024 за 2K, плюс $0,008 за каждую входную;\n- 1481 балл в Arena за правку одного изображения — третье место вместе с другой моделью; в генерации по тексту — восьмое из 91.\n\nМодель доступна только через QwenCloud и Alibaba Cloud Model Studio, открытых весов нет.",
+      "primary_url": "https://qwen.ai/blog?id=qwen-image-3.5",
+      "sources": [
+        {
+          "name": "Qwen",
+          "url": "https://qwen.ai/blog?id=qwen-image-3.5"
+        },
+        {
+          "name": "MarkTechPost",
+          "url": "https://www.marktechpost.com/2026/12/30/alibaba-qwen-image-3-5-image-editing-model/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "SK hynix купит у ASML оборудование для выпуска чипов на 6,53 млрд евро",
+      "body": "SK hynix 30 декабря сообщила о покупке у нидерландской ASML установок литографии DUV за 6,53 млрд евро, около 9,3 трлн вон. Их будут поставлять частями с 2027 до конца 2028 года.\n\nОборудование пойдёт на новые заводы, в том числе в кластер в Йонъине и на фабрику M15X в Чхонджу. SK hynix объясняет ранний заказ тем, что хочет вовремя поставлять чипы памяти.\n\nВ марте компания уже заказала у ASML более сложные установки EUV на 11,95 трлн вон. Вместе два контракта превышают 21 трлн вон. По оценке собеседника Seoul Economic Daily в отрасли, новый заказ — это 80–100 машин, но точное число может отличаться.",
+      "primary_url": "https://en.sedaily.com/business/2026/12/30/sk-hynix-adds-93-trillion-won-in-duv-lithography-tools",
+      "sources": [
+        {
+          "name": "Seoul Economic Daily",
+          "url": "https://en.sedaily.com/business/2026/12/30/sk-hynix-adds-93-trillion-won-in-duv-lithography-tools"
+        },
+        {
+          "name": "Edaily",
+          "url": "https://en.edaily.co.kr/news/eda202612305556/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Акции двух китайских разработчиков чипов выросли больше чем вдвое на дебюте в Гонконге",
+      "body": "CVA Innovation и XTX Technology 30 декабря вышли на Гонконгскую биржу и вместе привлекли 973,1 млн гонконгских долларов, около $124 млн. Это последние размещения года, который, по данным Bloomberg, стал для IPO в Гонконге крупнейшим с 2010 года.\n\nГлавное:\n- CVA, разработчик чипов для машин и потребительской электроники, открылась на 107,8% выше цены размещения;\n- XTX проектирует чипы памяти, её акции на открытии прибавили 60,4%;\n- позже, по данным Bloomberg, рост составил 110% у CVA и 114% у XTX;\n- розничные заявки на CVA превысили предложение больше чем в 6300 раз.\n\nPRM Technology и производитель роботов Youibot отложили свои размещения из-за рыночных условий.",
+      "primary_url": "https://whtc.com/2026/12/29/chinese-chip-designers-cva-innovation-xtx-technology-surge-in-hong-kong-debuts/",
+      "sources": [
+        {
+          "name": "Reuters / WHTC",
+          "url": "https://whtc.com/2026/12/29/chinese-chip-designers-cva-innovation-xtx-technology-surge-in-hong-kong-debuts/"
+        },
+        {
+          "name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-30/chinese-chip-suppliers-pop-more-than-100-in-hong-kong-debuts"
+        },
+        {
+          "name": "Techmeme",
+          "url": "https://www.techmeme.com/261230/p30"
+        },
+        {
+          "name": "SCMP",
+          "url": "https://www.scmp.com/business/markets/article/3379745/mainland-chinese-chip-firms-cva-and-xtx-surge-debut-hong-kong-wraps-ipo-calendar"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Epoch AI: на Nvidia приходится 63% проданной мощности AI-чипов, на Google — 25%",
+      "body": "Исследователи Epoch AI 30 декабря обновили оценку рынка AI-чипов. Во втором квартале 2026 года Nvidia обеспечила 63% проданной или поставленной вычислительной мощности, Google со своими TPU — 25%.\n\nОстальные:\n- Amazon — 5%;\n- AMD — 4%;\n- Huawei — 3%;\n- Cambricon — меньше 1%.\n\nEpoch AI считает не штуки, а мощность: каждый чип переводят в эквивалент Nvidia H100. Данные берут из отчётности, заявлений компаний, оценок аналитиков и публикаций СМИ. Чипы Microsoft Maia, Meta MTIA и небольших производителей в расчёт не входят, поэтому доли остальных немного завышены.",
+      "primary_url": "https://epoch.ai/graphs/ai-chip-market-share-by-designer",
+      "sources": [
+        {
+          "name": "Epoch AI",
+          "url": "https://epoch.ai/graphs/ai-chip-market-share-by-designer"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://epoch.ai/assets/images/datahub/thumbnails/ai-chip-sales-thumbnail.png"
+    },
+    {
+      "title": "Суд в США не стал возвращать на работу сотрудников Meta, которые винят в увольнении AI",
+      "body": "Федеральный судья Уильям Оррик отказал в предварительном запрете группе бывших сотрудников Meta. Они утверждают, что при майском сокращении компания использовала AI и это сильнее ударило по людям с инвалидностью и тем, кто брал защищённый законом отпуск. Meta отрицает, что применяла AI.\n\nПо мнению судьи, истцы «далеки» от того, чтобы показать вероятную победу в споре. Материалы дела говорят лишь о том, что AI мог упоминаться в оценках работы, но не о том, что система выбирала людей на увольнение.\n\nНа этом дело Doe 1 v. Meta Platforms не закончено: отказ касается только срочных мер. Судья также отметил, что добиться нужного истцам решения можно в арбитраже.",
+      "primary_url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.474171/gov.uscourts.cand.474171.53.0_1.pdf",
+      "sources": [
+        {
+          "name": "Решение суда (PDF)",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.474171/gov.uscourts.cand.474171.53.0_1.pdf"
+        },
+        {
+          "name": "The Volokh Conspiracy / Reason",
+          "url": "https://reason.com/volokh/2026/12/30/no-preliminary-injunction-in-case-alleging-that-meta-used-ai-to-dismiss-employees-in-discriminatory-ways/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Глава AI в Meta извинился за слова о «глупых» людях на закрытой встрече",
+      "body": "The New York Times опубликовала фрагменты 45-минутной записи, на которой Александр Ван говорит с основателями стартапов на летней встрече фонда Greenoaks. Глава AI в Meta сказал, что люди «такие глупые», употребил оскорбительное слово и заявил, что AI будет строить бизнес лучше человека, а AI-компании скоро возьмут под контроль мировую экономику.\n\nВан извинился в X: по его словам, это было «совершенно глупо и неправильно». Извинение касается выражений, а не прогнозов. Он добавил, что его попросили обсудить провокационные сценарии.\n\nОснователь Greenoaks Нил Мехта подтвердил, что сам подталкивал собеседника к таким ответам. В фонде говорят, что беседа была не для печати, а записали её незаконно.",
+      "primary_url": "https://x.com/alexandr_wang/status/2138041488231879045",
+      "sources": [
+        {
+          "name": "Александр Ван в X",
+          "url": "https://x.com/alexandr_wang/status/2138041488231879045"
+        },
+        {
+          "name": "The Next Web",
+          "url": "https://thenextweb.com/news/alexandr-wang-meta-apology-leaked-audio-humans-so-stupid"
+        },
+        {
+          "name": "The New York Times",
+          "url": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "FT: OpenAI Foundation выделила гранты на $1 млрд на три месяца раньше срока",
+      "body": "OpenAI Foundation, некоммерческая организация, связанная с OpenAI, в декабре выполнила обещание выделить $1 млрд, сообщила Financial Times 30 декабря. Гранты получат больше 200 организаций. Цель достигнута на три месяца раньше срока, намеченного на март.\n\nПока это в основном обязательства: выплачена примерно треть суммы. Больше $100 млн предназначено для исследований болезни Альцгеймера с помощью AI. Активы фонда AI Weekly оценивает в $167 млрд.",
+      "primary_url": "https://www.ft.com/content/9501090c-d801-4741-a4af-e69341dad080",
+      "sources": [
+        {
+          "name": "Financial Times",
+          "url": "https://www.ft.com/content/9501090c-d801-4741-a4af-e69341dad080"
+        },
+        {
+          "name": "AI Weekly",
+          "url": "https://aiweekly.co/alerts/openai-foundation-hits-1b-grant-commitment-to-200-groups-three-months-ahead-of"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    }
+  ],
+  "guides": [
+    {
+      "title": "Проверьте MCP-серверы UI-TARS от ByteDance: в NPM всё ещё лежит уязвимая версия",
+      "body": "Если вы ставили из NPM MCP-серверы открытого AI-агента UI-TARS, проверьте версии. У них уязвимость CVE-2026-81735 с максимальной оценкой 10 из 10: в HTTP-режиме сервер слушает все сетевые интерфейсы и выполняет команды без входа. SecurityWeek 30 декабря сообщил, что VulnCheck уже отметил её как используемую в атаках.\n\nЧто проверить:\n- пакеты mcp-http-server 1.2.4, @agent-infra/mcp-server-commands 1.2.29 и @agent-infra/mcp-server-filesystem 1.2.29;\n- не открыт ли порт сервера за пределы localhost;\n- не ждёте ли вы обновления: исправление есть на GitHub, но в NPM его не выложили, а репозиторий с 9 ноября в архиве.\n\nПривязки к localhost мало: Pluto Security показала атаку через DNS rebinding и на исправленный компьютер. Надёжнее отказаться от этих пакетов или закрыть их аутентификацией.",
+      "primary_url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
+      "sources": [
+        {
+          "name": "SecurityWeek",
+          "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/"
+        },
+        {
+          "name": "Pluto Security",
+          "url": "https://pluto.security/blog/cvss-10-in-bytedance/"
+        },
+        {
+          "name": "VulnCheck",
+          "url": "https://console.vulncheck.com/cve/CVE-2026-81735"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://www.securityweek.com/wp-content/uploads/2026/10/php-exploit-code.webp"
+    },
+    {
+      "title": "Trapman: ловушка, в которой AI-агенты взломщиков бродят по несуществующей сети",
+      "body": "Trapman — бесплатная ловушка для AI-агентов, которые атакуют сети. Она изображает корпоративную сеть из 48 384 серверов на 24 площадках: агент находит поддомены, пароли и хранилища, но настоящей системы за ними нет.\n\nКак устроено:\n- нужен только Node 20 или новее, других зависимостей нет;\n- внутри нет языковой модели, наружу ловушка ничего не отправляет;\n- программа пишет журнал запросов, отличает AI-агентов от скриптов и сканеров и оценивает, сколько токенов потратил гость.\n\nАвтор дважды запускал против неё инструмент ARTEX: по его словам, тот изучил 4700 поддельных серверов и ни разу не заподозрил ловушку. Независимой проверки нет. Trapman понимает только веб-запросы и английский, а сильный агент может её распознать, поэтому это дополнение к защите, а не замена. Лицензию перед установкой проверьте в репозитории.",
+      "primary_url": "https://github.com/colombo-77/trapman",
+      "sources": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/colombo-77/trapman"
+        },
+        {
+          "name": "Hacker News",
+          "url": "https://news.ycombinator.com/item?id=51102137"
+        },
+        {
+          "name": "The Outpost",
+          "url": "https://theoutpost.ai/news-story/trapman-a-free-honeypot-that-strands-ai-hackers-in-a-fake-company-is-on-github-38613/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ]
+}
