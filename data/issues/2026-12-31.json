@@ -3,7 +3,7 @@
   "date": "2026-12-31",
   "generated_at": "2026-12-31T06:11:19+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "По данным NYT, инженеры SpaceX больше года тайно обучали Grok на ответах Claude, пока Anthropic не пожаловалась. Южная Корея вложит $3,5 млрд в компанию, которая создаст национальную фронтирную модель, Oracle берёт в долг до $15,7 млрд на AI-оборудование, а Пекин обвинил власти Тайваня в уступках США из-за закона об экспорте чипов.",
   "opinions": [
     {
@@ -46,7 +46,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://media.thenextweb.com/2026/10/grok-logo-smartphone-laptop-keyboard.jpg"
+      "image_url": "https://media.thenextweb.com/2026/10/grok-logo-smartphone-laptop-keyboard.jpg",
+      "media": {
+        "image": "https://media.thenextweb.com/2026/10/grok-logo-smartphone-laptop-keyboard.jpg",
+        "image_page": "https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation",
+        "video": null
+      }
     },
     {
       "title": "Южная Корея вложит $3,5 млрд в компанию, которая создаст фронтирную модель",
@@ -63,7 +68,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Oracle берёт в долг у поставщика до $15,7 млрд, по данным СМИ — на чипы OpenAI",
@@ -92,7 +102,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Reuters: Anthropic отбила попытки взлома, похожие на атаку на Google",
@@ -109,7 +124,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Пекин обвинил власти Тайваня в предательстве интересов острова из-за закона США об AI-чипах",
@@ -126,7 +146,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Anthropic ограничила нулевое хранение данных для Claude Opus 5.6",
@@ -147,7 +172,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Alibaba выпустила Qwen-Image-3.5 для длинных цепочек правок картинок",
@@ -164,7 +194,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "SK hynix купит у ASML оборудование для выпуска чипов на 6,53 млрд евро",
@@ -181,7 +216,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://wimg.sedaily.com/news/cms/2026/12/30/news-p.v1.20251227.a2c21289f2604c3a9bea728d31cb6b08_P2.jpg",
+        "image_page": "https://en.sedaily.com/business/2026/12/30/sk-hynix-adds-93-trillion-won-in-duv-lithography-tools",
+        "video": null
+      }
     },
     {
       "title": "Акции двух китайских разработчиков чипов выросли больше чем вдвое на дебюте в Гонконге",
@@ -206,7 +246,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Epoch AI: на Nvidia приходится 63% проданной мощности AI-чипов, на Google — 25%",
@@ -220,7 +265,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://epoch.ai/assets/images/datahub/thumbnails/ai-chip-sales-thumbnail.png"
+      "image_url": "https://epoch.ai/assets/images/datahub/thumbnails/ai-chip-sales-thumbnail.png",
+      "media": {
+        "image": "https://epoch.ai/assets/images/datahub/thumbnails/ai-chip-sales-thumbnail.png",
+        "image_page": "https://epoch.ai/graphs/ai-chip-market-share-by-designer",
+        "video": null
+      }
     },
     {
       "title": "Суд в США не стал возвращать на работу сотрудников Meta, которые винят в увольнении AI",
@@ -237,7 +287,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Глава AI в Meta извинился за слова о «глупых» людях на закрытой встрече",
@@ -258,7 +313,15 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": {
+          "kind": "x",
+          "url": "https://x.com/alexandr_wang/status/2138041488231879045"
+        }
+      }
     },
     {
       "title": "FT: OpenAI Foundation выделила гранты на $1 млрд на три месяца раньше срока",
@@ -275,7 +338,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -299,7 +367,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://www.securityweek.com/wp-content/uploads/2026/10/php-exploit-code.webp"
+      "image_url": "https://www.securityweek.com/wp-content/uploads/2026/10/php-exploit-code.webp",
+      "media": {
+        "image": "https://www.securityweek.com/wp-content/uploads/2026/10/php-exploit-code.webp",
+        "image_page": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
+        "video": null
+      }
     },
     {
       "title": "Trapman: ловушка, в которой AI-агенты взломщиков бродят по несуществующей сети",
@@ -320,7 +393,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://repository-images.githubusercontent.com/1515697284/34155312-20af-481f-8d07-46d66aea11bd",
+        "image_page": "https://github.com/colombo-77/trapman",
+        "video": null
+      }
     }
   ]
 }
