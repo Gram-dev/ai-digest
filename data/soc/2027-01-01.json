@@ -1,0 +1,457 @@
+{
+  "number": 32,
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T06:16:40+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "31 декабря Литва сообщила сразу о двух взломах: с адреса в Эстонии открыли около 5550 кабинетов соцфонда, а затем посторонние попали на платформу госуслуг. ZeroTier просит клиентов пересоздать виртуальные сети, Positive Technologies проверяет заявление хакеров об утечке, а CISA внесла в каталог KEV уязвимость HaloPSA.",
+  "incidents": [
+    {
+      "title": "Литва: в 5550 кабинетов соцфонда вошли с эстонского адреса, в тот же день взломали портал госуслуг",
+      "body": "31 декабря литовский соцфонд Sodra сообщил, что 29–30 декабря посторонние входили в кабинеты жителей по личным кодам с IP-адреса в Эстонии. Они открыли около 5550 стартовых страниц и получили около 1450 подробных сводок, где могут быть имена, взносы и доходы. Откуда взялись коды, фонд не объяснил. 30 декабря атаку заметили и входы остановили.\n\nВ тот же день агентство VSSA подтвердило взлом платформы «Электронные ворота власти», через которую жители получают госуслуги. Могли утечь имена, телефоны, почта и личные коды. По предварительной оценке, атакующие активно применяли ИИ-инструменты. Связь между случаями не подтверждена.\n\nВ США губернатор Вирджинии 31 декабря ввела режим ЧС из-за кибератак: в Рождество пострадали системы соцслужбы штата.",
+      "primary_url": "https://madeinvilnius.lt/naujienos/lietuvos-naujienos/programisiai-isilauze-i-sodros-sistema-nutekinti-gyventoju-duomenys/",
+      "sources": [
+        {
+          "name": "MadeinVilnius: сообщение Sodra",
+          "url": "https://madeinvilnius.lt/naujienos/lietuvos-naujienos/programisiai-isilauze-i-sodros-sistema-nutekinti-gyventoju-duomenys/"
+        },
+        {
+          "name": "JP.lt: взлом портала госуслуг",
+          "url": "https://jp.lt/isilauzta-i-elektroninius-valdzios-vartus-galejo-buti-pasiekti-gyventoju-duomenys/"
+        },
+        {
+          "name": "GSCentre: что известно о Sodra",
+          "url": "https://www.gscentre.eu/post/flashpoint-lithuania-sodra-cyberattack-2026-12-31"
+        },
+        {
+          "name": "Virginia Mercury: режим ЧС в Вирджинии",
+          "url": "https://virginiamercury.com/2026/12/31/spanberger-cites-cyberattacks-at-2-more-state-agencies-declares-emergency-over-escalating-digital-threats-in-virginia/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1078",
+            "name": "Valid Accounts",
+            "url": "https://attack.mitre.org/techniques/T1078/"
+          }
+        ],
+        "logs": "Каждый такой вход по отдельности выглядит законным, выдаёт их количество. Подробнее в разборе дня.\n- Журнал входов портала: один IP успешно открывает десятки разных кабинетов за несколько минут.\n- Веб-журнал: у всех сессий один User-Agent и один маршрут, паузы между запросами одинаковые.\n- Аудит приложения: резко выросло число сформированных выписок и сводок.\n- GeoIP: вход в местный сервис из другой страны. Сам по себе признак слабый, вместе с остальными полезный.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Positive Technologies проверяет заявление хакеров об утечке, речь может идти о портале техподдержки",
+      "body": "Вечером 31 декабря группа Silent Crow (в России признана экстремистской) заявила, что получила базы с нескольких ресурсов Positive Technologies. Той же ночью компания ответила, что разбирается, какие данные могли попасть к посторонним.\n\nПо её словам, речь, вероятно, идёт об отдельном сервисном портале: через него клиенты обращаются в техподдержку и узнают об обновлениях. Данных для доступа к системам заказчиков там, как утверждает компания, нет. Взлом пока не подтверждён, объём и возраст данных неизвестны.\n\nДля SOC заказчиков это повод вспомнить, что они отправляли в поддержку. По обращениям бывает видно, какие версии стоят и что в сети не работает. Есть ли такие тексты в этой утечке, неизвестно.",
+      "primary_url": "https://secpost.ru/hakery-ekstremisty-zayavili-ob-utechke-iz-positive-technologies",
+      "sources": [
+        {
+          "name": "SecPost: заявление и ответ компании",
+          "url": "https://secpost.ru/hakery-ekstremisty-zayavili-ob-utechke-iz-positive-technologies"
+        },
+        {
+          "name": "ТАСС: комментарий пресс-службы",
+          "url": "https://tass.ru/ekonomika/28470411"
+        },
+        {
+          "name": "CyberSIXT: что подтверждено, а что нет",
+          "url": "https://cybersixt.com/originals/positive-technologies-silent-crow-claim"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [],
+        "logs": "Способ взлома неизвестен, если он вообще был. Что может сделать клиент любого вендора в такой ситуации:\n- Архив заявок: найти приложенные журналы, схемы сети и конфигурации. Если там были пароли или ключи, сменить их.\n- Почтовый шлюз: письма «от техподдержки» с вложением, ссылкой на обновление или просьбой прислать дамп.\n- Консоли средств защиты: входы с новых адресов, новые администраторы, отключённые правила.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "ZeroTier: взломали систему управления виртуальными сетями, клиентов просят создать сети заново",
+      "body": "ZeroTier объединяет компьютеры из разных мест в одну виртуальную сеть. Компания сообщила, что с 18 по 22 декабря в её системах были посторонние. Вошли они, предположительно, через неизвестную раньше уязвимость в старой платформе Legacy Central.\n\nЦелью были внутренние сети, базы, часть платёжных данных и, возможно, репозитории кода. Хуже всего, что атакующие могли добраться до ключей размещённых у ZeroTier контроллеров. С таким ключом можно менять настройки чужой сети и добавлять в неё свои устройства. Доказательств этому компания не нашла, но и исключить не может.\n\nПоэтому совет жёсткий: создать сети заново, перенести устройства, сбросить и снова подключить MFA. Собственных контроллеров клиентов и самой программы ZeroTier One взлом, по данным компании, не коснулся.",
+      "primary_url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html"
+        },
+        {
+          "name": "ZeroTier: сообщение на странице статуса",
+          "url": "https://status.zerotier.com/posts/details/PEAUZTB"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiKwIBLoVFPJQfW-Txeu4HEKZ0ieC2oBKZ0VlVUgDAtxZPtKfxiKN8KKqzTnp4snEHaKuxqkRpGvI7LupC99XHoTUagF8y0UaRpwwkqPccxIxEukWY4jWYjX9Gfde6gnIftp6kzVhmkqV8Vr3mqxj53sxUr_xtsVZWohBVyfva0gpbMfVzZgGUR9YelNEWZ/s1600/zero.jpg",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1190",
+            "name": "Exploit Public-Facing Application",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          }
+        ],
+        "logs": "Сначала выясните, есть ли ZeroTier в компании: его часто ставят сами разработчики и администраторы.\n- EDR и инвентаризация: где работает служба ZeroTier One.\n- Файрвол: трафик UDP на порт 9993 с узлов, где его не ждали.\n- Консоль ZeroTier: участники, администраторы и маршруты, появившиеся с 18 декабря.\n- Windows 4624: входы по RDP и SMB с адресов виртуальной сети, особенно от незнакомых устройств.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Wasp: семь организаций из списка новой группы вымогателей подтвердили вторжения",
+      "body": "Сайт группы Wasp появился 27 декабря с 16 названиями, к 30 декабря записей стало 24. Семь организаций признали, что к ним проникли, но саму Wasp никто не называет. Как атакующие вошли, тоже не рассказал никто.\n\nСовет по компенсациям работникам Манитобы (Канада) 31 декабря подтвердил, что атакующие распространили личные данные. Лозанна сообщила о краже личных данных: сайт города отключён, и на 30 декабря жители не могли забрать велосипеды из хранилищ Vélobox. Производитель инверторов Fronius говорит об ограниченной атаке шифровальщика, данные клиентов, по его анализу, не задеты.\n\nЕсть и удачный пример: в округе Уошо (США) чужих заметили 24 декабря и остановили за два часа. Большинству из первых 16 организаций Wasp дала срок до 10 января.",
+      "primary_url": "https://cybersixt.com/originals/wasp-ransomware-confirmed-victims",
+      "sources": [
+        {
+          "name": "CyberSIXT: семь подтверждений",
+          "url": "https://cybersixt.com/originals/wasp-ransomware-confirmed-victims"
+        },
+        {
+          "name": "ChrisD.ca: заявление WCB Manitoba",
+          "url": "https://www.chrisd.ca/2026/12/31/workers-compensation-board-manitoba-wcb-cyberattack/"
+        },
+        {
+          "name": "Linformatique.org: Лозанна подтвердила кражу данных",
+          "url": "https://linformatique.org/lausanne-confirme-vol-donnees-personnelles-cyberattaque-wasp"
+        },
+        {
+          "name": "Now.Solar: заявление Fronius",
+          "url": "https://now.solar/2026/12/31/fronius-confirms-limited-ransomware-attack-and-extortion-attempt-pv-magazine-global/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1486",
+            "name": "Data Encrypted for Impact",
+            "url": "https://attack.mitre.org/techniques/T1486/"
+          },
+          {
+            "id": "T1657",
+            "name": "Financial Theft",
+            "url": "https://attack.mitre.org/techniques/T1657/"
+          }
+        ],
+        "logs": "Приёмы Wasp не описаны, поэтому это общие признаки последних часов перед шифрованием.\n- Windows 4624 и 4672: администратор входит ночью или в праздник с необычного узла.\n- Sysmon 1 или 4688: удаление теневых копий и остановка служб резервного копирования.\n- Файрвол и прокси: сервер отдаёт наружу гигабайты, хотя раньше так не делал.\n- Windows 1102: журнал безопасности очищен.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "Zoho: двух сотрудников обманули и через рабочую учётку скопировали данные клиентов",
+      "body": "30 декабря Zoho подтвердила утечку. Двух сотрудников в США обманом заставили отдать логины и пароли, и с одной из этих учёток скопировали записи о клиентах. Когда это началось и сколько компаний затронуто, Zoho не говорит.\n\nУтечь могли имена, должности, почта, телефоны, сведения о подписках, счетах, платежах и договорах, история общения с продажами и поддержкой. Паролей, номеров карт и файлов самих клиентов, по словам компании, среди данных нет.\n\nПаролей нет, но опасность есть. Кто знает номер счёта, сумму и имя менеджера, тот пришлёт убедительное письмо «у нас сменились реквизиты». Zoho просит не платить по новым реквизитам из писем и сначала проверить их.",
+      "primary_url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html"
+        },
+        {
+          "name": "BreachNews",
+          "url": "https://breachnews.com/breaches/zoho-social-engineering-customer-data-breach/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://i0.wp.com/breachnews.com/wp-content/uploads/2026/12/zoho-social-engineering-customer-data-breach-20261231.webp?fit=1672%2C941&ssl=1",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1078",
+            "name": "Valid Accounts",
+            "url": "https://attack.mitre.org/techniques/T1078/"
+          },
+          {
+            "id": "T1213.004",
+            "name": "Customer Relationship Management Software",
+            "url": "https://attack.mitre.org/techniques/T1213/004/"
+          }
+        ],
+        "logs": "- Журнал CRM: один сотрудник открывает или выгружает намного больше карточек клиентов, чем обычно.\n- Журнал входов (IdP): новое устройство или новый способ MFA незадолго до выгрузки.\n- Почтовый шлюз у клиентов Zoho: письма о смене реквизитов, похожий, но чужой домен, другой адрес в Reply-To.\n- Обращения сотрудников: звонок или чат «из поддержки» с просьбой подтвердить вход.",
+        "ioc_url": ""
+      }
+    },
+    {
+      "title": "RPG Stealer: «обновление Chrome» для macOS с настоящей подписью разработчика крадёт пароли и ключи",
+      "body": "Jamf Threat Labs описала вредонос для Mac. Жертву уговаривают вставить команду в Терминал, это приём ClickFix. Загрузчик выглядит как обновление Chrome и подписан настоящим сертификатом разработчика. Теперь Apple этот сертификат отозвала.\n\nКоманда скачивает файл через curl, а curl не ставит метку «файл из интернета». Поэтому Gatekeeper, встроенная проверка macOS, такой файл не проверяет.\n\nДальше ставится агент. Он собирает пароли из браузеров, связку ключей, криптокошельки, ключи SSH и облаков, доступы к ИИ-помощникам для кода. Ещё он открывает атакующему скрытый браузер и командную строку. Полный доступ к диску выпрашивает поддельным окном «Google Chrome needs a security update».",
+      "primary_url": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/",
+      "sources": [
+        {
+          "name": "Jamf Threat Labs: разбор",
+          "url": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://media.jamf.com/images/news/2026/rpg-stealer-signed-macos-stealer.webp?h=400&q=80&w=700",
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1204.004",
+            "name": "Malicious Copy and Paste",
+            "url": "https://attack.mitre.org/techniques/T1204/004/"
+          },
+          {
+            "id": "T1553.002",
+            "name": "Code Signing",
+            "url": "https://attack.mitre.org/techniques/T1553/002/"
+          },
+          {
+            "id": "T1543.001",
+            "name": "Launch Agent",
+            "url": "https://attack.mitre.org/techniques/T1543/001/"
+          },
+          {
+            "id": "T1555.003",
+            "name": "Credentials from Web Browsers",
+            "url": "https://attack.mitre.org/techniques/T1555/003/"
+          }
+        ],
+        "logs": "- EDR на Mac: Терминал запускает curl, и через секунды стартует только что скачанный файл.\n- Автозапуск: новый LaunchAgent с именем в стиле com.apple, который создала не Apple.\n- Доступы macOS (TCC): неизвестная программа получила полный доступ к диску.\n- Прокси: соединения с рабочего Mac напрямую на IP-адрес и нестандартный порт.\n- Хеш одного из компонентов на каждом компьютере свой, поэтому ищите по идентификатору подписи.",
+        "ioc_url": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/"
+      }
+    },
+    {
+      "title": "Россия, итоги года: SecPost насчитал больше 60 публичных атак, чаще всего на провайдеров и госсектор",
+      "body": "31 декабря SecPost подвёл итоги своего реестра кибератак. За 2026 год в него попало больше 60 случаев, о которых стало известно публично. На телеком- и хостинг-провайдеров пришлось 24,6%, на госведомства 23%, на ИТ-компании и розницу по 9,8%. Понять, кто атаковал, удалось в 22 случаях. К концу года чаще били через поставщиков: взломал провайдера, задел его клиентов.\n\nЧто при этом видно изнутри SOC, показывает «Спикател». В IV квартале инцидентов с подбором паролей стало на 14,6% больше, чем в третьем, входов с непривычных адресов — на 8,7%. Вредоносные программы обнаруживали больше чем вдвое чаще: рост на 113%.\n\nОбе подборки неполные: в реестре только публичные случаи, а «Спикател» — это данные одного центра мониторинга.",
+      "primary_url": "https://secpost.ru/reestr-kiberatak-secpost-sobral-bolee-60-inczidentov-v-2026-godu",
+      "sources": [
+        {
+          "name": "SecPost: реестр кибератак за 2026 год",
+          "url": "https://secpost.ru/reestr-kiberatak-secpost-sobral-bolee-60-inczidentov-v-2026-godu"
+        },
+        {
+          "name": "SecPost: данные центра мониторинга «Спикател»",
+          "url": "https://secpost.ru/v-iv-kvartale-2026-goda-chislo-inczidentov-s-podborom-parolej-vyroslo-na-146"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true,
+      "soc": {
+        "techniques": [
+          {
+            "id": "T1110",
+            "name": "Brute Force",
+            "url": "https://attack.mitre.org/techniques/T1110/"
+          }
+        ],
+        "logs": "Подбор паролей первая линия разбирает постоянно. Что смотреть:\n- Windows 4625: много отказов подряд. Код 0xC000006A означает неверный пароль, 0xC0000064 — такой учётки нет.\n- Windows 4624 сразу после серии 4625 с того же адреса: пароль подошёл, эскалируйте.\n- Windows 4740: учётка заблокирована после нескольких ошибок.\n- VPN и почта: успешный вход с адреса, с которого пользователь раньше не заходил.",
+        "ioc_url": ""
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "title": "HaloPSA: уязвимость получила номер и попала в KEV, а ИИ-агент щупал тот же API ещё 3 декабря",
+      "body": "О взломах серверов HaloPSA мы писали 29 декабря. Теперь у цепочки Halo2Shell есть номер, CVE-2026-160777, и 31 декабря CISA внесла её в каталог эксплуатируемых уязвимостей. Без входа в систему атакующий становится администратором и может выполнять команды на сервере Windows.\n\nПоявилась и предыстория. Компания Lupovis описала, как 3 декабря, за 24 дня до публикации, ИИ-агент Numa перебирал API HaloPSA и создавал анонимные заявки с пометкой «разрешённая проверка». Самой уязвимостью он не воспользовался, и признаков, что знал о ней, нет.",
+      "primary_url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+      "sources": [
+        {
+          "name": "The Hacker News: Numa и HaloPSA",
+          "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html"
+        },
+        {
+          "name": "WindowsForum: KEV, версии и признаки взлома",
+          "url": "https://windowsforum.com/news/cisa-flags-actively-exploited-halopsa-authentication-bypass-cve-2026-160777-patch-self-hosted-servers.459345/"
+        },
+        {
+          "name": "Журнал изменений каталога KEV за 31 декабря",
+          "url": "https://github.com/dgwhited/kev/releases/tag/kev-update-2026-12-31-213547"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhuD3MVJO-cMq-uV8_djw_oiQ4tDCUYyXvPVYKi4ovuF9o2pd9rEcrk3qE8bhkb3qOoHKo1YUQTlkZ4MvlXenyMecfi2H-gJopGk6kX489lYLy3AhXKjHRi0J0HT2rNk3fQEPV2aM-zpAC2y356VeKaRjciFBtqastqs6qpe-XZ6QydO2sHfu7vxwVxxXGu/s1600/halo-tickets.jpg",
+      "ids": [
+        {
+          "id": "CVE-2026-160777",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777"
+        }
+      ],
+      "cvss": "9.3",
+      "exploited": true,
+      "patch": "Стабильная ветка — 2.250.115, бета — 2.264.9. Они же закрывают соседнюю ошибку CVE-2026-160778. Облачные серверы Halo исправила 28 декабря. Обновление не удаляет администраторов и ключи API, которые атакующий успел создать.",
+      "detect": "Журналы IIS: User-Agent со словом Halo2Shell. В HaloPSA: незнакомые приложения API, необъяснимая смена паролей, с 1 декабря — заявки со словами numa или authorized assessment. На сервере: w3wp.exe запускает wkhtmltoimage.exe, а тот cmd.exe или PowerShell. Пустой результат ещё не значит, что взлома не было: тело запросов IIS по умолчанию не пишет."
+    },
+    {
+      "title": "QEMU: из виртуальной машины можно выбраться на сервер, после патча нужен полный перезапуск ВМ",
+      "body": "Ошибка CVE-2026-137688 живёт в QEMU с версии 5.1.0 (2020 год), в сетевом компоненте vhost-net. Тот, у кого есть root внутри виртуальной машины, может выполнить код на самом сервере, где рядом работают чужие машины. Опаснее всего это для хостингов и облаков. Об атаках не сообщалось.\n\nВ этой истории две ловушки. Первые исправления Proxmox оказались неполными, нужна сборка 11.1.3-7. И уже запущенные машины продолжают работать на старом коде: перезагрузка внутри гостевой системы не помогает, машину надо полностью остановить и запустить или перенести на обновлённый узел.",
+      "primary_url": "https://wz-it.com/en/blog/qemu-vm-escape-cve-2026-137688-vhost-net-proxmox-patch-status/",
+      "sources": [
+        {
+          "name": "WZ-IT: версии и проверка",
+          "url": "https://wz-it.com/en/blog/qemu-vm-escape-cve-2026-137688-vhost-net-proxmox-patch-status/"
+        },
+        {
+          "name": "SystemAdministration.net: статус по дистрибутивам",
+          "url": "https://systemadministration.net/cve-2026-137688-qemu-distro-tracking-proxmox-fix/"
+        },
+        {
+          "name": "Cloud Security Alliance: сводка за 31 декабря",
+          "url": "https://labs.cloudsecurityalliance.org/research/ciso-daily-briefing-20261231/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://wz-it.com/og-images/blog-clean/qemu-vm-escape-cve-2026-137688-vhost-net-proxmox-patch-status-en.jpg",
+      "ids": [
+        {
+          "id": "CVE-2026-137688",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137688"
+        }
+      ],
+      "cvss": "8.2",
+      "exploited": false,
+      "patch": "Proxmox VE 9: pve-qemu-kvm 11.1.3-7. Для Proxmox VE 8 исправления нет, поддержка закончилась в августе. На 24 декабря не было готовых пакетов и для Debian и RHEL, проверьте свой дистрибутив.",
+      "detect": "На сервере виртуализации (auditd, EDR): процесс QEMU запускает оболочку или другие программы, пишет файлы вне своих каталогов. В системном журнале: падения процессов QEMU без причины. Проверьте, что журналы гипервизоров вообще попадают в SIEM."
+    },
+    {
+      "title": "Apache Syncope: через демо-стенд с открытым паролем администратора взломали сам Apache",
+      "body": "Фонд Apache держал в интернете демонстрацию Syncope, программы для управления учётными записями. Пароль администратора давали всем, чтобы попробовать. В поставке был коннектор, через который администратор может выполнять команды на сервере. Этим и воспользовались.\n\nВторжение обнаружили 8 декабря. Посторонний добрался до части внутренних систем, резервных копий и сохранённых в них паролей. Исходный код и релизы проектов, по мнению фонда, не затронуты. Ошибка получила номер CVE-2026-149407.\n\nУрок простой: тестовый стенд должен жить отдельно от рабочей сети, а его взлом надо считать вопросом времени.",
+      "primary_url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+      "sources": [
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html"
+        },
+        {
+          "name": "Apache: уведомление об инциденте",
+          "url": "https://infra.apache.org/blog/security-notice-2026.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgbc4NoscVtF67lvndXEJp3Zn7msKO-1d3Kw4KZPxcLa5iVbPjt1i4lFkZ89HKeail8PkKIEMYonqyH-sluAxTffhs1iCg7saUQr4upebdF-6liJKjXY_MlJb1uCSbvgMUph0FS6op6sXeNpKCUMXQC1EKxNIyJvSiLb3tsmiEIGCQBmc9PyosE7OAZCP4/s1600/apache-hacked.jpg",
+      "ids": [
+        {
+          "id": "CVE-2026-149407",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149407"
+        }
+      ],
+      "cvss": "7.2",
+      "exploited": true,
+      "patch": "Syncope 4.1.5 или 4.2.0. Для веток 3.0 и 4.0 отдельных исправлений не будет. После обновления проверьте каталог коннекторов: файл командного коннектора ConnId нужно удалить вручную и перезапустить Syncope Core.",
+      "detect": "Sysmon для Linux или auditd: Java-процесс Syncope запускает sh, bash, curl. Журнал Syncope: созданы или изменены коннекторы, администратор вошёл с незнакомого адреса. Сеть: демо-сервер сам открывает соединения к внутренним системам и хранилищу копий."
+    }
+  ],
+  "tools": [
+    {
+      "title": "Готовое правило Elastic: в Entra ID странно зарегистрировали новое устройство",
+      "body": "После истории с ZeroTier полезно спросить: заметим ли мы чужое устройство у себя? Для Entra ID у Elastic есть правило Unusual Cloud Device Registration. Оно ищет три события подряд за пять минут: добавлено устройство, к нему привязан пользователь, назначен владелец. Ещё одно условие — User-Agent, похожий на автоматические инструменты вроде ROADtools.\n\nУровень средний, риск 47. Правило проверяет журнал аудита каждые 15 минут.\n\nЛожные срабатывания дают MDM и Autopilot: они регистрируют компьютеры почти так же. Поэтому L1 сначала сверяет имя устройства, версию Windows и заявки ИТ-отдела. Если устройство чужое, одной смены пароля мало: его удаляют, затем отзывают сессии.",
+      "primary_url": "https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/integrations/azure/persistence_entra_id_suspicious_cloud_device_registration",
+      "sources": [
+        {
+          "name": "Elastic: описание правила",
+          "url": "https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/integrations/azure/persistence_entra_id_suspicious_cloud_device_registration"
+        },
+        {
+          "name": "Huntress: порядок действий при чужом устройстве",
+          "url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Sigma Correlations: правило, которое умеет считать",
+      "body": "Обычное правило Sigma смотрит на одно событие. Correlations добавляют счёт и порядок: event_count считает события, value_count — разные значения поля, temporal ищет несколько правил, сработавших рядом по времени.\n\nПример из документации: пользователь за 15 минут просмотрел состав четырёх и более групп администраторов. Одно такое событие ни о чём не говорит, четыре похожи на разведку BloodHound.\n\nПеревести такие правила можно в запросы Splunk, Elasticsearch, OpenSearch, Grafana Loki и SQL, но не каждый бэкенд умеет все типы. Для тренировки поставьте sigma-cli: команда sigma check найдёт ошибки, sigma convert покажет готовый запрос. Правило из сегодняшнего разбора проверено именно так.",
+      "primary_url": "https://sigmahq.io/docs/meta/correlations.html",
+      "sources": [
+        {
+          "name": "SigmaHQ: документация по Correlations",
+          "url": "https://sigmahq.io/docs/meta/correlations.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    }
+  ],
+  "deep_dive": {
+    "title": "Один адрес, тысячи кабинетов: как SOC замечает массовый вход в чужие аккаунты",
+    "body": "В Литве посторонние открыли около 5550 кабинетов соцфонда. По описанию фонда, они не взламывали каждый кабинет, а входили по личным кодам.\n\n**Что это.** Атакующий ведёт себя как обычный пользователь, только тысячи раз подряд. Данные для входа берут из старых утечек. Бывает и так, что сайту хватает номера, который легко узнать. Каждый вход выглядит законным, подозрительно лишь их число.\n\n**Чем это отличается от password spraying.** Там почти всё — отказы. Здесь входы успешны, и правило, которое считает только ошибки, промолчит.\n\n**Как это выглядит в логах**\n- Журнал приложения: один src_ip, много разных user, результат success.\n- Веб-журнал: все сессии идут одним маршрутом — вход, главная, выгрузка справки. Люди так не ходят.\n- Ритм: ровные паузы, один User-Agent, работа всю ночь.\n- Объём: резко выросло число выписок.\n\n**Что делает L1.** Смотрит, кому принадлежит адрес: хостингу, VPN, оператору связи или офису. Собирает список учёток и что в них открывали. Передаёт L2 время начала, число кабинетов и предложение заблокировать адрес и завершить сессии.\n\n**Ложные срабатывания.** За одним адресом могут сидеть абоненты мобильного оператора, вуз или офис. Если адрес одинаковый вообще у всех, приложение, скорее всего, записывает IP балансировщика. Тогда нужен заголовок X-Forwarded-For.\n\n**Чего правило не увидит.** Атаку с тысяч адресов по одному входу. Для неё считают по User-Agent, сети (ASN) и отпечатку TLS.\n\n**Как предотвратить.** MFA, лимиты на входы и выгрузки, никаких номеров документов вместо пароля.\n\nПравило ниже срабатывает, когда один адрес за 10 минут вошёл в 20 разных кабинетов. Имена полей и порог подставьте свои.",
+    "tags": [
+      "Initial Access",
+      "Веб",
+      "Sigma"
+    ],
+    "query": {
+      "lang": "Sigma",
+      "code": "title: Успешный вход в личный кабинет\nname: portal_login_ok\nstatus: experimental\nlogsource:\n    category: application\n    product: portal\ndetection:\n    selection:\n        action: login\n        result: success\n    condition: selection\n---\ntitle: Один адрес вошёл во много кабинетов\nstatus: experimental\ncorrelation:\n    type: value_count\n    rules:\n        - portal_login_ok\n    group-by:\n        - src_ip\n    timespan: 10m\n    condition:\n        field: user\n        gte: 20\nlevel: high"
+    },
+    "links": [
+      {
+        "name": "SigmaHQ: правила корреляции",
+        "url": "https://sigmahq.io/docs/meta/correlations.html"
+      },
+      {
+        "name": "OWASP: защита от ботов и автоматизации",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Bot_Management_and_Anti-Automation_Cheat_Sheet.html"
+      },
+      {
+        "name": "OWASP: что приложение должно писать в журнал",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+      },
+      {
+        "name": "MITRE ATT&CK: Valid Accounts (T1078)",
+        "url": "https://attack.mitre.org/techniques/T1078/"
+      }
+    ]
+  },
+  "terms": [
+    {
+      "term": "Correlation Rule",
+      "ru": "Правило корреляции",
+      "definition": "Правило SIEM, которое связывает несколько событий: считает их, сравнивает адреса и время. Один вход в кабинет — норма, двадцать разных кабинетов с одного адреса за десять минут — уже оповещение.",
+      "tags": [
+        "SIEM",
+        "Детект"
+      ]
+    },
+    {
+      "term": "VM Escape",
+      "ru": "Побег из виртуальной машины",
+      "definition": "Атакующий внутри виртуальной машины выполняет код на физическом сервере, где она запущена. Стена между соседними машинами исчезает, поэтому такие ошибки особенно опасны для хостингов и облаков.",
+      "tags": [
+        "Виртуализация",
+        "Privilege Escalation"
+      ]
+    },
+    {
+      "term": "BEC (Business Email Compromise)",
+      "ru": "Компрометация деловой переписки",
+      "definition": "Мошенник пишет от имени партнёра или руководителя и просит оплатить счёт по новым реквизитам. Вредоносных вложений часто нет, поэтому антивирус молчит, а помогает звонок по известному номеру.",
+      "tags": [
+        "Фишинг",
+        "Мошенничество"
+      ]
+    }
+  ],
+  "career": [
+    {
+      "title": "Приказ ФСТЭК № 220: с 1 марта владельцы КИИ обязаны измерять свою защищённость",
+      "body": "Тем, кто идёт в SOC банка, завода или энергокомпании, пригодится на собеседовании. С 1 марта 2027 года вступает в силу приказ ФСТЭК № 220, он дополняет приказ № 235 о значимых объектах критической инфраструктуры.\n\nДля таких объектов вводят два обязательных показателя. Кзи, показатель защищённости, считают не реже раза в полгода и отправляют во ФСТЭК. Узи, уровень зрелости, считают не реже раза в три года. Подрядчик с доступом к объекту должен рассчитать Узи до того, как этот доступ получит.\n\nПо данным CISOCLUB, в методике расчёта Кзи мониторинг с реагированием весит 0,30. То есть работа SOC напрямую влияет на оценку, которую увидит регулятор.",
+      "primary_url": "https://cisoclub.ru/prikaz-fstek-235",
+      "sources": [
+        {
+          "name": "CISOCLUB: приказ № 235 и изменения 2027 года",
+          "url": "https://cisoclub.ru/prikaz-fstek-235"
+        },
+        {
+          "name": "Синто: как готовиться к приказу № 220",
+          "url": "https://sinto.ru/blog/podgotovka-znachimykh-obektov-kii-fstek-2027"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    }
+  ],
+  "quiz": {
+    "question": "Утро 1 января, вы на смене. ZeroTier сообщил, что с 18 по 22 декабря его системы были взломаны. В вашей компании этим сервисом, кажется, пользуются разработчики, но точно никто не знает. С чего начнёте?",
+    "answer": "Сначала выясняю, касается ли это нас: ищу службу ZeroTier One в EDR и инвентаризации, а в журналах файрвола трафик UDP на порт 9993. Если сервис есть, узнаю у владельца, чей контроллер: свой или размещённый у ZeroTier, ведь риск именно у второго. Затем сверяю список участников сети с нашими устройствами и ищу изменения с 18 декабря: новые узлы, администраторы, маршруты. По незнакомым адресам этой сети проверяю входы на серверы (4624, RDP, SMB, SSH). О результате сообщаю L2, даже если чужих не нашёл: пересоздать сети и заново настроить MFA вендор просит всех. В тикет записываю, что проверил, за какой период и чего проверить не смог."
+  }
+}
