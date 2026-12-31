@@ -1,0 +1,319 @@
+{
+  "number": 32,
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T06:12:04+07:00",
+  "model": "Claude, задача по расписанию",
+  "media_checked": false,
+  "lead": "OpenAI признала, что приложение ChatGPT с июня отправляло код пользователей на её серверы даже при отключённой аналитике. США назвали алгоритмы шифрования, которые нужно менять первыми из-за открытий AI-лабораторий, Nvidia закончила год падением на 28%, а с 1 января несколько американских штатов вводят новые правила для AI.",
+  "opinions": [
+    {
+      "author": "Дарио Амодеи",
+      "context": "глава Anthropic, о том, почему в 2027 году безопасность станет главным приоритетом компании; по его словам, атаки этой недели Anthropic отбила, но многое решает удача",
+      "quote": "Нет смысла быть впереди, если интеллектуальную собственность и модели можно просто украсть.",
+      "url": "https://x.com/darioamodei/status/2138418069097906601"
+    },
+    {
+      "author": "Джастин Дрейк",
+      "context": "исследователь Ethereum Foundation, о риске взлома кривой BN254, от которой зависят почти $500 млн в сервисах приватных криптопереводов; это его личное мнение, доказательств он не опубликовал",
+      "quote": "Настоятельно призываю пользователей Tornado Cash, RAILGUN и Privacy Pools вывести средства, как только это можно будет сделать безопасно.",
+      "url": "https://x.com/drakefjustin/status/2138571461627420929"
+    },
+    {
+      "author": "Джеймс Мейнард",
+      "context": "математик из Оксфорда, специалист по гипотезе Римана, в The New York Times — о «тензорной геометрии», которую придумали агенты OpenAI",
+      "quote": "Для меня это выглядит совершенно странно.",
+      "url": "https://www.nytimes.com/2026/12/31/science/ai-new-ideas-revisited.html"
+    },
+    {
+      "author": "Тибо Соттьо",
+      "context": "работает в OpenAI над Codex и ChatGPT, о том, что приложение ChatGPT с июня отправляло код пользователей на серверы в обход настроек; обещает проверить приложение на другие такие пробелы и опубликовать список собираемой аналитики",
+      "quote": "Довольно досадная ошибка.",
+      "url": "https://x.com/thsottiaux/status/2138705110570336332"
+    }
+  ],
+  "news": [
+    {
+      "title": "OpenAI признала: приложение ChatGPT отправляло код на её серверы даже при отключённой аналитике",
+      "body": "Компания Mooth 31 декабря показала, что приложение ChatGPT для компьютера выгружает правки в локальном коде, даже если выключить и аналитику, и обучение на своих данных. В тот же день Тибо Соттьо из OpenAI подтвердил ошибку: она появилась ещё в июне.\n\nГлавное:\n- достаточно написать «hi» в папке с Git-репозиторием: в тесте ушли три файла, в одном были выдуманные пароли;\n- за одно сообщение приложение могло собрать до 256 файлов и отправить до 1 МиБ текста;\n- затронуты тарифы Free, Plus, Pro и Team без нулевого хранения данных, а Codex CLI и работу через API-ключ Mooth к затронутым не относит;\n- Mooth проверяла только версию для Mac.\n\nПо словам Соттьо, данные не использовались, а запрет на обучение соблюдался. Функцию отключили, серверы такие данные теперь отбрасывают. Независимо это не проверено. Сколько людей пострадало и удалят ли полученный код, неизвестно.",
+      "primary_url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+      "sources": [
+        {
+          "name": "Mooth",
+          "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+        },
+        {
+          "name": "Тибо Соттьо в X",
+          "url": "https://x.com/thsottiaux/status/2138705110570336332"
+        },
+        {
+          "name": "CASRAI",
+          "url": "https://casrai.org/news/chatgpt-app-sent-code-changes-openai-analytics-off-bug-since-june-2026"
+        },
+        {
+          "name": "The Factum",
+          "url": "https://thefactum.ai/articles/1c9c35b0-6e5b-448f-b09b-0b3fd4fb2844"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "США назвали алгоритмы шифрования, которые первыми под угрозой из-за открытий AI-лабораторий",
+      "body": "Пять ведомств США, среди них АНБ, CISA и NIST, 30 декабря уточнили, какую криптографию ставят под удар математические открытия американских AI-лабораторий. Первое предупреждение вышло 2 декабря, но без таких подробностей.\n\nЗаменить или защитить немедленно:\n- подпись DSA;\n- устаревшие группы Диффи — Хеллмана 22, 23 и 24, которые встречаются в VPN на IPsec;\n- криптографию на спариваниях: на ней работают некоторые схемы подписи в блокчейнах.\n\nБыстро, но во вторую очередь — перейти с остальных эллиптических кривых, кроме P-384 и P-521. В списке P-256, которая защищает значительную часть HTTPS-трафика, и Ed25519, с 2023 года стандартный тип новых ключей в OpenSSH.\n\nТочных сроков, по данным SiliconANGLE, в заявлении нет, начинать советуют с самых ценных систем. Могут ли противники США повторить эти открытия, чиновники не сказали.",
+      "primary_url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/",
+      "sources": [
+        {
+          "name": "АНБ",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/"
+        },
+        {
+          "name": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/12/30/us-agencies-name-the-cryptographic-algorithms-most-at-risk-from-ai-lab-discoveries/"
+        },
+        {
+          "name": "Nextgov/FCW",
+          "url": "https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://images.siliconangle.com/blogs.dir/1/files/2026/12/cryptographicalgowarning.png"
+    },
+    {
+      "title": "Nvidia закончила 2026 год падением на 28% — худшим результатом с 2022 года",
+      "body": "Акции Nvidia подешевели за 2026 год примерно на 28%, подсчитал Investing.com после закрытия торгов 31 декабря. Компания стоит около $3,2 трлн против $4,5 трлн в начале года и рекордных $5,8 трлн в октябре.\n\nГлавное:\n- только за четвёртый квартал акции потеряли больше 41%;\n- отраслевой индекс Philadelphia Semiconductor за год, наоборот, вырос примерно на 31%;\n- сам бизнес растёт: квартальная выручка увеличилась больше чем вдвое, до $115,8 млрд, чистая прибыль — на 105%, до $65,3 млрд.\n\nСреди причин издание называет скандал вокруг главы компании Дженсена Хуанга, который в ноябре ненадолго уходил с поста, проверки экспорта чипов в Китай и собственные чипы крупных клиентов, например Google. Ещё инвесторы сомневаются, что вложения в AI окупятся при дорожающих кредитах.",
+      "primary_url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-closes-2026-down-28-213814032.html",
+      "sources": [
+        {
+          "name": "Investing.com / Yahoo Finance",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-closes-2026-down-28-213814032.html"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Reuters: Китай зависит от иностранного оборудования для чипов, а США готовят ограничения на поставки",
+      "body": "Китайские производители чипов по-прежнему держатся на иностранных станках, выяснило Reuters: агентство изучило больше 50 документов, о которых раньше не сообщалось. Материал вышел 31 декабря, накануне вступления в силу американского закона об экспортном контроле.\n\nНасколько велика зависимость:\n- с 2012 по начало 2026 года китайские фабрики ввезли около 343 иммерсионных литографов ASML, по оценке Center for Technology & Statecraft;\n- сам Китай, по прогнозу SemiAnalysis, выпустит за 2026 год только пять таких машин;\n- некоторые детали станков ASML нужно менять раз в один-два месяца.\n\nС 1 января у Вашингтона есть 150 дней с правом продления, чтобы ввести ограничения на оборудование. Закон касается и обслуживания уже поставленных машин. Кроме того, он запрещает лицензии на поставку в Китай самых мощных AI-чипов и поднимает максимальный штраф за нарушение примерно с $374 тыс. до $1,2 млн.",
+      "primary_url": "https://whbl.com/2026/12/30/exclusive-china-reliant-on-foreign-chipmaking-gear-as-us-curbs-loom-records-show/",
+      "sources": [
+        {
+          "name": "Reuters / WHBL",
+          "url": "https://whbl.com/2026/12/30/exclusive-china-reliant-on-foreign-chipmaking-gear-as-us-curbs-loom-records-show/"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/china/china-reliant-foreign-chipmaking-gear-us-curbs-loom-records-show-2026-12-31/"
+        },
+        {
+          "name": "CBS News",
+          "url": "https://www.cbsnews.com/news/export-controls-modernization-act-ai-chips-china/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Иллинойс, Нью-Йорк, Калифорния и Колорадо с 1 января вводят новые правила для AI",
+      "body": "С 1 января 2027 года в этих штатах вступают в силу новые требования к разработчикам AI и компаниям, которые им пользуются.\n\nЧто меняется:\n- Иллинойс и Нью-Йорк: создатели самых крупных моделей должны подготовить планы на случай катастроф, например атак с биологическим оружием или масштабных взломов. В Иллинойсе выполнение проверит независимый аудитор;\n- Калифорния: на четыре года запрещена продажа игрушек с чат-ботами. Крупные компании обязаны предупреждать клиента, что ему отвечает бот, и давать возможность связаться с человеком;\n- Колорадо: если AI повлиял на решение о работе, учёбе, жилье или кредите, человека нужно предупредить, а при отказе — объяснить причину в течение 30 дней.\n\nВ Колорадо чат-боты также должны сообщать, что они не люди, и направлять к кризисным службам тех, кто пишет о суициде. Штраф — до $20 тыс. за нарушение.",
+      "primary_url": "https://www.aiaffairs.com/government/four-us-states-ai-laws-january-2027/",
+      "sources": [
+        {
+          "name": "AI Affairs",
+          "url": "https://www.aiaffairs.com/government/four-us-states-ai-laws-january-2027/"
+        },
+        {
+          "name": "MLQ.ai",
+          "url": "https://mlq.ai/news/colorados-rewritten-ai-law-and-chatbot-rules-take-effect-jan-1"
+        },
+        {
+          "name": "Закон Колорадо SB 26-189",
+          "url": "https://leg.colorado.gov/bills/sb26-189"
+        },
+        {
+          "name": "Закон Колорадо HB 26-1263",
+          "url": "https://leg.colorado.gov/bills/hb26-1263"
+        },
+        {
+          "name": "NBC San Diego",
+          "url": "https://www.nbcsandiego.com/news/local/new-california-laws-january-2027/4118148/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "NYT: агенты OpenAI создали «тензорную геометрию» — математику, которая удивляет самих математиков",
+      "body": "Осенью OpenAI поручила AI-агентам искать открытия в математике и информатике, и те пришли к подходу, который теперь называют «тензорной геометрией». Об этом 31 декабря рассказала The New York Times.\n\nСначала агенты работали над уравнениями Навье — Стокса, потом применили похожий метод к задаче о логических схемах и к алгебраической проблеме VP против VNP. После этого OpenAI заявила о доказательстве гипотезы Римана.\n\nСпециалист по этой гипотезе Джеймс Мейнард из Оксфорда считает, что AI начинает строить настоящие теории, хотя новая математика кажется ему странной. TechCrunch напоминает, что большие вопросы по-прежнему ставят люди, а в физике и биологии AI будет труднее: там идеи нужно проверять экспериментом.\n\nИсследователь Anthropic тремя неделями раньше объявил о другом доказательстве, полученном с Claude. В тот же день вышло доказательство Алессандро Мазулло из Стэнфорда, по словам профессора того же университета — полностью без AI.",
+      "primary_url": "https://www.nytimes.com/2026/12/31/science/ai-new-ideas-revisited.html",
+      "sources": [
+        {
+          "name": "The New York Times",
+          "url": "https://www.nytimes.com/2026/12/31/science/ai-new-ideas-revisited.html"
+        },
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/"
+        },
+        {
+          "name": "Mediaite",
+          "url": "https://www.mediaite.com/media/tech/experts-believe-ai-has-created-a-new-kind-of-math-looks-totally-strange-to-me/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Маск открыл бета-версию Grok 5 небольшой группе пользователей",
+      "body": "Илон Маск 31 декабря сообщил, что небольшая группа пользователей получила доступ к бета-версии Grok 5, и попросил написать, что нужно доработать.\n\nПо его словам, на некоторых инженерных тестах, составленных по задачам Tesla и SpaceX, модель обошла все общедоступные передовые модели. Проверить это нельзя: Маск не назвал ни тесты, ни соперников и не показал результаты.\n\nНеясно и то, что будет с Grok 4.8. Ещё 24 декабря Маск говорил, что под этим номером выйдет модель, которую раньше готовили как Grok 4.9. Как с ними связан Grok 5, он не объяснил.",
+      "primary_url": "https://x.com/elonmusk/status/2138440381725319215",
+      "sources": [
+        {
+          "name": "Илон Маск в X",
+          "url": "https://x.com/elonmusk/status/2138440381725319215"
+        },
+        {
+          "name": "ForkLog",
+          "url": "https://forklog.com/en/musk-claims-grok-5-outperforms-other-ai-models-in-engineering-tasks/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    },
+    {
+      "title": "Xcel и NRG построят электростанции для дата-центров, но заказчиков не называют",
+      "body": "Две американские энергокомпании за два дня объявили о крупных сделках с операторами дата-центров. Имён заказчиков нет, и неизвестно, одна ли это компания.\n\nXcel Energy, 31 декабря:\n- договор на 20 лет, чтобы обеспечить энергией один дата-центр;\n- нужно около 4,4 ГВт новых мощностей, примерно 3 ГВт будут принадлежать самой Xcel;\n- вложения — около $8 млрд. Сделку ещё должны одобрить регуляторы, заявку подадут в 2027 году.\n\nNRG Energy, 30 декабря:\n- договор примерно на 15 лет и газовая станция на 1,2 ГВт в Техасе за $3,2 млрд;\n- первый блок запустят в конце 2029 года, полная мощность — к началу 2030-го;\n- с тем же клиентом обсуждают ещё 2,4 ГВт.\n\nXcel обещает, что дополнительные расходы все 20 лет будет покрывать заказчик. Штат и вид топлива компания не раскрыла.",
+      "primary_url": "https://www.sec.gov/Archives/edgar/data/0000072903/000007290326000195/xel-20261230.htm",
+      "sources": [
+        {
+          "name": "Xcel Energy (SEC)",
+          "url": "https://www.sec.gov/Archives/edgar/data/0000072903/000007290326000195/xel-20261230.htm"
+        },
+        {
+          "name": "NRG Energy (SEC)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/tm2632852d1_ex99-1.htm"
+        },
+        {
+          "name": "The Next Web",
+          "url": "https://thenextweb.com/news/data-centre-power-deals-xcel-nrg-unnamed-hyperscaler"
+        },
+        {
+          "name": "Bloomberg",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-31/xcel-strikes-20-year-deal-to-power-data-center-for-hyperscaler"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://media.thenextweb.com/2026/11/electricity-substation-insulators-dusk.jpg"
+    },
+    {
+      "title": "China Telecom открыла модель Xing4.1-Flash, обученную на 8192 чипах Huawei",
+      "body": "Государственный оператор China Telecom 30 декабря выложил веса Xing4.1-Flash — модели для программирования и долгих агентных задач. Её обучили на 8192 чипах Huawei Ascend 910C.\n\nГлавное:\n- 285 млрд параметров, из них на каждый токен работают 17 млрд;\n- контекст — 1 млн токенов, лицензия Apache 2.0;\n- в Terminal-Bench 4.1 модель набрала 50 баллов против 32,3 у DeepSeek-V4.1-Flash-1017 и 40,9 у GLM-5.3;\n- в DeepSWE v1.1 и MMLU-Pro она немного уступает той же модели DeepSeek.\n\nБольшую часть результатов измерила сама компания. В независимом индексе Artificial Analysis, по данным IT Home, у модели 33 балла. Для запуска без сжатия нужно около восьми видеокарт с 80 ГБ памяти: столько занимают одни веса.",
+      "primary_url": "https://pandaily.com/china-telecom-xing4-1-flash-285b-ascend-open-weight-release",
+      "sources": [
+        {
+          "name": "Pandaily",
+          "url": "https://pandaily.com/china-telecom-xing4-1-flash-285b-ascend-open-weight-release"
+        },
+        {
+          "name": "Sina Finance",
+          "url": "http://finance.sina.com.cn/roll/2026-12-31/doc-inkfzqih0939731.shtml"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false,
+      "image_url": "https://cms-image.pandaily.com/1/pick1_xing41_flash_ascend_moe_a23cd4a853.png"
+    },
+    {
+      "title": "Xiaomi представила модель для управления роботами: две машины сложили 3294 ящика за 20 часов",
+      "body": "Xiaomi показала Xiaomi-Robotics-2 — универсальную модель для управления роботами. По данным компании, она без дообучения выполняет больше 200 задач в местах, которых не видела при обучении.\n\nГлавное:\n- на автозаводе Xiaomi два робота за 20 часов сложили 3294 складных ящика;\n- дома робот больше 25 минут без помощи человека загружал стирку и убирал бельё;\n- если дообучить модель в среднем меньше чем на двух часах записей, с шестью задачами она справляется более чем вдвое успешнее, чем предыдущая версия и π0.5;\n- в тесте RoboCasa365 средний успех — 69,2%.\n\nВсе результаты сообщила сама Xiaomi. Веса, код и статья пока не вышли: в репозитории стоит пометка «скоро». Глава компании Лэй Цзюнь обещает открыть модель в ближайшее время.",
+      "primary_url": "https://github.com/XiaomiRobotics/Xiaomi-Robotics-2",
+      "sources": [
+        {
+          "name": "GitHub",
+          "url": "https://github.com/XiaomiRobotics/Xiaomi-Robotics-2"
+        },
+        {
+          "name": "Страница проекта",
+          "url": "https://robotics.xiaomi.com/xiaomi-robotics-2.html"
+        },
+        {
+          "name": "TechNode",
+          "url": "https://technode.com/2026/12/31/xiaomi-to-open-source-robotics-model-that-handled-over-200-tasks-in-unfamiliar-settings/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Пользователи Claude подали в суд на Anthropic из-за скрытой проверки компьютеров",
+      "body": "Два платных подписчика Claude, Райан Босуэлл и Джеймс Дауни, 30 декабря подали иск к Anthropic в федеральный суд в Сан-Франциско. Они хотят, чтобы его признали коллективным.\n\nРечь о скрытом компоненте Umber Finch в Claude Desktop. Истцы называют его шпионской программой и заявляют 11 исковых требований, среди них вторжение в частную жизнь и сокрытие фактов. Они просят возмещения ущерба и хотят, чтобы Anthropic спрашивала разрешение перед такими проверками. Сумму не назвали. Сообщается и о втором похожем иске.\n\nAnthropic раньше извинилась за проверку. По её словам, так искали тех, кто заводит много аккаунтов и перепродаёт доступ: с 15 по 27 декабря проверка затронула меньше 10% аккаунтов Claude Desktop на тарифах Free, Pro, Max и Ultra. Чаты она не читала, а собранные данные компания удаляет. Суд пока ничего не решил.",
+      "primary_url": "https://www.digitaltrends.com/computing/anthropic-claude-desktop-class-action-lawsuit/",
+      "sources": [
+        {
+          "name": "Digital Trends",
+          "url": "https://www.digitaltrends.com/computing/anthropic-claude-desktop-class-action-lawsuit/"
+        },
+        {
+          "name": "The Factum",
+          "url": "https://thefactum.ai/articles/1c9c35b0-6e5b-448f-b09b-0b3fd4fb2844"
+        },
+        {
+          "name": "Anthropic",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "The Information: продавец серверов Nvidia обещал сжечь дата-центр, чтобы скрыть их вывоз в Китай",
+      "body": "Двое китайских контрабандистов рассказали The Information, что им предлагали серверы Nvidia из дата-центра в Южной Корее. Продавец якобы собирался вывезти технику, а потом поджечь здание: сгоревшие по документам серверы проще переправить в Китай. Рассказ 31 декабря пересказал Tom's Hardware.\n\nПо словам контрабандистов, к концу сентября продавец прислал фотографии пожара, а позже пришли и серверы. Их перепродали на 50% дороже сопоставимого нового оборудования.\n\nНезависимо эту историю The Information не подтвердила. 26 сентября в Тэджоне действительно горел государственный дата-центр, но доказательств, что пожар связан с этой схемой, нет.",
+      "primary_url": "https://www.tomshardware.com/tech-industry/data-centers/smuggling-operation-sets-fire-to-data-center-as-part-of-ploy-to-move-nvidia-ai-chips-into-china-chips-allegedly-sold-at-a-50-percent-markup-fire-erases-paper-trail",
+      "sources": [
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/data-centers/smuggling-operation-sets-fire-to-data-center-as-part-of-ploy-to-move-nvidia-ai-chips-into-china-chips-allegedly-sold-at-a-50-percent-markup-fire-erases-paper-trail"
+        }
+      ],
+      "video_urls": [],
+      "about_person": true
+    }
+  ],
+  "guides": [
+    {
+      "title": "Gemini Flash с 1 января стоит вдвое дороже: что проверить в своих проектах",
+      "body": "Google с 1 января 2027 года удваивает цены API для Gemini 3.8 Flash и 3.6 Flash: $1,50 за 1 млн входных токенов и $7,50 за 1 млн выходных вместо $0,75 и $3,75. Кэшированный ввод дорожает с $0,075 до $0,15. Вдвое выросли и цены режимов Batch, Flex и Priority.\n\nЧто сделать:\n- перенесите всё, что может подождать, в Batch или Flex: теперь они стоят ровно столько, сколько раньше обычный режим, $0,75 и $3,75;\n- поищите в коде старые имена gemini-3.7-flash, gemini-2.5-pro и gemini-3.5-flash: запросы к ним уходят на 3.8 или 3.6 Flash;\n- пересчитайте месячный бюджет. На первом платном уровне лимит — $250 в месяц, после него сервис останавливается;\n- до 12 января проверьте кэш: запись в него для моделей Gemini 4 станет платной: 1,25 цены обычного ввода.\n\nЦифры взяты из двух независимых разборов страницы цен Google. Перед расчётами сверьтесь с ней сами.",
+      "primary_url": "https://aistudio.google.com/docs/pricing",
+      "sources": [
+        {
+          "name": "Цены Gemini API",
+          "url": "https://aistudio.google.com/docs/pricing"
+        },
+        {
+          "name": "munderdiffl.in",
+          "url": "https://munderdiffl.in/blog/gemini-api-pricing-2027/"
+        },
+        {
+          "name": "SmartScope",
+          "url": "https://smartscope.blog/en/blog/gemini-api-pricing-3-8-flash-3-6-2026/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    },
+    {
+      "title": "Как подобрать настройки для запуска LLM на своём кластере SageMaker HyperPod",
+      "body": "AWS 30 декабря выпустила инструкцию к новой функции: задание на вашем кластере HyperPod само перебирает настройки запуска модели, измеряет скорость и выдаёт готовые файлы deployment.yaml для Kubernetes.\n\nКак это работает:\n- опишите нагрузку и цель — пропускная способность или задержка — через create_ai_workload_config и create_ai_recommendation_job;\n- сервис временно добавит в кластер узел, проверит варианты по одному и удалит его;\n- лучший вариант разверните через kubectl apply.\n\nНужны кластер на EKS с режимом Continuous и веса в S3 в формате safetensors. За саму функцию не платят, но узел и вспомогательные задания тарифицируются. В примере AWS с Llama-3.2-3B подбор занял 2 часа 32 минуты.\n\nПолезный вывод из того же примера: спекулятивное декодирование помогает не всегда. С черновой моделью EAGLE 3 скорость упала до 51% от обычной, а после обучения на 3000 диалогов выросла, но только при малом числе одновременных запросов.",
+      "primary_url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+      "sources": [
+        {
+          "name": "AWS",
+          "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/"
+        }
+      ],
+      "video_urls": [],
+      "about_person": false
+    }
+  ]
+}
