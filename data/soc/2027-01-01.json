@@ -3,7 +3,7 @@
   "date": "2027-01-01",
   "generated_at": "2027-01-01T06:16:40+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "31 декабря Литва сообщила сразу о двух взломах: с адреса в Эстонии открыли около 5550 кабинетов соцфонда, а затем посторонние попали на платформу госуслуг. ZeroTier просит клиентов пересоздать виртуальные сети, Positive Technologies проверяет заявление хакеров об утечке, а CISA внесла в каталог KEV уязвимость HaloPSA.",
   "incidents": [
     {
@@ -40,6 +40,11 @@
         ],
         "logs": "Каждый такой вход по отдельности выглядит законным, выдаёт их количество. Подробнее в разборе дня.\n- Журнал входов портала: один IP успешно открывает десятки разных кабинетов за несколько минут.\n- Веб-журнал: у всех сессий один User-Agent и один маршрут, паузы между запросами одинаковые.\n- Аудит приложения: резко выросло число сформированных выписок и сводок.\n- GeoIP: вход в местный сервис из другой страны. Сам по себе признак слабый, вместе с остальными полезный.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     },
     {
@@ -66,6 +71,11 @@
         "techniques": [],
         "logs": "Способ взлома неизвестен, если он вообще был. Что может сделать клиент любого вендора в такой ситуации:\n- Архив заявок: найти приложенные журналы, схемы сети и конфигурации. Если там были пароли или ключи, сменить их.\n- Почтовый шлюз: письма «от техподдержки» с вложением, ссылкой на обновление или просьбой прислать дамп.\n- Консоли средств защиты: входы с новых адресов, новые администраторы, отключённые правила.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     },
     {
@@ -95,6 +105,11 @@
         ],
         "logs": "Сначала выясните, есть ли ZeroTier в компании: его часто ставят сами разработчики и администраторы.\n- EDR и инвентаризация: где работает служба ZeroTier One.\n- Файрвол: трафик UDP на порт 9993 с узлов, где его не ждали.\n- Консоль ZeroTier: участники, администраторы и маршруты, появившиеся с 18 декабря.\n- Windows 4624: входы по RDP и SMB с адресов виртуальной сети, особенно от незнакомых устройств.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiKwIBLoVFPJQfW-Txeu4HEKZ0ieC2oBKZ0VlVUgDAtxZPtKfxiKN8KKqzTnp4snEHaKuxqkRpGvI7LupC99XHoTUagF8y0UaRpwwkqPccxIxEukWY4jWYjX9Gfde6gnIftp6kzVhmkqV8Vr3mqxj53sxUr_xtsVZWohBVyfva0gpbMfVzZgGUR9YelNEWZ/s1600/zero.jpg",
+        "image_page": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+        "video": null
       }
     },
     {
@@ -136,6 +151,11 @@
         ],
         "logs": "Приёмы Wasp не описаны, поэтому это общие признаки последних часов перед шифрованием.\n- Windows 4624 и 4672: администратор входит ночью или в праздник с необычного узла.\n- Sysmon 1 или 4688: удаление теневых копий и остановка служб резервного копирования.\n- Файрвол и прокси: сервер отдаёт наружу гигабайты, хотя раньше так не делал.\n- Windows 1102: журнал безопасности очищен.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     },
     {
@@ -170,6 +190,11 @@
         ],
         "logs": "- Журнал CRM: один сотрудник открывает или выгружает намного больше карточек клиентов, чем обычно.\n- Журнал входов (IdP): новое устройство или новый способ MFA незадолго до выгрузки.\n- Почтовый шлюз у клиентов Zoho: письма о смене реквизитов, похожий, но чужой домен, другой адрес в Reply-To.\n- Обращения сотрудников: звонок или чат «из поддержки» с просьбой подтвердить вход.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://i0.wp.com/breachnews.com/wp-content/uploads/2026/12/zoho-social-engineering-customer-data-breach-20261231.webp?fit=1672%2C941&ssl=1",
+        "image_page": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+        "video": null
       }
     },
     {
@@ -214,6 +239,11 @@
         ],
         "logs": "- EDR на Mac: Терминал запускает curl, и через секунды стартует только что скачанный файл.\n- Автозапуск: новый LaunchAgent с именем в стиле com.apple, который создала не Apple.\n- Доступы macOS (TCC): неизвестная программа получила полный доступ к диску.\n- Прокси: соединения с рабочего Mac напрямую на IP-адрес и нестандартный порт.\n- Хеш одного из компонентов на каждом компьютере свой, поэтому ищите по идентификатору подписи.",
         "ioc_url": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/"
+      },
+      "media": {
+        "image": "https://media.jamf.com/images/news/2026/rpg-stealer-signed-macos-stealer.webp?h=400&q=80&w=700",
+        "image_page": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/",
+        "video": null
       }
     },
     {
@@ -242,6 +272,11 @@
         ],
         "logs": "Подбор паролей первая линия разбирает постоянно. Что смотреть:\n- Windows 4625: много отказов подряд. Код 0xC000006A означает неверный пароль, 0xC0000064 — такой учётки нет.\n- Windows 4624 сразу после серии 4625 с того же адреса: пароль подошёл, эскалируйте.\n- Windows 4740: учётка заблокирована после нескольких ошибок.\n- VPN и почта: успешный вход с адреса, с которого пользователь раньше не заходил.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     }
   ],
@@ -276,7 +311,12 @@
       "cvss": "9.3",
       "exploited": true,
       "patch": "Стабильная ветка — 2.250.115, бета — 2.264.9. Они же закрывают соседнюю ошибку CVE-2026-160778. Облачные серверы Halo исправила 28 декабря. Обновление не удаляет администраторов и ключи API, которые атакующий успел создать.",
-      "detect": "Журналы IIS: User-Agent со словом Halo2Shell. В HaloPSA: незнакомые приложения API, необъяснимая смена паролей, с 1 декабря — заявки со словами numa или authorized assessment. На сервере: w3wp.exe запускает wkhtmltoimage.exe, а тот cmd.exe или PowerShell. Пустой результат ещё не значит, что взлома не было: тело запросов IIS по умолчанию не пишет."
+      "detect": "Журналы IIS: User-Agent со словом Halo2Shell. В HaloPSA: незнакомые приложения API, необъяснимая смена паролей, с 1 декабря — заявки со словами numa или authorized assessment. На сервере: w3wp.exe запускает wkhtmltoimage.exe, а тот cmd.exe или PowerShell. Пустой результат ещё не значит, что взлома не было: тело запросов IIS по умолчанию не пишет.",
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhuD3MVJO-cMq-uV8_djw_oiQ4tDCUYyXvPVYKi4ovuF9o2pd9rEcrk3qE8bhkb3qOoHKo1YUQTlkZ4MvlXenyMecfi2H-gJopGk6kX489lYLy3AhXKjHRi0J0HT2rNk3fQEPV2aM-zpAC2y356VeKaRjciFBtqastqs6qpe-XZ6QydO2sHfu7vxwVxxXGu/s1600/halo-tickets.jpg",
+        "image_page": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+        "video": null
+      }
     },
     {
       "title": "QEMU: из виртуальной машины можно выбраться на сервер, после патча нужен полный перезапуск ВМ",
@@ -308,7 +348,12 @@
       "cvss": "8.2",
       "exploited": false,
       "patch": "Proxmox VE 9: pve-qemu-kvm 11.1.3-7. Для Proxmox VE 8 исправления нет, поддержка закончилась в августе. На 24 декабря не было готовых пакетов и для Debian и RHEL, проверьте свой дистрибутив.",
-      "detect": "На сервере виртуализации (auditd, EDR): процесс QEMU запускает оболочку или другие программы, пишет файлы вне своих каталогов. В системном журнале: падения процессов QEMU без причины. Проверьте, что журналы гипервизоров вообще попадают в SIEM."
+      "detect": "На сервере виртуализации (auditd, EDR): процесс QEMU запускает оболочку или другие программы, пишет файлы вне своих каталогов. В системном журнале: падения процессов QEMU без причины. Проверьте, что журналы гипервизоров вообще попадают в SIEM.",
+      "media": {
+        "image": "https://wz-it.com/og-images/blog-clean/qemu-vm-escape-cve-2026-137688-vhost-net-proxmox-patch-status-en.jpg",
+        "image_page": "https://wz-it.com/en/blog/qemu-vm-escape-cve-2026-137688-vhost-net-proxmox-patch-status/",
+        "video": null
+      }
     },
     {
       "title": "Apache Syncope: через демо-стенд с открытым паролем администратора взломали сам Apache",
@@ -336,7 +381,12 @@
       "cvss": "7.2",
       "exploited": true,
       "patch": "Syncope 4.1.5 или 4.2.0. Для веток 3.0 и 4.0 отдельных исправлений не будет. После обновления проверьте каталог коннекторов: файл командного коннектора ConnId нужно удалить вручную и перезапустить Syncope Core.",
-      "detect": "Sysmon для Linux или auditd: Java-процесс Syncope запускает sh, bash, curl. Журнал Syncope: созданы или изменены коннекторы, администратор вошёл с незнакомого адреса. Сеть: демо-сервер сам открывает соединения к внутренним системам и хранилищу копий."
+      "detect": "Sysmon для Linux или auditd: Java-процесс Syncope запускает sh, bash, curl. Журнал Syncope: созданы или изменены коннекторы, администратор вошёл с незнакомого адреса. Сеть: демо-сервер сам открывает соединения к внутренним системам и хранилищу копий.",
+      "media": {
+        "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgbc4NoscVtF67lvndXEJp3Zn7msKO-1d3Kw4KZPxcLa5iVbPjt1i4lFkZ89HKeail8PkKIEMYonqyH-sluAxTffhs1iCg7saUQr4upebdF-6liJKjXY_MlJb1uCSbvgMUph0FS6op6sXeNpKCUMXQC1EKxNIyJvSiLb3tsmiEIGCQBmc9PyosE7OAZCP4/s1600/apache-hacked.jpg",
+        "image_page": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+        "video": null
+      }
     }
   ],
   "tools": [
@@ -355,7 +405,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Sigma Correlations: правило, которое умеет считать",
@@ -368,7 +423,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     }
   ],
   "deep_dive": {
@@ -447,7 +507,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     }
   ],
   "quiz": {
