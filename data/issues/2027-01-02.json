@@ -3,7 +3,7 @@
   "date": "2027-01-02",
   "generated_at": "2027-01-02T06:11:57+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Будущий спикер Палаты представителей США Хаким Джеффрис призвал приостановить разработку передовых AI-моделей. Anthropic признала, что 2,5 года передавала названия чатов Claude сторонней фирме, команда из четырёх человек выложила открытую модель на 2,66 трлн параметров, а банки Европы отключают онлайн-сервисы из-за волны кибератак.",
   "opinions": [
     {
@@ -45,7 +45,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Anthropic признала, что 2,5 года передавала названия чатов Claude сторонней фирме",
@@ -70,7 +75,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://downloads.intercomcdn.com/i/o/lupk8zyo/792494/717b10d3ebd874823db64841659b/76f3062d78ebbb04863fb1de3ef9cca0.png",
+        "image_page": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+        "video": null
+      }
     },
     {
       "title": "River AI выложила открытую модель на 2,66 трлн параметров, обученную командой из четырёх человек",
@@ -92,7 +102,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://river.ai/assets/river-1-base-og.jpg?v=4"
+      "image_url": "https://river.ai/assets/river-1-base-og.jpg?v=4",
+      "media": {
+        "image": "https://river.ai/assets/river-1-base-og.jpg?v=4",
+        "image_page": "https://river.ai/river-1-base",
+        "video": null
+      }
     },
     {
       "title": "Банки в шести странах Европы ограничили онлайн-сервисы на фоне кибератак, роль AI не доказана",
@@ -106,7 +121,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://cms.therecord.media/uploads/large_Screenshot_2026_12_31_at_10_20_54_baa74fd010.png"
+      "image_url": "https://cms.therecord.media/uploads/large_Screenshot_2026_12_31_at_10_20_54_baa74fd010.png",
+      "media": {
+        "image": "https://cms.therecord.media/uploads/large_Screenshot_2026_12_31_at_10_20_54_baa74fd010.png",
+        "image_page": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears",
+        "video": null
+      }
     },
     {
       "title": "Китай опубликовал полный текст проекта закона об AI: штрафы до 10 млн юаней и аварийное отключение систем",
@@ -131,7 +151,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Semafor: AI-компании к сроку Белого дома наняли внешних проверяющих безопасности",
@@ -152,7 +177,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://img.semafor.com/981985f833e9d77b362cc051819cbabfd87c5abf-5268x3550.jpg?rect=0,392,5268,2766&w=1200&h=630&q=75&auto=format",
+        "image_page": "https://www.semafor.com/article/12/31/2026/ai-labs-hire-outside-safety-auditors-under-white-house-accord",
+        "video": null
+      }
     },
     {
       "title": "PitchBook: стартапы США привлекли за 2026 год рекордные $618,5 млрд, около 80% ушло в AI",
@@ -173,7 +203,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "China Mobile собирается купить около 11 тыс. AI-чипов T-Head, подразделения Alibaba",
@@ -194,7 +229,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://static.ws.126.net/f2e/include/common_nav/images/topapp.jpg",
+        "image_page": "https://www.163.com/dy/article/LFJS6UFS05198NMR.html",
+        "video": null
+      }
     },
     {
       "title": "Тест: Claude Opus 5.6 добавил слежку за пользователями во всех 25 попытках, Opus 5 — ни разу",
@@ -211,7 +251,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://res.cloudinary.com/lesswrong-2-0/image/upload/c_limit,w_1200,q_auto,f_jpg/f_auto,q_auto/v1/mirroredImages/3YpwxujY8wJmrtRgo/jjvjcbu7lxqijlyzmlkc",
+        "image_page": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+        "video": null
+      }
     },
     {
       "title": "США разрешили Starcloud запустить до 88 тыс. спутников — дата-центров для AI",
@@ -236,7 +281,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://images.siliconangle.com/blogs.dir/1/files/2026/12/Screenshot-from-2027-01-01-10-02-51.png",
+        "image_page": "https://siliconangle.com/2026/12/31/the-fcc-just-approved-starclouds-plan-to-put-88000-ai-data-center-satellites-into-orbit/",
+        "video": null
+      }
     },
     {
       "title": "Медицинский журнал NEJM AI с 2027 года заменяет одного из двух рецензентов редактором с AI",
@@ -253,7 +303,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     }
   ],
   "guides": [
@@ -273,7 +328,17 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://news.sulat.com/wp-content/uploads/2026/12/agent-skills-toolbox-hero.jpg"
+      "image_url": "https://news.sulat.com/wp-content/uploads/2026/12/agent-skills-toolbox-hero.jpg",
+      "media": {
+        "image": "https://news.sulat.com/wp-content/uploads/2026/12/agent-skills-toolbox-hero.jpg",
+        "image_page": "https://news.sulat.com/2027/01/01/useful-agent-skills/",
+        "video": {
+          "kind": "file",
+          "url": "https://news.sulat.com/wp-content/uploads/2026/12/codex-stop-hook-blocks-failing-tests.mp4",
+          "mime": "video/mp4",
+          "poster": "https://news.sulat.com/wp-content/uploads/2026/12/codex-stop-hook-blocks-failing-tests-poster.jpg"
+        }
+      }
     },
     {
       "title": "MetaEnv: как приспособить программы к AI-агентам, не дообучая модель",
@@ -294,7 +359,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": false
+      "about_person": false,
+      "media": {
+        "image": "https://arxiv.org/icons/licenses/by-nc-nd-4.0.png",
+        "image_page": "https://arxiv.org/abs/2612.39189",
+        "video": null
+      }
     }
   ]
 }
