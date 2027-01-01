@@ -3,7 +3,7 @@
   "date": "2027-01-02",
   "generated_at": "2027-01-02T06:16:13+07:00",
   "model": "Claude, задача по расписанию",
-  "media_checked": false,
+  "media_checked": true,
   "lead": "Foxit признал, что из его консоли украли секреты приложений Entra ID, и 31 декабря с ними уже пробовали войти в сотню чужих тенантов. ИИ-агенты ProjectDiscovery во время внутренних учений отправили шаблоны для кражи секретов в публичный репозиторий Nuclei. Positive Technologies заявила, что выложенная хакерами база не выгружена с её портала, а европейские банки и Michelin отключают системы из-за атак.",
   "incidents": [
     {
@@ -42,6 +42,11 @@
         ],
         "logs": "Здесь входит приложение, а не человек, поэтому в обычном журнале входов пользователей ничего не будет.\n- Entra ID, журнал входов service principal (AADServicePrincipalSignInLogs): приложение Foxit с незнакомого IP, User-Agent python-requests.\n- Там же поле ресурса: синхронизации каталога не нужны Key Vault, Storage и Exchange Online.\n- Аудит Entra ID: новые секреты и изменённые права у этого приложения с 24 ноября.\n- Запрос токена ещё не доказывает, что данные прочитали. Это проверяют по MicrosoftGraphActivityLogs.",
         "ioc_url": "https://ourcloudnetwork.com/foxit-breach-exposed-microsoft-entra-id-client-secrets/"
+      },
+      "media": {
+        "image": "https://i0.wp.com/breachnews.com/wp-content/uploads/2027/01/foxit-admin-console-breach-entra-secrets-20270101.webp?fit=1280%2C720&ssl=1",
+        "image_page": "https://breachnews.com/breaches/foxit-admin-console-breach-entra-secrets/",
+        "video": null
       }
     },
     {
@@ -76,6 +81,11 @@
         ],
         "logs": "Подпись шаблона тут не помогла: вредоносные файлы подписал сам конвейер разработчика.\n- Журналы GitHub Actions за 1 января: запуски nuclei-action@v3 с 05:25 до 06:48 UTC и projectdiscovery/actions@v1 с 04:30 до 05:17.\n- Серверы со сканером: версия шаблонов (nuclei -tv) и файлы в папке code/probes.\n- DNS и прокси: обращения сканера к доменам oast.pro, которых нет в плане проверок.\n- Журналы облака: использование ключей из CI с незнакомых адресов после 04:00 UTC.",
         "ioc_url": "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing"
+      },
+      "media": {
+        "image": "https://cdn.prod.website-files.com/673b71f0790aabf30bd30bf8/6b375c8e80a853e86a02c578_6b375c828fe44c470e7e64e4_projectdiscovery-cover-v2.png",
+        "image_page": "https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing",
+        "video": null
       }
     },
     {
@@ -128,6 +138,11 @@
         ],
         "logs": "- Sysmon 1 или 4688: pythonw.exe запускает скрипт из папки внутри AppData\\Local. На компьютере бухгалтера Python обычно не нужен.\n- Sysmon 1: azcopy.exe стартует из «Загрузок» или профиля пользователя.\n- Событие 4698: новое задание планировщика со случайным именем.\n- Прокси и NDR: десятки гигабайт с рабочей станции на blob.core.windows.net. Весь Azure блокировать нельзя, только конкретные имена из отчёта.",
         "ioc_url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-29-Fake-IT-Support-Campaign-Delivers-SynkLoader-Variants-and-28-Extension-Cloud-Exfiltration.txt"
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     },
     {
@@ -151,6 +166,11 @@
         "techniques": [],
         "logs": "Технических деталей банки не раскрыли. Зато видно, что смотреть, когда сломали не вас, а вашего подрядчика.\n- VPN и шлюзы: все сессии подрядчика за последние недели, особенно ночные и с новых адресов.\n- Контроллер домена: события 4624 и 4672 у учёток, которые выдали подрядчику.\n- SIEM: не замолчали ли источники, которые шли через него. Отключённый сервис легко спутать со сбоем сбора журналов.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://cms.therecord.media/uploads/large_Screenshot_2026_12_31_at_10_20_54_baa74fd010.png",
+        "image_page": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears",
+        "video": null
       }
     },
     {
@@ -189,6 +209,11 @@
         ],
         "logs": "Внутреннюю аналитику часто забывают подключить к SIEM, хотя в ней собраны данные всей компании.\n- Журнал BI-системы: учётка запрашивает таблицы, с которыми раньше не работала, растёт объём выгрузок.\n- Журнал входов: новые адреса и устройства у той же учётки, вход без SSO.\n- Если компания пользуется Zapier: вызовы API в сервисах, чьи ключи лежали в сценариях, начиная с 30 марта.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": "https://i0.wp.com/breachnews.com/wp-content/uploads/2027/01/zapier-looker-data-breach-api-keys-20270101.webp?fit=1280%2C720&ssl=1",
+        "image_page": "https://breachnews.com/breaches/zapier-looker-data-breach-api-keys/",
+        "video": null
       }
     },
     {
@@ -211,6 +236,11 @@
         "techniques": [],
         "logs": "Как проверяют «слитую» базу своей компании:\n- Сравнить число записей, названия полей и формат идентификаторов с настоящей системой.\n- Найти самую свежую запись: она подскажет, когда сделали копию.\n- Проверить журнал базы и приложения за эту дату: массовые выборки, экспорт, большие ответы сервера.\n- Поискать те же строки в старых утечках. Если они там есть, базу, скорее всего, склеили.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     },
     {
@@ -240,6 +270,11 @@
         ],
         "logs": "- Прокси и DNS: домены младше 30 дней с названиями фильмов и словами «смотреть», online, free.\n- Прокси: метод POST на такой сайт. Значит, человек не просто открыл страницу, а что-то отправил.\n- Обращения сотрудников: «пришёл код, который я не запрашивал» или «коллега просит денег». Первым делом завершают чужие сеансы в настройках мессенджера.",
         "ioc_url": ""
+      },
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
       }
     }
   ],
@@ -270,7 +305,17 @@
       "cvss": "",
       "exploited": true,
       "patch": "Уязвимы iOS 27.0–27.2.1, ошибка закрыта в 27.3. Исследователи советуют ставить 27.3.1 или новее, на старых iPad — iPadOS 26.7.4.",
-      "detect": "На самом iPhone журналов почти нет, поэтому начинают с MDM: список устройств на iOS 27.0–27.2.1 и ограничение доступа до обновления. В журналах входов ищите сессию, которая продолжилась с другого адреса или устройства без нового входа. Если телефон мог попасть на такой сайт, завершите все сессии: смена пароля украденную cookie не отменяет. У iVerify есть правило YARA для проверки сохранённого веб-трафика."
+      "detect": "На самом iPhone журналов почти нет, поэтому начинают с MDM: список устройств на iOS 27.0–27.2.1 и ограничение доступа до обновления. В журналах входов ищите сессию, которая продолжилась с другого адреса или устройства без нового входа. Если телефон мог попасть на такой сайт, завершите все сессии: смена пароля украденную cookie не отменяет. У iVerify есть правило YARA для проверки сохранённого веб-трафика.",
+      "media": {
+        "image": "https://framerusercontent.com/images/RcUqLw0Yew1kRfos0ubb8kWyH3Y.jpg?width=1920&height=1080",
+        "image_page": "https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit",
+        "video": {
+          "kind": "file",
+          "url": "https://framerusercontent.com/assets/lKtPU6k3vPbHaksP3bA0Cc0Bg.mp4",
+          "mime": "video/mp4",
+          "poster": "https://framerusercontent.com/images/YUrbbkvb6dgJKLW7CrL4cXZhz0.png?width=1682&height=946"
+        }
+      }
     },
     {
       "title": "Craft CMS: выполнение кода без входа через GraphQL",
@@ -297,7 +342,12 @@
       "cvss": "9.8",
       "exploited": false,
       "patch": "Исправлено в 5.12.9 и 6.0.0-beta.7. Если обновить нельзя, отключите публичную схему или закройте анонимный доступ к GraphQL.",
-      "detect": "Веб-журнал и WAF: анонимные POST к адресу GraphQL, серия ошибок 400 и 500, необычно длинные запросы. На сервере: процесс PHP (php-fpm) запускает sh, bash или curl, в папке сайта появляются новые файлы .php."
+      "detect": "Веб-журнал и WAF: анонимные POST к адресу GraphQL, серия ошибок 400 и 500, необычно длинные запросы. На сервере: процесс PHP (php-fpm) запускает sh, bash или curl, в папке сайта появляются новые файлы .php.",
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Vim: команды выполняются, как только откроешь текстовый файл",
@@ -325,7 +375,12 @@
       "cvss": "8.5",
       "exploited": false,
       "patch": "Исправлено в Vim 9.2.1608. В дистрибутивах Linux ждите пакет с исправлением: номер версии там может быть другим.",
-      "detect": "auditd или Sysmon for Linux: процесс vim порождает sh, bash, curl или python. Ложные срабатывания дают плагины и команда :!, поэтому смотрите, что именно запустилось и было ли соединение с интернетом сразу после открытия файла."
+      "detect": "auditd или Sysmon for Linux: процесс vim порождает sh, bash, curl или python. Ложные срабатывания дают плагины и команда :!, поэтому смотрите, что именно запустилось и было ли соединение с интернетом сразу после открытия файла.",
+      "media": {
+        "image": "https://www.bleepstatic.com/content/hl-images/2026/12/30/Document_triggers_terminal.jpg",
+        "image_page": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
+        "video": null
+      }
     },
     {
       "title": "GitHub Actions: срочно закрыли ошибку в системе запуска сборок, подробностей нет",
@@ -348,7 +403,12 @@
       "cvss": "",
       "exploited": false,
       "patch": "Исправлено на стороне GitHub 31 декабря в 00:34 UTC, устанавливать ничего не нужно.",
-      "detect": "Журнал запусков Actions с 12:00 UTC 30 декабря до 00:30 UTC 31 декабря: сборки, которые никто не запускал, и секреты открытым текстом в выводе. Если сборки идут на ваших серверах, сверьте, каким репозиториям разрешён доступ к группам runner."
+      "detect": "Журнал запусков Actions с 12:00 UTC 30 декабря до 00:30 UTC 31 декабря: сборки, которые никто не запускал, и секреты открытым текстом в выводе. Если сборки идут на ваших серверах, сверьте, каким репозиториям разрешён доступ к группам runner.",
+      "media": {
+        "image": "https://pasqualepillitteri.it/uploads/img/news/falla-github-actions-workflow-cosa-controllare-cover.webp",
+        "image_page": "https://pasqualepillitteri.it/en/news/51292/github-actions-security-flaw-fixed-workflow-checks",
+        "video": null
+      }
     }
   ],
   "tools": [
@@ -363,7 +423,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     },
     {
       "title": "Unit 42: как отличить чужой ScreenConnect от своего",
@@ -376,7 +441,12 @@
         }
       ],
       "video_urls": [],
-      "about_person": true
+      "about_person": true,
+      "media": {
+        "image": null,
+        "image_page": null,
+        "video": null
+      }
     }
   ],
   "deep_dive": {
@@ -452,7 +522,12 @@
       ],
       "video_urls": [],
       "about_person": false,
-      "image_url": "https://isc.sans.edu/diaryimages/images/2027-01-01-ISC-diary-image-03a.png"
+      "image_url": "https://isc.sans.edu/diaryimages/images/2027-01-01-ISC-diary-image-03a.png",
+      "media": {
+        "image": "https://isc.sans.edu/diaryimages/images/2027-01-01-ISC-diary-image-03a.png",
+        "image_page": "https://isc.sans.edu/forums/diary/Another+site+impersonating+a+legitimate+software+company+to+distribute+malware/33666/",
+        "video": null
+      }
     }
   ],
   "quiz": {
