@@ -177,10 +177,10 @@
         }
       ],
       "video_urls": [],
-      "about_person": false,
+      "about_person": true,
       "media": {
-        "image": "https://img.semafor.com/981985f833e9d77b362cc051819cbabfd87c5abf-5268x3550.jpg?rect=0,392,5268,2766&w=1200&h=630&q=75&auto=format",
-        "image_page": "https://www.semafor.com/article/12/31/2026/ai-labs-hire-outside-safety-auditors-under-white-house-accord",
+        "image": null,
+        "image_page": null,
         "video": null
       }
     },
@@ -231,8 +231,8 @@
       "video_urls": [],
       "about_person": false,
       "media": {
-        "image": "https://static.ws.126.net/f2e/include/common_nav/images/topapp.jpg",
-        "image_page": "https://www.163.com/dy/article/LFJS6UFS05198NMR.html",
+        "image": null,
+        "image_page": null,
         "video": null
       }
     },
@@ -361,8 +361,8 @@
       "video_urls": [],
       "about_person": false,
       "media": {
-        "image": "https://arxiv.org/icons/licenses/by-nc-nd-4.0.png",
-        "image_page": "https://arxiv.org/abs/2612.39189",
+        "image": null,
+        "image_page": null,
         "video": null
       }
     }
